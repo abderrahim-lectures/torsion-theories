@@ -1,0 +1,1384 @@
+\chapter{Relatively codivisible modules}
+\label{chap:13}
+
+In this chapter we fix a torsion theory $\tau$ on the category
+$R$-$\mathbf{Mod}$ of left $R$-modules. We follow Golan
+\cite[Chapter 13]{Golan1986}. We continue to write composition in the
+usual order. Recall that $T_\tau(M)$ is the largest $\tau$-torsion
+submodule of $M$ and $U_\tau(M)=M/T_\tau(M)$. The ring
+$U_\tau(R)=R/T_\tau(R)$ is the quotient of $R$ by its
+$\tau$-torsion ideal. A submodule $N$ of $M$ is $\tau$-dense when
+$M/N$ is $\tau$-torsion and $\tau$-pure when $M/N$ is
+$\tau$-torsionfree.
+
+\lean{TorsionBook.Chapter13.IsTauTorsion}
+\leancaption{Lean definition: $\tau$-torsion module}
+\begin{leancode}
+-- Lean definition of a tau-torsion module
+import Mathlib.Algebra.Module.Injective
+import Mathlib.Algebra.Module.Projective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 13 of the torsion-theories rewrite: relatively codivisible
+modules. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter13
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+end TorsionBook.Chapter13
+\end{leancode}
+\lean{TorsionBook.Chapter13.IsTauTorsionFree}
+\leancaption{Lean definition: $\tau$-torsionfree module}
+\begin{leancode}
+-- Lean definition of a tau-torsionfree module
+import Mathlib.Algebra.Module.Injective
+import Mathlib.Algebra.Module.Projective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 13 of the torsion-theories rewrite: relatively codivisible
+modules. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter13
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A module `M` is τ-torsionfree when nonzero elements of `M` are
+separated by maps to `E`. -/
+def IsTauTorsionFree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ∃ f : M →ₗ[R] E, f m ≠ 0
+
+end TorsionBook.Chapter13
+\end{leancode}
+
+\section{Codivisible modules and quotients}
+\label{sec:13.1}
+
+The definition of codivisibility is dual to that of divisibility. We
+ask for lifting maps along epimorphisms whose kernels are torsionfree.
+
+\begin{definition}[$\tau$-codivisible module]
+\label{def:13.1}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. A left
+$R$-module $M$ is \emph{$\tau$-codivisible} if, for every
+$R$-epimorphism $\alpha\colon N\to N''$ whose kernel is
+$\tau$-torsionfree and every $R$-homomorphism $\beta\colon M\to N''$,
+there exists an $R$-homomorphism $\gamma\colon M\to N$ with
+$\alpha\circ\gamma=\beta$.
+\end{definition}
+
+\begin{proposition}[Golan 13.1]
+\label{prop:13.1}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. The following
+conditions on a left $R$-module $M$ are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $M$ is $\tau$-codivisible;
+  \item $M$ is projective with respect to every $R$-epimorphism whose
+  domain is $\tau$-torsionfree;
+  \item $\operatorname{Ext}^1(M,N)=0$ for every $\tau$-torsionfree
+  left $R$-module $N$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2). Let $\alpha\colon N\to N''$ be an
+$R$-epimorphism with $N$ $\tau$-torsionfree. Every submodule of $N$ is
+$\tau$-torsionfree, so $\ker\alpha$ is $\tau$-torsionfree. Condition
+(1) now applies to $\alpha$.
+
+(2)$\Rightarrow$(3). If $N$ is a $\tau$-torsionfree left $R$-module,
+then so is its injective hull $E(N)$, because the class of
+$\tau$-torsionfree modules is closed under injective hulls. For every
+$\tau$-torsionfree $N$ we have an exact sequence
+\[
+  \operatorname{Hom}_R(M,E(N))\longrightarrow
+  \operatorname{Hom}_R(M,E(N)/N)\longrightarrow
+  \operatorname{Ext}^1(M,N)\longrightarrow
+  \operatorname{Ext}^1(M,E(N))=0.
+\]
+The left-hand map is an epimorphism by (2), applied to the epimorphism
+$E(N)\to E(N)/N$ with $\tau$-torsionfree domain. Hence
+$\operatorname{Ext}^1(M,N)=0$ by exactness.
+
+(3)$\Rightarrow$(1). Let $\alpha\colon N\to N''$ be an epimorphism
+with kernel $K$ $\tau$-torsionfree, and let $\beta\colon M\to N''$
+be an $R$-homomorphism. Applying $\operatorname{Hom}_R(M,-)$ to the
+exact sequence
+\[
+  (0)\longrightarrow K\longrightarrow N\longrightarrow N''
+  \longrightarrow (0)
+\]
+gives an exact sequence
+\[
+  \operatorname{Hom}_R(M,N)\to\operatorname{Hom}_R(M,N'')
+  \to\operatorname{Ext}^1(M,K).
+\]
+Since $\operatorname{Ext}^1(M,K)=0$ by (3), the left-hand map is
+surjective, and $\beta$ lifts to an $R$-homomorphism $M\to N$. Thus
+$M$ is $\tau$-codivisible.
+\end{proof}
+
+\lean{TorsionBook.Chapter13.IsTauCodivisible}
+\leancaption{Lean definition: $\tau$-codivisible module}
+\begin{leancode}
+-- Lean definition of a tau-codivisible module
+import Mathlib.Algebra.Module.Injective
+import Mathlib.Algebra.Module.Projective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 13 of the torsion-theories rewrite: relatively codivisible
+modules. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter13
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A module `M` is τ-torsionfree when nonzero elements of `M` are
+separated by maps to `E`. -/
+def IsTauTorsionFree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ∃ f : M →ₗ[R] E, f m ≠ 0
+
+/-- `M` is τ-codivisible when it has the lifting property for every
+surjection whose kernel is τ-torsionfree. -/
+def IsTauCodivisible (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ {P Q : Type u} [AddCommGroup P] [Module R P] [AddCommGroup Q] [Module R Q]
+    (α : P →ₗ[R] Q), Function.Surjective α →
+    IsTauTorsionFree R E (LinearMap.ker α) →
+    ∀ (β : M →ₗ[R] Q), ∃ γ : M →ₗ[R] P, α.comp γ = β
+
+end TorsionBook.Chapter13
+\end{leancode}
+\lean{TorsionBook.Chapter13.isTauTorsionFree_submodule}
+\leancaption{Lean proof that a submodule of a $\tau$-torsionfree module is $\tau$-torsionfree}
+\begin{leancode}
+-- Lean proof that submodules of tau-torsionfree modules are tau-torsionfree
+import Mathlib.Algebra.Module.Injective
+import Mathlib.Algebra.Module.Projective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 13 of the torsion-theories rewrite: relatively codivisible
+modules. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter13
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A module `M` is τ-torsionfree when nonzero elements of `M` are
+separated by maps to `E`. -/
+def IsTauTorsionFree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ∃ f : M →ₗ[R] E, f m ≠ 0
+
+/-- `M` is τ-codivisible when it has the lifting property for every
+surjection whose kernel is τ-torsionfree. -/
+def IsTauCodivisible (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ {P Q : Type u} [AddCommGroup P] [Module R P] [AddCommGroup Q] [Module R Q]
+    (α : P →ₗ[R] Q), Function.Surjective α →
+    IsTauTorsionFree R E (LinearMap.ker α) →
+    ∀ (β : M →ₗ[R] Q), ∃ γ : M →ₗ[R] P, α.comp γ = β
+
+/-- A submodule of a τ-torsionfree module is τ-torsionfree. -/
+theorem isTauTorsionFree_submodule {E M : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup M] [Module R M]
+    (S : Submodule R M) (h : IsTauTorsionFree R E M) :
+    IsTauTorsionFree R E S := by
+  intro x hx
+  have hxM : (x : M) ≠ 0 := by
+    intro h0
+    apply hx
+    exact Subtype.ext h0
+  obtain ⟨f, hf⟩ := h (x : M) hxM
+  refine ⟨f.comp S.subtype, ?_⟩
+  change f x ≠ 0
+  exact hf
+
+end TorsionBook.Chapter13
+\end{leancode}
+\lean{TorsionBook.Chapter13.tauCodivisible_projective_of_torsionFree_domain}
+\leancaption{Lean proof of Proposition~\ref{prop:13.1}, (1) implies (2)}
+\begin{leancode}
+-- Lean proof of Proposition 13.1, (1) implies (2)
+import Mathlib.Algebra.Module.Injective
+import Mathlib.Algebra.Module.Projective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 13 of the torsion-theories rewrite: relatively codivisible
+modules. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter13
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A module `M` is τ-torsionfree when nonzero elements of `M` are
+separated by maps to `E`. -/
+def IsTauTorsionFree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ∃ f : M →ₗ[R] E, f m ≠ 0
+
+/-- `M` is τ-codivisible when it has the lifting property for every
+surjection whose kernel is τ-torsionfree. -/
+def IsTauCodivisible (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ {P Q : Type u} [AddCommGroup P] [Module R P] [AddCommGroup Q] [Module R Q]
+    (α : P →ₗ[R] Q), Function.Surjective α →
+    IsTauTorsionFree R E (LinearMap.ker α) →
+    ∀ (β : M →ₗ[R] Q), ∃ γ : M →ₗ[R] P, α.comp γ = β
+
+/-- A submodule of a τ-torsionfree module is τ-torsionfree. -/
+theorem isTauTorsionFree_submodule {E M : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup M] [Module R M]
+    (S : Submodule R M) (h : IsTauTorsionFree R E M) :
+    IsTauTorsionFree R E S := by
+  intro x hx
+  have hxM : (x : M) ≠ 0 := by
+    intro h0
+    apply hx
+    exact Subtype.ext h0
+  obtain ⟨f, hf⟩ := h (x : M) hxM
+  refine ⟨f.comp S.subtype, ?_⟩
+  change f x ≠ 0
+  exact hf
+
+/-- Proposition 13.1, (1) implies (2): a τ-codivisible module is
+projective with respect to every surjection whose domain is
+τ-torsionfree. -/
+theorem tauCodivisible_projective_of_torsionFree_domain {E M : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup M] [Module R M]
+    (hM : IsTauCodivisible R E M)
+    {P Q : Type u} [AddCommGroup P] [Module R P] [AddCommGroup Q] [Module R Q]
+    (α : P →ₗ[R] Q) (hα : Function.Surjective α)
+    (hP : IsTauTorsionFree R E P) :
+    ∀ (β : M →ₗ[R] Q), ∃ γ : M →ₗ[R] P, α.comp γ = β := by
+  intro β
+  have hker : IsTauTorsionFree R E (LinearMap.ker α) :=
+    isTauTorsionFree_submodule (LinearMap.ker α) hP
+  exact hM α hα hker β
+
+end TorsionBook.Chapter13
+\end{leancode}
+
+\begin{proposition}[Golan 13.2]
+\label{prop:13.2}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. Then the
+following conditions on a submodule $N$ of a $\tau$-codivisible left
+$R$-module $M$ are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $M/N$ is $\tau$-codivisible;
+  \item $U_\tau(N)$ is a direct summand of $M/T_\tau(N)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2). Since $U_\tau(N)$ is $\tau$-torsionfree, the
+exact sequence
+\[
+  (0)\longrightarrow U_\tau(N)\longrightarrow M/T_\tau(N)
+  \longrightarrow M/N\longrightarrow (0)
+\]
+splits. Indeed, Proposition \ref{prop:13.1} and the
+$\tau$-codivisibility of $M/N$ give
+\[
+  \operatorname{Ext}^1(M/N,U_\tau(N))=0.
+\]
+Hence $U_\tau(N)$ is a direct summand of $M/T_\tau(N)$.
+
+(2)$\Rightarrow$(1). Let $N'$ be a $\tau$-torsionfree left
+$R$-module and let $\alpha\colon N\to N'$ be an $R$-homomorphism.
+Since $T_\tau(N)$ is $\tau$-torsion and $N'$ is $\tau$-torsionfree,
+we have $T_\tau(N)\subseteq\ker\alpha$. Thus $\alpha$ factors
+through a map $\alpha'\colon U_\tau(N)\to N'$. By (2), $\alpha'$
+extends to an $R$-homomorphism
+$\beta'\colon M/T_\tau(N)\to N'$. If
+$v\colon M\to M/T_\tau(N)$ is the canonical surjection, then
+$\beta'\circ v\colon M\to N'$ extends $\alpha$. Thus, for any
+$\tau$-torsionfree $N'$, the exact sequence
+\[
+  \operatorname{Hom}_R(M,N')\longrightarrow
+  \operatorname{Hom}_R(N,N')\longrightarrow
+  \operatorname{Ext}^1(M/N,N')\longrightarrow
+  \operatorname{Ext}^1(M,N')=0
+\]
+has surjective left-hand map. Therefore $\operatorname{Ext}^1(M/N,N')=0$
+and $M/N$ is $\tau$-codivisible.
+\end{proof}
+
+\begin{corollary}[Golan 13.3]
+\label{cor:13.3}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. If $N$ is a
+$\tau$-torsion submodule of a $\tau$-codivisible left $R$-module $M$,
+then $M/N$ is $\tau$-codivisible.
+\end{corollary}
+
+\begin{proof}
+If $N$ is $\tau$-torsion, then $U_\tau(N)=0$, so condition (2) of
+Proposition \ref{prop:13.2} holds trivially.
+\end{proof}
+
+\lean{TorsionBook.Chapter13.tauCodivisible_quotient_of_tauTorsion}
+\leancaption{Lean proof of Corollary~\ref{cor:13.3}}
+\begin{leancode}
+-- Lean proof of Corollary 13.3
+import Mathlib.Algebra.Module.Injective
+import Mathlib.Algebra.Module.Projective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 13 of the torsion-theories rewrite: relatively codivisible
+modules. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter13
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A module `M` is τ-torsionfree when nonzero elements of `M` are
+separated by maps to `E`. -/
+def IsTauTorsionFree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ∃ f : M →ₗ[R] E, f m ≠ 0
+
+/-- `M` is τ-codivisible when it has the lifting property for every
+surjection whose kernel is τ-torsionfree. -/
+def IsTauCodivisible (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ {P Q : Type u} [AddCommGroup P] [Module R P] [AddCommGroup Q] [Module R Q]
+    (α : P →ₗ[R] Q), Function.Surjective α →
+    IsTauTorsionFree R E (LinearMap.ker α) →
+    ∀ (β : M →ₗ[R] Q), ∃ γ : M →ₗ[R] P, α.comp γ = β
+
+/-- A submodule of a τ-torsionfree module is τ-torsionfree. -/
+theorem isTauTorsionFree_submodule {E M : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup M] [Module R M]
+    (S : Submodule R M) (h : IsTauTorsionFree R E M) :
+    IsTauTorsionFree R E S := by
+  intro x hx
+  have hxM : (x : M) ≠ 0 := by
+    intro h0
+    apply hx
+    exact Subtype.ext h0
+  obtain ⟨f, hf⟩ := h (x : M) hxM
+  refine ⟨f.comp S.subtype, ?_⟩
+  change f x ≠ 0
+  exact hf
+
+/-- Proposition 13.1, (1) implies (2): a τ-codivisible module is
+projective with respect to every surjection whose domain is
+τ-torsionfree. -/
+theorem tauCodivisible_projective_of_torsionFree_domain {E M : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup M] [Module R M]
+    (hM : IsTauCodivisible R E M)
+    {P Q : Type u} [AddCommGroup P] [Module R P] [AddCommGroup Q] [Module R Q]
+    (α : P →ₗ[R] Q) (hα : Function.Surjective α)
+    (hP : IsTauTorsionFree R E P) :
+    ∀ (β : M →ₗ[R] Q), ∃ γ : M →ₗ[R] P, α.comp γ = β := by
+  intro β
+  have hker : IsTauTorsionFree R E (LinearMap.ker α) :=
+    isTauTorsionFree_submodule (LinearMap.ker α) hP
+  exact hM α hα hker β
+
+/-- Corollary 13.3: the quotient of a τ-codivisible module by a
+τ-torsion submodule is τ-codivisible. -/
+theorem tauCodivisible_quotient_of_tauTorsion {E M : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup M] [Module R M]
+    (N : Submodule R M) (hM : IsTauCodivisible R E M)
+    (hN : IsTauTorsion R E N) :
+    IsTauCodivisible R E (M ⧸ N) := by
+  intro P Q _ _ _ _ α hα hK β
+  obtain ⟨γ, hγ⟩ := hM α hα hK (β.comp N.mkQ)
+  have hNγ : N ≤ LinearMap.ker γ := by
+    intro x hx
+    rw [LinearMap.mem_ker]
+    by_contra hne
+    have hmem : γ x ∈ LinearMap.ker α := by
+      rw [LinearMap.mem_ker]
+      have hx' := LinearMap.congr_fun hγ x
+      rw [LinearMap.comp_apply, LinearMap.comp_apply] at hx'
+      rw [hx']
+      change β (N.mkQ x) = 0
+      have hzero : (Submodule.Quotient.mk x : M ⧸ N) = 0 :=
+        (Submodule.Quotient.mk_eq_zero (p := N)).mpr hx
+      rw [Submodule.mkQ_apply, hzero, map_zero]
+    let y : LinearMap.ker α := ⟨γ x, hmem⟩
+    have hy : y ≠ 0 := by
+      intro h0
+      apply hne
+      exact congrArg (fun z : LinearMap.ker α => (z : P)) h0
+    obtain ⟨f, hf⟩ := hK y hy
+    let g : N →ₗ[R] E :=
+      f.comp (LinearMap.codRestrict (LinearMap.ker α) (γ.comp N.subtype)
+        (fun z => by
+          rw [LinearMap.mem_ker]
+          change α (γ (z : M)) = 0
+          have hz := LinearMap.congr_fun hγ z
+          rw [LinearMap.comp_apply, LinearMap.comp_apply] at hz
+          rw [hz]
+          change β (Submodule.Quotient.mk (z : M)) = 0
+          have hzero : (Submodule.Quotient.mk (z : M) : M ⧸ N) = 0 :=
+            (Submodule.Quotient.mk_eq_zero (p := N)).mpr z.2
+          rw [hzero, map_zero]))
+    have hg0 : g = 0 := hN g
+    have hgx := LinearMap.congr_fun hg0 ⟨x, hx⟩
+    apply hf
+    exact hgx
+  let δ : (M ⧸ N) →ₗ[R] P := N.liftQ γ hNγ
+  refine ⟨δ, ?_⟩
+  apply LinearMap.ext
+  intro z
+  refine Submodule.Quotient.induction_on N z ?_
+  intro m
+  change α ((N.liftQ γ hNγ) (Submodule.Quotient.mk m)) =
+    β (Submodule.Quotient.mk m)
+  rw [Submodule.liftQ_apply]
+  have hm := LinearMap.congr_fun hγ m
+  rw [LinearMap.comp_apply, LinearMap.comp_apply] at hm
+  exact hm
+
+end TorsionBook.Chapter13
+\end{leancode}
+
+\begin{proposition}[Golan 13.4]
+\label{prop:13.4}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. A left
+$R$-module $M$ is $\tau$-codivisible if and only if it is isomorphic
+to a direct summand of $P/N$, where $P$ is a projective left
+$R$-module and $N$ is a $\tau$-torsion submodule of $P$.
+\end{proposition}
+
+\begin{proof}
+If $P$ is projective and $N$ is a $\tau$-torsion submodule of $P$,
+then $P$ is $\tau$-codivisible by Proposition \ref{prop:13.1}(2), and
+Corollary \ref{cor:13.3} shows that $P/N$ is $\tau$-codivisible. Any
+direct summand of $P/N$ is also $\tau$-codivisible: lifting along an
+epimorphism with $\tau$-torsionfree kernel composes with the inclusion
+of the summand.
+
+Conversely, assume that $M$ is $\tau$-codivisible and consider an
+exact sequence
+\[
+  (0)\longrightarrow N\longrightarrow P\longrightarrow M\longrightarrow (0)
+\]
+with $P$ projective. The induced sequence
+\[
+  (0)\longrightarrow U_\tau(N)\longrightarrow P/T_\tau(N)
+  \longrightarrow M\longrightarrow (0)
+\]
+splits because $M$ is $\tau$-codivisible and $U_\tau(N)$ is
+$\tau$-torsionfree. Therefore $M$ is isomorphic to a direct summand
+of $P/T_\tau(N)$.
+\end{proof}
+
+\lean{TorsionBook.Chapter13.isTauCodivisible_of_projective}
+\leancaption{Lean proof that every projective module is $\tau$-codivisible}
+\begin{leancode}
+-- Lean proof that projective modules are tau-codivisible
+import Mathlib.Algebra.Module.Injective
+import Mathlib.Algebra.Module.Projective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 13 of the torsion-theories rewrite: relatively codivisible
+modules. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter13
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A module `M` is τ-torsionfree when nonzero elements of `M` are
+separated by maps to `E`. -/
+def IsTauTorsionFree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ∃ f : M →ₗ[R] E, f m ≠ 0
+
+/-- `M` is τ-codivisible when it has the lifting property for every
+surjection whose kernel is τ-torsionfree. -/
+def IsTauCodivisible (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ {P Q : Type u} [AddCommGroup P] [Module R P] [AddCommGroup Q] [Module R Q]
+    (α : P →ₗ[R] Q), Function.Surjective α →
+    IsTauTorsionFree R E (LinearMap.ker α) →
+    ∀ (β : M →ₗ[R] Q), ∃ γ : M →ₗ[R] P, α.comp γ = β
+
+/-- A submodule of a τ-torsionfree module is τ-torsionfree. -/
+theorem isTauTorsionFree_submodule {E M : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup M] [Module R M]
+    (S : Submodule R M) (h : IsTauTorsionFree R E M) :
+    IsTauTorsionFree R E S := by
+  intro x hx
+  have hxM : (x : M) ≠ 0 := by
+    intro h0
+    apply hx
+    exact Subtype.ext h0
+  obtain ⟨f, hf⟩ := h (x : M) hxM
+  refine ⟨f.comp S.subtype, ?_⟩
+  change f x ≠ 0
+  exact hf
+
+/-- Proposition 13.1, (1) implies (2): a τ-codivisible module is
+projective with respect to every surjection whose domain is
+τ-torsionfree. -/
+theorem tauCodivisible_projective_of_torsionFree_domain {E M : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup M] [Module R M]
+    (hM : IsTauCodivisible R E M)
+    {P Q : Type u} [AddCommGroup P] [Module R P] [AddCommGroup Q] [Module R Q]
+    (α : P →ₗ[R] Q) (hα : Function.Surjective α)
+    (hP : IsTauTorsionFree R E P) :
+    ∀ (β : M →ₗ[R] Q), ∃ γ : M →ₗ[R] P, α.comp γ = β := by
+  intro β
+  have hker : IsTauTorsionFree R E (LinearMap.ker α) :=
+    isTauTorsionFree_submodule (LinearMap.ker α) hP
+  exact hM α hα hker β
+
+/-- Corollary 13.3: the quotient of a τ-codivisible module by a
+τ-torsion submodule is τ-codivisible. -/
+theorem tauCodivisible_quotient_of_tauTorsion {E M : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup M] [Module R M]
+    (N : Submodule R M) (hM : IsTauCodivisible R E M)
+    (hN : IsTauTorsion R E N) :
+    IsTauCodivisible R E (M ⧸ N) := by
+  intro P Q _ _ _ _ α hα hK β
+  obtain ⟨γ, hγ⟩ := hM α hα hK (β.comp N.mkQ)
+  have hNγ : N ≤ LinearMap.ker γ := by
+    intro x hx
+    rw [LinearMap.mem_ker]
+    by_contra hne
+    have hmem : γ x ∈ LinearMap.ker α := by
+      rw [LinearMap.mem_ker]
+      have hx' := LinearMap.congr_fun hγ x
+      rw [LinearMap.comp_apply, LinearMap.comp_apply] at hx'
+      rw [hx']
+      change β (N.mkQ x) = 0
+      have hzero : (Submodule.Quotient.mk x : M ⧸ N) = 0 :=
+        (Submodule.Quotient.mk_eq_zero (p := N)).mpr hx
+      rw [Submodule.mkQ_apply, hzero, map_zero]
+    let y : LinearMap.ker α := ⟨γ x, hmem⟩
+    have hy : y ≠ 0 := by
+      intro h0
+      apply hne
+      exact congrArg (fun z : LinearMap.ker α => (z : P)) h0
+    obtain ⟨f, hf⟩ := hK y hy
+    let g : N →ₗ[R] E :=
+      f.comp (LinearMap.codRestrict (LinearMap.ker α) (γ.comp N.subtype)
+        (fun z => by
+          rw [LinearMap.mem_ker]
+          change α (γ (z : M)) = 0
+          have hz := LinearMap.congr_fun hγ z
+          rw [LinearMap.comp_apply, LinearMap.comp_apply] at hz
+          rw [hz]
+          change β (Submodule.Quotient.mk (z : M)) = 0
+          have hzero : (Submodule.Quotient.mk (z : M) : M ⧸ N) = 0 :=
+            (Submodule.Quotient.mk_eq_zero (p := N)).mpr z.2
+          rw [hzero, map_zero]))
+    have hg0 : g = 0 := hN g
+    have hgx := LinearMap.congr_fun hg0 ⟨x, hx⟩
+    apply hf
+    exact hgx
+  let δ : (M ⧸ N) →ₗ[R] P := N.liftQ γ hNγ
+  refine ⟨δ, ?_⟩
+  apply LinearMap.ext
+  intro z
+  refine Submodule.Quotient.induction_on N z ?_
+  intro m
+  change α ((N.liftQ γ hNγ) (Submodule.Quotient.mk m)) =
+    β (Submodule.Quotient.mk m)
+  rw [Submodule.liftQ_apply]
+  have hm := LinearMap.congr_fun hγ m
+  rw [LinearMap.comp_apply, LinearMap.comp_apply] at hm
+  exact hm
+
+/-- Proposition 13.4: every projective module is τ-codivisible. -/
+theorem isTauCodivisible_of_projective (E P : Type u)
+    [AddCommGroup E] [Module R E] [AddCommGroup P] [Module R P]
+    [Module.Projective R P] : IsTauCodivisible R E P := by
+  intro N N' _ _ _ _ α hα hker β
+  exact Module.projective_lifting_property α β hα
+
+end TorsionBook.Chapter13
+\end{leancode}
+\lean{TorsionBook.Chapter13.tauCodivisible_quotient_of_projective}
+\leancaption{Lean proof of Proposition~\ref{prop:13.4}, forward direction}
+\begin{leancode}
+-- Lean proof of Proposition 13.4, forward direction
+import Mathlib.Algebra.Module.Injective
+import Mathlib.Algebra.Module.Projective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 13 of the torsion-theories rewrite: relatively codivisible
+modules. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter13
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A module `M` is τ-torsionfree when nonzero elements of `M` are
+separated by maps to `E`. -/
+def IsTauTorsionFree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ∃ f : M →ₗ[R] E, f m ≠ 0
+
+/-- `M` is τ-codivisible when it has the lifting property for every
+surjection whose kernel is τ-torsionfree. -/
+def IsTauCodivisible (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ {P Q : Type u} [AddCommGroup P] [Module R P] [AddCommGroup Q] [Module R Q]
+    (α : P →ₗ[R] Q), Function.Surjective α →
+    IsTauTorsionFree R E (LinearMap.ker α) →
+    ∀ (β : M →ₗ[R] Q), ∃ γ : M →ₗ[R] P, α.comp γ = β
+
+/-- A submodule of a τ-torsionfree module is τ-torsionfree. -/
+theorem isTauTorsionFree_submodule {E M : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup M] [Module R M]
+    (S : Submodule R M) (h : IsTauTorsionFree R E M) :
+    IsTauTorsionFree R E S := by
+  intro x hx
+  have hxM : (x : M) ≠ 0 := by
+    intro h0
+    apply hx
+    exact Subtype.ext h0
+  obtain ⟨f, hf⟩ := h (x : M) hxM
+  refine ⟨f.comp S.subtype, ?_⟩
+  change f x ≠ 0
+  exact hf
+
+/-- Proposition 13.1, (1) implies (2): a τ-codivisible module is
+projective with respect to every surjection whose domain is
+τ-torsionfree. -/
+theorem tauCodivisible_projective_of_torsionFree_domain {E M : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup M] [Module R M]
+    (hM : IsTauCodivisible R E M)
+    {P Q : Type u} [AddCommGroup P] [Module R P] [AddCommGroup Q] [Module R Q]
+    (α : P →ₗ[R] Q) (hα : Function.Surjective α)
+    (hP : IsTauTorsionFree R E P) :
+    ∀ (β : M →ₗ[R] Q), ∃ γ : M →ₗ[R] P, α.comp γ = β := by
+  intro β
+  have hker : IsTauTorsionFree R E (LinearMap.ker α) :=
+    isTauTorsionFree_submodule (LinearMap.ker α) hP
+  exact hM α hα hker β
+
+/-- Corollary 13.3: the quotient of a τ-codivisible module by a
+τ-torsion submodule is τ-codivisible. -/
+theorem tauCodivisible_quotient_of_tauTorsion {E M : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup M] [Module R M]
+    (N : Submodule R M) (hM : IsTauCodivisible R E M)
+    (hN : IsTauTorsion R E N) :
+    IsTauCodivisible R E (M ⧸ N) := by
+  intro P Q _ _ _ _ α hα hK β
+  obtain ⟨γ, hγ⟩ := hM α hα hK (β.comp N.mkQ)
+  have hNγ : N ≤ LinearMap.ker γ := by
+    intro x hx
+    rw [LinearMap.mem_ker]
+    by_contra hne
+    have hmem : γ x ∈ LinearMap.ker α := by
+      rw [LinearMap.mem_ker]
+      have hx' := LinearMap.congr_fun hγ x
+      rw [LinearMap.comp_apply, LinearMap.comp_apply] at hx'
+      rw [hx']
+      change β (N.mkQ x) = 0
+      have hzero : (Submodule.Quotient.mk x : M ⧸ N) = 0 :=
+        (Submodule.Quotient.mk_eq_zero (p := N)).mpr hx
+      rw [Submodule.mkQ_apply, hzero, map_zero]
+    let y : LinearMap.ker α := ⟨γ x, hmem⟩
+    have hy : y ≠ 0 := by
+      intro h0
+      apply hne
+      exact congrArg (fun z : LinearMap.ker α => (z : P)) h0
+    obtain ⟨f, hf⟩ := hK y hy
+    let g : N →ₗ[R] E :=
+      f.comp (LinearMap.codRestrict (LinearMap.ker α) (γ.comp N.subtype)
+        (fun z => by
+          rw [LinearMap.mem_ker]
+          change α (γ (z : M)) = 0
+          have hz := LinearMap.congr_fun hγ z
+          rw [LinearMap.comp_apply, LinearMap.comp_apply] at hz
+          rw [hz]
+          change β (Submodule.Quotient.mk (z : M)) = 0
+          have hzero : (Submodule.Quotient.mk (z : M) : M ⧸ N) = 0 :=
+            (Submodule.Quotient.mk_eq_zero (p := N)).mpr z.2
+          rw [hzero, map_zero]))
+    have hg0 : g = 0 := hN g
+    have hgx := LinearMap.congr_fun hg0 ⟨x, hx⟩
+    apply hf
+    exact hgx
+  let δ : (M ⧸ N) →ₗ[R] P := N.liftQ γ hNγ
+  refine ⟨δ, ?_⟩
+  apply LinearMap.ext
+  intro z
+  refine Submodule.Quotient.induction_on N z ?_
+  intro m
+  change α ((N.liftQ γ hNγ) (Submodule.Quotient.mk m)) =
+    β (Submodule.Quotient.mk m)
+  rw [Submodule.liftQ_apply]
+  have hm := LinearMap.congr_fun hγ m
+  rw [LinearMap.comp_apply, LinearMap.comp_apply] at hm
+  exact hm
+
+/-- Proposition 13.4: every projective module is τ-codivisible. -/
+theorem isTauCodivisible_of_projective (E P : Type u)
+    [AddCommGroup E] [Module R E] [AddCommGroup P] [Module R P]
+    [Module.Projective R P] : IsTauCodivisible R E P := by
+  intro N N' _ _ _ _ α hα hker β
+  exact Module.projective_lifting_property α β hα
+
+/-- Proposition 13.4, forward direction: a quotient of a projective module
+by a τ-torsion submodule is τ-codivisible. -/
+theorem tauCodivisible_quotient_of_projective (E P : Type u)
+    [AddCommGroup E] [Module R E] [AddCommGroup P] [Module R P]
+    [Module.Projective R P] (N : Submodule R P)
+    (hN : IsTauTorsion R E N) :
+    IsTauCodivisible R E (P ⧸ N) :=
+  tauCodivisible_quotient_of_tauTorsion N
+    (isTauCodivisible_of_projective E P) hN
+
+end TorsionBook.Chapter13
+\end{leancode}
+
+\begin{corollary}[Golan 13.5]
+\label{cor:13.5}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. For any left
+$R$-module $M$ there exists an exact sequence
+\[
+  (0)\longrightarrow N'\longrightarrow N\longrightarrow M\longrightarrow (0)
+\]
+in $R$-$\mathbf{Mod}$ in which $N$ is $\tau$-codivisible and $N'$ is
+$\tau$-torsionfree.
+\end{corollary}
+
+\begin{proof}
+Consider an exact sequence
+\[
+  (0)\longrightarrow L\longrightarrow P\longrightarrow M\longrightarrow (0)
+\]
+with $P$ projective and set $N=P/T_\tau(L)$ and $N'=U_\tau(L)$. The
+induced sequence has the required form by Proposition \ref{prop:13.4}.
+\end{proof}
+
+\begin{proposition}[Golan 13.6]
+\label{prop:13.6}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. A left
+$R$-module $M$ is $\tau$-codivisible if and only if
+$M/T_\tau(R)M$ is projective as a left $U_\tau(R)$-module.
+\end{proposition}
+
+\begin{proof}
+If $M$ is $\tau$-codivisible, then $M'=M/T_\tau(R)M$ is
+$\tau$-codivisible by Corollary \ref{cor:13.3}. By Proposition
+\ref{prop:13.4}, $M'$ is a direct summand of a direct sum of copies of
+$U_\tau(R)$, hence is projective as a left $U_\tau(R)$-module.
+
+Conversely, let $M$ be a left $R$-module such that $M'=M/T_\tau(R)M$
+is projective as a left $U_\tau(R)$-module. Then $M'$ is
+$\tau$-codivisible as a left $R$-module by Proposition \ref{prop:13.4}.
+By Corollary \ref{cor:13.5}, there is an exact sequence
+\[
+  (0)\longrightarrow N'\xrightarrow{\ \alpha\ }N
+  \xrightarrow{\ \beta\ }M\longrightarrow (0)
+\]
+of left $R$-modules in which $N$ is $\tau$-codivisible and $N'$ is
+$\tau$-torsionfree. Set
+\[
+  W'=[N'+T_\tau(R)N]/T_\tau(R)N,\qquad W=N/T_\tau(R)N.
+\]
+We obtain a commutative diagram with exact rows
+\[
+\begin{tikzcd}
+  (0)\arrow[r] & N'\arrow[r,"\alpha"]\arrow[d,"\varphi'"] &
+  N\arrow[r,"\beta"]\arrow[d,"\varphi"] & M\arrow[r]\arrow[d,"\varphi''"] & (0)\\
+  (0)\arrow[r] & W'\arrow[r,"\alpha'"] &
+  W\arrow[r,"\beta'"] & M'\arrow[r] & (0)
+\end{tikzcd}
+\]
+with naturally defined maps. Since $M'$ is projective as a left
+$U_\tau(R)$-module, the bottom row splits, so there is an
+$R$-homomorphism $\psi\colon M'\to W$ with $\psi\circ\beta'=\mathrm{id}_{M'}$.
+If $\theta=\varphi''\circ\psi$, then $\theta\circ\beta'=\varphi''$.
+
+We now show that $\beta$ splits. If $n\in N$ and $n\beta\in M$, then
+$n\varphi\circ\beta'=n\beta\circ\varphi''=n\beta\circ\theta\circ\beta'$.
+Hence $(n\varphi-n\beta\circ\theta)\circ\beta'=0$, and thus
+\[
+  n\varphi-n\beta\circ\theta=n'\circ\alpha'\circ\varphi'
+  =n'\circ\varphi\circ\alpha
+\]
+for some $n'\in N'$. Set $n_1=n-n'\circ\alpha$. Then
+$n_1\varphi=n\beta\circ\theta$. If $n_2\in N$ satisfies
+$n_2\varphi=n\beta\circ\theta$ and $n_2\beta=n\beta$, then
+$n_2-n_1\in\ker\beta=N'$, while $n_1-n_2\in\ker\varphi=T_\tau(R)N$.
+The first module is $\tau$-torsionfree and the second is
+$\tau$-torsion, so $n_2-n_1=0$. Hence $n_1$ is unique with the
+stated properties. Thus we have a well-defined function
+$\psi'\colon M\to N$ given by $n\beta\mapsto n_1$. One checks that it
+is an $R$-homomorphism and that $\psi'\circ\beta=\mathrm{id}_M$.
+Therefore the exact sequence splits, and $M$ is $\tau$-codivisible.
+\end{proof}
+
+\begin{corollary}[Golan 13.7]
+\label{cor:13.7}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. A sufficient
+condition for a left $R$-module $M$ to be $\tau$-codivisible is that
+$T_\tau(R)M=M$.
+\end{corollary}
+
+\begin{proof}
+If $T_\tau(R)M=M$, then $M/T_\tau(R)M=0$, which is projective as a
+left $U_\tau(R)$-module. Proposition \ref{prop:13.6} gives the
+result.
+\end{proof}
+
+\section{Codivisible modules over quotient rings}
+\label{sec:13.2}
+
+Recall that a torsion theory $\tau$ is \emph{faithful} when $R$ is
+$\tau$-torsionfree as a left module over itself. It is
+\emph{cohereditary} when the class of $\tau$-torsionfree modules is
+closed under homomorphic images.
+
+\begin{proposition}[Golan 13.8]
+\label{prop:13.8}
+For a torsion theory $\tau$ on $R$-$\mathbf{Mod}$ the following
+conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item Every $\tau$-torsionfree left $R$-module is injective.
+  \item $U_\tau(R)$ is a completely reducible ring.
+  \item Every left $R$-module is $\tau$-codivisible.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(3). This is immediate: if $\alpha\colon N\to N''$
+is an epimorphism with $\tau$-torsionfree kernel $K$, then $K$ is
+injective by (1). Hence $\alpha$ splits, so every map from any module
+into $N''$ lifts along $\alpha$.
+
+(3)$\Rightarrow$(2). Let $I/T_\tau(R)$ be a left ideal of
+$U_\tau(R)$. Then $I/T_\tau(R)$ is $\tau$-torsionfree and, by (3),
+the exact sequence
+\[
+  (0)\longrightarrow I/T_\tau(R)\longrightarrow U_\tau(R)
+  \longrightarrow R/I\longrightarrow (0)
+\]
+splits. Hence $I/T_\tau(R)$ is a direct summand of $U_\tau(R)$,
+which proves that $U_\tau(R)$ is completely reducible.
+
+(2)$\Rightarrow$(1). Let $M$ be a $\tau$-torsionfree left
+$R$-module. Then $T_\tau(R)M\subseteq T_\tau(M)=0$, so $M$ is
+canonically a left $U_\tau(R)$-module and is injective by (2). Let
+$I$ be a left ideal of $R$ and let $\alpha\in\operatorname{Hom}_R(I,M)$.
+If $a\in T_\tau(I)=I\cap T_\tau(R)$, then $a\alpha=0$ because
+$T_\tau(I)\alpha\subseteq T_\tau(M)=0$. Hence there is a
+$U_\tau(R)$-homomorphism
+\[
+  \alpha'\colon [I+T_\tau(R)]/T_\tau(R)\to M,\qquad
+  a+T_\tau(R)\mapsto a\alpha .
+\]
+Since $M$ is injective as a left $U_\tau(R)$-module, there exists
+$m\in M$ such that $[a+T_\tau(R)]\alpha'=a m$ for all $a\in I$. Thus
+$a\alpha=am$ for all $a\in I$, so $\alpha$ extends to an
+$R$-homomorphism $R\to M$. By Baer's criterion, $M$ is injective.
+\end{proof}
+
+When $\tau=\xi$, Proposition \ref{prop:13.8} reduces to the classical
+characterization of completely reducible rings.
+
+\begin{example}[Golan 13.9, Armendariz 1970; Katayama 1972]
+\label{ex:13.9}
+Let $R$ be a quasi-Frobenius ring which is not completely reducible.
+Then every $\tau_G$-torsionfree left $R$-module is injective. By
+Proposition \ref{prop:13.8}, every left $R$-module is
+$\tau_G$-codivisible. Note that $R$ is not left hereditary, so not
+every left $R$-module is projective.
+\end{example}
+
+\begin{proposition}[Golan 13.10]
+\label{prop:13.10}
+For a torsion theory $\tau$ on $R$-$\mathbf{Mod}$ the following
+conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item Every $\tau$-torsionfree $\tau$-codivisible left $R$-module
+  is injective.
+  \item $U_\tau(R)$ is a quasi-Frobenius ring.
+  \item $\tau$ is cohereditary and every injective $\tau$-torsionfree
+  left $R$-module is $\tau$-codivisible.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Leftrightarrow$(2). Assume (1) and let $M$ be a projective left
+$U_\tau(R)$-module. Then $M$ is $\tau$-torsionfree as a left
+$R$-module and $\tau$-codivisible by Proposition \ref{prop:13.6}. By
+(1), $M$ is injective as a left $R$-module and hence also injective as
+a left $U_\tau(R)$-module. Thus every projective left
+$U_\tau(R)$-module is injective, which suffices to prove that
+$U_\tau(R)$ is quasi-Frobenius.
+
+Conversely, assume (2) and let $M$ be a $\tau$-torsionfree
+$\tau$-codivisible left $R$-module. Then $M$ is projective as a left
+$U_\tau(R)$-module by Proposition \ref{prop:13.6} and hence injective
+as a left $U_\tau(R)$-module by (2). We claim that $M$ is injective as
+a left $R$-module as well. Let $I$ be a left ideal of $R$ and let
+$\alpha\colon I\to M$ be an $R$-homomorphism. Then $T_\tau(I)$ is
+contained in $\ker\alpha$ because $M$ is $\tau$-torsionfree, so
+$\alpha$ induces an $R$-homomorphism
+$\alpha'\colon U_\tau(I)\to M$. This is a homomorphism of left
+$U_\tau(R)$-modules, so it extends to a homomorphism
+$\beta'\colon U_\tau(R)\to M$. Composing $\beta'$ with the canonical
+surjection $R\to U_\tau(R)$ extends $\alpha$, and Baer's criterion
+shows that $M$ is injective.
+
+(2)$\Leftrightarrow$(3). Assume (2) and let $M$ be an injective
+$\tau$-torsionfree left $R$-module. Then $M$ is injective as a left
+$U_\tau(R)$-module and, by (2), projective as a left $U_\tau(R)$-module.
+Proposition \ref{prop:13.6} shows that $M$ is $\tau$-codivisible. We
+are left to show that $\tau$ is cohereditary. If $N$ is a
+$\tau$-torsionfree left $R$-module having a homomorphic image $N'$,
+then $N'$ is also a left $U_\tau(R)$-module. By (2), $N'$ embeds in a
+direct product of copies of $U_\tau(R)$ and so is $\tau$-torsionfree.
+Thus $\tau$ is cohereditary.
+
+Conversely, assume (3) and let $M$ be an injective left
+$U_\tau(R)$-module. Since $\tau$ is cohereditary, every left
+$U_\tau(R)$-module is $\tau$-torsionfree as a left $R$-module, and in
+particular this is true for $M$. As above, this shows that $M$ is
+injective as a left $R$-module. By (3), $M$ is $\tau$-codivisible and
+so is projective as a left $U_\tau(R)$-module by Proposition
+\ref{prop:13.6}. Thus every injective left $U_\tau(R)$-module is
+projective, which proves (2).
+\end{proof}
+
+\begin{proposition}[Golan 13.11]
+\label{prop:13.11}
+For a torsion theory $\tau$ on $R$-$\mathbf{Mod}$ the following
+conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item Every $\tau$-dense left ideal of $R$ is $\tau$-codivisible.
+  \item Every $\tau$-dense submodule of a projective left $R$-module
+  is $\tau$-codivisible.
+  \item If $N$ is a $\tau$-torsionfree submodule of a
+  $\tau$-injective left $R$-module $M$, then $M/N$ is
+  $\tau$-injective.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(3). Let $N$ be a $\tau$-torsionfree submodule of a
+$\tau$-injective left $R$-module $M$ and let $v\colon M\to M/N$ be the
+canonical surjection. Let $I$ be a $\tau$-dense left ideal of $R$ and
+let $\alpha\colon I\to M/N$ be an $R$-homomorphism. By (1), $I$ is
+$\tau$-codivisible, so there is an $R$-homomorphism $\beta\colon I\to M$
+with $\beta\circ v=\alpha$. Since $M$ is $\tau$-injective, there is
+an $R$-homomorphism $\beta'\colon R\to M$ extending $\beta$. Then
+$\beta'\circ v\colon R\to M/N$ extends $\alpha$, proving that $M/N$
+is $\tau$-injective.
+
+(3)$\Rightarrow$(2). Let $N$ be a $\tau$-torsionfree left $R$-module.
+Then, by (3), $E(N)/N$ is $\tau$-injective. Let $M$ be a
+$\tau$-dense submodule of a projective left $R$-module $P$. Then
+$P/M$ is $\tau$-torsion, and we have an exact sequence
+\[
+  (0)=\operatorname{Ext}^1(P/M,E(N)/N)
+  \longrightarrow\operatorname{Ext}^2(P/M,N)
+  \longrightarrow\operatorname{Ext}^2(P/M,E(N))=0.
+\]
+Thus $\operatorname{Ext}^2(P/M,N)=0$, and the exact sequence
+\[
+  (0)=\operatorname{Ext}^1(P,N)\longrightarrow
+  \operatorname{Ext}^1(M,N)\longrightarrow
+  \operatorname{Ext}^2(P/M,N)=0
+\]
+shows that $\operatorname{Ext}^1(M,N)=0$ for every
+$\tau$-torsionfree $N$. By Proposition \ref{prop:13.1}, $M$ is
+$\tau$-codivisible.
+
+(2)$\Rightarrow$(1). This is immediate.
+\end{proof}
+
+\begin{corollary}[Golan 13.12]
+\label{cor:13.12}
+Let $R$ be a left hereditary ring. If $\tau$ is a torsion theory on
+$R$-$\mathbf{Mod}$, then the class of $\tau$-injective modules is
+closed under taking homomorphic images.
+\end{corollary}
+
+\begin{proof}
+This is a direct consequence of Proposition \ref{prop:13.11}: every
+$\tau$-dense left ideal of $R$ is a submodule of the projective module
+$R$, hence is projective and therefore $\tau$-codivisible. Thus
+condition (3) of Proposition \ref{prop:13.11} holds.
+\end{proof}
+
+\section{\texorpdfstring{$\tau$}{tau}-codivisible covers}
+\label{sec:13.3}
+
+\begin{definition}[$\tau$-codivisible cover]
+\label{def:13.2}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. An
+$R$-epimorphism $\beta\colon M\to M'$ is a \emph{$\tau$-codivisible
+cover} of $M'$ if $M$ is $\tau$-codivisible and $\ker\beta$ is a
+small $\tau$-torsionfree submodule of $M$.
+\end{definition}
+
+\begin{proposition}[Golan 13.13]
+\label{prop:13.13}
+If a left $R$-module $M$ has a projective cover, then $M$ has a
+$\tau$-codivisible cover for any torsion theory $\tau$ on
+$R$-$\mathbf{Mod}$.
+\end{proposition}
+
+\begin{proof}
+Let $\mu\colon P\to M$ be a projective cover of $M$ and let
+$W=P/T_\tau(\ker\mu)$. Then $\mu$ induces an $R$-epimorphism
+$\mu'\colon W\to M$ whose kernel is $U_\tau(\ker\mu)$. This kernel is
+$\tau$-torsionfree and small in $W$.
+
+We show that $W$ is $\tau$-codivisible. Let $\theta\colon N\to N''$
+be an $R$-epimorphism with $\tau$-torsionfree kernel $N'$ and let
+$\alpha\colon W\to N''$ be an $R$-homomorphism. If $v\colon P\to W$
+is the canonical surjection, then the projectivity of $P$ gives an
+$R$-homomorphism $\beta\colon P\to N$ with
+$\beta\circ\theta=v\circ\alpha$. Now
+\[
+  T_\tau(\ker\mu)\cap\ker\theta=0
+\]
+because $\ker\theta=N'$ is $\tau$-torsionfree and
+$T_\tau(\ker\mu)$ is $\tau$-torsion. Hence
+$T_\tau(\ker\mu)\subseteq\ker\beta$: for $x\in T_\tau(\ker\mu)$ we
+have $x\beta\theta=v(x)\alpha=0$, so $x\beta\in N'$, while
+$T_\tau(\ker\mu)$ is $\tau$-torsion and maps under $\beta$ into the
+$\tau$-torsionfree module $N'$; thus $x\beta=0$. Therefore $\beta$
+factors through an $R$-homomorphism $\beta'\colon W\to N$ satisfying
+$\beta'\circ\theta=\alpha$. This proves that $W$ is
+$\tau$-codivisible.
+\end{proof}
+
+\begin{proposition}[Golan 13.14]
+\label{prop:13.14}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. If $N$ is a
+left $R$-module having $\tau$-codivisible covers
+$\beta\colon M\to N$ and $\beta'\colon M'\to N$, then there exists an
+$R$-isomorphism $\theta\colon M\to M'$ such that
+$\beta=\beta'\circ\theta$.
+\end{proposition}
+
+\begin{proof}
+By the $\tau$-codivisibility of $M$ and the fact that $\beta'$ has
+$\tau$-torsionfree kernel, there exists an $R$-homomorphism
+$\theta\colon M\to M'$ with $\beta'\circ\theta=\beta$. Moreover,
+\[
+  M'=\theta(M)+\ker\beta'=\theta(M),
+\]
+because $\beta$ is surjective and $\ker\beta'$ is small in $M'$. Thus
+$\theta$ is an epimorphism. Also
+$\ker\theta\subseteq\ker\beta$, so $\ker\theta$ is a small
+$\tau$-torsionfree submodule of $M$.
+
+Since $M'$ is $\tau$-codivisible, the identity map of $M'$ lifts
+along the epimorphism $\theta\colon M\to M'$ with $\tau$-torsionfree
+kernel $\ker\theta$. Thus there is an $R$-homomorphism
+$\psi\colon M'\to M$ with $\psi\circ\theta=\mathrm{id}_{M'}$.
+Therefore $M=\ker\theta\oplus\psi(M')$. Smallness of $\ker\theta$
+gives $\psi(M')=M$, so $\ker\theta=0$. Hence $\theta$ is an
+isomorphism.
+\end{proof}
+
+\begin{proposition}[Golan 13.15]
+\label{prop:13.15}
+For a torsion theory $\tau$ on $R$-$\mathbf{Mod}$ and a left
+$R$-module $N$ the following conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $N$ has a $\tau$-codivisible cover;
+  \item $N/T_\tau(R)N$ has a projective cover in
+  $U_\tau(R)$-$\mathbf{Mod}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2). By (1) there is an exact sequence
+\[
+  (0)\longrightarrow K\longrightarrow M\longrightarrow N\longrightarrow (0)
+\]
+of left $R$-modules in which $M$ is $\tau$-codivisible and $K$ is a
+small $\tau$-torsionfree left $R$-module. Set $M'=T_\tau(R)M$. This
+induces an exact sequence
+\[
+  (0)\longrightarrow [K+M']/M'\longrightarrow M/M'
+  \longrightarrow N/T_\tau(R)N\longrightarrow (0).
+\]
+By Proposition \ref{prop:13.6}, $M/M'$ is a projective left
+$U_\tau(R)$-module, and $[K+M']/M'$ is small in it. Thus (2) holds.
+
+(2)$\Rightarrow$(1). Set $N'=T_\tau(R)N$ and let $\mu\colon P\to N'$
+be a projective cover of $N'$ in $U_\tau(R)$-$\mathbf{Mod}$. By
+Corollary \ref{cor:13.5}, there is an exact sequence
+\[
+  (0)\longrightarrow K\longrightarrow M\longrightarrow N\longrightarrow (0)
+\]
+in $R$-$\mathbf{Mod}$ with $M$ $\tau$-codivisible and $K$
+$\tau$-torsionfree. Set $M'=T_\tau(R)M$. This is a $\tau$-torsion
+left $R$-module and so $K\cap M'=0$. Thus we have an induced
+$U_\tau(R)$-epimorphism $\alpha\colon M/M'\to N/N'$ whose kernel is
+isomorphic to $K$. By the projectivity of $P$, there exists a
+$U_\tau(R)$-homomorphism $\beta\colon P\to M/M'$ satisfying
+$\beta\circ\alpha=\mu$. Moreover, by Proposition \ref{prop:13.6},
+$M/M'$ is also projective in $U_\tau(R)$-$\mathbf{Mod}$, and so there
+exists a $U_\tau(R)$-homomorphism $\theta\colon M/M'\to P$ satisfying
+$\theta\circ\mu=\alpha$. Since $P$ is projective, this implies that
+\[
+  M/M'=M_1/M'\oplus M_2/M',
+\]
+where $M_2/M'\cong P$. Moreover,
+\[
+  K\cong M_1/M'\oplus M_3/M',
+\]
+where $M_3/M'$ is a small submodule of $M_2/M'$. Thus $M_3/M'$ is also
+small in $M/M'$. Set $W_1=M_1\cap K$ and $W_3=M_3\cap K$. Then
+$M_1=W_1\oplus M'$ and $M_3=W_3\oplus M'$. Moreover,
+$K\oplus M'=M_1+M_3$, so $K=W_1\oplus W_3$, and this sum is direct.
+
+Let $M''=M/W_1$ and $K''=K/W_1$. Then
+\[
+  T_\tau(R)M''=[T_\tau(R)M+W_1]/W_1
+  =[M'+W_1]/W_1\cong M_1/W_1,
+\]
+so $M''/T_\tau(R)M''\cong M/M_1\cong P$ is a projective left
+$U_\tau(R)$-module. By Proposition \ref{prop:13.6}, $M''$ is a
+$\tau$-codivisible left $R$-module. Moreover, $M''/K''\cong M/K\cong N$,
+so we have a canonical surjection $M''\to N$ with kernel $K''$. We
+show that this is a $\tau$-codivisible cover of $N$. First,
+$K''=K/W_1\cong W_3$ is $\tau$-torsionfree. It remains to show it is
+small in $M''$. Suppose that $M''=K''+Y''$, where $Y''=Y/W_1$ for a
+submodule $Y$ of $M$ containing $W_1$. Then
+\[
+  T_\tau(R)M''=T_\tau(R)K''+T_\tau(R)Y''
+  =T_\tau(R)Y''\subseteq Y''.
+\]
+Since $T_\tau(R)M''=M_1/W_1$, we get $M_1\subseteq Y$. Then
+\[
+  M=K+Y
+\]
+implies
+\[
+  M/M'=[K+M']/M'+Y/M'=M_3/M'+M_1/M'+Y/M'=M_3/M'+Y/M'=Y/M',
+\]
+because $M_3/M'$ is small in $M/M'$. Thus $M=Y$, so $M''=Y''$, and
+$K''$ is small in $M''$.
+\end{proof}
+
+\begin{proposition}[Golan 13.16]
+\label{prop:13.16}
+For a torsion theory $\tau$ on $R$-$\mathbf{Mod}$ the following
+conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item Every left $R$-module has a $\tau$-codivisible cover.
+  \item The class of $\tau$-codivisible left $R$-modules is closed
+  under taking direct limits.
+  \item $U_\tau(R)$ is a left perfect ring.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+In Theorem P of \cite[Bass 1960]{Golan1986}, Bass proved that a ring
+$S$ is left perfect if and only if every left $S$-module has a
+projective cover. Equivalently, the class of projective left
+$S$-modules is closed under direct limits. The
+equivalence of the three conditions follows directly from this
+result, from Proposition \ref{prop:13.15}, and from Proposition
+\ref{prop:13.6}.
+\end{proof}
+
+\begin{proposition}[Golan 13.17]
+\label{prop:13.17}
+The following conditions are equivalent for a torsion theory $\tau$ on
+$R$-$\mathbf{Mod}$:
+\begin{enumerate}[label=(\arabic*)]
+  \item Every finitely generated left $U_\tau(R)$-module has a
+  $\tau$-codivisible cover in $R$-$\mathbf{Mod}$.
+  \item Every cyclic left $U_\tau(R)$-module has a $\tau$-codivisible
+  cover in $R$-$\mathbf{Mod}$.
+  \item Every simple left $U_\tau(R)$-module has a $\tau$-codivisible
+  cover in $R$-$\mathbf{Mod}$.
+  \item $U_\tau(R)$ is semiperfect.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Clearly (1)$\Rightarrow$(2)$\Rightarrow$(3). Now assume (3). By
+Theorem 27.6 of \cite[Anderson \& Fuller 1974]{Golan1986}, to prove
+(4) it suffices to show that every simple left $U_\tau(R)$-module has
+a projective cover. This is an immediate consequence of (3) and of
+Proposition \ref{prop:13.15}. Finally, assume (4). If $M$ is a
+finitely generated left $U_\tau(R)$-module, then by (4) it has a
+projective cover in $U_\tau(R)$-$\mathbf{Mod}$. By Proposition
+\ref{prop:13.15} it has a $\tau$-codivisible cover in
+$R$-$\mathbf{Mod}$. This proves (1).
+\end{proof}
+
+\section{Exercises}
+\label{sec:13.4}
+
+\begin{exercise}[Golan E13.1, Bland 1973]
+\label{exr:13.1}
+Let $\mu\colon P\to M$ be a projective cover of a left $R$-module $M$
+and let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. Show that
+$M$ is $\tau$-codivisible if and only if $\ker\mu$ is $\tau$-torsion.
+\end{exercise}
+
+\begin{exercise}[Golan E13.2, Katayama 1972]
+\label{exr:13.2}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. Show that a
+left $R$-module $M$ is $\tau$-codivisible exactly when it is
+projective with respect to every $R$-epimorphism. For these
+epimorphisms the kernel must be $\tau$-torsionfree and the domain
+$\tau$-injective.
+\end{exercise}
+
+\begin{exercise}[Golan E13.3, Miller \& Teply 1979]
+\label{exr:13.3}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $M$ be a
+$\tau$-codivisible left $R$-module. Show that
+$\operatorname{Tor}_1(W,M)=0$ for all right $R$-modules $W$ having
+the property that $W\otimes_R N=0$ for any $\tau$-torsion left
+$R$-module $N$.
+\end{exercise}
+
+\begin{exercise}[Golan E13.4, Rangaswamy 1974]
+\label{exr:13.4}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$, show that
+$U_\tau(R)$ is semiperfect if and only if every finitely generated
+left $R$-module has a $\tau$-codivisible cover.
+\end{exercise}
+
+\begin{exercise}[Golan E13.5, Rangaswamy 1974]
+\label{exr:13.5}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. Let $M$ and
+$M'$ be $\tau$-codivisible left $R$-modules. Suppose they have
+$\tau$-torsionfree submodules $N$ and $N'$ with $M/N\cong M'/N'$.
+Show that $M\oplus N'\cong M'\oplus N$.
+\end{exercise}
+
+\begin{exercise}[Golan E13.6, Nishida 1977b]
+\label{exr:13.6}
+Let $\tau$ be a jansian torsion theory on $R$-$\mathbf{Mod}$. Show
+that $U_\tau(R)$ is a left perfect ring if and only if a left
+$R$-module $M$ is $\tau$-codivisible whenever it satisfies the
+following condition:
+\begin{itemize}
+  \item[$(*)$] If $(0)\to N'\to N\to N''\to N\to (0)$ is an exact
+  sequence of right $R$-modules in which $N''L_\tau(R)=0$, then the
+  sequence
+  \[
+    (0)\to N'\otimes_R M\to N\otimes_R M\to N''\otimes_R M\to (0)
+  \]
+  is exact.
+\end{itemize}
+\end{exercise}
+
+\begin{exercise}[Golan E13.7, Teply 1974]
+\label{exr:13.7}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ satisfying the
+following conditions:
+\begin{enumerate}[label=(\roman*)]
+  \item Idempotents can be lifted modulo $T_\tau(R)$;
+  \item $T_\tau(R)=I+K$, where $I$ is an idempotent ideal of $R$ and
+  $K$ is a small left ideal of $R$.
+\end{enumerate}
+Show that the following conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item Every finitely generated left $R$-module has a
+  $\tau$-codivisible cover;
+  \item Every cyclic left $R$-module has a $\tau$-codivisible cover;
+  \item $U_\tau(R)$ is semiperfect.
+\end{enumerate}
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\textbf{Answer to Exercise \ref{exr:13.1}.}
+If $\ker\mu$ is $\tau$-torsion, then $M\cong P/\ker\mu$ is a quotient
+of the projective, hence $\tau$-codivisible, module $P$ by a
+$\tau$-torsion submodule. Corollary \ref{cor:13.3} shows that $M$ is
+$\tau$-codivisible. Conversely, suppose that $M$ is
+$\tau$-codivisible and let $K=\ker\mu$. By Proposition
+\ref{prop:13.2}, $U_\tau(K)$ is a direct summand of
+$P/T_\tau(K)$. The restriction of $\mu$ induces an epimorphism
+$P/T_\tau(K)\to M$ whose kernel is $U_\tau(K)$; since $K$ is small in
+$P$, the direct summand $U_\tau(K)$ is small in $P/T_\tau(K)$, and
+hence $U_\tau(K)=0$. Thus $K$ is $\tau$-torsion.
+
+\textbf{Answer to Exercise \ref{exr:13.3}.}
+By Proposition \ref{prop:13.4}, $M$ is a direct summand of $P/K$,
+where $P$ is projective and $K$ is $\tau$-torsion. Since $P$ is
+projective, $\operatorname{Tor}_1(W,P)=0$, and the exact sequence
+\[
+  0=\operatorname{Tor}_1(W,P)\to\operatorname{Tor}_1(W,P/K)
+  \to W\otimes_R K\to W\otimes_R P
+\]
+shows that $\operatorname{Tor}_1(W,P/K)=0$ because $W\otimes_R K=0$
+by hypothesis. Direct summands inherit vanishing of
+$\operatorname{Tor}_1$, so $\operatorname{Tor}_1(W,M)=0$.
+
+The other exercises are guides to the sources cited in their
+statements; for Exercise \ref{exr:13.4} and Exercise \ref{exr:13.7}
+use Propositions \ref{prop:13.15} and \ref{prop:13.17}.

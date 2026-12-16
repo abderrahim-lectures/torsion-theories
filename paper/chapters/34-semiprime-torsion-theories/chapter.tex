@@ -1,0 +1,833 @@
+\chapter{Semiprime torsion theories}
+\label{chap:34}
+
+A semiprime torsion theory is a meet of prime torsion theories. This
+chapter studies these theories, their relation to supports, and the
+stronger notion of a strongly semiprime theory. We follow Golan
+\cite[Chapter 34]{Golan1986}.
+
+For a torsion theory \(\tau\), put
+\[
+  \bigvee\tau=\bigwedge\mathbb{P}(\tau),
+\]
+where \(\mathbb{P}(\tau)=\{\pi\in\mathrm{R\text{-}sp}\mid \pi\geq\tau\}\).
+This is the smallest semiprime generalization of \(\tau\). Hence \(\tau\)
+is semiprime if and only if \(\tau=\bigvee\tau\). If \(\tau\leq\sigma\),
+then \(\bigvee\tau\leq\bigvee\sigma\).
+
+Recall that \(\tau^{\perp}=(\xi:\tau)\) is the largest torsion theory
+disjoint from \(\tau\). A torsion theory \(\tau\) is \emph{skeletal} when
+\(\tau=\tau^{\perp\perp}\). A theory is \emph{jansian} when the class of
+its torsionfree modules is closed under products and extensions; we use
+the results on jansian theories from \cite[Chapters 26 and 29]{Golan1986}.
+For a module \(E\) with endomorphism ring \(S\), we write
+\(\operatorname{soc}(E_S)\) for the socle of \(E\) as a right
+\(S\)-module.
+
+\section{Semiprime theories, supports, and skeletons}
+\label{sec:34.1}
+
+\begin{proposition}[Golan 34.1]
+\label{prop:34.1}
+If \(M\) is a nonzero decisive left \(R\)-module, then \(\chi(M)\) is
+semiprime if and only if it is prime.
+\end{proposition}
+
+\begin{proof}
+If \(\chi(M)\) is semiprime, then there is a nonempty subset
+\(U\subseteq\mathrm{R\text{-}sp}\) with \(\chi(M)=\bigwedge U\). By
+Proposition \ref{prop:32.7}, since \(M\) is decisive, \(\chi(M)\) is
+strongly irreducible. Hence some \(\pi\in U\) satisfies
+\(\pi\leq\chi(M)\). Since \(\chi(M)\leq\pi\) for every \(\pi\in U\), we
+get \(\chi(M)=\pi\). Thus \(\chi(M)\) is prime. The converse is clear
+because a prime theory is a meet of the singleton set containing it.
+\end{proof}
+
+\lean{TorsionBook.Chapter34.PrimeSpectrum}
+\lean{TorsionBook.Chapter34.IsSemiprimeMeet}
+\lean{TorsionBook.Chapter34.IsStronglyIrreducible}
+\leancaption{Lean definitions: prime spectrum, semiprime meet, strong irreducibility}
+\begin{leancode}
+-- Lean definitions: prime spectrum, semiprime meet, strong irreducibility.
+import Mathlib
+
+namespace TorsionBook.Chapter34
+
+universe u
+
+/-- A subset of a complete lattice whose members are meet-prime. -/
+structure PrimeSpectrum (L : Type u) [CompleteLattice L] where
+  carrier : Set L
+  isMeetPrime : ∀ {π τ σ : L},
+    π ∈ carrier → τ ⊓ σ ≤ π → τ ≤ π ∨ σ ≤ π
+
+/-- A torsion theory is a meet of a nonempty set of primes. -/
+def IsSemiprimeMeet {L : Type u} [CompleteLattice L]
+    (H : PrimeSpectrum L) (τ : L) : Prop :=
+  ∃ U : Set L, U.Nonempty ∧ (∀ π ∈ U, π ∈ H.carrier) ∧ τ = sInf U
+
+/-- Strong irreducibility: every meet below `τ` has a member below `τ`. -/
+def IsStronglyIrreducible {L : Type u} [CompleteLattice L]
+    (_H : PrimeSpectrum L) (τ : L) : Prop :=
+  ∀ U : Set L, U.Nonempty → sInf U ≤ τ → ∃ π ∈ U, π ≤ τ
+\end{leancode}
+
+\lean{TorsionBook.Chapter34.semiprime_of_stronglyIrreducible}
+\leancaption{Lean proof of Proposition~\ref{prop:34.1} (lattice form)}
+\begin{leancode}
+-- Lean proof of Proposition 34.1 (lattice form).
+import Mathlib
+
+namespace TorsionBook.Chapter34
+
+universe u
+
+/-- A subset of a complete lattice whose members are meet-prime. -/
+structure PrimeSpectrum (L : Type u) [CompleteLattice L] where
+  carrier : Set L
+  isMeetPrime : ∀ {π τ σ : L},
+    π ∈ carrier → τ ⊓ σ ≤ π → τ ≤ π ∨ σ ≤ π
+
+/-- A torsion theory is a meet of a nonempty set of primes. -/
+def IsSemiprimeMeet {L : Type u} [CompleteLattice L]
+    (H : PrimeSpectrum L) (τ : L) : Prop :=
+  ∃ U : Set L, U.Nonempty ∧ (∀ π ∈ U, π ∈ H.carrier) ∧ τ = sInf U
+
+/-- Strong irreducibility: every meet below `τ` has a member below `τ`. -/
+def IsStronglyIrreducible {L : Type u} [CompleteLattice L]
+    (_H : PrimeSpectrum L) (τ : L) : Prop :=
+  ∀ U : Set L, U.Nonempty → sInf U ≤ τ → ∃ π ∈ U, π ≤ τ
+
+/-- Proposition 34.1 in lattice form: if a strongly irreducible torsion
+theory is semiprime, then it is prime. -/
+theorem semiprime_of_stronglyIrreducible {L : Type u} [CompleteLattice L]
+    (H : PrimeSpectrum L) (τ : L)
+    (hstrong : IsStronglyIrreducible H τ)
+    (hsemi : IsSemiprimeMeet H τ) : τ ∈ H.carrier := by
+  rcases hsemi with ⟨U, hne, hsub, hinf⟩
+  have hle : sInf U ≤ τ := le_of_eq hinf.symm
+  rcases hstrong U hne hle with ⟨π, hπU, hπτ⟩
+  have hτπ : τ ≤ π := by
+    rw [hinf]
+    exact sInf_le hπU
+  have heq : τ = π := le_antisymm hτπ hπτ
+  rw [heq]
+  exact hsub π hπU
+
+end TorsionBook.Chapter34
+\end{leancode}
+
+\begin{proposition}[Golan 34.2]
+\label{prop:34.2}
+The following conditions on a torsion theory \(\tau\) on \(R\)-mod are
+equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item \(\tau\) is semiprime;
+  \item a left \(R\)-module \(M\) is \(\tau\)-torsion if and only if
+        \(\operatorname{supp}(M)\subseteq\mathbb{V}(\tau)\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)\(\Rightarrow\)(2): Assume that \(\tau\) is semiprime. If \(M\) is
+\(\tau\)-torsion and \(\pi\in\mathbb{P}(\tau)\), then \(M\) is
+\(\pi\)-torsion, so \(\pi\notin\operatorname{supp}(M)\). Thus
+\(\operatorname{supp}(M)\subseteq\mathbb{V}(\tau)\). If \(M\) is not
+\(\tau\)-torsion, then by semiprimeness there is
+\(\pi\in\mathbb{P}(\tau)\) such that \(M\) is not \(\pi\)-torsion. Thus
+\[
+  \pi\in\operatorname{supp}(M)\setminus\mathbb{V}(\tau),
+\]
+and (2) follows.
+
+(2)\(\Rightarrow\)(1): Suppose that \(M\) is
+\((\bigvee\tau)\)-torsion. Then \(M\) is \(\pi\)-torsion for every
+\(\pi\in\mathbb{P}(\tau)\), so
+\(\operatorname{supp}(M)\subseteq\mathbb{V}(\tau)\). By (2), \(M\) is
+\(\tau\)-torsion. Thus \(\bigvee\tau\leq\tau\). The reverse inequality
+always holds, so \(\tau=\bigvee\tau\) is semiprime.
+\end{proof}
+
+\begin{proposition}[Golan 34.3]
+\label{prop:34.3}
+If \(M\) is a left \(R\)-module, then \(\xi(M)\) is semiprime if and only
+if
+\[
+  \xi(M)=\bigwedge[\mathrm{R\text{-}sp}\setminus\operatorname{supp}(M)].
+\]
+\end{proposition}
+
+\begin{proof}
+If the displayed equality holds, then \(\xi(M)\) is a meet of prime
+torsion theories, so it is semiprime. Conversely, assume that
+\(\xi(M)\) is semiprime. If
+\(\pi\in\mathrm{R\text{-}sp}\setminus\operatorname{supp}(M)\), then
+\(M\) is \(\pi\)-torsion, so \(\xi(M)\leq\pi\). Hence
+\[
+  \xi(M)\leq\bigwedge[\mathrm{R\text{-}sp}\setminus\operatorname{supp}(M)].
+\]
+Suppose that this inequality is strict. Since \(\xi(M)\) is semiprime,
+there is \(\pi\in\mathrm{R\text{-}sp}\) with
+\(\pi\geq\xi(M)\) that is not in
+\(\mathrm{R\text{-}sp}\setminus\operatorname{supp}(M)\). Thus
+\(\pi\in\operatorname{supp}(M)\). But \(\xi(M)\leq\pi\) and \(M\)
+\(\xi(M)\)-torsion imply that \(M\) is \(\pi\)-torsion, a contradiction.
+\end{proof}
+
+\begin{proposition}[Golan 34.4]
+\label{prop:34.4}
+If \(\tau\) is a torsion theory on \(R\)-mod, then \(\tau^{\perp}\) is
+semiprime. Indeed,
+\[
+  \tau^{\perp}
+  =\bigwedge\{\chi(M)\mid M\text{ simple and }\tau\text{-torsion}\}.
+\]
+\end{proposition}
+
+\begin{proof}
+If \(M\) is a simple \(\tau\)-torsion module, then \(\xi(M)\leq\tau\).
+Hence
+\[
+  \xi\leq\xi(M)\wedge\tau^{\perp}\leq\tau\wedge\tau^{\perp}=\xi.
+\]
+Therefore \(\xi(M)\wedge\tau^{\perp}=\xi\). Since \(\xi(M)\neq\xi\), this
+shows that \(\xi(M)\nleq\tau^{\perp}\). Thus \(M\) is not
+\(\tau^{\perp}\)-torsion, so \(M\) is \(\tau^{\perp}\)-torsionfree.
+Consequently \(\tau^{\perp}\leq\chi(M)\), and
+\[
+  \tau^{\perp}
+  \leq\bigwedge\{\chi(M)\mid M\text{ simple and }\tau\text{-torsion}\}.
+\]
+Now let
+\[
+  \tau'=\bigwedge\{\chi(M)\mid M\text{ simple and }\tau\text{-torsionfree}\}.
+\]
+Clearly \(\tau\leq\tau'\). Also,
+\[
+  \tau\wedge\bigwedge\{\chi(M)\mid M\text{ simple and }\tau\text{-torsion}\}
+  \leq
+  \tau'\wedge\bigwedge\{\chi(M)\mid M\text{ simple and }\tau\text{-torsion}\}
+  =\xi
+\]
+by Proposition 2.12 of \cite[Chapter 2]{Golan1986}. Therefore
+\[
+  \bigwedge\{\chi(M)\mid M\text{ simple and }\tau\text{-torsion}\}
+  \leq\tau^{\perp}.
+\]
+This proves the equality. Each \(\chi(M)\) with \(M\) simple is prime, so
+\(\tau^{\perp}\) is semiprime.
+\end{proof}
+
+\begin{proposition}[Golan 34.5]
+\label{prop:34.5}
+The following conditions on a ring \(R\) are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item if \(M\) is a simple left \(R\)-module, then \(\chi(M)^{\perp}\)
+        is jansian;
+  \item any skeletal torsion theory on \(R\)-mod is jansian.
+\end{enumerate}
+Moreover, if \(R\) satisfies these conditions, then
+\[
+  L_{\chi(M)}(R)\cap L_{\chi(M)^{\perp}}(R)\subseteq J(R)
+\]
+for every simple left \(R\)-module \(M\).
+\end{proposition}
+
+Here \(L_{\tau}(R)\) is the localization of \(R\) at \(\tau\), and
+\(J(R)\) is the Jacobson radical of \(R\).
+
+\begin{proof}
+Condition (2) follows from (1) by Proposition \ref{prop:34.4}, because
+R-jans is closed under arbitrary meets. Conversely, if (2) holds and
+\(M\) is simple, then every simple \(N\not\cong M\) is
+\(\chi(M)\)-torsion. Thus \(\chi(M)=[\chi(M)^{\perp}]^{\perp}\), and
+(1) follows.
+
+Now assume that \(R\) satisfies these conditions, and put
+\[
+  I=L_{\chi(M)}(R)\cap L_{\chi(M)^{\perp}}(R).
+\]
+The module \(M\) is \(\chi(M)^{\perp}\)-torsion, so
+\[
+  IM\subseteq L_{\chi(M)^{\perp}}(R)M=(0).
+\]
+If \(N\) is a simple module not isomorphic to \(M\), then \(N\) is
+\(\chi(M)\)-torsion, so
+\[
+  IN\subseteq L_{\chi(M)}(R)N=(0).
+\]
+Thus \(I\) annihilates every simple left \(R\)-module. Therefore
+\(I\subseteq J(R)\).
+\end{proof}
+
+\begin{proposition}[Golan 34.6]
+\label{prop:34.6}
+A torsion theory on \(R\)-mod is skeletal if and only if it has the form
+\[
+  \bigwedge\{\chi(M)\mid M\in\mathcal{A}\}
+\]
+for some set \(\mathcal{A}\) of simple left \(R\)-modules.
+\end{proposition}
+
+\begin{proof}
+Let \(\tau\) be skeletal, and let \(\mathcal{A}\) be a complete set of
+representatives of isomorphism classes of \(\tau^{\perp}\)-torsion simple
+left \(R\)-modules. Set
+\[
+  E=\prod_{M\in\mathcal{A}}E(M).
+\]
+Then \(\chi(E)=\bigwedge_{M\in\mathcal{A}}\chi(M)\), and by Proposition
+\ref{prop:34.4} this equals \(\tau^{\perp\perp}\). Since
+\(\tau=\tau^{\perp\perp}\), the theory \(\tau\) has the required form.
+
+Conversely, let \(\tau=\bigwedge\{\chi(M)\mid M\in\mathcal{A}\}\) for a
+set \(\mathcal{A}\) of simple modules. Let \(\mathcal{B}\) be a complete
+set of representatives of isomorphism classes of simple modules not
+isomorphic to any member of \(\mathcal{A}\). If \(M'\in\mathcal{B}\),
+then \(\xi(M')\leq\chi(M)\) for every \(M\in\mathcal{A}\), so \(M'\) is
+\(\tau\)-torsion. Conversely, a \(\tau\)-torsion simple module is not
+isomorphic to any member of \(\mathcal{A}\), and so it is isomorphic to
+some member of \(\mathcal{B}\). By Proposition \ref{prop:34.4},
+\[
+  \tau^{\perp}=\bigwedge\{\chi(M)\mid M\in\mathcal{B}\}.
+\]
+Applying the same argument again gives
+\[
+  \tau^{\perp\perp}
+  =\bigwedge\{\chi(M)\mid M\in\mathcal{A}\}=\tau.
+\]
+Thus \(\tau\) is skeletal.
+\end{proof}
+
+\begin{example}[Golan 34.7]
+\label{ex:34.1}
+By Proposition 7.26 and Proposition \ref{prop:34.6}, if \(P\) is a
+semiperfect projective left \(R\)-module, then \(\eta(P)\) is skeletal.
+Here \(\eta(P)\) is the torsion theory attached to \(P\) in Chapter 7 of
+\cite{Golan1986}.
+\end{example}
+
+\begin{example}[Golan 34.8, Boyle 1974]
+\label{ex:34.2}
+A ring \(R\) is a \emph{left PCI-ring} if every cyclic left \(R\)-module
+not isomorphic to \(R\) is injective. Boyle studied these rings. In
+particular, if \(R\) is a left noetherian left PCI-ring, then every
+indecomposable injective left \(R\)-module is either simple or isomorphic
+to \(E(R)\). Hence, for such rings, \(\chi(R)\) is the unique maximal
+element of \(\mathrm{R\text{-}sp}\), and every other element of
+\(\mathrm{R\text{-}sp}\) is minimal. Moreover, every proper torsion theory
+on \(R\)-mod is skeletal except \(\chi(R)\). Left noetherian left
+PCI-rings are left QI-rings, so every element of R-tors is stable.
+\end{example}
+
+\begin{proposition}[Golan 34.9]
+\label{prop:34.9}
+A prime torsion theory on \(R\)-mod is skeletal if and only if it has the
+form \(\chi(M)\), where \(M\) is a simple left \(R\)-module.
+\end{proposition}
+
+\begin{proof}
+If \(M\) is simple, then \(\chi(M)\) is prime. Also \(M\) is
+\(\xi(M)\)-torsion but not \(\chi(M)\)-torsion. Hence
+\[
+  \xi(M)\wedge\chi(M)<\xi(M).
+\]
+By Proposition 2.10 of \cite[Chapter 2]{Golan1986}, this gives
+\[
+  \xi(M)\wedge\chi(M)=\xi\leq\xi(M)^{\perp}.
+\]
+Since \(\xi(M)\nleq\xi(M)^{\perp}\), we get
+\(\chi(M)\leq\xi(M)^{\perp}\). On the other hand,
+\[
+  \xi(M)\wedge\xi(M)^{\perp}=\xi<\chi(M).
+\]
+By primeness of \(\chi(M)\), this implies
+\(\xi(M)^{\perp}\leq\chi(M)\). Hence \(\chi(M)=\xi(M)^{\perp}\), so
+\(\chi(M)\) is skeletal.
+
+Conversely, assume that \(\pi\) is a prime skeletal theory. Then
+\(\pi^{\perp}\neq\xi\), so there is a simple
+\(\pi^{\perp}\)-torsion module \(M\). Thus
+\(\xi(M)\leq\pi^{\perp}\), and so
+\[
+  \pi=\pi^{\perp\perp}\leq\xi(M)^{\perp}=\chi(M).
+\]
+Conversely, \(\xi(M)\wedge\chi(M)=\xi\leq\pi\). Also
+\(\xi(M)\nleq\pi\); otherwise
+\(\xi(M)\leq\pi\wedge\pi^{\perp}=\xi\). Therefore, by primeness of
+\(\pi\), we have \(\chi(M)\leq\pi\). Hence \(\chi(M)=\pi\).
+\end{proof}
+
+\section{Left semidefinite rings}
+\label{sec:34.2}
+
+A ring \(R\) is \emph{left semidefinite} when every proper torsion theory
+on \(R\)-mod is semiprime.
+
+\begin{proposition}[Golan 34.10]
+\label{prop:34.10}
+If \(R\) is left semidefinite, then a left \(R\)-module \(M\) is decisive
+if and only if
+\[
+  \operatorname{supp}(M)=\operatorname{supp}(N)
+\]
+for every nonzero submodule \(N\) of \(M\).
+\end{proposition}
+
+\begin{proof}
+Assume that \(M\) is decisive and \(N\neq(0)\) is a submodule. By
+Proposition \ref{prop:31.2}, \(\xi(M)=\xi(N)\). Both theories
+\(\xi(M)\) and \(\xi(N)\) are proper and semiprime, because \(R\) is left
+semidefinite. Proposition \ref{prop:34.3} gives
+\[
+  \xi(M)=\bigwedge[\mathrm{R\text{-}sp}\setminus\operatorname{supp}(M)],
+  \qquad
+  \xi(N)=\bigwedge[\mathrm{R\text{-}sp}\setminus\operatorname{supp}(N)].
+\]
+Since equality of meets of prime generalizations determines the theories,
+we get \(\operatorname{supp}(M)=\operatorname{supp}(N)\).
+
+Conversely, assume that \(\operatorname{supp}(M)
+=\operatorname{supp}(N)\) for every nonzero submodule \(N\) of \(M\).
+Since \(\xi(M)\) and \(\xi(N)\) are semiprime, Proposition \ref{prop:34.3}
+gives \(\xi(M)=\xi(N)\) for every nonzero \(N\subseteq M\). By
+Proposition \ref{prop:31.2}, \(M\) is decisive.
+\end{proof}
+
+\begin{proposition}[Golan 34.11]
+\label{prop:34.11}
+For a left semidefinite ring \(R\), the following conditions are
+equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item every cocritical left \(R\)-module is decisive;
+  \item if \(\pi,\pi'\in\mathrm{R\text{-}sp}\), then \(\pi\geq\pi'\) if
+        and only if there is a \(\pi\)-cocritical left \(R\)-module
+        having a \(\pi'\)-cocritical homomorphic image;
+  \item if \(N\) is a homomorphic image of a cyclic cocritical left
+        \(R\)-module \(Rx\), then \(\chi(Rx)\geq\chi(N)\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)\(\Rightarrow\)(2): If \(\pi\geq\pi'\), then Proposition
+\ref{prop:33.13} gives the required module. Conversely, suppose that
+\(M\) is \(\pi\)-cocritical and has a \(\pi'\)-cocritical homomorphic
+image \(M'\). Since \(M'\) is not \(\pi'\)-torsion, \(M\) is not
+\(\pi'\)-torsion. Thus \(\pi'\in\operatorname{supp}(M)\). Since \(M\) is
+decisive, it is \(\pi'\)-torsionfree, so \(\pi'\leq\chi(M)=\pi\).
+
+(2)\(\Rightarrow\)(3): Let \(N\) be a homomorphic image of a cyclic
+cocritical module \(Rx\), and put \(\pi=\chi(Rx)\). If \(N\) is a
+proper nonzero quotient of \(Rx\), then \(N\) is \(\pi\)-torsion. Hence
+\(\chi(N)\leq\pi\). If \(N=Rx\) or \(N=(0)\), the inequality is clear.
+
+(3)\(\Rightarrow\)(1): Let \(M\) be cocritical, and let
+\(\pi=\chi(M)\). Let \(\tau\) be a torsion theory such that \(M\) is not
+\(\tau\)-torsion. Then \(\tau\) is proper and semiprime. Hence there is a
+prime torsion theory \(\pi'\geq\tau\) such that \(M\) is not
+\(\pi'\)-torsion. Choose \(x\in M\) such that \(Rx\) is not
+\(\pi'\)-torsion. By Proposition \ref{prop:33.12}, there is
+\(a\in R\setminus(0:x)\) such that \(Rax\) has a \(\pi'\)-cocritical
+homomorphic image. But \(Rax\) is cyclic cocritical, so by (3)
+\[
+  \pi'\leq\chi(Rax)=\chi(M)=\pi.
+\]
+Thus \(M\) is \(\pi'\)-torsionfree, and since \(\tau\leq\pi'\), \(M\) is
+\(\tau\)-torsionfree. Hence \(M\) is decisive.
+\end{proof}
+
+\begin{proposition}[Golan 34.12]
+\label{prop:34.12}
+If \(R\) is a left semidefinite ring, then a proper torsion theory
+\(\tau\) on \(R\)-mod is a coatom of R-tors if and only if it is a
+maximal element of \(\mathrm{R\text{-}sp}\).
+\end{proposition}
+
+\begin{proof}
+Suppose that \(\tau\) is a coatom of R-tors. The only generalizations of
+\(\tau\) are \(\chi\) and \(\tau\). Since \(\tau\) is semiprime, it is a
+meet of prime torsion theories, and hence it is prime. Thus
+\(\tau\in\mathrm{R\text{-}sp}\), and it is maximal such an element.
+
+Conversely, suppose that \(\tau\) is maximal in
+\(\mathrm{R\text{-}sp}\). If \(\tau'\) is a proper generalization of
+\(\tau\), then \(\tau'\) is semiprime, so it has a prime generalization.
+This contradicts the maximality of \(\tau\). Hence \(\tau\) is a coatom
+of R-tors.
+\end{proof}
+
+\section{Strongly semiprime theories}
+\label{sec:34.3}
+
+A torsion theory \(\tau\) on \(R\)-mod is \emph{strongly semiprime} when
+\[
+  \tau=\bigwedge\{\chi(M)\mid M\text{ is }\tau\text{-cocritical}\}.
+\]
+Every strongly semiprime theory is semiprime. If \(\tau\) is strongly
+semiprime, then every \(\tau\)-torsionfree module embeds into a product of
+injective hulls of \(\tau\)-cocritical modules.
+
+\begin{example}[Golan 34.13]
+\label{ex:34.3}
+By Proposition 2.12 of \cite[Chapter 2]{Golan1986}, \(\xi\) is strongly
+semiprime.
+\end{example}
+
+\begin{proposition}[Golan 34.14]
+\label{prop:34.14}
+If \(\tau\) is a torsion theory on \(R\)-mod such that \(R\) is
+\(\tau\)-artinian, then every proper generalization of \(\tau\) is
+strongly semiprime.
+\end{proposition}
+
+\begin{proof}
+If \(\chi>\sigma\geq\tau\), then Proposition 21.15 of
+\cite[Chapter 21]{Golan1986} writes \(\sigma\) as the meet of prime
+torsion theories \(\chi(M)\), where \(M\) is \(\tau\)-cocritical. These
+modules are also \(\sigma\)-cocritical, and hence \(\sigma\) is strongly
+semiprime.
+\end{proof}
+
+\begin{proposition}[Golan 34.15]
+\label{prop:34.15}
+For a torsion theory \(\tau\) on \(R\)-mod, the following conditions are
+equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item \(\tau\) is strongly semiprime;
+  \item \(\tau\) is semiprime, and the family of subsets
+        \(U\subseteq\mathbb{P}(\tau)\) with \(\bigwedge U=\tau\) has a
+        minimal member;
+  \item every left \(R\)-module \(M\) which is not \(\tau\)-torsion has a
+        nonzero submodule \(N\) having a \(\tau\)-cocritical homomorphic
+        image;
+  \item there is a \(\tau\)-torsionfree module \(E\in\tau\) with
+        endomorphism ring \(S\) such that \(\operatorname{soc}(E_S)\) is a
+        large \(R\)-submodule of \(E\);
+  \item there is \(E\in\tau\) such that \(\tau\text{-presoc}(E)\) is large
+        in \(E\);
+  \item \(\tau=\chi(M)\) for some \(\tau\)-socular left \(R\)-module \(M\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)\(\Rightarrow\)(2): Let
+\[
+  U=\{\chi(M)\mid M\text{ is }\tau\text{-cocritical}\}.
+\]
+By (1), \(U\) is nonempty and \(\bigwedge U=\tau\). We claim that \(U\)
+is minimal with this property. If \(U\) is a singleton, this is clear.
+Assume that \(\chi(M)\) and \(\chi(M')\) are distinct elements of \(U\).
+Every proper homomorphic image of \(M\) is \(\tau\)-torsion, and hence
+\(\chi(M')\)-torsion. Thus \(M\) is either \(\chi(M')\)-torsion or
+\(\chi(M')\)-cocritical. If it is \(\chi(M')\)-cocritical, Proposition
+\ref{prop:33.4} gives \(\chi(M)=\chi(M')\), a contradiction. Hence \(M\)
+is \(\chi(M')\)-torsion. Therefore \(M\) is
+\(\big[\bigwedge(U\setminus\{\chi(M)\})\big]\)-torsion and
+\(\tau\)-torsionfree, which shows
+\(\bigwedge(U\setminus\{\chi(M)\})>\tau\). Thus \(U\) is minimal.
+
+(2)\(\Rightarrow\)(3): Let \(U\subseteq\mathbb{P}(\tau)\) be a minimal
+subset with \(\bigwedge U=\tau\). Let \(M\) be a module which is not
+\(\tau\)-torsion. Then there is some \(\pi\in U\) such that \(M\) is not
+\(\pi\)-torsion. By minimality of \(U\), there is a module \(M'\) which
+is not \(\pi\)-torsion but is \(\pi'\)-torsion for every
+\(\pi'\in U\setminus\{\pi\}\). By Proposition \ref{prop:33.12}, a
+nonzero submodule of \(M'\) has a \(\pi\)-cocritical homomorphic image
+\(N''\). Then \(N''\) is \(\pi\)-torsionfree, and every proper
+homomorphic image of \(N''\) is \(\pi'\)-torsion for every
+\(\pi'\in U\). In particular, \(N''\) is \(\tau\)-cocritical.
+
+Since \(M\) is not \(\pi\)-torsion, there is a nonzero \(R\)-homomorphism
+\(\alpha\colon M\to E(N'')\). Thus \(N''\alpha^{-1}\) is a nonzero
+submodule of \(M\) having a \(\tau\)-cocritical homomorphic image.
+
+(3)\(\Rightarrow\)(1): Put
+\[
+  U=\{\chi(M)\mid M\text{ is }\tau\text{-cocritical}\}.
+\]
+Then \(\bigwedge U\geq\tau\). Conversely, if \(N\) is not
+\(\tau\)-torsion, then by (3) \(N\) is not \(\chi(M)\)-torsion for some
+\(\chi(M)\in U\). Thus \(N\) is not \((\bigwedge U)\)-torsion, and hence
+\(\bigwedge U\leq\tau\). Therefore \(\bigwedge U=\tau\), and \(\tau\)
+is strongly semiprime.
+
+(1)\(\Rightarrow\)(4): Let \(\{M_j\mid j\in\Omega\}\) be a complete set
+of representatives of isomorphism classes of cyclic
+\(\tau\)-cocritical left \(R\)-modules. By (1),
+\[
+  \tau=\bigwedge_{j\in\Omega}\chi(M_j).
+\]
+By Proposition 2.13 of \cite[Chapter 2]{Golan1986}, the injective hull
+\(E=E(\bigoplus_{j\in\Omega}M_j)\) is a member of \(\tau\). Let \(S\) be
+its endomorphism ring. By Corollary 14.20 of
+\cite[Chapter 14]{Golan1986}, each \(M_j\) is a simple right
+\(S\)-module. Thus \(\operatorname{soc}(E_S)\) contains
+\(\bigoplus_j M_j\), and in particular is large in \(E\).
+
+(4)\(\Rightarrow\)(1): Assume (4). By Corollary 14.20,
+\[
+  \operatorname{soc}(E_S)
+  =\sum\{Rx\subseteq E\mid Rx\text{ is }\tau\text{-cocritical}\}
+  =\sum\{N\mid N\text{ is a }\tau\text{-cocritical submodule of }E\}.
+\]
+Therefore
+\[
+  \tau=\chi(E)=\chi(\operatorname{soc}(E_S))
+  =\bigwedge\{\chi(N)\mid N\text{ is a }\tau\text{-cocritical submodule of }E\},
+\]
+which proves (1).
+
+(4)\(\Leftrightarrow\)(5): This follows from Proposition 25.1 of
+\cite[Chapter 25]{Golan1986}, which identifies
+\(\tau\text{-presoc}(E)\) with \(\operatorname{soc}(E_S)\) for
+\(E\in\tau\).
+
+(5)\(\Rightarrow\)(6): This is immediate from the definition of a
+\(\tau\)-socular module.
+
+(6)\(\Rightarrow\)(1): Let \(M\) be \(\tau\)-socular with
+\(\tau=\chi(M)\). Then \(M\) is \(\tau\)-torsionfree, and there is a
+family \(\{N_i\mid i\in\Omega\}\) of \(\tau\)-cocritical submodules of
+\(M\) such that \(\tau\text{-presoc}(M)=\sum_i N_i\) is
+\(\tau\)-dense in \(M\). In particular, \(\tau\text{-presoc}(M)\) is
+large in \(M\) by Proposition 5.7 of \cite[Chapter 5]{Golan1986}. Thus
+\[
+  \tau=\chi(\tau\text{-presoc}(M))
+  =\bigwedge_{i\in\Omega}\chi(N_i),
+\]
+which proves (1).
+\end{proof}
+
+\begin{corollary}[Golan 34.16]
+\label{cor:34.16}
+A sufficient condition for a torsion theory \(\tau\) on \(R\)-mod to be
+strongly semiprime is that every left \(R\)-module which is not
+\(\tau\)-torsion has a \(\tau\)-cocritical homomorphic image.
+\end{corollary}
+
+\begin{proof}
+This is the implication (3)\(\Rightarrow\)(1) of Proposition
+\ref{prop:34.15}.
+\end{proof}
+
+In particular, if \(R\) is left noetherian, then every proper torsion
+theory on \(R\)-mod is strongly semiprime.
+
+\begin{proposition}[Golan 34.17]
+\label{prop:34.17}
+Let \(\tau\) be a strongly semiprime torsion theory on \(R\)-mod, and let
+\(M\) be a left \(R\)-module which is not \(\tau\)-torsion. Then \(M\) has
+a \(\tau\)-torsionfree \(\tau\)-cofinitely generated homomorphic image.
+\end{proposition}
+
+\begin{proof}
+Without loss of generality, replace \(M\) by \(U_{\tau}(M)\), and assume
+that \(M\) is \(\tau\)-torsionfree. Since \(\tau\) is strongly
+semiprime, it has a member which is a product of injective hulls of
+\(\tau\)-cocritical modules. Thus there is a nonzero \(R\)-homomorphism
+\[
+  \alpha\colon M\longrightarrow E(N)
+\]
+for some \(\tau\)-cocritical module \(N\). Then \(M\alpha\) is the
+\(\tau\)-torsionfree \(\tau\)-cofinitely generated homomorphic image of
+\(M\) that we need.
+\end{proof}
+
+\begin{proposition}[Golan 34.18]
+\label{prop:34.18}
+An irreducible torsion theory on \(R\)-mod is strongly semiprime if and
+only if it is prime.
+\end{proposition}
+
+\begin{proof}
+If an irreducible torsion theory is prime, then it is strongly
+semiprime. Conversely, let \(\tau\) be strongly semiprime and
+irreducible, and let \(U\) be a minimal member of the family of subsets
+of \(\mathbb{P}(\tau)\) whose meet is \(\tau\). If \(U\) is a singleton,
+then \(\tau\) is prime. Otherwise, take \(\pi\in U\) and put
+\(U'=U\setminus\{\pi\}\). Then
+\[
+  \tau=\pi\wedge\Big(\bigwedge U'\Big).
+\]
+By irreducibility, either \(\tau=\pi\) or \(\tau=\bigwedge U'\). The
+second case contradicts minimality of \(U\). Hence
+\(\tau=\pi\in\mathrm{R\text{-}sp}\).
+\end{proof}
+
+\begin{proposition}[Golan 34.19]
+\label{prop:34.19}
+If \(\pi_1>\pi_2>\cdots\) is an infinite strictly descending chain in
+\(\mathrm{R\text{-}sp}\), then \(\bigwedge_i\pi_i\) is not strongly
+semiprime.
+\end{proposition}
+
+\begin{proof}
+Let \(\tau=\bigwedge_i\pi_i\), and suppose that \(\tau\) is strongly
+semiprime. Then there is a \(\tau\)-cocritical module \(M\). We claim that
+\(\chi(M)=\pi_h\) for some positive integer \(h\). Since \(M\) is not
+\(\tau\)-torsion, there is an index \(h\) such that \(M\) is not
+\(\pi_h\)-torsion. By Proposition \ref{prop:33.13}, there is a nonzero
+submodule \(M'\) of \(M\) having a \(\pi_h\)-cocritical homomorphic
+image \(N\). Since \(M'\) is also \(\tau\)-cocritical, every proper
+homomorphic image of \(M'\) is \(\tau\)-torsion. But a
+\(\pi_h\)-cocritical module is \(\pi_h\)-torsionfree, hence
+\(\tau\)-torsionfree. Therefore \(M'=N\), and
+\[
+  \chi(M)=\chi(M')=\pi_h.
+\]
+
+Let \(k>h\). Then \(M\) is \(\pi_k\)-torsionfree because
+\(\pi_h\geq\pi_k\). On the other hand, every proper homomorphic image of
+\(M\) is \(\tau\)-torsion, and hence \(\pi_k\)-torsion. Thus \(M\) is
+also \(\pi_k\)-cocritical, and Proposition \ref{prop:33.4} gives
+\(\pi_h=\pi_k\), a contradiction. Therefore \(\tau\) is not strongly
+semiprime.
+\end{proof}
+
+\begin{proposition}[Golan 34.20]
+\label{prop:34.20}
+For a strongly semiprime torsion theory \(\tau\) on \(R\)-mod, the
+following conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item injective hulls of \(\tau\)-cocritical left \(R\)-modules are
+        \(\tau\)-cocritical;
+  \item \(\tau\text{-rad}(\,)=T_{\tau}(\,)\);
+  \item \(\tau\text{-rad}(M)=T_{\tau}(M)\) for every cyclic left
+        \(R\)-module \(M\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)\(\Rightarrow\)(2): By Proposition 24.4 of
+\cite[Chapter 24]{Golan1986}, it is enough to show that
+\(\tau\text{-rad}(M)=(0)\) for every \(\tau\)-torsionfree module \(M\).
+Since \(\tau\) is strongly semiprime, each such module embeds into a
+product of injective hulls of \(\tau\)-cocritical modules. By (1), these
+injective hulls are again \(\tau\)-cocritical. Hence every nonzero
+\(\tau\)-torsionfree module has a \(\tau\)-cocritical homomorphic image.
+Together with (1) and Proposition 24.9 of \cite[Chapter 24]{Golan1986},
+this gives (2).
+
+(2)\(\Rightarrow\)(3): This is immediate.
+
+(3)\(\Rightarrow\)(1): Let \(M\) be a \(\tau\)-cocritical module. Then
+\(E(M)=E(Rx)\) for every nonzero \(x\in M\), and so by (3)
+\[
+  \tau\text{-rad}(E(M))=(0).
+\]
+Let \(\mathcal{A}\) be the set of submodules \(N\) of \(E(M)\) such that
+\(E(M)/N\) is \(\tau\)-cocritical. If \(N\neq(0)\) belongs to
+\(\mathcal{A}\), then \(M\cap N\neq(0)\), because \(M\) is large in
+\(E(M)\). The module \(M/(M\cap N)\) is isomorphic to a submodule of
+\(E(M)/N\), and hence is \(\tau\)-torsionfree. But \(M/(M\cap N)\) is a
+proper homomorphic image of \(M\), and so it is \(\tau\)-torsion. Hence
+\(M=M\cap N\), and \(M\subseteq N\). This shows that \(M\) is a
+submodule of every nonzero element of \(\mathcal{A}\). Since the
+intersection of all elements of \(\mathcal{A}\) is \((0)\), we conclude
+that \((0)\in\mathcal{A}\). Thus \(E(M)\) is \(\tau\)-cocritical.
+\end{proof}
+
+\section{Exercises}
+\label{sec:34.4}
+
+\begin{exercise}[Golan E34.1, Ravel 1968]
+\label{exr:34.1}
+An \emph{essentiality relation} on a partially ordered set
+\((A,\leq)\) is a relation \(\odot\) satisfying:
+\begin{enumerate}[label=(\arabic*)]
+  \item \(a\odot a\) for all \(a\in A\);
+  \item \(a\odot b\) implies \(a\leq b\);
+  \item \(a\odot b\) and \(b\odot c\) imply \(a\odot c\);
+  \item \(a\leq b\leq c\) and \(a\odot c\) imply \(a\odot b\) and
+        \(b\odot c\);
+  \item every subset of \(A\) totally ordered under \(\odot\) has an
+        upper bound in \(A\).
+\end{enumerate}
+An element \(a\) is closed with respect to \(\odot\) when
+\(a\odot b\) implies \(a=b\). Show that the relation on R-tors defined
+by \(\tau\odot\sigma\) if and only if
+\(\tau\leq\sigma\leq\bigvee\tau\) is an essentiality relation, and that
+the closed elements are precisely the semiprime torsion theories.
+\end{exercise}
+
+\begin{exercise}[Golan E34.2]
+\label{exr:34.2}
+If \(\tau\) and \(\sigma\) are torsion theories on \(R\)-mod, show that
+\begin{enumerate}[label=(\arabic*)]
+  \item \(\bigvee(\tau\wedge\sigma)
+        =\bigvee\tau\wedge\bigvee\sigma\);
+  \item \(\bigvee(\tau\vee\sigma)
+        =\bigvee(\bigvee\tau\vee\bigvee\sigma)\).
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Golan E34.3]
+\label{exr:34.3}
+Show that \(\bigvee\bigvee\tau=\bigvee\tau\) for every torsion theory
+\(\tau\) on \(R\)-mod.
+\end{exercise}
+
+\begin{exercise}[Golan E34.4, Garcia \& Gomez 1985]
+\label{exr:34.4}
+Let \(\tau\) be a torsion theory on \(R\)-mod. A \(\tau\)-torsionfree
+left \(R\)-module \(M\) is \(\tau\)-cofinitely presented if and only if
+both \(M\) and \(E(M)/M\) are \(\tau\)-cofinitely generated. If \(\tau\)
+is strongly semiprime, show that
+\(\tau\text{-rad}(\,)=T_{\tau}(\,)\) if and only if every
+\(\tau\)-cofinitely presented \(\tau\)-torsionfree module is dense in its
+injective hull.
+\end{exercise}
+
+\begin{exercise}[Golan E34.5, Garcia \& Gomez 1985]
+\label{exr:34.5}
+Let \(R\) be a commutative ring and let \(\tau\) be a strongly
+semiprime torsion theory on \(R\)-mod. Show that the following are
+equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item \(\tau\text{-rad}(\,)=T_{\tau}(\,)\);
+  \item if \(I\) is an ideal of \(R\), then \(I^2\) is \(\tau\)-dense in
+        \(I\);
+  \item if \(H\) and \(I\) are ideals of \(R\), then \(IH\) is
+        \(\tau\)-dense in \(I\cap H\);
+  \item if \(I\) is an injective left \(R\)-module, then every injective
+        left \((R/I)\)-module which is \(\tau\)-torsionfree as a left
+        \(R\)-module is injective in \(R\)-mod;
+  \item if \(a\in R\), then there is a \(\tau\)-dense ideal \(I\) of
+        \(R\) with \(Ia\subseteq Ra^2\).
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Golan E34.6, Raynaud 1971b]
+\label{exr:34.6}
+Show that a torsion theory \(\tau\) on \(R\)-mod is strongly semiprime
+if and only if for every left ideal \(I\) of \(R\) which is not
+\(\tau\)-dense in \(R\), there is a \(\tau\)-pure left ideal \(H\) of
+\(R\) such that \(R/H\) is cocritical and \((I:a)\subseteq H\) for some
+\(a\in R\setminus I\).
+\end{exercise}
+
+\begin{exercise}[Golan E34.7, Gomez 1985b]
+\label{exr:34.7}
+Let \(R\) be a ring such that:
+\begin{enumerate}[label=(\roman*)]
+  \item \(E(R_R)\) is torsionless;
+  \item \(\chi(R)\) is strongly semiprime;
+  \item every maximal right ideal of \(R\) is an annihilator.
+\end{enumerate}
+Show that \(R\), as a left module over itself, is a finite direct sum of
+injective hulls of \(\chi(R)\)-cocritical left \(R\)-modules.
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\textbf{Answer to Exercise \ref{exr:34.2}.}
+For (1), use \(\mathbb{P}(\tau)=\{\pi\mid\pi\geq\tau\}\) and the fact
+that \(\mathbb{P}(\tau\wedge\sigma)
+=\mathbb{P}(\tau)\cup\mathbb{P}(\sigma)\). Taking meets of the
+corresponding subsets of R-sp gives the formula. For (2), apply the
+definition of \(\bigvee\) and use that \(\bigvee\tau\) is semiprime.
+
+\textbf{Answer to Exercise \ref{exr:34.3}.}
+By definition, \(\bigvee\tau\) is semiprime. Applying the definition
+again gives
+\(\bigvee\bigvee\tau=\bigvee\tau\).

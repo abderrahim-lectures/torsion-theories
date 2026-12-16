@@ -1,0 +1,1024 @@
+\chapter{Relatively noetherian modules}\label{chap:20}
+
+\makeatletter
+\@ifundefined{definitionstar}{\theoremstyle{definition}\newtheorem*{definitionstar}{Definition}}{}
+\@ifundefined{examplestar}{\theoremstyle{definition}\newtheorem*{examplestar}{Example}}{}
+\@ifundefined{remarkstar}{\theoremstyle{remark}\newtheorem*{remarkstar}{Remark}}{}
+\makeatother
+
+A noetherian module is a module whose lattice of submodules satisfies the
+ascending chain condition. For a torsion theory $\tau$, we replace
+submodules by $\tau$-pure submodules. This gives the $\tau$-noetherian
+modules. The chapter gives several characterizations and studies their
+behavior under submodules, quotients, direct sums, torsion theories and
+endomorphism rings. We follow Golan \cite[Chapter 20]{Golan1986}.
+
+Throughout, $R$ is an associative ring with $1$, all modules are unital left
+$R$-modules, and $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$. We write
+$T_\tau(M)$ for the $\tau$-torsion submodule of $M$,
+$U_\tau(M)=M/T_\tau(M)$ and $E_\tau(M)$ for the $\tau$-injective hull of
+$M$. We write $\mathcal{P}_\tau(M)$ for the lattice of all $\tau$-pure
+submodules of $M$ \cite[Chapter 6]{Golan1986}. Recall that a submodule $N$
+of $M$ is $\tau$-dense in $M$ when $M/N$ is $\tau$-torsion and $\tau$-pure
+in $M$ when $M/N$ is $\tau$-torsionfree. A module $M$ is $\tau$-full when
+it is $\tau$-torsionfree and its large submodules are exactly its
+$\tau$-dense submodules \cite[Chapter 15]{Golan1986}. A module is
+$\tau$-cotorsionfree when it has no proper $\tau$-dense submodules
+\cite[Chapter 7]{Golan1986}. A torsion theory $\tau$ is jansian when the
+class of all $\tau$-torsion modules is closed under direct products
+\cite[Chapter 3]{Golan1986}. Also $L_\tau(M)$ denotes the intersection of
+all $\tau$-dense submodules of $M$ \cite[Chapter 4]{Golan1986}. The torsion
+theory $\tau$ is a generalization of $\tau_G$ when $\tau_G\le\tau$.
+
+\section{Noetherian relative to a torsion theory}\label{sec:20.1}
+
+\begin{definitionstar}
+\label{def:20.1}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. A left $R$-module $M$
+is \emph{$\tau$-noetherian} when the lattice $\mathcal{P}_\tau(M)$ of all
+$\tau$-pure submodules of $M$ satisfies the ascending chain condition.
+\end{definitionstar}
+
+A $\tau$-torsion module is $\tau$-noetherian: if $M$ is $\tau$-torsion and
+$N$ is $\tau$-pure in $M$, then $M/N$ is both $\tau$-torsion and
+$\tau$-torsionfree, so $N=M$. A $\tau$-cocritical module is also
+$\tau$-noetherian: its only $\tau$-pure submodules are $0$ and $M$. If
+$\tau=\xi$ is the trivial torsion theory, every submodule is $\xi$-pure,
+so the $\xi$-noetherian modules are the usual noetherian modules.
+
+\begin{proposition}\label{prop:20.1}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. Then the following
+conditions on a left $R$-module $M$ are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $M$ is $\tau$-noetherian;
+  \item for any ascending chain $M_1\subseteq M_2\subseteq\cdots$ of
+  submodules of $M$ there exists a natural number $k$ such that
+  $M_{i+1}/M_i$ is $\tau$-torsion for all $i\ge k$;
+  \item any nonempty set $\mathcal{A}$ of submodules of $M$ has an element
+  $N$ which is $\tau$-dense in any member of $\mathcal{A}$ containing it;
+  \item every submodule of $M$ is $\tau$-finitely generated;
+  \item if $E$ is a member of $\tau$ and if $S=\operatorname{End}_R(E)$ then
+  $\operatorname{Hom}_R(M,E)$ satisfies the descending chain condition on
+  finitely generated right $S$-submodules;
+  \item the lattice of all $\tau$-pure $\tau$-finitely generated submodules
+  of $M$ satisfies the ascending chain condition.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Leftrightarrow$(2): Assume that $M$ is $\tau$-noetherian and let
+$M_1\subseteq M_2\subseteq\cdots$ be an ascending chain of submodules of
+$M$. For each $i$, let $N_i$ be the $\tau$-purification of $M_i$ in $M$.
+Then $N_1\subseteq N_2\subseteq\cdots$ is an ascending chain of $\tau$-pure
+submodules of $M$. Hence there exists a natural number $k$ such that
+$N_k=N_{k+1}=\cdots$. For $i\ge k$ we have
+\[
+  T_\tau(M/M_i)=T_\tau(M/M_{i+1}),
+\]
+and so $M_{i+1}/M_i\subseteq N_i/M_i$ is $\tau$-torsion. This proves (2).
+Conversely, assume (2) and let $M_1\subseteq M_2\subseteq\cdots$ be an
+ascending chain of $\tau$-pure submodules of $M$. Then there exists $k$
+such that $M_{i+1}/M_i$ is $\tau$-torsion for all $i\ge k$. But
+$M_{i+1}/M_i$ is a submodule of the $\tau$-torsionfree module $M/M_i$.
+Hence $M_{i+1}=M_i$, and $M$ is $\tau$-noetherian.
+
+(2)$\Leftrightarrow$(3): If (3) fails for a nonempty family
+$\mathcal{A}$, then $\mathcal{A}$ has no maximal element, and we can build
+an infinite strictly ascending chain $M_0\subset M_1\subset\cdots$ of
+elements of $\mathcal{A}$ such that $M_{i+1}/M_i$ is not $\tau$-torsion
+for every $i\ge 1$. This contradicts (2). Conversely, assume (3) and let
+$M_1\subseteq M_2\subseteq\cdots$ be an ascending chain of submodules of
+$M$. Taking $\mathcal{A}=\{M_i\}$, we find an index $k$ such that $M_k$ is
+$\tau$-dense in $M_i$ for all $i\ge k$. Then $M_{i+1}/M_i$ is a
+homomorphic image of $M_{i+1}/M_k$, hence is $\tau$-torsion.
+
+(1)$\Leftrightarrow$(4): Let $E$ be a member of $\tau$ and let
+$S=\operatorname{End}_R(E)$. For a submodule $N$ of $M$, the module
+$\operatorname{Hom}_R(M/N,E)$ is isomorphic to the submodule of the right
+$S$-module $\operatorname{Hom}_R(M,E)$ defined by
+\[
+  r(N)=\{\alpha\in\operatorname{Hom}_R(M,E)\mid x\alpha=0
+  \text{ for all }x\in N\}.
+\]
+Let $\mathcal{Y}(M)$ be the set of all such submodules of
+$\operatorname{Hom}_R(M,E)$. If $N$ is a submodule of $M$ and $N'$ is its
+$\tau$-purification in $M$, then $r(N)=r(N')$. Thus every element of
+$\mathcal{Y}(M)$ has the form $r(N)$ for some $N\in\mathcal{P}_\tau(M)$.
+If $N\neq N'$ belong to $\mathcal{P}_\tau(M)$, then, after interchanging
+them if necessary, we may assume that $N'$ is not contained in $N$. Then
+$(N+N')/N$ is a nonzero $\tau$-torsionfree module. There is a nonzero
+$R$-homomorphism from $(N+N')/N$ to $E$, which implies that
+$r(N)\neq r(N')$. Hence $N\mapsto r(N)$ is a bijection from
+$\mathcal{P}_\tau(M)$ onto $\mathcal{Y}(M)$. If $N\subseteq N'$ are
+$\tau$-pure submodules of $M$, then $r(N)\supseteq r(N')$, so this
+bijection reverses order. Therefore $\mathcal{P}_\tau(M)$ satisfies the
+ascending chain condition if and only if $\mathcal{Y}(M)$ satisfies the
+descending chain condition.
+
+Now assume that $M$ is $\tau$-noetherian and let $N$ be a submodule of $M$.
+Let $\mathcal{A}=\{r(N')\mid N'$ is a finitely generated submodule of
+$N\}$. By (2), $\mathcal{P}_\tau(M)$ satisfies the ascending chain
+condition, hence $\mathcal{Y}(M)$ satisfies the descending chain
+condition. Thus $\mathcal{A}$ has a minimal element $r(N^*)$. If
+$x\in N\setminus N^*$, then $r(N+Rx)\subseteq r(N^*)$, and by minimality
+we have $r(N+Rx)=r(N^*)$. Hence $r(Rx)\supseteq r(N^*)$. This is true for
+every $x\in N\setminus N^*$, so $r(N)\supseteq r(N^*)$ and therefore
+$r(N)=r(N^*)$. Thus the $\tau$-purification of $N$ in $M$ equals the
+$\tau$-purification of $N^*$ in $M$, which implies that $N^*$ is
+$\tau$-dense in $N$. Hence $N$ is $\tau$-finitely generated. This proves
+(1)$\Rightarrow$(4).
+
+Conversely, assume (4) and let $r(N_1)\supseteq r(N_2)\supseteq\cdots$ be
+a decreasing chain of elements of $\mathcal{Y}(M)$. Reversing the order,
+we may assume that $N_1\subseteq N_2\subseteq\cdots$ and that these modules
+belong to $\mathcal{P}_\tau(M)$. Let $N=\bigcup_j N_j$. By hypothesis, $N$
+has a finitely generated $\tau$-dense submodule $N'$. Then $r(N')=r(N)$.
+Since $N'$ is finitely generated, there exists $k$ such that
+$N'\subseteq N_j$ for all $j\ge k$. For such $j$ we have
+$r(N')\subseteq r(N_j)\subseteq r(N)$, so $r(N_j)=r(N)$. Therefore
+$r(N_k)=r(N_{k+1})=\cdots$. Thus $\mathcal{Y}(M)$ satisfies the
+descending chain condition, and so $\mathcal{P}_\tau(M)$ satisfies the
+ascending chain condition. Hence $M$ is $\tau$-noetherian.
+
+(1)$\Leftrightarrow$(5): Assume (1) and let
+$W_1\supseteq W_2\supseteq\cdots$ be a descending chain of finitely
+generated $S$-submodules of $\operatorname{Hom}_R(M,E)$. For each $i$ set
+\[
+  N_i=\{m\in M\mid m\alpha=0\text{ for all }\alpha\in W_i\}.
+\]
+Each $N_i$ is a $\tau$-pure submodule of $M$: the map
+$M\to E^{W_i}$ given by $m\mapsto(m\alpha)_{\alpha\in W_i}$ has kernel
+$N_i$, and $E^{W_i}$ is $\tau$-torsionfree. Also
+$N_1\subseteq N_2\subseteq\cdots$. By (1), there exists $k$ such that
+$N_k=N_{k+1}=\cdots$. By Lemma~3.2 of Sandomierski [1972b] (cited in
+\cite[Chapter 20]{Golan1986}),
+\[
+  W_i=\{\alpha\in\operatorname{Hom}_R(M,E)\mid m\alpha=0
+  \text{ for all }m\in N_i\}
+\]
+for each $i$. Therefore $W_k=W_{k+1}=\cdots$, proving (5).
+
+Finally, assume (5) and let $N_1\subseteq N_2\subseteq\cdots$ be an
+ascending chain of $\tau$-pure submodules of $M$. Choose a member $E$ of
+$\tau$ such that for each $i$ there is an $R$-monomorphism
+$\theta_i\colon M/N_i\to E$; such an $E$ exists because $\tau$ contains a
+finitely cogenerating member \cite[Proposition 1.3]{Golan1986}. Let
+$S=\operatorname{End}_R(E)$ and for each $i$ let
+\[
+  W_i=\{\alpha\in\operatorname{Hom}_R(M,E)\mid m\alpha=0
+  \text{ for all }m\in N_i\}.
+\]
+Then $W_1\supseteq W_2\supseteq\cdots$. We claim that each $W_i$ is a
+cyclic right $S$-module. Let $\nu_i\colon M\to M/N_i$ be the canonical
+surjection. Then $\nu_i\theta_i\in W_i$, so $(\nu_i\theta_i)S\subseteq W_i$.
+Conversely, let $\alpha\in W_i$. Then $\alpha$ induces an
+$R$-homomorphism $\alpha'\colon M/N_i\to E$. Since $\theta_i$ is injective
+and $E$ is injective, there exists $\beta\in S$ such that
+$\alpha'=\theta_i\beta$. Hence $\alpha=(\nu_i\theta_i)\beta$. Thus
+$W_i=(\nu_i\theta_i)S$, as claimed. By (5) there exists $k$ such that
+$W_k=W_{k+1}=\cdots$. For each $i$,
+\[
+  N_i=\{m\in M\mid m\alpha=0\text{ for all }\alpha\in W_i\}.
+\]
+Therefore $N_k=N_{k+1}=\cdots$, proving that $M$ is $\tau$-noetherian.
+
+(1)$\Leftrightarrow$(6): Clearly (1) implies (6). Conversely, assume (6)
+and let $M_1\subseteq M_2\subseteq\cdots$ be an ascending chain of
+$\tau$-pure submodules of $M$. Pick $x_1\in M_1$. If $h>1$, pick
+$x_h\in M_h$ as follows: if $M_h\neq M_{h-1}$, choose
+$x_h\in M_h\setminus M_{h-1}$; otherwise set $x_h=0$. For each $h\ge 1$,
+let $N_h$ be the $\tau$-purification of $Rx_1+\cdots+Rx_h$ in $M$. Then (1)
+gives $N_1\subseteq N_2\subseteq\cdots$ as an ascending chain of $\tau$-pure
+$\tau$-finitely generated submodules of $M$. Hence there exists a natural
+number $k$ such that $N_k=N_{k+1}=\cdots$. By the choice of the elements
+$x_h$, and because the $M_h$ are $\tau$-pure in $M$, we obtain
+$M_k=M_{k+1}=\cdots$. Thus $M$ is $\tau$-noetherian.
+\end{proof}
+
+\lean{TorsionBook.Chapter20.noetherian_iff_submodules_fg}
+\leancaption{Lean proof of the equivalence of (1) and (4) in Proposition~\ref{prop:20.1} for the trivial torsion theory}
+\begin{leancode}
+-- Lean proof of the equivalence of (1) and (4) in Proposition 20.1 for the
+-- trivial torsion theory.
+import Mathlib.Algebra.Module.Submodule.Lattice
+import Mathlib.RingTheory.Finiteness.Basic
+import Mathlib.RingTheory.Noetherian.Basic
+
+namespace TorsionBook.Chapter20
+
+variable {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
+
+theorem noetherian_iff_submodules_fg :
+    IsNoetherian R M ↔ ∀ s : Submodule R M, s.FG :=
+  isNoetherian_def
+
+end TorsionBook.Chapter20
+\end{leancode}
+
+\begin{corollary}\label{cor:20.2}
+If $\tau$ is a jansian torsion theory on $R$-$\mathbf{Mod}$, then a left
+$R$-module $M$ is $\tau$-noetherian if and only if each of its
+$\tau$-cotorsionfree submodules is finitely generated.
+\end{corollary}
+
+\begin{proof}
+Assume that $M$ is $\tau$-noetherian and let $M'$ be a
+$\tau$-cotorsionfree submodule of $M$. By Proposition~\ref{prop:20.1}, $M'$
+is $\tau$-finitely generated, so it has a $\tau$-dense finitely generated
+submodule $M''$. Since $M'$ is $\tau$-cotorsionfree, it has no proper
+$\tau$-dense submodules; hence $M'=M''$ is finitely generated. Conversely,
+assume that every $\tau$-cotorsionfree submodule of $M$ is finitely
+generated. If $N$ is a submodule of $M$, then $L_\tau(R)N$ is
+$\tau$-cotorsionfree: for jansian $\tau$, the module $L_\tau(R)M$ is the
+largest $\tau$-cotorsionfree submodule of $M$ \cite[Chapter 7]{Golan1986}.
+Thus $L_\tau(R)N$ is a finitely generated $\tau$-dense submodule of $N$.
+By Proposition~\ref{prop:20.1}, $M$ is $\tau$-noetherian.
+\end{proof}
+
+\begin{proposition}\label{prop:20.3}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $M$ be a
+$\tau$-noetherian left $R$-module. If $N$ is a submodule of $M$ which is
+not $\tau$-dense in $M$, then $M/N$ has a $\tau$-cocritical homomorphic
+image.
+\end{proposition}
+
+\begin{proof}
+Let $\mathcal{A}$ be the set of all $\tau$-pure proper submodules of $M$
+containing $N$. This set is nonempty because the $\tau$-purification of $N$
+in $M$ belongs to it. Since $M$ is $\tau$-noetherian, $\mathcal{A}$ has a
+maximal element $N'$. Then $M/N'$ is a $\tau$-torsionfree homomorphic image
+of $M/N$. Suppose that $N_1/N'$ is a submodule of $M/N'$ which is not
+$\tau$-dense in $M/N'$. Let $N_2/N'$ be the $\tau$-purification of
+$N_1/N'$ in $M/N'$. Then $N_2$ is a proper $\tau$-pure submodule of $M$
+containing $N'$, and hence $N$. By the choice of $N'$, we have $N_2=N'$.
+Therefore $N_1=N'$. We have shown that every nonzero submodule of
+$M/N'$ is $\tau$-dense in $M/N'$. Thus $M/N'$ is $\tau$-cocritical.
+\end{proof}
+
+\begin{proposition}\label{prop:20.4}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. If $N$ is a submodule
+of a left $R$-module $M$, then $M$ is $\tau$-noetherian if and only if
+both $N$ and $M/N$ are.
+\end{proposition}
+
+\begin{proof}
+Assume that $M$ is $\tau$-noetherian. If $N'/N$ is a $\tau$-pure submodule
+of $M/N$, then $N'$ is $\tau$-pure in $M$, and we have a canonical
+embedding of $\mathcal{P}_\tau(M/N)$ into $\mathcal{P}_\tau(M)$. Hence
+$M/N$ is $\tau$-noetherian. Let $N_1$ and $N_2$ be $\tau$-pure submodules
+of $N$, and suppose that $N''$ is the $\tau$-purification of both of them
+in $M$. Then $N/N_1$ and $N/N_2$ are $\tau$-torsionfree, while
+$N''/N_1$ and $N''/N_2$ are $\tau$-torsion. Hence $N_1=N''\cap N=N_2$.
+Thus the map assigning to each element of $\mathcal{P}_\tau(N)$ its
+$\tau$-purification in $M$ is an embedding of $\mathcal{P}_\tau(N)$ into
+$\mathcal{P}_\tau(M)$. Therefore $N$ is $\tau$-noetherian.
+
+Conversely, assume that both $N$ and $M/N$ are $\tau$-noetherian, and let
+$M_1\subseteq M_2\subseteq\cdots$ be an ascending chain of $\tau$-pure
+submodules of $M$. Then
+\[
+  [N+M_i]/M_i\cong N/[N\cap M_i]
+\]
+for each $i$, so $N\cap M_i$ is $\tau$-pure in $N$ for each $i$. Hence
+there exists a natural number $k$ such that $N\cap M_i=N\cap M_k$ for all
+$i\ge k$. For such $i$, let $W_i$ be the $\tau$-purification of $N+M_i$
+in $M$. If $W_i=W_j$ for some $i>j$, then $[N+M_i]/[N+M_j]$ is a
+submodule of $W_j/[N+M_j]$, which is $\tau$-torsion. Moreover, there is an
+$R$-epimorphism
+\[
+  \alpha\colon M_i/M_j\longrightarrow [N+M_i]/[N+M_j]
+\]
+whose kernel is $[M_j\cap(M_i+N)]/M_j=[M_j+(M_i\cap N)]/M_j=M_j/M_j=0$.
+Thus $\alpha$ is an isomorphism, contradicting the fact that $M_j$ is
+$\tau$-pure in $M$. Therefore the map $M_i\mapsto W_i$ is injective. Since
+$W_i/N$ is $\tau$-pure in $M/N$ for each $i$, there exists a natural
+number $h$ such that $W_i=W_h$ for all $i\ge h$. Hence $M_i=M_h$ for all
+$i\ge h$, and $M$ is $\tau$-noetherian.
+\end{proof}
+
+In particular, a finite direct sum of $\tau$-noetherian left $R$-modules is
+again $\tau$-noetherian.
+
+\begin{corollary}\label{cor:20.5}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $M$ be a
+$\tau$-finitely generated left $R$-module. Then $M$ is $\tau$-noetherian
+whenever $R$ is.
+\end{corollary}
+
+\begin{proof}
+Since $M$ is $\tau$-finitely generated, it is isomorphic to $R^n/N$ for
+some positive integer $n$ and some $\tau$-dense submodule $N$ of $R^n$.
+The result follows directly from Proposition~\ref{prop:20.4}.
+\end{proof}
+
+\lean{TorsionBook.Chapter20.noetherian_of_finite}
+\leancaption{Lean proof of Corollary~\ref{cor:20.5} for the trivial torsion theory}
+\begin{leancode}
+-- Lean proof of Corollary 20.5 for the trivial torsion theory.
+import Mathlib.Algebra.Module.Submodule.Lattice
+import Mathlib.RingTheory.Finiteness.Basic
+import Mathlib.RingTheory.Noetherian.Basic
+
+namespace TorsionBook.Chapter20
+
+variable {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
+
+theorem noetherian_of_finite [IsNoetherianRing R] [Module.Finite R M] :
+    IsNoetherian R M :=
+  inferInstance
+
+end TorsionBook.Chapter20
+\end{leancode}
+
+\lean{TorsionBook.Chapter20.noetherian_iff_submodule_quotient}
+\leancaption{Lean proof of Proposition~\ref{prop:20.4} for the trivial torsion theory}
+\begin{leancode}
+-- Lean proof of Proposition 20.4 for the trivial torsion theory.
+import Mathlib.Algebra.Module.Submodule.Lattice
+import Mathlib.Algebra.Module.Submodule.Map
+import Mathlib.Algebra.Module.Submodule.Ker
+import Mathlib.Algebra.Module.LinearMap.Basic
+import Mathlib.RingTheory.Noetherian.Basic
+
+namespace TorsionBook.Chapter20
+
+variable {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
+
+theorem noetherian_iff_submodule_quotient (N : Submodule R M) :
+    IsNoetherian R M ↔ IsNoetherian R N ∧ IsNoetherian R (M ⧸ N) :=
+  isNoetherian_iff_submodule_quotient N
+
+end TorsionBook.Chapter20
+\end{leancode}
+
+\begin{proposition}\label{prop:20.6}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$, then any
+$\tau$-torsionfree $\tau$-noetherian left $R$-module has finite uniform
+dimension.
+\end{proposition}
+
+\begin{proof}
+Assume that $\{N_i\mid i\ge 1\}$ is an infinite set of nonzero submodules
+of $M$ whose sum is direct. For each $k\ge 1$, let
+\[
+  W_k/[N_1\oplus\cdots\oplus N_k]
+  =T_\tau\bigl(M/[N_1\oplus\cdots\oplus N_k]\bigr).
+\]
+Then $W_k$ is a $\tau$-pure submodule of $M$, and
+$W_1\subseteq W_2\subseteq\cdots$. Therefore there exists an index $t$
+such that $W_t=W_{t+1}$. Let $x$ be an arbitrary element of $N_{t+1}$. Then
+$x\in W_{t+1}=W_t$, so there exists a $\tau$-dense left ideal $I$ of $R$
+such that $Ix\subseteq N_1\oplus\cdots\oplus N_t$. On the other hand,
+$Ix\subseteq N_{t+1}$. By the directness of the sum
+$N_1+\cdots+N_{t+1}$, we must have $Ix=0$. Since $M$ is
+$\tau$-torsionfree, this implies that $x=0$. Hence $N_{t+1}=0$, a
+contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:20.7}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. Then the following
+conditions on a left $R$-module $M$ are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $M$ is $\tau$-noetherian;
+  \item $U_\tau(M)$ is $\tau$-noetherian;
+  \item
+  \begin{enumerate}[label=(\roman*)]
+    \item $U_\tau(M)$ has finite uniform dimension;
+    \item any ascending chain $N_1\subseteq N_2\subseteq\cdots$ of large
+    $\tau$-pure submodules of $M$ terminates after finitely many steps.
+  \end{enumerate}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The equivalence of (1) and (2) is an immediate consequence of
+Proposition~\ref{prop:20.4}. Moreover, (1) implies (3) by
+Proposition~\ref{prop:20.4} and Proposition~\ref{prop:20.6}. Now assume
+(3) and let $N_1\subseteq N_2\subseteq\cdots$ be a strictly ascending chain
+of $\tau$-pure submodules of $M$. Then $T_\tau(M)\subseteq N_i$ for all
+$i$. By (3)(i), there exists a natural number $k$ such that
+$N_k/T_\tau(M)$ and $N_{k+i}/T_\tau(M)$ have the same uniform dimension
+for all natural numbers $i$. Hence there exists an $R$-submodule $H$ of
+$M$, containing $T_\tau(M)$, such that
+\[
+  N_k/T_\tau(M)\oplus H/T_\tau(M)
+\]
+is a large submodule of $U_\tau(M)$. This implies that $N_k+H$ is a large
+submodule of $M$. For each natural number $i$, let $W_i$ be the
+$\tau$-purification of $N_{k+i}+H$ in $M$. Then $W_{i+1}/W_i$ is
+isomorphic to a submodule of $N_{k+i+1}/N_{k+i}$, and so is
+$\tau$-torsionfree. Moreover, we have a strictly ascending chain
+$W_1\subset W_2\subset\cdots$, contradicting (3)(ii). This proves (1).
+\end{proof}
+
+\begin{corollary}\label{cor:20.8}
+If $\tau$ is a generalization of $\tau_G$ in $R$-$\mathbf{Mod}$, then a
+left $R$-module $M$ is $\tau$-noetherian if and only if $U_\tau(M)$ has
+finite uniform dimension.
+\end{corollary}
+
+\begin{proof}
+This is a direct consequence of Proposition~\ref{prop:20.7}, noting that
+condition (3)(ii) is trivial for generalizations of $\tau_G$.
+\end{proof}
+
+\begin{corollary}\label{cor:20.9}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. A $\tau$-full left
+$R$-module $M$ is $\tau$-noetherian if and only if it is
+$\tau$-semicocritical.
+\end{corollary}
+
+\begin{proof}
+Since $\tau$-full left $R$-modules are $\tau$-torsionfree, $T_\tau(M)=0$.
+Moreover, for such modules condition (3)(ii) of Proposition~\ref{prop:20.7}
+is vacuous. The result now follows from Proposition~\ref{prop:20.7} and
+Proposition~16.6 of \cite{Golan1986}.
+\end{proof}
+
+\begin{proposition}\label{prop:20.10}
+If $\tau$ and $\sigma$ are torsion theories on $R$-$\mathbf{Mod}$, then:
+\begin{enumerate}[label=(\arabic*)]
+  \item if $\tau\le\sigma$, then every $\tau$-noetherian left $R$-module is
+  $\sigma$-noetherian;
+  \item a left $R$-module is $(\tau\wedge\sigma)$-noetherian if and only if
+  it is both $\tau$-noetherian and $\sigma$-noetherian.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Let $M$ be a $\tau$-noetherian left $R$-module. If
+$M_1\subseteq M_2\subseteq\cdots$ is an ascending chain of $\sigma$-pure
+submodules of $M$, then $M/M_i$ is $\sigma$-torsionfree and hence
+$\tau$-torsionfree for each $i$. So there exists a natural number $k$ such
+that $M_k=M_{k+1}=\cdots$. Thus $M$ is $\sigma$-noetherian.
+
+(2) By (1), if $M$ is $(\tau\wedge\sigma)$-noetherian then it is both
+$\tau$-noetherian and $\sigma$-noetherian. Conversely, let $M$ be both
+$\tau$-noetherian and $\sigma$-noetherian and let
+$M_1\subseteq M_2\subseteq\cdots$ be an ascending chain of
+$(\tau\wedge\sigma)$-pure submodules of $M$. Then $M/M_j$ is not
+$(\tau\wedge\sigma)$-torsion for each index $j$. After discarding terms, we
+may assume that $M/M_j$ is not $\tau$-torsion for every index $j$. For each
+$j$, let $N_j$ be the $\tau$-purification of $M_j$ in $M$. Then
+$N_1\subseteq N_2\subseteq\cdots$ is an ascending chain of $\tau$-pure
+submodules of $M$, so $N_k=N_{k+1}=\cdots$ for some $k$. For each $j\ge k$,
+we have $M/M_k\subseteq N_k/M_k$, which is $\tau$-torsion. On the other
+hand, $M_j/M_k\subseteq M/M_k$ is $(\tau\wedge\sigma)$-torsionfree, so
+$M_j/M_k$ cannot be $\sigma$-torsion for any $j>k$. For each such $j$, let
+$W_j$ be the $\sigma$-purification of $M_j$ in $N_k$. Then
+$W_k\subseteq W_{k+1}\subseteq\cdots$ is an ascending chain of $\sigma$-pure
+submodules of $N_k$. By Proposition~\ref{prop:20.4}, $N_k$ is
+$\sigma$-noetherian, so there exists $h$ such that
+$W_h=W_{h+1}=\cdots$. If $j\ge h$, then
+$M_j/M_h\subseteq W_h/M_h$ is $\sigma$-torsion. Thus $M_j/M_h$ is
+$(\tau\wedge\sigma)$-torsion. But $M_j/M_h\subseteq M/M_h$ is
+$(\tau\wedge\sigma)$-torsionfree. Hence $M_j=M_h$, and $M$ is
+$(\tau\wedge\sigma)$-noetherian.
+\end{proof}
+
+\begin{proposition}\label{prop:20.11}
+Let $\mathcal{U}$ be a nonempty set of torsion theories on
+$R$-$\mathbf{Mod}$ and let $M$ be a left $R$-module satisfying the
+following conditions:
+\begin{enumerate}[label=(\arabic*)]
+  \item $M$ is $\tau$-noetherian for every element $\tau$ of $\mathcal{U}$;
+  \item if $N$ is a nonzero submodule of $M$, then $N$ is $\tau$-dense in
+  $M$ for all but finitely many elements $\tau$ of $\mathcal{U}$.
+\end{enumerate}
+Then $M$ is $\bigwedge\mathcal{U}$-noetherian.
+\end{proposition}
+
+\begin{proof}
+Let $\tau_0=\bigwedge\mathcal{U}$ and let
+$N_1\subseteq N_2\subseteq\cdots$ be an ascending chain of
+$\tau_0$-pure submodules of $M$. Without loss of generality we may assume
+that they are all nonzero. For each $i\ge 1$ there exists a finite subset
+$\mathcal{U}(i)$ of $\mathcal{U}$ such that $N_i$ is $\sigma$-dense in $M$
+for all $\sigma\in\mathcal{U}\setminus\mathcal{U}(i)$. Moreover, if $j>i$
+then $M/N_j$ is a homomorphic image of $M/N_i$, so $M/N_j$ is
+$\sigma$-torsion whenever $M/N_i$ is. Therefore
+$\mathcal{U}(1)\subseteq\mathcal{U}(2)\subseteq\cdots$. Since these sets
+are finite, there exists a natural number $k$ satisfying
+$\mathcal{U}(k)=\mathcal{U}(k+1)=\cdots$. For each $i\ge 1$ and each
+$\sigma\in\mathcal{U}$, let $N_{i,\sigma}$ be the $\sigma$-purification of
+$N_i$ in $M$. Then $N_i=\bigcap_{\sigma\in\mathcal{U}(i)}N_{i,\sigma}$
+for each $i$. In particular, if $i\ge k$ this implies that $N_i=N_k$.
+Thus $M$ is $\tau_0$-noetherian.
+\end{proof}
+
+\begin{proposition}\label{prop:20.12}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $M$ be a
+$\tau$-noetherian left $R$-module. Then $M$ has finite uniform dimension if
+and only if $T_\tau(M)$ has.
+\end{proposition}
+
+\begin{proof}
+If $M$ has finite uniform dimension then surely so does $T_\tau(M)$.
+Conversely, assume that $T_\tau(M)$ has finite uniform dimension. Let
+$N=\bigoplus_{i\in\Omega}N_i$ be a direct sum of submodules of $M$. Since
+$M$ is $\tau$-noetherian, $N$ has a finitely generated $\tau$-dense
+submodule $N'$ by Proposition~\ref{prop:20.1}. Therefore there exists a
+finite subset $\Lambda$ of $\Omega$ such that
+$N'\subseteq N''=\bigoplus_{i\in\Lambda}N_i$. Then
+\[
+  N/N'=N''/N'\oplus W,\qquad W=\bigoplus_{i\in\Omega\setminus\Lambda}N_i.
+\]
+Since $N/N'$ is $\tau$-torsion, so is $W$, and hence $W\subseteq
+T_\tau(M)$. Since $T_\tau(M)$ has finite uniform dimension, this implies
+that $\Omega\setminus\Lambda$ is finite, and so $\Omega$ is finite. Thus
+$M$ has finite uniform dimension.
+\end{proof}
+
+\begin{example}\label{ex:20.13}
+If every $\tau$-pure left ideal of a ring $R$ is $\tau$-finitely generated,
+it does not follow that the ring $R$ is $\tau$-noetherian. Indeed, let $R$
+be a left self-injective ring regular in the sense of von Neumann which is
+not completely reducible. Then $\tau_G$ is faithful and so equals
+$\chi(R)$. This implies that every $\chi(R)$-pure left ideal of $R$ is a
+direct summand of $R$ and so, in particular, is cyclic and hence
+$\chi(R)$-finitely generated. On the other hand, $R$ does not have finite
+uniform dimension as a left module over itself, and so, by
+Proposition~\ref{prop:20.12}, it is not $\chi(R)$-noetherian.
+\end{example}
+
+\begin{proposition}\label{prop:20.14}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$ and if $M$ is a
+quasi-injective left $R$-module which is both $\tau$-torsionfree and
+$\tau$-noetherian, then the endomorphism ring of $M$ is semiprimary.
+\end{proposition}
+
+\begin{proof}
+Let $S$ be the endomorphism ring of $M$ and let $H$ be a finitely generated
+right ideal of $S$. Set
+\[
+  N_H=\bigcap\{\ker(\alpha)\mid \alpha\in H\}.
+\]
+We claim that $H=\{\alpha\in S\mid \ker(\alpha)\supseteq N_H\}$. We prove
+this by induction on the number of generators of $H$. The claim holds when
+$H=0$. Assume that $H\neq 0$ and that $H=\beta S+H'$, where $H'$ is a
+right ideal of $S$ satisfying
+\[
+  H'=\{\alpha\in S\mid \ker(\alpha)\supseteq N_{H'}\}.
+\]
+Clearly $H\subseteq\{\alpha\in S\mid \ker(\alpha)\supseteq N_H\}$. We prove
+the reverse inclusion. Let $\alpha\in S$ satisfy
+$\ker(\alpha)\supseteq N_H$. Then
+$\ker(\alpha)\supseteq N_{H'}\cap\ker(\beta)$, and we have a commutative
+diagram in $R$-$\mathbf{Mod}$
+\[
+  \begin{tikzcd}
+    (0) \arrow[r] & N_{H'}\cap\ker(\beta) \arrow[r] \arrow[d]
+    & N_{H'} \arrow[d] \\
+    (0) \arrow[r] & \ker(\alpha) \arrow[r]
+    & M \arrow[r, "\alpha"] & M \arrow[r] & (0).
+  \end{tikzcd}
+\]
+The left vertical map is the restriction of $\alpha$ to
+$N_{H'}\cap\ker(\beta)$. This diagram can be completed by an
+$R$-homomorphism $\theta\colon N_{H'}\to M$ such that
+$\beta\theta$ is the restriction of $\alpha$ to $N_{H'}$. Since $M$ is
+quasi-injective, there is an element $\alpha'\in S$ which restricts to
+$\theta$. This implies that $N_{H'}\subseteq\ker(\alpha-\beta\alpha')$, so
+by induction $\alpha-\beta\alpha'\in H'$. Therefore
+$\alpha\in H'+\beta S=H$, establishing the claim.
+
+Since there is a canonical $R$-homomorphism from $M/N_H$ to $M^H$, the fact
+that $M$ is $\tau$-torsionfree implies that $N_H$ is a $\tau$-pure
+submodule of $M$. In particular, if $M$ is $\tau$-noetherian then $S$
+satisfies the descending chain condition on finitely generated right ideals
+and so is left perfect. Moreover, if $J=J(S)$ then $S/J$ is completely
+reducible. Furthermore, if $H=J^k$ for any natural number $k$ then
+$N_{J^k}$ is $\tau$-pure in $M$. Thus there exists a natural number $m$
+satisfying $N_{J^m}=N_{J^{m+1}}=\cdots$. Let
+$M'/N_{J^m}=\operatorname{soc}(M/N_{J^m})$. Then $JM'\subseteq N_{J^m}$
+implies that $J(JM')=0$ and so $J^{m}M'=0$. Thus $M'\subseteq N_{J^m}$,
+so we have equality. This proves that $J^m=0$, and so $S$ is semiprimary.
+\end{proof}
+
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$, then the ring $R$ is
+$\tau$-noetherian if and only if it is $\tau$-noetherian as a left module
+over itself.
+
+\begin{example}[N\u{a}st\u{a}sescu, 1981b]\label{ex:20.15}
+If $I$ is a semiprime ideal of a ring $R$ such that $R$ is
+$\chi(R/I)$-noetherian, then $R/I$ must be a left Goldie ring.
+\end{example}
+
+\begin{example}[Mazet, 1974]\label{ex:20.16}
+Let $B$ be a Banach space and let $\mathcal{O}(B)$ be the ring of germs of
+functions on $B$ analytic at $0$. For each positive integer $n$, let
+$\tau_n$ be the torsion theory on $\mathcal{O}(B)$-$\mathbf{Mod}$ defined
+by the condition that a left $\mathcal{O}(B)$-module $M$ is $\tau_n$-torsion
+if and only if the annihilator of no element of $M$ is contained in a prime
+ideal of $\mathcal{O}(B)$ of height less than or equal to $n$. Then
+$\mathcal{O}(B)$ is $\tau_n$-noetherian for all such $n$.
+\end{example}
+
+We say that a left $R$-module $M$ is \emph{$\Sigma$-injective} when every
+direct sum of copies of $M$ is injective.
+
+\begin{proposition}\label{prop:20.17}
+The following conditions are equivalent for a torsion theory $\tau$ on
+$R$-$\mathbf{Mod}$:
+\begin{enumerate}[label=(\arabic*)]
+  \item $R$ is $\tau$-noetherian;
+  \item if $I_1\subseteq I_2\subseteq\cdots$ is an ascending chain of left
+  ideals of $R$ having union $I$, then there exists a natural number $k$
+  such that $I_k$ is $\tau$-dense in $I$;
+  \item if $T_\tau(R)\subseteq I_1\subseteq I_2\subseteq\cdots$ is an
+  ascending chain of left ideals of $R$ having union $I$, then there exists
+  a natural number $k$ such that $I_k$ is $\tau$-dense in $I$;
+  \item any direct sum of $\tau$-torsionfree injective left $R$-modules is
+  injective;
+  \item any member of $\tau$ is $\Sigma$-injective;
+  \item some member of $\tau$ is $\Sigma$-injective;
+  \item any $\tau$-torsionfree injective left $R$-module is a direct sum of
+  indecomposable injective left $R$-modules;
+  \item any $\tau$-torsionfree injective left $R$-module is a direct sum of
+  injective hulls of cocritical left $R$-modules;
+  \item there exists a cardinal number $c$ such that every
+  $\tau$-torsionfree injective left $R$-module is a direct sum of modules
+  each of which is generated by $c$ elements;
+  \item every left ideal of $R$ which is either $\tau$-dense or $\tau$-pure
+  in $R$ is $\tau$-finitely generated.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We note that (1) implies (2) and (10) by Proposition~\ref{prop:20.1}, and
+(2) trivially implies (3).
+
+(3)$\Rightarrow$(4): Let $\{E_j\mid j\in\Omega\}$ be a set of
+$\tau$-torsionfree injective left $R$-modules and let
+$E=\bigoplus_{j\in\Omega}E_j$. We show that $E$ satisfies Baer's criterion
+for injectivity. Let $\alpha$ be an $R$-homomorphism from a left ideal $I$
+of $R$ to $E$. Since $E$ is $\tau$-torsionfree, we have
+$T_\tau(I)\subseteq\ker(\alpha)$, and so $\alpha$ can be extended to an
+$R$-homomorphism $\alpha'\colon I+T_\tau(R)\to E$ by setting
+$a\alpha'=0$ for all $a\in T_\tau(R)$. Thus we may assume that
+$T_\tau(R)\subseteq I$. Define a transfinite sequence of left ideals
+$H_i$ of $R$ contained in $I$ as follows:
+\begin{enumerate}[label=(\roman*)]
+  \item $H_0=T_\tau(R)$;
+  \item if $i$ is not a limit ordinal and $I/H_{i-1}$ is finitely
+  generated, set $H_i=I$;
+  \item if $i$ is not a limit ordinal and $I/H_{i-1}$ is not finitely
+  generated, choose a countable sequence $(b_j)$ of elements of $I$ such
+  that
+  \[
+    H_{i-1}\subset H_{i-1}+Rb_1\subset H_{i-1}+Rb_1+Rb_2\subset\cdots
+  \]
+  and set $H_i=H_{i-1}+\sum_j Rb_j$;
+  \item if $i$ is a limit ordinal, set $H_i=\bigcup_{j<i}H_j$.
+\end{enumerate}
+Let $k(I)$ be the least ordinal $i$ for which $H_i=I$. We prove (4) by
+transfinite induction on $k(I)$. If $k(I)=0$, then $I=T_\tau(R)$ and
+$\alpha$ is the zero map, which extends trivially to $R$. Assume that
+$k(I)=i>0$ and that every homomorphism from a left ideal $I'$ with
+$k(I')<i$ to $E$ extends to $R$. There are three cases.
+
+Case 1: $i$ is not a limit ordinal and $I/H_{i-1}$ is finitely generated.
+Then the restriction of $\alpha$ to $H_{i-1}$ can, by induction, be
+extended to an $R$-homomorphism from $R$ to $E$. This implies that
+$H_{i-1}\alpha$ is contained in a direct sum of finitely many of the
+$E_j$. Since $I/H_{i-1}$ is finitely generated, $I\alpha$ is also
+contained in a direct sum of finitely many of the $E_j$. This sum is
+injective, and so $\alpha$ can be extended to an $R$-homomorphism from $R$
+to $E$.
+
+Case 2: $i$ is not a limit ordinal and $I/H_{i-1}$ is not finitely
+generated. By definition of $H_i$, there exists a countably infinite
+strictly ascending chain $H_{i-1}=I_1\subset I_2\subset\cdots\subset I$ of
+left ideals of $R$ such that $I=\bigcup I_j$ and each $I_j/H_{i-1}$ is
+finitely generated. By (3), there exists a positive integer $n$ such that
+$I_n$ is $\tau$-dense in $I$. Since $I_n/H_{i-1}$ is finitely generated,
+the previous case shows that the restriction of $\alpha$ to $I_n$
+extends to an $R$-homomorphism $\beta$ from $R$ to $E$. Moreover,
+$I_n\subseteq\ker(\alpha-\beta')$, where $\beta'$ is the restriction of
+$\beta$ to $I$. Therefore $\alpha-\beta'$ induces an $R$-homomorphism from
+$I/I_n$ to $E$, which must be the zero map since $I/I_n$ is
+$\tau$-torsion. Thus $\beta$ extends $\alpha$.
+
+Case 3: $i$ is a limit ordinal. Again, it suffices to show that $I\alpha$ is
+contained in a direct sum of finitely many of the $E_j$. Assume that this
+is false. Then we can find a countably infinite sequence $(i(n))$ of
+ordinals such that, for each $n\ge 1$:
+\begin{enumerate}[label=(\roman*)]
+  \item $i(n)<k(I)$;
+  \item $n<n'$ implies $i(n)<i(n')$;
+  \item $H_{i(n)}\alpha$ is not contained in a direct sum of any $n$ of
+  the $E_j$.
+\end{enumerate}
+Let $H=\bigcup H_{i(n)}$. If $H\neq I$, then there exists an ordinal $m<i$
+such that $H\subseteq H_m$, contradicting the induction hypothesis.
+Therefore $H=I$. We now proceed as in Case 2 to show that $\alpha$ extends
+to an $R$-homomorphism from $R$ to $E$, a contradiction.
+
+(4)$\Rightarrow$(5)$\Rightarrow$(6): These implications are immediate.
+
+(6)$\Rightarrow$(1): Let $E$ be a $\Sigma$-injective member of $\tau$ and
+let $I_1\subset I_2\subset\cdots$ be a strictly ascending chain of
+$\tau$-pure left ideals of $R$. Set $I=\bigcup I_j$. For each $j\ge 1$,
+select an element $a_j\in I_{j+1}\setminus I_j$. Since $I_j$ is
+$\tau$-pure in $R$, there exists an $R$-monomorphism
+$\alpha_j\colon I/I_j\to E$ satisfying $a_j\alpha_j\neq 0$. Let $E'$ be a
+countable direct sum of copies of $E$. Then $E'$ is injective by (6), and
+we can define an $R$-homomorphism $\alpha\colon I\to E'$ by
+$\alpha\colon a\mapsto\langle(a+I_j)\alpha_j\rangle$. By injectivity,
+this map extends to an $R$-homomorphism $\beta\colon R\to E'$. As a
+consequence, $R\beta$ is contained in a direct sum of finitely many copies
+of $E$, and the same is true for $I\alpha$, contradicting the definition of
+$\alpha$. This proves (1).
+
+(4)$\Rightarrow$(7): Let $M$ be a $\tau$-torsionfree injective left
+$R$-module and let $x$ be a nonzero element of $M$. Then $Rx$ is also
+$\tau$-torsionfree and is $\tau$-noetherian by Proposition~20.4 and the
+equivalence of (1) and (4). By Proposition~20.6, $Rx$ has finite uniform
+dimension, and so in particular has a uniform submodule. Thus $M$ has a
+uniform submodule. By Zorn's lemma, there exists a maximal independent set
+$\{N_j\mid j\in\Omega\}$ of uniform submodules of $M$. Since $M$ is
+injective, $E(N_j)\subseteq M$ for each $j$. Since each $N_j$ is
+indecomposable, the sum $\sum E(N_j)$ is also direct. By (4),
+$\bigoplus_{j\in\Omega}E(N_j)$ is injective and hence is a direct summand
+of $M$. But it is also, by construction, large in $M$, so it must equal
+$M$, proving (7).
+
+(7)$\Rightarrow$(8): Clearly (8) implies (7). Conversely, assume (7). It
+suffices to show that every indecomposable injective $\tau$-torsionfree
+left $R$-module $E$ has a cocritical submodule. If $0\neq x\in E$, then
+$(0:x)$ is a $\tau$-pure left ideal of $R$. Since $R$ is $\tau$-noetherian,
+there exists an element $x'\in E$ such that $(0:x')$ is a maximal element
+of $\{(0:x)\mid 0\neq x\in E\}$. Then $E=E(Rx')$ by indecomposability. Let
+$N$ be a nonzero submodule of $Rx'$ and suppose that $\alpha$ is a nonzero
+$R$-homomorphism from $N$ to $Rx'$ which is not monic. Then there exists an
+element $a\in R\setminus(0:x')$ satisfying $ax'\alpha=0$. Moreover, there
+exists an endomorphism $\beta$ of $E$ extending $\alpha$. Therefore
+$ax'\beta=0$, so $(0:x')\subseteq(0:x'\beta)$, contradicting the
+maximality of $(0:x')$. By Proposition~14.25 of \cite{Golan1986}, $Rx'$ is
+cocritical.
+
+(7)$\Rightarrow$(9): Let $M$ be a $\tau$-torsionfree injective left
+$R$-module. By (7), we can write $M=\bigoplus M_i$, where the $M_i$ are
+indecomposable injective left $R$-modules. Each $M_i$ is the injective hull
+of a cyclic left $R$-module, and so it suffices to show that there exists a
+cardinal $c$ such that the injective hull of any cyclic left $R$-module is
+generated by $c$ elements. The collection of isomorphism classes of cyclic
+left $R$-modules is a set, and so a complete set of representatives of
+isomorphism classes of injective hulls of cyclic left $R$-modules is a set,
+say $\{E_j\mid j\in\Lambda\}$. If each $E_j$ is generated by $c_j$
+elements, let $c$ be the cardinal sum of the $c_j$. Then each $E_j$ can be
+generated by $c$ elements.
+
+(9)$\Rightarrow$(4): By (9), it suffices to show that any direct sum of
+$\tau$-torsionfree injective left $R$-modules, each generated by $c$
+elements, is injective. We may assume that $c\ge |R|$. Let
+$\{M_i\mid i\in\Omega\}$ be a set of such modules and let $d=|\Omega|$;
+we may assume that $d$ is infinite. Let $\Lambda$ be a set of cardinality
+greater than $2^{cd}$. For each $i\in\Omega$, let $N_i=(M_i)^\Lambda$ and
+let $P=\prod_{i\in\Omega}N_i$. Then each $N_i$ is $\tau$-torsionfree and
+injective, and thus $P$ is $\tau$-torsionfree and injective. By (9), write
+$P=\bigoplus_{k\in\Gamma}Q_k$, where each $Q_k$ is generated by $c$
+elements. Well-order $\Omega$ and take one direct summand $M_{1,j(1)}$ of
+$N_1$. Since this summand is generated by $c$ elements and each of its
+generators lies in a direct sum of finitely many $Q_k$, we see that
+$M_{1,j(1)}$ is contained in $P_1=\bigoplus_{k\in\Gamma_1}Q_k$ for some
+$\Gamma_1\subseteq\Gamma$ of cardinality $c$. Since each $Q_k$ is
+generated by $c$ elements, $P_1$ is generated by $c^2=c$ elements.
+Consequently $|P_1|\le c|R|\le c^2=c$, and so $P_1$ has at most $2^c$
+subsets. Since $\{M_{2,j}\cap P_1\mid j\in\Lambda\}$ is an independent
+collection of submodules of $P_1$ and $|\Lambda|>2^{cd}\ge 2^c$, there must
+exist $j(2)\in\Lambda$ satisfying $M_{2,j(2)}\cap P_1=0$. The canonical map
+$v$ from $M_{2,j(2)}$ to $\bigoplus_{k\in\Gamma}Q_k$ is a monomorphism, so
+$M_{2,j(2)}v\subseteq P_2=\bigoplus_{k\in\Gamma_2}Q_k$ for some
+$\Gamma_2\subseteq\Gamma\setminus\Gamma_1$ of cardinality $c$. Now argue
+inductively: assume that for some $i\in\Omega$ we have disjoint subsets
+$\Gamma_h$ ($h<i$) of $\Gamma$, each of cardinality $c$, such that
+$P_h=\bigoplus_{k\in\Gamma_h}Q_k$ contains a copy of $M_h$. Let
+$P'_i=\bigoplus_{h<i}P_h$. Since each $P_h$ is generated by $c$ elements
+and $|\bigcup_{h<i}\Gamma_h|\le cd$, we have $|P'_i|\le cd$. Thus $P'_i$
+has at most $2^{cd}$ subsets. Since $|\Lambda|>2^{cd}$ and the subspaces
+$M_{i,j}\cap P'_i$ are independent, there exists $j(i)\in\Lambda$ with
+$M_{i,j(i)}\cap P'_i=0$. Then for some $\Gamma_i\subseteq\Gamma\setminus
+\bigcup_{h<i}\Gamma_h$ of cardinality $c$, the module
+$P_i=\bigoplus_{k\in\Gamma_i}Q_k$ contains a copy of $M_{i,j(i)}\cong M_i$.
+By transfinite induction, $\Gamma_i$ and $P_i$ exist for every $i\in\Omega$.
+Let $\Gamma'=\bigcup_{i\in\Omega}\Gamma_i$. Then
+\[
+  P=\Bigl[\bigoplus_{i\in\Omega}P_i\Bigr]\oplus
+  \Bigl[\bigoplus_{k\in\Gamma\setminus\Gamma'}Q_k\Bigr].
+\]
+Since each $M_{i,j(i)}$ is injective and $P_i$ contains an isomorphic copy
+of it, $M_{i,j(i)}$ is isomorphic to a direct summand of $P_i$. Since
+$\bigoplus_{i\in\Omega}P_i$ is a direct summand of $P$ and $P$ is
+injective, it follows that $\bigoplus_{i\in\Omega}M_{i,j(i)}$ is injective.
+Therefore $M\cong\bigoplus_{i\in\Omega}M_{i,j(i)}$ is injective.
+
+(10)$\Rightarrow$(1): Let $H_1\subseteq H_2\subseteq\cdots$ be an
+ascending chain of $\tau$-pure left ideals of $R$ and let $H=\bigcup H_i$.
+We claim that $H$ is $\tau$-pure in $R$. Let $I$ be the $\tau$-purification
+of $H$ in $R$. Then $H$ is $\tau$-dense in $I$. If $a\in I$, then
+$(H:a)$ is a $\tau$-dense left ideal of $R$, and so by (10) there exists a
+finitely generated left ideal $I'=Ra_1+\cdots+Ra_t$ of $R$ which is
+$\tau$-dense in $(H:a)$. For each $1\le j\le t$, $a_ja\in H$, and so there
+exists an integer $n$ such that $I'a\subseteq H_n$. Since $I'$ is
+$\tau$-dense in $R$ and $H_n$ is $\tau$-pure in $R$, we must have $a\in
+H_n$. Thus $H=I$, and $H$ is $\tau$-pure in $R$.
+
+By (10), there exists a left ideal $H'=Rb_1+\cdots+Rb_k$ which is
+$\tau$-dense in $H$. Then there exists an integer $m$ such that
+$H'\subseteq H_m$. Therefore $H_m$ is $\tau$-dense in $H$. Since $H_m$ is
+$\tau$-pure in $R$, it is $\tau$-pure in $H$, and so $H_m=H$. Thus the
+sequence is finite, proving (1).
+\end{proof}
+
+\begin{corollary}\label{cor:20.18}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ such that $R$ is
+$\tau$-noetherian. If $I$ is a $\tau$-pure left ideal of $R$, then
+$E(R/I)$ is a direct sum of finitely many indecomposable injective left
+$R$-modules.
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{prop:20.17}, if $I$ is a $\tau$-pure left $R$-module
+then $E(R/I)=\bigoplus_{i\in\Omega}E_i$, where the $E_i$ are
+indecomposable $\tau$-torsionfree injective left $R$-modules. Moreover,
+there is a finite subset $\Lambda$ of $\Omega$ such that $R/I$ is
+contained in $E=\bigoplus_{j\in\Lambda}E_j$. But $E$ is injective, so it
+must contain $E(R/I)$ too. Thus $E(R/I)=E$.
+\end{proof}
+
+\begin{proposition}\label{prop:20.19}
+If $\tau$ is a generalization of $\tau_G$, then the following conditions
+are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $R$ is $\tau$-noetherian;
+  \item every $\tau$-dense left ideal of $R$ is $\tau$-finitely generated;
+  \item $U_\tau(R)$ has finite uniform dimension.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Leftrightarrow$(2): If $R$ is $\tau$-noetherian then every
+$\tau$-dense left ideal of $R$ is $\tau$-finitely generated by
+Proposition~\ref{prop:20.1}. Conversely, assume that every $\tau$-dense
+left ideal of $R$ is $\tau$-finitely generated, and let
+$\{E_i\mid i\in\Omega\}$ be a set of $\tau$-torsionfree injective left
+$R$-modules. Let $I$ be a nonzero left ideal of $R$ and let
+$\alpha\in\operatorname{Hom}_R(I,\bigoplus_{i\in\Omega}E_i)$. There exists
+a left ideal $H$ of $R$ such that $I\cap H=0$ and $I+H$ is large in $R$.
+Then $I+H$ is $\tau_G$-dense in $R$ and hence $\tau$-dense in $R$. By
+hypothesis, there exists a finitely generated left ideal $K$ of $R$ which
+is $\tau$-dense in $R$ and contained in $I+H$. The map $\alpha$ extends to
+an $R$-homomorphism $\alpha'\colon I+H\to\bigoplus_{i\in\Omega}E_i$ by
+setting $h\alpha'=0$ for all $h\in H$, and then restricts to
+$\alpha''\colon K\to\bigoplus_{i\in\Omega}E_i$. Since $K$ is finitely
+generated, $K\alpha''$ is contained in $\bigoplus_{i\in\Lambda}E_i$ for
+some finite subset $\Lambda$ of $\Omega$, and hence $\alpha''$ extends to
+an $R$-homomorphism $\beta\colon R\to\bigoplus_{i\in\Lambda}E_i\subseteq
+\bigoplus_{i\in\Omega}E_i$. Since $\bigoplus_{i\in\Omega}E_i$ is
+$\tau$-torsionfree, the restriction of $\beta$ to $I$ must equal $\alpha$,
+and so $\bigoplus_{i\in\Omega}E_i$ is injective. Thus, by
+Proposition~\ref{prop:20.17}, $R$ is $\tau$-noetherian.
+
+(1)$\Leftrightarrow$(3): This follows from Corollary~\ref{cor:20.8}.
+\end{proof}
+
+\begin{example}[N\u{a}st\u{a}sescu, 1980]\label{ex:20.20}
+Let $\tau$ be a jansian torsion theory on $R$-$\mathbf{Mod}$ satisfying the
+condition that $R$ is $\tau$-noetherian. Then by
+Proposition~\ref{prop:20.1} we see that $L_\tau(R)$ is $\tau$-finitely
+generated and so it has a finitely generated $\tau$-dense submodule $I$.
+But then
+\[
+  L_\tau(R)=L_\tau(R)^2\subseteq I\subseteq L_\tau(R),
+\]
+and so $I=L_\tau(R)$.
+\end{example}
+
+We close with an example of a ring over which $R$ is not $\tau$-noetherian
+for any proper torsion theory $\tau$ in $R$-$\mathbf{Mod}$.
+
+\begin{example}[Manocha, 1973]\label{ex:20.21}
+Let $V$ be an infinite-dimensional vector space over a field $F$, let
+$S=\operatorname{End}_F(V)$, and let $I$ be the maximal ideal of $S$
+consisting of the endomorphisms of $V$ having finite rank. Then $R=S/I$ is a simple regular ring. If $E$ is a nonzero
+$\Sigma$-injective left $R$-module, then $E$ must be faithful and so
+$\chi(R)$ is a faithful torsion theory. By Proposition~\ref{prop:20.19},
+this implies that $R$ has finite left uniform dimension, which is not so.
+\end{example}
+
+\subsection*{Exercises}
+
+\begin{exercise}[Izawa, 1981b]\label{ex:20.101}
+Let $M$ be a generator of $R$-$\mathbf{Mod}$ having endomorphism ring $S$.
+For a torsion theory $\tau$ on $R$-$\mathbf{Mod}$, show that the following
+conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $M$ is $\tau$-noetherian;
+  \item $\operatorname{Hom}_R(M,E)$ is a $\Sigma$-injective left
+  $S$-module for any member $E$ of $\tau$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Goldman, 1975b]\label{ex:20.102}
+Let $\mathcal{U}$ be a nonempty linearly ordered set of torsion theories on
+$R$-$\mathbf{Mod}$ such that $R$ is $\tau$-noetherian for every
+$\tau\in\mathcal{U}$. Show that
+\[
+  T_{\bigwedge\mathcal{U}}(M)=\bigcup_{\tau\in\mathcal{U}}T_\tau(M)
+\]
+for any left $R$-module $M$.
+\end{exercise}
+
+\begin{exercise}[Teply, 1984a]\label{ex:20.103}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ such that $R$ is
+$\tau$-noetherian. If $M$ is a $\tau$-torsionfree injective left
+$R$-module, show that every union of an ascending chain of direct summands
+of $M$ is again a direct summand of $M$.
+\end{exercise}
+
+\begin{exercise}[Manocha, 1973]\label{ex:20.104}
+Let $R$ be a commutative ring and let $\tau$ be a torsion theory on
+$R$-$\mathbf{Mod}$. Show that $R$ is $\tau$-noetherian if and only if every
+prime ideal of $R$ is $\tau$-finitely generated.
+\end{exercise}
+
+\begin{exercise}[N\u{a}st\u{a}sescu, 1974]\label{ex:20.105}
+Let $R$ be a commutative ring and let $\tau$ be a torsion theory on
+$R$-$\mathbf{Mod}$ such that $R$ is $\tau$-noetherian. For a nonzero
+$\tau$-torsionfree left $R$-module $M$, show that
+$\operatorname{ass}(M)\neq\varnothing$ and that every element of
+$\operatorname{ass}(M)$ is $\tau$-pure in $R$.
+\end{exercise}
+
+\begin{exercise}[N\u{a}st\u{a}sescu, 1981b]\label{ex:20.106}
+If $H$ is a semiprime ideal of a ring $R$ such that $R$ is
+$\chi(R/H)$-noetherian, show that $R/H$ is a left Goldie ring.
+\end{exercise}
+
+\begin{exercise}[N\u{a}st\u{a}sescu, 1981b]\label{ex:20.107}
+If $R$ is a left hereditary ring which is $\chi(R/J(R))$-noetherian, show
+that it is an order in a left artinian ring.
+\end{exercise}
+
+\begin{exercise}[Albu \& N\u{a}st\u{a}sescu, 1976a]\label{ex:20.108}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $\sigma$ be the
+torsion theory on $R[X]$-$\mathbf{Mod}$ defined by the condition that a
+left ideal $H$ of $R[X]$ is $\sigma$-dense in it if and only if
+$(H:f)\cap R$ is $\tau$-dense in $R$ for every polynomial $f\in R[X]$.
+Show that $R[X]$ is $\sigma$-noetherian whenever $R$ is $\tau$-noetherian.
+\end{exercise}
+
+\begin{exercise}[Miller \& Teply, 1979]\label{ex:20.109}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$, show that a sufficient
+condition for $R$ to be $\tau$-noetherian is that every $\tau$-torsionfree
+injective left $R$-module be $\tau$-codivisible.
+\end{exercise}
+
+\begin{exercise}[N\u{a}st\u{a}sescu, 1981c]\label{ex:20.110}
+Let $R$ be a $\chi(R)$-noetherian ring. Show that there exist ideals
+$I_1,\ldots,I_n$ of $R$ such that $\bigcap I_j=0$ and such that $R/I_j$ is
+$\chi(R/I_j)$-noetherian for each $1\le j\le n$.
+\end{exercise}
+
+\begin{exercise}[Chamard, 1970]\label{ex:20.111}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. Show that $R$ is
+$\tau$-noetherian if and only if every $\tau$-torsionfree quasi-injective
+left $R$-module is $\Sigma$-quasi-injective.
+\end{exercise}
+
+\begin{exercise}[Golan, 1983c]\label{ex:20.112}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $M$ be a
+$\tau$-torsionfree $\tau$-noetherian left $R$-module having finite uniform
+dimension. Show that nil subrings of the endomorphism ring of $M$ are
+nilpotent.
+\end{exercise}
+
+\begin{exercise}[Ahsan \& Enochs, 1983]\label{ex:20.113}
+Let $R$ be a ring satisfying the condition that every $\tau_G$-torsion
+quasi-injective left $R$-module is injective. Show that $R$ is
+$\tau_G$-noetherian.
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\begin{itemize}
+  \item \ref{ex:20.101}: Use Proposition~\ref{prop:20.1}(5) and the
+  equivalence between right $\operatorname{End}_R(M)$-submodules of
+  $\operatorname{Hom}_R(M,E)$ and submodules of $E$ when $M$ is a
+  generator.
+  \item \ref{ex:20.102}: One inclusion is immediate. For the other, if
+  $m\in T_{\bigwedge\mathcal{U}}(M)$ then the annihilator of $m$ is dense
+  for every $\tau\in\mathcal{U}$; use the hypothesis that each $R$ is
+  $\tau$-noetherian and the linear ordering to find a single $\tau$ that
+  works.
+  \item \ref{ex:20.103}: Write the union as a quotient of a direct sum of
+  summands; use Proposition~\ref{prop:20.17} to see that the relevant
+  direct sum is injective, hence a direct summand.
+  \item \ref{ex:20.104}: Use that every ideal is an intersection of prime
+  ideals containing it, and pass to the ascending chain characterization in
+  Proposition~\ref{prop:20.1}.
+  \item \ref{ex:20.108}: Use the ascending chain condition characterization
+  of Proposition~\ref{prop:20.1} and induction on the degree of
+  polynomials.
+\end{itemize}

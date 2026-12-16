@@ -1,0 +1,967 @@
+\chapter{Derived functors of the torsion functor}
+\label{chap:60}
+
+The torsion radical $T_\tau$ is a left exact functor.  Its right derived
+functors are the local cohomology functors of the torsion theory $\tau$.
+They measure how far $T_\tau$ is from being exact.  This chapter studies
+their vanishing, their relation with dominant dimension, and their
+behaviour for stable and exact torsion theories.  We follow Golan
+\cite[Chapter 60]{Golan1986}.
+
+\section{Local cohomology functors}
+\label{sec:60.1}
+
+Let $\tau$ be a torsion theory on $R\text{-mod}$ and let $n$ be a
+nonnegative integer.  The \emph{$n$th local cohomology functor} with
+respect to $\tau$ is the $n$th right derived functor
+$\mathrm{R}^n T_\tau(\ )$ of the $\tau$-torsion endofunctor on
+$R\text{-mod}$.  If $M$ is a left $R$-module with minimal injective
+resolution
+\[
+  0\longrightarrow M\longrightarrow E_0\longrightarrow E_1
+  \longrightarrow\cdots,
+\]
+and $\alpha_i\colon E_i\to E_{i+1}$ are the differentials, then
+\[
+  \mathrm{R}^n T_\tau(M)
+  =\ker(T_\tau(\alpha_n))/\operatorname{im}(T_\tau(\alpha_{n-1})).
+\]
+This definition is independent of the chosen minimal injective
+resolution.  Moreover, $\mathrm{R}^n T_\tau(M)$ is a $\tau$-torsion
+left $R$-module for every left $R$-module $M$, and
+$\mathrm{R}^0 T_\tau(\ )=T_\tau(\ )$ because $T_\tau(\ )$ is left
+exact.  Standard homological algebra gives a long exact sequence
+\[
+  0\to\mathrm{R}^0T_\tau(M')\to\mathrm{R}^0T_\tau(M)
+  \to\mathrm{R}^0T_\tau(M'')\to\mathrm{R}^1T_\tau(M')\to\cdots
+\]
+for every short exact sequence $0\to M'\to M\to M''\to0$ in
+$R\text{-mod}$.
+
+\begin{example}[Dickson, 1966a]
+\label{ex:60.1}
+If $\tau$ is a torsion theory on $R\text{-mod}$ and $M$ is a left
+$R$-module, then
+\[
+  \mathrm{R}^1T_\tau(M)
+  =\frac{T_\tau(E(M)/M)}{[T_\tau(E(M))+M]/M}.
+\]
+In particular, $\mathrm{R}^1T_\tau(M)=0$ for every $\tau$-torsion left
+$R$-module $M$.
+\end{example}
+
+\begin{example}[Raynaud, 1983]
+\label{ex:60.2}
+A maximal order $R$ in a simple artinian ring $S$ is a left Krull ring
+if and only if it is $\chi(S/R)$-noetherian; see Chamarie [1981] for
+details.  If $R$ is a regular left and right Krull ring and
+$\tau=\chi(S/R)$, then
+\[
+  \mathrm{R}^0T_\tau(R)=\mathrm{R}^1T_\tau(R)=0
+\]
+and $\mathrm{R}^iT_\tau(R)=0$ for all $i\ge3$.  Moreover,
+\[
+  \mathrm{R}^2T_\tau(R)=0
+  \iff \tau=\xi
+  \iff R\ \text{is a left and right Dedekind ring}.
+\]
+\end{example}
+
+\begin{proposition}\label{prop:60.3}
+A torsion theory $\tau$ on $R\text{-mod}$ is cohereditary if and only
+if $\mathrm{R}^1T_\tau(M)=0$ for all left $R$-modules $M$.
+\end{proposition}
+
+\begin{proof}
+Assume that $\tau$ is cohereditary.  For any left $R$-module $M$, the
+exact sequence
+\[
+  0\to T_\tau(M)\to M\to U_\tau(M)\to0
+\]
+induces an exact sequence
+\[
+  \mathrm{R}^1T_\tau(T_\tau(M))
+  \to\mathrm{R}^1T_\tau(M)
+  \to\mathrm{R}^1T_\tau(U_\tau(M)).
+\]
+By Example \ref{ex:60.1},
+$\mathrm{R}^1T_\tau(T_\tau(M))=0$.  It suffices to show that
+$\mathrm{R}^1T_\tau(N)=0$ for every $\tau$-torsionfree module $N$.
+If $N$ is $\tau$-torsionfree, then so is $E(N)$.  By coheredity,
+$E(N)/N$ is also $\tau$-torsionfree.  By the formula of Example
+\ref{ex:60.1}, $\mathrm{R}^1T_\tau(N)=0$.
+
+Conversely, assume that $\mathrm{R}^1T_\tau(M)=0$ for all left
+$R$-modules $M$.  By \cite[Proposition 23.13]{Golan1986}, it is
+enough to prove that the left exact functor $T_\tau(\ )$ is exact.
+For an exact sequence $0\to M'\to M\to M''\to0$ we have the exact
+sequence
+\[
+  0\to T_\tau(M')\to T_\tau(M)\to T_\tau(M'')
+  \to\mathrm{R}^1T_\tau(M')=0,
+\]
+so $T_\tau$ is exact.
+\end{proof}
+
+\begin{proposition}\label{prop:60.4}
+If $\tau$ is a torsion theory on $R\text{-mod}$ and $M$ is a left
+$R$-module with minimal injective resolution
+\[
+  0\to M\to E_0\to E_1\to\cdots,
+\]
+then for all $i\ge0$ and $h\ge2$,
+\[
+  \mathrm{R}^hT_\tau(M^{(i)})
+  \cong\mathrm{R}^{h-1}T_\tau(M^{(i+1)}),
+\]
+where $M^{(0)}=M$ and $M^{(i)}=E(M^{(i-1)})/M^{(i-1)}$ for $i\ge1$.
+Moreover, if $\mathrm{R}^0T_\tau(E_i)=0$, then
+\[
+  \mathrm{R}^0T_\tau(M^{(i+1)})
+  \cong\mathrm{R}^1T_\tau(M^{(i)}).
+\]
+\end{proposition}
+
+\begin{proof}
+From the exact sequence
+\[
+  0\to M^{(i)}\to E_i\to M^{(i+1)}\to0
+\]
+we obtain the long exact sequence
+\[
+  \cdots\to\mathrm{R}^{h-1}T_\tau(E_i)
+  \to\mathrm{R}^{h-1}T_\tau(M^{(i+1)})
+  \to\mathrm{R}^hT_\tau(M^{(i)})
+  \to\mathrm{R}^hT_\tau(E_i)\to\cdots.
+\]
+For every $h>0$, the module $E_i$ is injective, so
+$\mathrm{R}^hT_\tau(E_i)=0$.  This gives the first isomorphism.  For
+$h=1$, the same sequence gives
+\[
+  \mathrm{R}^0T_\tau(M^{(i+1)})
+  \cong\mathrm{R}^1T_\tau(M^{(i)})
+\]
+whenever $\mathrm{R}^0T_\tau(E_i)=0$.
+\end{proof}
+
+\begin{proposition}\label{prop:60.5}
+If $\tau$ is a torsion theory on $R\text{-mod}$ and $M$ is a left
+$R$-module, then for all positive integers $h$ and $k$,
+\[
+  \mathrm{R}^{h+k}T_\tau(M)\cong
+  \mathrm{R}^kT_\tau(M^{(h)}).
+\]
+\end{proposition}
+
+\begin{proof}
+This follows from repeated application of Proposition \ref{prop:60.4}.
+\end{proof}
+
+\begin{proposition}\label{prop:60.6}
+If $\tau$ is a torsion theory on $R\text{-mod}$, then for every left
+$R$-module $M$ and every nonnegative integer $n$ the abelian groups
+\[
+  \mathrm{R}^nT_\tau(M)
+  \quad\text{and}\quad
+  \varinjlim\{\operatorname{Ext}^n(R/I,M)\mid
+  I\in\mathcal{L}_\tau(R)\}
+\]
+are naturally isomorphic.
+\end{proposition}
+
+\begin{proof}
+For $i\ge0$ put
+\[
+  F_i(\ )=\varinjlim\{\operatorname{Ext}^i(R/I,\ )\mid
+  I\in\mathcal{L}_\tau(R)\},
+\]
+where $\mathcal{L}_\tau(R)$ is the set of $\tau$-dense left ideals of
+$R$.  Then $F_i(E)=0$ for every injective left $R$-module $E$ and
+every $i>0$.  For each $\tau$-dense left ideal $I$ and each left
+$R$-module $M$, there is a canonical homomorphism
+\[
+  \varphi_I(M)\colon\operatorname{Hom}_R(R/I,M)\longrightarrow
+  T_\tau(M),
+  \qquad
+  \alpha\longmapsto (1+I)\alpha,
+\]
+and these maps induce a homomorphism
+$\varphi(M)\colon F_0(M)\to T_\tau(M)$ that is an isomorphism.  Since
+the direct limit is exact, every short exact sequence
+$0\to M'\to M\to M''\to0$ induces an exact sequence
+\[
+  0\to F_0(M')\to F_0(M)\to F_0(M'')\to F_1(M')\to\cdots.
+\]
+By the standard comparison theorem for derived functors [Cartan and
+Eilenberg, 1956], this gives the required natural isomorphisms.
+\end{proof}
+
+\begin{example}
+\label{ex:60.7}
+Let $I$ be an ideal of $R$ finitely generated as a left ideal.  By
+\cite[Proposition 30.3]{Golan1986}, a left $R$-module $M$ is
+$\xi(R/I)$-torsion if and only if each element of $M$ is annihilated
+by a power of $I$.  Therefore
+\[
+  \mathrm{R}^nT_{\xi(R/I)}(\ )
+  \cong\varinjlim\{\operatorname{Ext}^n(R/I^k,\ )\mid k\ge0\}
+\]
+for every nonnegative integer $n$.  Thus, for commutative noetherian
+rings, the functors $\mathrm{R}^nT_{\xi(R/I)}(\ )$ coincide with the
+local cohomology functors studied by Sharp [1970].  In the
+noncommutative noetherian case they are the local cohomology functors
+studied by Barou [1978] in connection with enveloping algebras of
+nilpotent Lie algebras.
+\end{example}
+
+\section{Dominant dimension}
+\label{sec:60.2}
+
+Let $M$ be a left $R$-module, let $\tau$ be a torsion theory on
+$R\text{-mod}$, and let $n$ be a nonnegative integer.  Recall from
+\cite[Example 2.14]{Golan1986} the torsion theories
+$\chi_0(M),\chi_1(M),\dots$.  The module $M$ has \emph{$\tau$-dominant
+dimension} equal to $n$ if and only if
+\[
+  \chi_{n-1}(M)\ge\tau
+  \quad\text{and}\quad
+  \chi_n(M)\not\ge\tau,
+\]
+where by convention $\chi_{-1}(M)=\chi$.  Equivalently, $M$ has a
+minimal injective resolution
+\[
+  0\to M\to E_0\to E_1\to\cdots
+\]
+in which $E_0,\dots,E_{n-1}$ are all $\tau$-torsionfree, while $E_n$
+is not $\tau$-torsionfree.  We denote this integer by
+$\tau\text{-}\mathrm{dom.dim}(M)$.  If
+$\tau\text{-}\mathrm{dom.dim}(M)\ne n$ for every nonnegative integer
+$n$, we write $\tau\text{-}\mathrm{dom.dim}(M)=\infty$.
+
+Immediately from the definitions,
+\[
+  \tau\text{-}\mathrm{dom.dim}(M)\ge1
+  \iff M\ \text{is $\tau$-torsionfree},
+\]
+and
+\[
+  \tau\text{-}\mathrm{dom.dim}(M)\ge2
+  \iff M\ \text{is absolutely $\tau$-pure}.
+\]
+Also, if $\tau\le\sigma$ are torsion theories on $R\text{-mod}$, then
+\[
+  \tau\text{-}\mathrm{dom.dim}(M)\ge
+  \sigma\text{-}\mathrm{dom.dim}(M)
+\]
+for every left $R$-module $M$.
+
+\begin{example}[Golan and Raynaud, 1983]
+\label{ex:60.8}
+Let $R$ be a left local ring and let $N$ be a simple left $R$-module.
+If $M$ is a left $R$-module, then
+$\xi(N)\text{-}\mathrm{dom.dim}(M)=0$ if and only if $E(M)$ is not
+$\xi(N)$-torsionfree.  This holds if and only if $M$ has a submodule
+isomorphic to $N$.  Since all simple left $R$-modules are isomorphic,
+this means
+\[
+  \xi(N)\text{-}\mathrm{dom.dim}(M)=0
+  \iff\operatorname{soc}(M)\ne(0).
+\]
+\end{example}
+
+\begin{example}[Cahen, 1973a]
+\label{ex:60.9}
+Let $I$ be an ideal of a commutative noetherian ring $R$.  Let $M$ be
+a finitely-generated left $R$-module.  Then
+$\xi(R/I)\text{-}\mathrm{dom.dim}(M)$ is the $I$-depth of $M$, namely
+the length of a maximal $M$-regular sequence in $I$.
+\end{example}
+
+\begin{proposition}\label{prop:60.10}
+If $\tau$ is a torsion theory on $R\text{-mod}$ and $n$ is a natural
+number, then the following conditions on a left $R$-module $M$ are
+equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\tau\text{-}\mathrm{dom.dim}(M)\ge n$;
+  \item $\mathrm{R}^iT_\tau(M)=0$ for all $0\le i<n$;
+  \item $\operatorname{Ext}^i(R/I,M)=0$ for all $0\le i<n$ and all
+  $\tau$-dense left ideals $I$ of $R$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We prove the equivalence of (1) and (2) by induction on $n$.  For
+$n=1$, the statement is
+\[
+  \tau\text{-}\mathrm{dom.dim}(M)\ge1
+  \iff M\ \text{is $\tau$-torsionfree}
+  \iff \mathrm{R}^0T_\tau(M)=0.
+\]
+Assume the result for all integers less than $n$, where $n>1$.  Let
+$M^{(1)}=E(M)/M$.  Then $\mathrm{R}^iT_\tau(M)=0$ for all $i<n$ if
+and only if
+\[
+  \mathrm{R}^0T_\tau(M)=0
+  \quad\text{and}\quad
+  \mathrm{R}^iT_\tau(M^{(1)})=0\ \text{for all}\ 0\le i<n-1.
+\]
+By the induction hypothesis this is equivalent to
+\[
+  M\ \text{is $\tau$-torsionfree}
+  \quad\text{and}\quad
+  \tau\text{-}\mathrm{dom.dim}(M^{(1)})\ge n-1,
+\]
+which is equivalent to $\tau\text{-}\mathrm{dom.dim}(M)\ge n$.  The
+equivalence of (2) and (3) follows from Proposition \ref{prop:60.6}.
+\end{proof}
+
+\begin{corollary}\label{cor:60.11}
+If $\tau$ is a torsion theory on $R\text{-mod}$ and $M$ is a left
+$R$-module with
+\[
+  \tau\text{-}\mathrm{dom.dim}(M)\ge n,
+\]
+then for any $R$-monomorphism $\alpha\colon M\to M$ we have
+\[
+  \tau\text{-}\mathrm{dom.dim}(M/M\alpha)\ge n-1.
+\]
+\end{corollary}
+
+\begin{proof}
+The monomorphism $\alpha$ induces a long exact sequence
+\[
+  \cdots\to\mathrm{R}^iT_\tau(M)\to
+  \mathrm{R}^iT_\tau(M/M\alpha)\to
+  \mathrm{R}^{i+1}T_\tau(M)\to\cdots.
+\]
+By Proposition \ref{prop:60.10}, $\mathrm{R}^iT_\tau(M)=0$ for all
+$i<n$.  Hence $\mathrm{R}^iT_\tau(M/M\alpha)=0$ for all $i<n-1$.
+Proposition \ref{prop:60.10} again gives the result.
+\end{proof}
+
+\begin{example}
+\label{ex:60.12}
+If $M$ is a compressible left $R$-module which is not simple, then $M$
+has a monic endomorphism which is not an automorphism.  This gives an
+example of the situation of Corollary \ref{cor:60.11}.
+\end{example}
+
+\begin{proposition}\label{prop:60.13}
+If $\tau$ is a stable torsion theory on $R\text{-mod}$ and $M$ is a
+$\tau$-torsion left $R$-module, then
+\[
+  \mathrm{R}^iT_\tau(M)=0
+\]
+for all positive integers $i$.
+\end{proposition}
+
+\begin{proof}
+Let $0\to M\to E_0\to E_1\to\cdots$ be a minimal injective resolution
+of $M$.  By \cite[Proposition 3.10]{Golan1986}, each $E_i$ is also
+$\tau$-torsion.  Hence the complex
+\[
+  0\to T_\tau(E_0)\to T_\tau(E_1)\to\cdots
+\]
+is exact at $T_\tau(E_i)$ for all $i\ge0$, which is the assertion.
+\end{proof}
+
+\lean{TorsionBook.Chapter60.rightDerived_eq_homology}
+\lean{TorsionBook.Chapter60.isZero_rightDerived_obj_of_exactAt}
+\leancaption{Lean proof: computation of a right derived functor on a chosen injective resolution, and the vanishing criterion used in Proposition~\ref{prop:60.13}}
+\begin{leancode}
+-- Lean proof: right derived functor on an injective resolution, and the vanishing criterion used in Proposition 60.13.
+import Mathlib.CategoryTheory.Abelian.RightDerived
+
+/-! # Chapter 60
+
+The computation of a right derived functor by applying the functor to a
+minimal injective resolution (Section 60.1), and the vanishing criterion
+used in Propositions 60.13 and 60.19.
+-/
+
+universe u v w
+
+noncomputable section
+
+namespace TorsionBook.Chapter60
+
+open CategoryTheory CategoryTheory.Limits
+
+variable {C : Type u} [Category.{v} C] [Abelian C] [HasInjectiveResolutions C]
+variable {D : Type w} [Category.{v} D] [Abelian D]
+
+/-- The computation of the right derived functor on a chosen injective
+resolution. -/
+def rightDerived_eq_homology
+    (F : C ⥤ D) [F.Additive] {X : C} (I : InjectiveResolution X) (n : ℕ) :
+    (F.rightDerived n).obj X ≅
+      (HomologicalComplex.homologyFunctor D (ComplexShape.up ℕ) n).obj
+        ((F.mapHomologicalComplex (ComplexShape.up ℕ)).obj I.cocomplex) :=
+  I.isoRightDerivedObj F n
+
+/-- If the complex obtained by applying `F` to an injective resolution
+of `X` is exact at `n`, then the `n`th right derived functor of `F`
+vanishes at `X`. -/
+theorem isZero_rightDerived_obj_of_exactAt
+    (F : C ⥤ D) [F.Additive] {X : C} (I : InjectiveResolution X) (n : ℕ)
+    (h : ((F.mapHomologicalComplex (ComplexShape.up ℕ)).obj I.cocomplex).ExactAt n) :
+    IsZero ((F.rightDerived n).obj X) := by
+  refine IsZero.of_iso ?_ (I.isoRightDerivedObj F n)
+  change IsZero (((F.mapHomologicalComplex (ComplexShape.up ℕ)).obj I.cocomplex).homology n)
+  rw [← HomologicalComplex.exactAt_iff_isZero_homology]
+  exact h
+
+end TorsionBook.Chapter60
+
+end
+\end{leancode}
+
+
+\begin{corollary}\label{cor:60.14}
+If $\tau$ is a stable torsion theory on $R\text{-mod}$ and $M$ is a
+left $R$-module, then
+\[
+  \mathrm{R}^iT_\tau(M)
+  \cong\mathrm{R}^iT_\tau(U_\tau(M))
+\]
+for all $i>0$.
+\end{corollary}
+
+\begin{proof}
+The exact sequence $0\to T_\tau(M)\to M\to U_\tau(M)\to0$ induces a
+long exact sequence containing
+\[
+  \mathrm{R}^iT_\tau(T_\tau(M))
+  \to\mathrm{R}^iT_\tau(M)
+  \to\mathrm{R}^iT_\tau(U_\tau(M)).
+\]
+By Proposition \ref{prop:60.13},
+$\mathrm{R}^iT_\tau(T_\tau(M))=0$ for all $i>0$.  The result follows.
+\end{proof}
+
+\begin{proposition}\label{prop:60.15}
+If $\tau$ is a stable torsion theory on $R\text{-mod}$ and $M$ is a
+left $R$-module, then
+\[
+  \mathrm{R}^1T_\tau(M)\cong\operatorname{coker}(\lambda^M_\tau),
+\]
+where $\lambda^M_\tau\colon M\to Q_\tau(M)$ is the localization map.
+\end{proposition}
+
+\begin{proof}
+Put $K_\tau=\operatorname{coker}(\lambda^M_\tau)$.  The short exact
+sequence
+\[
+  0\to U_\tau(M)\to Q_\tau(M)\to K_\tau\to0
+\]
+gives a long exact sequence
+\[
+  0\to T_\tau(K_\tau)\to\mathrm{R}^1T_\tau(U_\tau(M))
+  \to\mathrm{R}^1T_\tau(Q_\tau(M))\to\cdots.
+\]
+Since $Q_\tau(M)$ is absolutely $\tau$-pure,
+$\tau\text{-}\mathrm{dom.dim}(Q_\tau(M))\ge2$, and so
+$\mathrm{R}^1T_\tau(Q_\tau(M))=0$.  Moreover, $K_\tau$ is
+$\tau$-torsion by construction, so $T_\tau(K_\tau)=K_\tau$.  By
+Corollary \ref{cor:60.14},
+\[
+  K_\tau\cong\mathrm{R}^1T_\tau(U_\tau(M))
+  =\mathrm{R}^1T_\tau(M).
+\]
+\end{proof}
+
+In particular, if $\tau$ is stable and $M$ is absolutely $\tau$-pure,
+then $\mathrm{R}^1T_\tau(M)=0$.
+
+\begin{proposition}\label{prop:60.16}
+If $\tau$ is a stable torsion theory on $R\text{-mod}$ and $M$ is a
+$\tau$-torsionfree left $R$-module, then:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\mathrm{R}^0T_\tau(M)=0$;
+  \item $\mathrm{R}^1T_\tau(M)\cong E_\tau(M)/M$;
+  \item $\mathrm{R}^iT_\tau(M)\cong\mathrm{R}^iT_\tau(Q_\tau(M))$
+  for all $i>1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part (1) follows from $\mathrm{R}^0T_\tau(M)=T_\tau(M)=0$.  The short
+exact sequence
+\[
+  0\to M\to E_\tau(M)\to E_\tau(M)/M\to0
+\]
+yields the long exact sequence
+\[
+  0\to\mathrm{R}^0T_\tau(M)\to\mathrm{R}^0T_\tau(E_\tau(M))
+  \to\mathrm{R}^0T_\tau(E_\tau(M)/M)
+  \to\mathrm{R}^1T_\tau(M)
+  \to\mathrm{R}^1T_\tau(E_\tau(M))\to\cdots.
+\]
+We have $\mathrm{R}^0T_\tau(M)=\mathrm{R}^0T_\tau(E_\tau(M))=0$ by
+(1), and $\mathrm{R}^iT_\tau(E_\tau(M)/M)=0$ for all $i>0$ by
+Proposition \ref{prop:60.13}.  This proves (3).  Also
+$\mathrm{R}^0T_\tau(E_\tau(M)/M)=E_\tau(M)/M$, so there is an exact
+sequence
+\[
+  0\to E_\tau(M)/M\to\mathrm{R}^1T_\tau(M)
+  \to\mathrm{R}^1T_\tau(E_\tau(M))\to0.
+\]
+We also have an injective resolution
+\[
+  0\to E_\tau(M)\to E_0\to E_1\to E_2\to\cdots
+\]
+with $E_0=E(M)$ and $E_1=E(E_0/E_\tau(M))$.  By definition of
+$E_\tau(M)$, the module $E_1$ is $\tau$-torsionfree, so
+$T_\tau(E_0)=T_\tau(E_1)=0$.  Therefore $T_\tau(\alpha_1)$ is the
+zero map, which implies $\mathrm{R}^1T_\tau(E_\tau(M))=0$.  The
+displayed exact sequence gives (2).
+\end{proof}
+
+\begin{proposition}\label{prop:60.17}
+Let $R$ be a left stable ring and let $\tau\le\sigma$ be torsion
+theories on $R\text{-mod}$.  If $k$ is a nonnegative integer and $M$
+is a left $R$-module satisfying
+\begin{enumerate}[label=($*$)]
+  \item $\mathrm{R}^iT_\sigma(M)=0$ for all $i\le k$,
+\end{enumerate}
+then $\mathrm{R}^iT_\tau(M)=0$ for all $i\le k$.
+\end{proposition}
+
+\begin{proof}
+If $k=0$, then $T_\sigma(M)=0$ implies $T_\tau(M)=0$, and the result
+is immediate.  Next let $k=1$.  If $M$ satisfies ($*$), then $M$ is
+both $\sigma$-torsionfree and $\tau$-torsionfree.  By Proposition
+\ref{prop:60.16},
+\[
+  \mathrm{R}^1T_\tau(M)\cong E_\tau(M)/M
+  \subseteq E_\sigma(M)/M
+  \cong\mathrm{R}^1T_\sigma(M).
+\]
+Thus $\mathrm{R}^1T_\sigma(M)=0$ implies
+$\mathrm{R}^1T_\tau(M)=0$.
+
+Now assume inductively that $k>1$ and that every module $M$ satisfying
+$\mathrm{R}^iT_\sigma(M)=0$ for all $i<k-1$ also satisfies
+$\mathrm{R}^iT_\tau(M)=0$ for all $i<k-1$.  By Proposition
+\ref{prop:60.5},
+\[
+  \begin{gathered}
+  \mathrm{R}^kT_\sigma(M)
+  \cong\mathrm{R}^{k-1}T_\sigma(E(M)/M),\\
+  \mathrm{R}^kT_\tau(M)
+  \cong\mathrm{R}^{k-1}T_\tau(E(M)/M).
+  \end{gathered}
+\]
+By assumption,
+\[
+  \mathrm{R}^iT_\sigma(E(M)/M)=0 \qquad (0\le i<k).
+\]
+The induction hypothesis gives
+\[
+  \mathrm{R}^iT_\tau(E(M)/M)=0 \qquad (0\le i<k).
+\]
+Hence
+\[
+  \mathrm{R}^iT_\tau(M)=0 \qquad (0\le i<k).
+\]
+We have already seen that $\mathrm{R}^0T_\sigma(M)=0$ implies
+$\mathrm{R}^0T_\tau(M)=0$.
+\end{proof}
+
+\begin{proposition}\label{prop:60.18}
+If $\tau$ is a stable torsion theory on $R\text{-mod}$ and $M$ is a
+left $R$-module, then $\mathrm{R}^1T_\tau(M)$ is canonically
+isomorphic to $Q_\tau(M)/U_\tau(M)$.
+\end{proposition}
+
+\begin{proof}
+The two exact sequences
+\[
+  0\to T_\tau(M)\to M\to U_\tau(M)\to0,
+  \qquad
+  0\to U_\tau(M)\to Q_\tau(M)\to Q_\tau(M)/U_\tau(M)\to0
+\]
+yield long exact sequences.  By Proposition \ref{prop:60.13},
+\[
+  \mathrm{R}^1T_\tau(T_\tau(M))
+  =\mathrm{R}^2T_\tau(T_\tau(M))=0,
+\]
+so $\mathrm{R}^1T_\tau(M)\cong\mathrm{R}^1T_\tau(U_\tau(M))$.
+By Proposition \ref{prop:60.16},
+\[
+  \mathrm{R}^0T_\tau(Q_\tau(M))
+  =\mathrm{R}^1T_\tau(Q_\tau(M))=0,
+\]
+and so
+\[
+  \mathrm{R}^0T_\tau(Q_\tau(M)/U_\tau(M))
+  \cong\mathrm{R}^1T_\tau(U_\tau(M)).
+\]
+Since $Q_\tau(M)/U_\tau(M)$ is $\tau$-torsion,
+\[
+  \mathrm{R}^1T_\tau(M)
+  \cong\mathrm{R}^0T_\tau(Q_\tau(M)/U_\tau(M))
+  =Q_\tau(M)/U_\tau(M).
+\]
+All constructions are natural, so the isomorphism is canonical.
+\end{proof}
+
+\begin{proposition}\label{prop:60.19}
+For a torsion theory $\tau$ on $R\text{-mod}$ the following conditions
+are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\tau$ is exact;
+  \item if $M$ is an absolutely $\tau$-pure left $R$-module, then
+  $\mathrm{R}^iT_\tau(M)=0$ for all $i>0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $0\to M\to E_0\to E_1\to\cdots$ be a minimal injective resolution
+of $M$.
+
+\emph{(1) $\Rightarrow$ (2).}  By repeated application of
+\cite[Proposition 44.1]{Golan1986}, $E_i/\ker(\alpha_i)$ is
+absolutely $\tau$-pure for all $i\ge0$, and hence $E_i$ is
+$\tau$-torsionfree for all such $i$.  This proves
+$\mathrm{R}^iT_\tau(M)=0$ for all $i>0$.
+
+\emph{(2) $\Rightarrow$ (1).}  If $M$ is absolutely $\tau$-pure, then
+it is $\tau$-pure in $E(M)$.  Hence $E_0/M$ is $\tau$-torsionfree,
+and so $E_1$ is $\tau$-torsionfree.  For each $i\ge1$, write
+$\alpha_i\colon E_i\to E_{i+1}$.  Then
+\[
+  \mathrm{R}^2T_\tau(M)
+  =\ker(T_\tau(\alpha_2))
+  =T_\tau(\operatorname{coker}\alpha_2).
+\]
+But $\operatorname{coker}\alpha_2$ is $\tau$-torsionfree, so
+$\operatorname{coker}\alpha_1$ is $\tau$-pure in its injective hull
+and hence absolutely $\tau$-pure.  By \cite[Proposition
+44.1]{Golan1986}, this shows that $\tau$ is exact.
+\end{proof}
+
+\begin{corollary}\label{cor:60.20}
+If $\tau$ is an exact stable torsion theory on $R\text{-mod}$ and $M$
+is a $\tau$-torsionfree left $R$-module, then
+\[
+  \mathrm{R}^iT_\tau(M)=0
+\]
+for all $i\ne1$.
+\end{corollary}
+
+\begin{proof}
+This follows from Proposition \ref{prop:60.16} and Proposition
+\ref{prop:60.19}.
+\end{proof}
+
+\begin{proposition}\label{prop:60.21}
+If $\tau$ is a torsion theory on $R\text{-mod}$ and $\sigma$ is an
+exact generalization of $\tau$, then every absolutely $\sigma$-pure
+left $R$-module $M$ satisfies
+\[
+  \mathrm{R}^iT_\tau(M)=0
+\]
+for all $i\ge0$.
+\end{proposition}
+
+\begin{proof}
+Let $0\to M\to E_0\to E_1\to\cdots$ be a minimal injective resolution
+of $M$.  As in the proof of (1) $\Rightarrow$ (2) of Proposition
+\ref{prop:60.19}, each $E_i$ is $\sigma$-torsionfree and hence
+$\tau$-torsionfree.  Therefore $\mathrm{R}^iT_\tau(M)=0$ for all
+$i\ge0$.
+\end{proof}
+
+\begin{proposition}\label{prop:60.22}
+For a stable torsion theory $\tau$ on $R\text{-mod}$ the following
+conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\tau$ is exact;
+  \item $\mathrm{R}^iT_\tau(M)=0$ for any left $R$-module $M$ and
+  all $i>1$;
+  \item $\mathrm{R}^2T_\tau(M)=0$ for all left $R$-modules $M$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{(1) $\Rightarrow$ (2).}  For any left $R$-module $M$, the
+sequence $0\to T_\tau(M)\to M\to U_\tau(M)\to0$ gives a long exact
+sequence.  By Proposition \ref{prop:60.13},
+$\mathrm{R}^iT_\tau(T_\tau(M))=0$ for all $i>0$.  By Corollary
+\ref{cor:60.20}, $\mathrm{R}^iT_\tau(U_\tau(M))=0$ for all $i\ne1$.
+Hence $\mathrm{R}^iT_\tau(M)=0$ for all $i>1$.
+
+\emph{(2) $\Rightarrow$ (3).}  This is immediate.
+
+\emph{(3) $\Rightarrow$ (1).}  Let $M$ be absolutely $\tau$-pure.
+Then $E(M)$ is $\tau$-torsionfree, and the sequence
+\[
+  0\to M\to E(M)\to E(M)/M\to0
+\]
+gives a long exact sequence
+\[
+  \cdots\to\mathrm{R}^0T_\tau(E(M)/M)\to
+  \mathrm{R}^1T_\tau(M)\to
+  \mathrm{R}^1T_\tau(E(M))\to
+  \mathrm{R}^1T_\tau(E(M)/M)\to
+  \mathrm{R}^2T_\tau(M)\to\cdots.
+\]
+Here $E(M)/M$ is $\tau$-torsionfree by \cite[Proposition
+10.1]{Golan1986}, so it has
+\[
+  \mathrm{R}^0T_\tau(E(M)/M)=0.
+\]
+Also $\mathrm{R}^2T_\tau(M)=0$ by (3).  By Proposition \ref{prop:60.18},
+\[
+  \mathrm{R}^1T_\tau(E(M))=Q_\tau(E(M))/E(M)=0.
+\]
+Therefore $\mathrm{R}^1T_\tau(E(M)/M)=0$.  By Proposition
+\ref{prop:60.18}, $E(M)/M$ is absolutely $\tau$-pure, which proves
+(1) by \cite[Proposition 44.1]{Golan1986}.
+\end{proof}
+
+\begin{proposition}\label{prop:60.23}
+Let $R$ be a left effective ring and let $\tau$ be a torsion theory on
+$R\text{-mod}$.  If $M$ is a nonzero left $R$-module having
+$\tau$-dimension and $i$ is a natural number satisfying
+$\mathrm{R}^iT_\tau(M)\ne0$, then
+\[
+  i\le\tau\text{-}\mathrm{dim}(M)+1.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $k=\tau\text{-}\mathrm{dim}(M)$.  If $k=\infty$ the result is
+trivial, so assume that $k$ is finite.  The module $M$ is the direct union
+of the directed system of its finitely-generated submodules.  Thus it
+is enough to show that $\mathrm{R}^iT_\tau(M')=0$ for all $i>k+1$ and
+every finitely-generated submodule $M'$ of $M$.  Thus we may assume
+that $M$ itself is finitely generated and hence noetherian.  Since $R$
+is left noetherian, $R$ is left definite, and every nonzero
+homomorphic image of $M$ has a nonzero cocritical submodule.  By
+noetherianity there is a chain
+\[
+  0=N_0\subset N_1\subset\cdots\subset N_u=M
+\]
+such that $W_h=N_h/N_{h-1}$ is cocritical for all $1\le h\le u$.  It
+suffices to prove that $\mathrm{R}^iT_\tau(W_h)=0$ for all
+$1\le h\le u$ and all $i>k+1$.  We proceed by induction on $k$.
+
+If $k=0$ and $W_h$ is $\tau$-torsion, then the result follows from
+Proposition \ref{prop:60.13}.  Assume that $W_h$ is not
+$\tau$-torsion.  By stability, $W_h$ is $\tau$-torsionfree and
+$\pi=\chi(W_h)$ belongs to $\mathbb{P}(\tau)$.  By Proposition
+\ref{prop:60.19}, $\mathrm{R}^iT_\pi(E_\pi(W_h))=0$ for all $i\ge0$.
+By Proposition \ref{prop:60.17}, this gives
+$\mathrm{R}^iT_\tau(E_\pi(W_h))=0$ for all $i\ge0$.  Put
+$D_h=E_\pi(W_h)/W_h$.  We claim that $D_h$ is $\tau$-torsion.  If
+$\pi\in\operatorname{pinv}_\tau(D_h)$, then $\pi$ belongs to
+$\operatorname{supp}(E_\pi(W_h))=\operatorname{supp}(W_h)$.  By
+stability and uniformity of $W_h$, the module $W_h$ is
+$\pi$-torsionfree, so $\pi=\chi(W_h)\ge\pi$.  Since $W_h$ is
+$\pi$-torsion by construction, this inequality must be strict, which
+contradicts the minimality of $\pi$ in
+$\operatorname{pinv}_\tau(M)$.  Thus $\pi\notin\mathbb{P}(\tau)$, and
+$D_h$ is $\pi$-torsion for every $\pi\in\mathbb{P}(\tau)$.  Hence
+$D_h$ is $\tau$-torsion, as claimed.
+
+The exact sequence $0\to W_h\to E_\pi(W_h)\to D_h\to0$ induces a long
+exact sequence.  In it,
+\[
+  \mathrm{R}^0T_\tau(W_h)=\mathrm{R}^0T_\tau(E_\pi(W_h))=0
+\]
+by $\tau$-torsionfreeness of $W_h$, the groups
+$\mathrm{R}^iT_\tau(E_\pi(W_h))$ vanish for all $i\ge0$ as noted
+above, and $\mathrm{R}^iT_\tau(D_h)=0$ for all $i>0$ by Proposition
+\ref{prop:60.13} because $D_h$ is $\tau$-torsion.  Thus
+$\mathrm{R}^iT_\tau(W_h)=0$ for all $i>1$, as desired.
+
+Now assume that $k>0$ and that for every module $M''$ with
+$\tau\text{-}\mathrm{dim}(M'')<k$ we have
+\[
+  \mathrm{R}^iT_\tau(M'')=0
+  \qquad\text{for all } i>\tau\text{-}\mathrm{dim}(M'')+1.
+\]
+Then $\mathrm{R}^iT_\tau(W_h)=0$ whenever $i>k+1$ and
+$\tau\text{-}\mathrm{dim}(W_h)<k$.  We need only consider those $h$
+with $\tau\text{-}\mathrm{dim}(W_h)=k$, and as before we may assume
+that $W_h$ is $\tau$-torsionfree.  Put $D_h=E_\pi(W_h)/W_h$, where
+$\pi=\chi(W_h)$.  We claim that $\tau\text{-}\mathrm{dim}(D_h)<k$.
+Since $\tau\text{-}\mathrm{dim}(W_h)=k$, the module $W_h$ is
+$\delta(\mathbb{P}_k(\tau))$-torsion.  By stability this is true also
+of $E_\pi(W_h)$ and hence of $D_h$.  For every proper submodule $N$ of
+$D_h$ we have
+\[
+  \varnothing\ne\operatorname{ass}(D_h/N)\subseteq
+  \operatorname{supp}(D_h/N)
+  \subseteq\operatorname{supp}(D_h)
+  \subseteq\operatorname{supp}(E_\pi(W_h))
+  =\{\pi'\in R\text{-sp}\mid \pi'\le\pi\}.
+\]
+If $\pi'\in\operatorname{ass}(D_h/N)$, then $\pi'\le\pi$, and in fact
+$\pi'<\pi$, because $D_h$ is $\pi$-torsion but not
+$\pi'$-torsion.  Let $U=\mathbb{P}_k(\tau)\setminus
+\mathbb{P}_{k-1}(\tau)$.  Then $\pi\in U$, and for every proper
+submodule $N$ of $D_h$ we have
+$\varnothing\ne\operatorname{ass}(D_h/N)\subseteq U$.  This shows
+that $D_h$ is $\delta(U)$-torsion and so
+$\tau\text{-}\mathrm{dim}(D_h)<k$, as claimed.  By the induction
+hypothesis, $\mathrm{R}^iT_\tau(D_h)=0$ for all $i>k$.  As before,
+$\mathrm{R}^iT_\tau(E_\pi(W_h))=0$ for all $i\ge0$.  From the long
+exact sequence
+\[
+  \cdots\to\mathrm{R}^iT_\tau(D_h)\to
+  \mathrm{R}^{i+1}T_\tau(W_h)\to
+  \mathrm{R}^{i+1}T_\tau(E_\pi(W_h))\to\cdots
+\]
+we deduce that $\mathrm{R}^iT_\tau(W_h)=0$ for all $i>k+1$.
+\end{proof}
+
+\section{Exercises}
+\label{sec:60.3}
+
+\begin{exercise}
+\label{exer:60.1}
+If $N$ is a simple left $R$-module and $M$ is an arbitrary left
+$R$-module, show that
+\[
+  \xi(N)\text{-}\mathrm{dom.dim}(M)
+  =\min\{i\ge0\mid\operatorname{Ext}^i(N,M)\ne(0)\}.
+\]
+\end{exercise}
+
+\begin{exercise}[Bueso and Torrecillas, 1983]
+\label{exer:60.2}
+Show that a stable torsion theory $\tau$ on $R\text{-mod}$ is exact if
+and only if, for any left $R$-module $M$, the number
+$\tau\text{-}\mathrm{dom.dim}(M)$ must equal $0$, $1$, or $\infty$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:60.3}
+Let $R$ be a left stable left noetherian ring, let $\tau$ be a
+torsion theory on $R\text{-mod}$, and let $M$ be a left $R$-module.
+Show that
+\[
+  \tau\text{-}\mathrm{dom.dim}(M)
+  =\min\{i\mid b_i(\pi,M)\ne0\ \text{for some}\ \pi\in\mathbb{V}(\tau)\}.
+\]
+\end{exercise}
+
+\begin{exercise}[Albu and N\u{a}st\u{a}sescu, 1980]
+\label{exer:60.4}
+Let $R$ be a commutative ring, let $M$ be a left $R$-module, and let
+$\tau$ be a torsion theory on $R\text{-mod}$.  If $a_1,\dots,a_k$ is
+an $M$-regular sequence of elements of $R$ and $n$ is an integer
+greater than $k$, show that
+\[
+  \tau\text{-}\mathrm{dom.dim}(M)\ge n
+  \Rightarrow
+  \tau\text{-}\mathrm{dom.dim}(M/(a_1,\dots,a_k)M)\ge n-k.
+\]
+\end{exercise}
+
+\begin{exercise}[Albu and N\u{a}st\u{a}sescu, 1980]
+\label{exer:60.5}
+Let $R$ be a commutative ring and let $\tau$ be a torsion theory on
+$R\text{-mod}$ such that $R$ is $\tau$-noetherian.  If $M$ is a
+nonzero $\tau$-finitely generated left $R$-module, show that
+\[
+  \tau\text{-}\mathrm{dom.dim}(M)
+  =\inf\{I\text{-}\mathrm{depth}(M)\mid I\in\mathcal{L}_\tau\}.
+\]
+\end{exercise}
+
+\begin{exercise}[Miller, 1976]
+\label{exer:60.6}
+If $\tau$ is a jansian torsion theory on $R\text{-mod}$ and $M$ is a
+left $R$-module, show that $\tau\text{-}\mathrm{dom.dim}(M)\ge n$ if
+and only if
+\[
+  \operatorname{Ext}^i(R/L_\tau(R),M)=0
+  \qquad(0\le i<n).
+\]
+\end{exercise}
+
+\begin{exercise}[Miller, 1976]
+\label{exer:60.7}
+Show that a jansian torsion theory $\tau$ on $R\text{-mod}$ is exact
+if and only if, for any left $R$-module $M$,
+\[
+  \tau\text{-}\mathrm{dom.dim}(M)\ge2
+  \Rightarrow
+  \tau\text{-}\mathrm{dom.dim}(M)\ge3.
+\]
+\end{exercise}
+
+\begin{exercise}[Albu and N\u{a}st\u{a}sescu, 1981]
+\label{exer:60.8}
+Let $R$ be a commutative Krull domain.  Let $\tau$ be the torsion
+theory on $R\text{-mod}$ with the following property.  An ideal $I$ of
+$R$ is $\tau$-dense in $R$ if and only if it is not contained in any
+prime ideal of height one.  Show that
+$\mathrm{R}^2T_\tau(R)=0$ if and only if $R$ is a Dedekind domain.
+\end{exercise}
+
+\begin{exercise}[Bueso and Torrecillas, 1983]
+\label{exer:60.9}
+If $\tau$ is a stable torsion theory on $R\text{-mod}$, show that for
+every positive integer $i$ the endofunctors
+$\mathrm{R}^iQ_\tau(\ )$ and $\mathrm{R}^{i+1}T_\tau(\ )$ of
+$R\text{-mod}$ are naturally equivalent.
+\end{exercise}
+
+\begin{exercise}[Miller, 1976]
+\label{exer:60.10}
+Let $\tau$ be a torsion theory on $R\text{-mod}$.  Show that the
+following conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $U_\tau(M)$ is $\tau$-injective for every injective left
+  $R$-module $M$;
+  \item $\mathrm{R}^2T_\tau(M)=0$ for every $\tau$-torsion left
+  $R$-module $M$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exer:60.11}
+Let $R$ be a left noetherian ring and let $\tau$ be a stable perfect
+torsion theory on $R\text{-mod}$.  Let $\tau'$ be a generalization of
+$\tau$ in $R\text{-tors}$ and let $\sigma'=(\lambda^\tau)^\#(\tau')$.
+Show that the functors
+\[
+  \mathrm{R}^iT_{\sigma'}(R_\tau\otimes_R\ )
+  \quad\text{and}\quad
+  R_\tau\otimes_R\mathrm{R}^iT_{\tau'}(\ )
+\]
+are naturally equivalent for all positive integers $i$.
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\paragraph{Exercise \ref{exer:60.1}.}
+By Proposition \ref{prop:60.6}, for $\tau=\xi(N)$,
+\[
+  \mathrm{R}^iT_\tau(M)
+  \cong\varinjlim_{\tau\text{-dense }I}
+  \operatorname{Ext}^i(R/I,M).
+\]
+A left ideal $I$ is $\xi(N)$-dense if and only if $R/I$ is
+$\xi(N)$-torsion, equivalently every nonzero homomorphism
+$R/I\to N$? The direct limit contains
+$\operatorname{Ext}^i(R/I,M)$ for $I=(0)$? Taking $I=\operatorname{ann}_R(x)$
+for $x\in N$ shows that the first nonzero $\mathrm{R}^iT_\tau(M)$
+occurs exactly at the first $i$ with $\operatorname{Ext}^i(N,M)\ne0$.
+
+\paragraph{Exercise \ref{exer:60.2}.}
+If $\tau$ is exact, then Proposition \ref{prop:60.22} gives
+$\mathrm{R}^iT_\tau(M)=0$ for all $i>1$.  Together with Proposition
+\ref{prop:60.10}, this forces
+$\tau\text{-}\mathrm{dom.dim}(M)\in\{0,1,\infty\}$.  Conversely, if
+$\tau\text{-}\mathrm{dom.dim}(M)$ never takes a value $\ge2$ and
+finite other than $0,1$, then any module with
+$\tau\text{-}\mathrm{dom.dim}(M)\ge2$ has infinite dominant
+dimension.  Proposition \ref{prop:60.10} then implies
+$\mathrm{R}^2T_\tau(M)=0$ for every $M$, so $\tau$ is exact by
+Proposition \ref{prop:60.22}.

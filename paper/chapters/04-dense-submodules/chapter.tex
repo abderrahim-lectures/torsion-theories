@@ -1,0 +1,1309 @@
+\chapter{Dense submodules}
+\label{chap:4}
+
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. A submodule $N$ of a
+left $R$-module $M$ is $\tau$-dense in $M$ when the quotient $M/N$ is
+$\tau$-torsion. The family of dense submodules behaves like a filter: it is
+closed under passing to larger submodules, and it is closed under finite
+intersections. Families of left ideals with these properties are called
+Gabriel filters. They give another description of torsion theories. We also
+study the intersection $L_\tau(M)$ of all dense submodules of $M$, jansian
+torsion theories, and the linear topology defined by the dense submodules. We
+follow Golan \cite[Chapter 4]{Golan1986}.
+
+\section{Dense submodules and basic properties}
+\label{sec:4.1}
+
+\begin{definition}[$\tau$-dense submodule]
+\label{def:4.1}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $M$ be a left
+$R$-module. A submodule $N$ of $M$ is \emph{$\tau$-dense} in $M$ if and only
+if $M/N$ is $\tau$-torsion. We denote the family of all $\tau$-dense
+submodules of $M$ by $\mathcal{L}_\tau(M)$.
+\end{definition}
+\lean{TorsionBook.Chapter4.IsTorsion}
+\lean{TorsionBook.Chapter4.IsDense}
+\leancaption{Lean definition: $\tau$-dense submodules}
+\begin{leancode}
+-- Lean definition: a submodule is tau-dense when its quotient is torsion.
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+noncomputable section
+
+namespace TorsionBook.Chapter4
+
+universe u
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion for the torsion theory of an injective module
+`E` when every `R`-linear map from `M` to `E` is zero. -/
+def IsTorsion (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    (M : Type u) [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A submodule `N` of `M` is τ-dense in `M` when `M / N` is τ-torsion. -/
+def IsDense (R : Type u) [Ring R] (E : Type u) [AddCommGroup E]
+    [Module R E] {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M) : Prop :=
+  IsTorsion R E (M ⧸ N)
+
+end TorsionBook.Chapter4
+\end{leancode}
+
+\begin{proposition}
+\label{prop:4.1}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $M$ be a left
+$R$-module.
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item If $N\subseteq N'$ are submodules of $M$, then $N'$ is $\tau$-dense
+  in $M$ whenever $N$ is.
+  \item If $N$ and $N'$ are submodules of $M$, then $N\cap N'$ is
+  $\tau$-dense in $M$ whenever both $N$ and $N'$ are.
+  \item If $N$ is a $\tau$-dense submodule of $M$ and if
+  $\alpha\colon N\to M'$ is an $R$-homomorphism, then $W\alpha^{-1}$ is a
+  $\tau$-dense submodule of $M$ for every $\tau$-dense submodule $W$ of $M'$.
+  \item If $N$ is a $\tau$-dense submodule of $M$ and if $m\in M\setminus N$,
+  then $(N:m)$ is a $\tau$-dense left ideal of $R$.
+  \item If $N$ and $N'$ are submodules of $M$ satisfying the conditions that
+  $N'$ is $\tau$-dense in $M$ and $(N:x)$ is a $\tau$-dense left ideal of
+  $R$ for every element $x$ of $N'$, then $N$ is $\tau$-dense in $M$.
+  \item If $N$ is a $\tau$-dense submodule of $M$ and if, for each $x\in M$,
+  $I_x$ is a $\tau$-dense left ideal of $R$, then
+  $\sum_{x\in M}I_xx$ is a $\tau$-dense submodule of $M$.
+  \item If $N$ is a $\tau$-dense submodule of $M$ and if $I$ is a
+  $\tau$-dense left ideal of $R$, then $IN$ is a $\tau$-dense submodule of
+  $M$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+If $N\subseteq N'$ are submodules of $M$, then $M/N'$ is a homomorphic
+image of $M/N$. Therefore (1) follows from Proposition \ref{prop:1.7}.
+Similarly, if $N$ and $N'$ are submodules of $M$, then $M/[N\cap N']$
+is isomorphic to a submodule of $M/N\oplus M/N'$, and so (2) follows from
+Proposition \ref{prop:1.7}.
+
+If $N$ is a $\tau$-dense submodule of $M$, if $\alpha\colon N\to M'$ is an
+$R$-homomorphism, and if $W$ is a $\tau$-dense submodule of $M'$, then
+$N/W\alpha^{-1}$ is isomorphic to a submodule of $M'/W$ and so is
+$\tau$-torsion. Moreover, we have an exact sequence
+\[
+  0\longrightarrow N/W\alpha^{-1}\longrightarrow M/W\alpha^{-1}
+  \longrightarrow M/N\longrightarrow 0
+\]
+in which $N/W\alpha^{-1}$ and $M/N$ are both $\tau$-torsion. By Proposition
+\ref{prop:1.7}, this implies that $M/W\alpha^{-1}$ is $\tau$-torsion,
+proving (3).
+
+If $N$ is a $\tau$-dense submodule of $M$ and if $m\in M\setminus N$, then
+$R/(N:m)$ is isomorphic to the submodule $R(m+N)$ of $M/N$ and hence, by
+Proposition \ref{prop:1.7}, is $\tau$-torsion. This proves (4).
+
+By (1) we note that $N+N'$ is a $\tau$-dense submodule of $M$. Moreover, if
+$x\in N'$, then $[Rx+N]/N\cong R/(N:x)$ and so the left $R$-module
+$[Rx+N]/N$ is $\tau$-torsion. As a consequence of Proposition \ref{prop:1.7}
+we then see that $[N'+N]/N$ is $\tau$-torsion. We have a canonical short
+exact sequence
+\[
+  0\longrightarrow [N'+N]/N\longrightarrow M/N
+  \longrightarrow M/[N'+N]\longrightarrow 0,
+\]
+and so, by Proposition \ref{prop:1.7}, we conclude that $M/N$ is
+$\tau$-torsion, that is, that $N$ is a $\tau$-dense submodule of $M$. This
+proves (5).
+
+Now assume that $N$ is a $\tau$-dense submodule of $M$ and that, for each
+element $x\in N$, $I_x$ is a $\tau$-dense left ideal of $R$. Set
+$N'=\sum_{x\in M}I_xx$. Then, for each such $x$, $I_x\subseteq(N':x)$ and
+so, by (1), $(N':x)$ is a $\tau$-dense left ideal of $R$. By (5), this
+implies that $N/N'$ is a $\tau$-torsion left $R$-module. Moreover, we have
+an exact sequence
+\[
+  0\longrightarrow N/N'\longrightarrow M/N'\longrightarrow M/N
+  \longrightarrow 0
+\]
+in which $N/N'$ and $M/N$ are both $\tau$-torsion. By Proposition
+\ref{prop:1.7}, this implies that $M/N'$ is $\tau$-torsion, and so we have
+(6). Finally, (7) is a special case of (6), in which $I_x=I$ for each
+element $x\in N$.
+\end{proof}
+\lean{TorsionBook.Chapter4.isTorsion_of_surjective}
+\lean{TorsionBook.Chapter4.isDense_of_le}
+\leancaption{Lean proof of Proposition~\ref{prop:4.1} (1)}
+\begin{leancode}
+-- Lean proof: passing to a larger submodule keeps a dense submodule dense.
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+noncomputable section
+
+namespace TorsionBook.Chapter4
+
+universe u
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion for the torsion theory of an injective module
+`E` when every `R`-linear map from `M` to `E` is zero. -/
+def IsTorsion (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    (M : Type u) [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A submodule `N` of `M` is τ-dense in `M` when `M / N` is τ-torsion. -/
+def IsDense (R : Type u) [Ring R] (E : Type u) [AddCommGroup E]
+    [Module R E] {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M) : Prop :=
+  IsTorsion R E (M ⧸ N)
+
+/-- A homomorphic image of a τ-torsion module is τ-torsion. -/
+theorem isTorsion_of_surjective
+    {E A B : Type u} [AddCommGroup E] [Module R E]
+    [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B]
+    (h : IsTorsion R E A) (f : A →ₗ[R] B)
+    (hf : Function.Surjective f) : IsTorsion R E B := by
+  intro g
+  have hcomp : g.comp f = 0 := h (g.comp f)
+  apply LinearMap.ext
+  intro b
+  obtain ⟨a, rfl⟩ := hf b
+  have ha : (g.comp f) a = 0 := LinearMap.congr_fun hcomp a
+  rw [LinearMap.comp_apply] at ha
+  exact ha
+
+/-- If `N ⊆ N'` and `N` is τ-dense in `M`, then `N'` is τ-dense in `M`
+(monotonicity of dense submodules). -/
+theorem isDense_of_le
+    {E M : Type u} [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] {N N' : Submodule R M}
+    (hNN' : N ≤ N') (hN : IsDense R E N) :
+    IsDense R E N' := by
+  let q : M ⧸ N →ₗ[R] M ⧸ N' := N.liftQ N'.mkQ (by
+    intro x hx
+    rw [LinearMap.mem_ker, Submodule.mkQ_apply,
+      Submodule.Quotient.mk_eq_zero]
+    exact hNN' hx)
+  have hq : Function.Surjective q := by
+    intro y
+    obtain ⟨m, rfl⟩ := N'.mkQ_surjective y
+    refine ⟨N.mkQ m, ?_⟩
+    change (N.liftQ N'.mkQ _) (N.mkQ m) = N'.mkQ m
+    rw [Submodule.mkQ_apply, Submodule.liftQ_apply, Submodule.mkQ_apply]
+  exact isTorsion_of_surjective hN q hq
+
+end TorsionBook.Chapter4
+\end{leancode}
+\lean{TorsionBook.Chapter4.isTorsion_of_linearEquiv}
+\lean{TorsionBook.Chapter4.isTorsion_of_injective}
+\lean{TorsionBook.Chapter4.isTorsion_prod}
+\lean{TorsionBook.Chapter4.isDense_inf}
+\leancaption{Lean proof of Proposition~\ref{prop:4.1} (2)}
+\begin{leancode}
+-- Lean proof: the intersection of two dense submodules is dense.
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+noncomputable section
+
+namespace TorsionBook.Chapter4
+
+universe u
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion for the torsion theory of an injective module
+`E` when every `R`-linear map from `M` to `E` is zero. -/
+def IsTorsion (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    (M : Type u) [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A submodule `N` of `M` is τ-dense in `M` when `M / N` is τ-torsion. -/
+def IsDense (R : Type u) [Ring R] (E : Type u) [AddCommGroup E]
+    [Module R E] {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M) : Prop :=
+  IsTorsion R E (M ⧸ N)
+
+/-- A module isomorphic to a τ-torsion module is τ-torsion. -/
+theorem isTorsion_of_linearEquiv
+    {E A B : Type u} [AddCommGroup E] [Module R E]
+    [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B]
+    (hA : IsTorsion R E A) (e : A ≃ₗ[R] B) :
+    IsTorsion R E B := by
+  intro g
+  have hcomp : g.comp e.toLinearMap = 0 := hA (g.comp e.toLinearMap)
+  apply LinearMap.ext
+  intro b
+  obtain ⟨a, rfl⟩ := e.surjective b
+  have ha : (g.comp e.toLinearMap) a = 0 :=
+    LinearMap.congr_fun hcomp a
+  rw [LinearMap.comp_apply] at ha
+  exact ha
+
+/-- A submodule of a τ-torsion module is τ-torsion. -/
+theorem isTorsion_of_injective
+    {E C D : Type u} [AddCommGroup E] [Module R E]
+    [AddCommGroup C] [Module R C] [AddCommGroup D] [Module R D]
+    (hE : Module.Injective R E) (hD : IsTorsion R E D)
+    (f : C →ₗ[R] D) (hf : Function.Injective f) :
+    IsTorsion R E C := by
+  intro g
+  obtain ⟨h, hh⟩ := hE.out f hf g
+  have h0 : h = 0 := hD h
+  apply LinearMap.ext
+  intro c
+  have hc : h (f c) = g c := hh c
+  rw [← hc, h0]
+  rfl
+
+/-- A finite product of τ-torsion modules is τ-torsion. -/
+theorem isTorsion_prod
+    {E A B : Type u} [AddCommGroup E] [Module R E]
+    [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B]
+    (hA : IsTorsion R E A) (hB : IsTorsion R E B) :
+    IsTorsion R E (A × B) := by
+  intro g
+  apply LinearMap.ext
+  intro x
+  have h1 : g (x.1, 0) = 0 := by
+    have h := LinearMap.congr_fun (hA (g.comp (LinearMap.inl R A B))) x.1
+    rw [LinearMap.comp_apply, LinearMap.inl_apply] at h
+    exact h
+  have h2 : g (0, x.2) = 0 := by
+    have h := LinearMap.congr_fun (hB (g.comp (LinearMap.inr R A B))) x.2
+    rw [LinearMap.comp_apply, LinearMap.inr_apply] at h
+    exact h
+  have hsplit : x = (x.1, 0) + (0, x.2) := by
+    rcases x with ⟨a, b⟩
+    rw [Prod.mk_add_mk, add_zero, zero_add]
+  change g x = 0
+  rw [hsplit, map_add, h1, h2, add_zero]
+
+/-- The intersection of two τ-dense submodules is τ-dense
+(intersection of two dense submodules). -/
+theorem isDense_inf
+    {E M : Type u} [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] (hE : Module.Injective R E)
+    {N N' : Submodule R M}
+    (hN : IsDense R E N) (hN' : IsDense R E N') :
+    IsDense R E (N ⊓ N') := by
+  let f : M →ₗ[R] (M ⧸ N) × (M ⧸ N') :=
+    (LinearMap.prod N.mkQ N'.mkQ)
+  have hker : f.ker = N ⊓ N' := by
+    apply Submodule.ext
+    intro x
+    rw [LinearMap.mem_ker, Submodule.mem_inf]
+    constructor
+    · intro hx
+      have hp : (N.mkQ x, N'.mkQ x) = (0, 0) := hx
+      have h1 : N.mkQ x = 0 := congrArg Prod.fst hp
+      have h2 : N'.mkQ x = 0 := congrArg Prod.snd hp
+      rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero] at h1
+      rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero] at h2
+      exact ⟨h1, h2⟩
+    · intro hx
+      obtain ⟨h1, h2⟩ := hx
+      have h1' : N.mkQ x = 0 := by
+        rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
+        exact h1
+      have h2' : N'.mkQ x = 0 := by
+        rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
+        exact h2
+      exact Prod.ext h1' h2'
+  have hprod : IsTorsion R E ((M ⧸ N) × (M ⧸ N')) :=
+    isTorsion_prod hN hN'
+  have hrange : IsTorsion R E (LinearMap.range f) :=
+    isTorsion_of_injective hE hprod (LinearMap.range f).subtype
+      (Submodule.subtype_injective (LinearMap.range f))
+  have hquot : IsTorsion R E (M ⧸ f.ker) :=
+    isTorsion_of_linearEquiv hrange (f.quotKerEquivRange).symm
+  rw [hker] at hquot
+  exact hquot
+
+end TorsionBook.Chapter4
+\end{leancode}
+\lean{TorsionBook.Chapter4.colonSubmodule}
+\lean{TorsionBook.Chapter4.isDense_colon}
+\leancaption{Lean proof of Proposition~\ref{prop:4.1} (4)}
+\begin{leancode}
+-- Lean proof: the colon ideal (N : m) is dense when N is dense.
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+noncomputable section
+
+namespace TorsionBook.Chapter4
+
+universe u
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion for the torsion theory of an injective module
+`E` when every `R`-linear map from `M` to `E` is zero. -/
+def IsTorsion (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    (M : Type u) [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A submodule `N` of `M` is τ-dense in `M` when `M / N` is τ-torsion. -/
+def IsDense (R : Type u) [Ring R] (E : Type u) [AddCommGroup E]
+    [Module R E] {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M) : Prop :=
+  IsTorsion R E (M ⧸ N)
+
+/-- A module isomorphic to a τ-torsion module is τ-torsion. -/
+theorem isTorsion_of_linearEquiv
+    {E A B : Type u} [AddCommGroup E] [Module R E]
+    [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B]
+    (hA : IsTorsion R E A) (e : A ≃ₗ[R] B) :
+    IsTorsion R E B := by
+  intro g
+  have hcomp : g.comp e.toLinearMap = 0 := hA (g.comp e.toLinearMap)
+  apply LinearMap.ext
+  intro b
+  obtain ⟨a, rfl⟩ := e.surjective b
+  have ha : (g.comp e.toLinearMap) a = 0 :=
+    LinearMap.congr_fun hcomp a
+  rw [LinearMap.comp_apply] at ha
+  exact ha
+
+/-- A submodule of a τ-torsion module is τ-torsion. -/
+theorem isTorsion_of_injective
+    {E C D : Type u} [AddCommGroup E] [Module R E]
+    [AddCommGroup C] [Module R C] [AddCommGroup D] [Module R D]
+    (hE : Module.Injective R E) (hD : IsTorsion R E D)
+    (f : C →ₗ[R] D) (hf : Function.Injective f) :
+    IsTorsion R E C := by
+  intro g
+  obtain ⟨h, hh⟩ := hE.out f hf g
+  have h0 : h = 0 := hD h
+  apply LinearMap.ext
+  intro c
+  have hc : h (f c) = g c := hh c
+  rw [← hc, h0]
+  rfl
+
+/-- The left ideal `(N : m) = {r ∈ R | r m ∈ N}` as a submodule of `R`. -/
+def colonSubmodule (R : Type u) [Ring R] {M : Type u} [AddCommGroup M]
+    [Module R M] (N : Submodule R M) (m : M) : Submodule R R :=
+  LinearMap.ker ((N.mkQ).comp (LinearMap.toSpanSingleton R M m))
+
+/-- If `N` is τ-dense in `M`, then `(N : m)` is a τ-dense left ideal of `R`
+for every `m ∈ M` (the colon ideal of a dense submodule). -/
+theorem isDense_colon
+    {E M : Type u} [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] (hE : Module.Injective R E)
+    (N : Submodule R M) (m : M) (hN : IsDense R E N) :
+    IsDense R E (colonSubmodule R N m) := by
+  let f : R →ₗ[R] M ⧸ N :=
+    (N.mkQ).comp (LinearMap.toSpanSingleton R M m)
+  have hrange : IsTorsion R E (LinearMap.range f) :=
+    isTorsion_of_injective hE hN (LinearMap.range f).subtype
+      (Submodule.subtype_injective (LinearMap.range f))
+  have hquot : IsTorsion R E (R ⧸ f.ker) :=
+    isTorsion_of_linearEquiv hrange (f.quotKerEquivRange).symm
+  exact hquot
+
+end TorsionBook.Chapter4
+\end{leancode}
+
+\section{Gabriel filters}
+\label{sec:4.2}
+
+\begin{definition}[Gabriel filter]
+\label{def:4.2}
+A nonempty set $\mathcal{L}$ of left ideals of a ring $R$ is called a
+\emph{Gabriel filter} if and only if the following two conditions are
+satisfied:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item if $I\in\mathcal{L}$ and if $a\in R$, then $(I:a)\in\mathcal{L}$;
+  \item if $I$ is a left ideal of $R$ for which there exists an element
+  $H$ of $\mathcal{L}$ satisfying $(I:a)\in\mathcal{L}$ for all $a\in H$,
+  then $I\in\mathcal{L}$.
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}
+\label{prop:4.2}
+If $\mathcal{L}$ is a Gabriel filter of left ideals of $R$, then the
+following conditions are satisfied:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item if $I\in\mathcal{L}$ and if $H$ is a left ideal of $R$ containing
+  $I$, then $H\in\mathcal{L}$;
+  \item if $I,H\in\mathcal{L}$, then $I\cap H\in\mathcal{L}$;
+  \item if $I,H\in\mathcal{L}$, then $IH\in\mathcal{L}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+If $I\in\mathcal{L}$ and if $H$ is a left ideal of $R$ containing $I$, then
+for each element $a$ of $I$ we have $(H:a)=R$. By condition (1) of the
+definition of a Gabriel filter, $R=(I:a)\in\mathcal{L}$, and so, by
+condition (2) of that definition, $H\in\mathcal{L}$. This proves (1).
+
+If $I$ and $H$ are both elements of $\mathcal{L}$, then for every element
+$a$ of $H$ we have
+\[
+  ((I\cap H):a)=(I:a)\cap(H:a)=(I:a)\in\mathcal{L},
+\]
+and so $I\cap H\in\mathcal{L}$. This proves (2).
+
+Finally, if $I$ and $H$ are both elements of $\mathcal{L}$, then for each
+element $a$ of $H$ we have
+\[
+  (IH:a)=\{r\in R\mid ra\in IH\}\supseteq I,
+\]
+so $(IH:a)\in\mathcal{L}$ by (1). Hence $IH\in\mathcal{L}$, proving (3).
+\end{proof}
+
+Let us now consider several examples of Gabriel filters.
+
+\begin{example}[Eckstein]
+\label{ex:4.3}
+If $A$ is a topological ring without open left ideals but containing an open
+subring $R$, then the filter of open left ideals of $R$ is a Gabriel filter.
+By Proposition \ref{prop:4.6} below, it is the family of dense left ideals
+for some torsion theory on $R$-$\mathbf{Mod}$.
+\end{example}
+
+\begin{example}[Bate and Luedeman]
+\label{ex:4.4}
+Let $A=\{0,1,a_1,a_2,\dots\}$ be a partially-ordered set satisfying
+$0<a_i<1$ for all $i$ and $a_i\not\leq a_j$ for $i\neq j$. Then $A$ is a
+commutative monoid and $U=A\setminus\{1\}$ is an idempotent poset ideal of
+$A$. Let $R=\mathbb{Z}[A]$ be the semigroup ring generated by $A$ over
+$\mathbb{Z}$, and let $\mathcal{J}_A$ be the set of all ideals of $R$
+contained in $(n)U$ for some nonzero integer $n$. Let $\{p_i\mid i\geq1\}$ be
+an infinite set of prime integers and let
+\[
+  H=\sum\{(p_i)Ua_i\mid i\geq1\}.
+\]
+Then $H$ is an ideal of $R$ which does not belong to $\mathcal{J}_A$. On the
+other hand, $\mathbb{Z}[U]$ belongs to $\mathcal{J}_A$, as does $(H:c)$ for
+every element $c$ of $\mathbb{Z}[U]$. Thus $\mathcal{J}_A$ is not a Gabriel
+filter of left ideals of $R$. However, one can check that $\mathcal{J}_A$
+satisfies condition (1) of the definition of a Gabriel filter, as well as
+condition (1) of Proposition \ref{prop:4.2}.
+\end{example}
+
+\begin{example}[Elizarov]
+\label{ex:4.5}
+Let $S=F[X_1,X_2,\dots]$ be the ring of polynomials in countably many
+indeterminates over a field $F$, and let $I$ be the ideal of $S$ generated
+by all elements of the form $X_iX_j$ for $i\neq j$. Let $R=S/I$ and let $H$
+be the ideal of $R$ generated by the images of the $X_i$ in $R$. Let
+$\mathcal{A}$ be the set of all ideals of $R$ containing some power of $H$.
+Then:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item if $I'\in\mathcal{A}$ and if $I''$ is an ideal of $R$ containing
+  $I'$, then $I''\in\mathcal{A}$;
+  \item if $I',I''\in\mathcal{A}$ and if $a\in\operatorname{Hom}_R(I',R)$,
+  then $I''a^{-1}\in\mathcal{A}$.
+\end{enumerate}
+However, $\mathcal{A}$ is not a Gabriel filter of ideals of $R$.
+\end{example}
+
+\begin{proposition}
+\label{prop:4.6}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$, then the family
+$\mathcal{L}_\tau(R)$ of all $\tau$-dense left ideals of $R$ is a Gabriel
+filter. Conversely, if $\mathcal{L}$ is a Gabriel filter of left ideals of
+$R$, then there exists a torsion theory $\tau$ on $R$-$\mathbf{Mod}$
+satisfying the condition that $\mathcal{L}_\tau(R)=\mathcal{L}$.
+\end{proposition}
+
+\begin{proof}
+Let $\mathcal{L}$ be the family of all $\tau$-dense left ideals of $R$. Then
+$\mathcal{L}$ is a Gabriel filter by parts (4) and (5) of Proposition
+\ref{prop:4.1}.
+
+Conversely, let $\mathcal{L}$ be a Gabriel filter of left ideals of $R$ and
+let $\mathcal{A}$ be the class of all left $R$-modules $M$ satisfying the
+condition that $(0:m)\in\mathcal{L}$ for every element $m$ of $M$. Clearly
+the class $\mathcal{A}$ is closed under taking submodules. If
+$\alpha\colon M\to M'$ is an $R$-epimorphism and if $m$ is an element of
+$M$, then $(0:m)\subseteq(0:m\alpha)$ and so, by Proposition \ref{prop:4.2},
+$(0:m\alpha)$ belongs to $\mathcal{L}$. This proves that $\mathcal{A}$ is
+closed under taking homomorphic images. If $M=\bigoplus M_i$ is a direct sum
+of members of $\mathcal{A}$ and if $m=(m_i)$ is an element of $M$, then
+$(0:m)=\bigcap(0:m_i)$, where only finitely many of the left ideals
+$(0:m_i)$ differ from $R$. By Proposition \ref{prop:4.2}, this implies that
+$(0:m)$ belongs to $\mathcal{L}$ and so $M$ belongs to $\mathcal{A}$. Thus
+the class $\mathcal{A}$ is closed under taking direct sums.
+
+Now let $N$ be a submodule of a left $R$-module $M$ satisfying the condition
+that both $N$ and $M/N$ belong to $\mathcal{A}$. For an element $m$ of $M$,
+set $I=(0:m)$ and $H=(N:m)$. Then $H$ belongs to $\mathcal{L}$ and for every
+$a\in H$ we have $am\in N$ and so $(I:a)=(0:am)\in\mathcal{L}$. Since
+$\mathcal{L}$ is a Gabriel filter, this implies that $I$ is an element of
+$\mathcal{L}$. We have thus shown that $M$ belongs to $\mathcal{A}$, whence
+$\mathcal{A}$ is closed under taking extensions.
+
+By Proposition \ref{prop:1.7}, there exists a torsion theory $\tau$ on
+$R$-$\mathbf{Mod}$ satisfying the condition that $\mathcal{T}_\tau=\mathcal{A}$.
+By construction, a left ideal $I$ of $R$ is $\tau$-dense in $R$ if and only
+if it belongs to $\mathcal{L}$.
+\end{proof}
+
+In particular, we see by Proposition \ref{prop:4.6} that a torsion theory in
+$R$-$\mathbf{tors}$ is completely determined by its Gabriel filter of dense
+left ideals of $R$. Since the class of all possible such filters is a set,
+this shows that $R$-$\mathbf{tors}$ corresponds bijectively to a set. We will
+denote the Gabriel filter $\mathcal{L}_\tau(R)$ of left ideals of $R$ dense
+with respect to a given torsion theory $\tau$ by $\mathcal{L}_\tau$.
+
+\begin{example}[Thomas]
+\label{ex:4.7}
+Let $\langle a_i\rangle$ be a sequence of elements of a ring $R$ and let
+$\mathcal{L}$ be the set of all left ideals $I$ of $R$ satisfying the
+condition that for any element $r$ of $R$ and any positive integer $k$ there
+exists a positive integer $n(k)>k$ such that $a_{n(k)}\circ\cdots\circ a_k r\in I$.
+Then $\mathcal{L}$ is a Gabriel filter and so there exists a torsion theory
+$\tau$ on $R$-$\mathbf{Mod}$ defined by the condition that a left ideal $I$
+of $R$ is $\tau$-dense in $R$ if and only if it belongs to $\mathcal{L}$. If
+$N_1,N_2,\dots$ are right $R$-modules, each isomorphic to $R_R$, and if
+$\alpha_i\colon N_i\to N_{i+1}$ is the homomorphism of right $R$-modules
+defined by $\alpha_i\colon r\mapsto a_i r$, let $N$ be the direct limit of
+this injective system. Then a left $R$-module $M$ is $\tau$-torsion if and
+only if $N\otimes_R M=(0)$.
+
+Not every torsion theory can be defined in this manner, even if the ring $R$
+is nice. For example, Ahmed Heibi pointed out that if $R=\mathbb{Z}/(4)$ and
+if $I=(2)/(4)$ is the only nontrivial nonzero ideal of $R$, then $\{I,R\}$ is
+a Gabriel filter of ideals of $R$ and so defines a torsion theory $\tau$ on
+$R$-$\mathbf{Mod}$ which does not come from any sequence of elements of $R$.
+
+Similarly, let $\langle H_i\rangle$ be a sequence of left ideals of a ring
+$R$ and let $Y$ be the family of all sequences $\langle a_j\rangle$ of
+elements of $R$ satisfying the condition that for each positive integer $k$
+we have $a_k\in\bigcap\{H_i\mid 1\leq i\leq k\}$. Let $\mathcal{L}'$ be the
+set of all left ideals $I$ of $R$ satisfying the condition that for any
+element $r$ of $R$ and for any sequence $\langle a_j\rangle$ in $Y$ there
+exists a positive integer $k$ such that $a_k\circ\cdots\circ a_1r\in I$.
+Then $\mathcal{L}'$ is a Gabriel filter and so there exists a torsion theory
+$\tau'$ on $R$-$\mathbf{Mod}$ defined by the condition that a left ideal $I$
+of $R$ is $\tau'$-dense in $R$ if and only if it belongs to $\mathcal{L}'$.
+\end{example}
+
+\begin{example}[Dlab]
+\label{ex:4.8}
+The set of all left ideals $I$ of $R$ satisfying the condition that for every
+element $a$ of $R\setminus I$ there exists an element $b$ of $R$ such that
+$(I:ba)$ is a proper large left ideal of $R$ is a Gabriel filter. Thus it is
+the set of all $\tau$-dense left ideals of $R$ for some torsion theory
+$\tau$ on $R$-$\mathbf{Mod}$. Similarly, the set of all left ideals $I$ of
+$R$ satisfying the condition that for every element $a$ of $R\setminus I$
+there is a nonzero element $b$ of $R$ for which $(I:a)b=0$ is a Gabriel
+filter and so it is the set of all $\sigma$-dense left ideals of $R$ for
+some torsion theory $\sigma$ on $R$-$\mathbf{Mod}$. In general, these
+torsion theories are not the same. However, the following conditions can be
+shown to be equivalent:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item $\tau=\sigma$;
+  \item a left ideal $I$ of $R$ is $\tau$-dense in $R$ if and only if it is
+  large in $R$;
+  \item a left ideal $I$ of $R$ is $\sigma$-dense in $R$ if and only if it
+  is large in $R$;
+  \item the ring $R$ is left nonsingular.
+\end{enumerate}
+\end{example}
+
+\begin{example}
+\label{ex:4.9}
+A left ideal $I$ of a ring $R$ is \emph{weakly large} in $R$ if and only if,
+for any finite set $\{a_1,\dots,a_n\}$ of elements of $R$, the left ideal
+$\bigcap(I:a_j)$ of $R$ is nonzero. The ring $R$ is \emph{left strongly
+prime} if and only if there exists a torsion theory $\tau$ on
+$R$-$\mathbf{Mod}$ defined by the condition that a left ideal $I$ of $R$ is
+$\tau$-dense in $R$ if and only if it is weakly large in $R$. In this case,
+this torsion theory must be the Lambek torsion theory $\chi(R)$.
+
+If $R$ is a left strongly prime ring, then $R$ is indeed prime and the center
+of $R$ is an integral domain. If $R$ is a ring finitely generated over its
+center, then $R$ is left strongly prime if and only if it is prime. In
+general, a ring $R$ is left strongly prime if and only if every nonzero left
+ideal of $R$ is cofaithful. Prime rings satisfying the descending chain
+condition on left annihilators are left strongly prime. A ring $R$ is left
+strongly prime if and only if $E=IE$ for every injective left $R$-module $E$
+and every nonzero ideal $I$ of $R$.
+\end{example}
+
+\begin{example}
+\label{ex:4.10}
+If $\tau$ is a proper torsion theory on $R$-$\mathbf{Mod}$ and if $I$ is a
+nilpotent ideal of $R$, then $I$ cannot be $\tau$-dense in $R$. Indeed, by
+Proposition \ref{prop:4.2}, if $I$ is $\tau$-dense in $R$, then so is $I^n$
+for any positive integer $n$. Since $I$ is nilpotent, this means that $R$ is
+$\tau$-torsion, which contradicts the assumption that the torsion theory
+$\tau$ is proper.
+\end{example}
+
+\begin{example}[Dauns]
+\label{ex:4.11}
+For any left ideal $I$ of $R$, let $A(I)$ be the set of those elements $a$ of
+$R$ satisfying $(I:a)\subseteq I$. This is a multiplicative subsemigroup of
+$R\setminus I$. A left ideal $I$ of $R$ is \emph{prim} if and only if
+$Rr\cap A(I)$ is nonempty for all $r$ in $R\setminus I$. If $I$ is a prim
+left ideal of $R$, then a left ideal $H$ of $R$ is $\chi(R/I)$-dense in $R$
+if and only if $(H:r)\cap A(I)$ is nonempty for any element $r$ of $R$. That
+is to say, if $I$ is a prim left ideal, then $\chi(R/I)=\mu(A(I))$.
+\end{example}
+
+\begin{example}[Ikeyama]
+\label{ex:4.12}
+If $\mathcal{A}$ is a nonempty class of left $R$-modules closed under taking
+homomorphic images, direct sums, and extensions which has the property that
+the set of all left ideals $I$ of $R$ such that $R/I$ belongs to
+$\mathcal{A}$ is a Gabriel filter, it does not follow that there exists a
+torsion theory $\tau$ on $R$-$\mathbf{Mod}$ such that $\mathcal{A}$ consists
+of all $\tau$-torsion left $R$-modules. In other words, the class
+$\mathcal{A}$ may nonetheless not be closed under taking submodules. To see
+this, take $R=\mathbb{Z}$ and let $\mathcal{A}$ be the class of all
+injective left $R$-modules.
+\end{example}
+
+\begin{proposition}
+\label{prop:4.13}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$ satisfying the condition
+that every proper $\tau$-dense left ideal of $R$ is the intersection of
+maximal left ideals of $R$, then every $\tau$-dense left ideal of $R$ is
+idempotent.
+\end{proposition}
+
+\begin{proof}
+Let $I$ be a $\tau$-dense ideal of $R$ satisfying $I^2\neq I$. Certainly $I$
+is proper, since $R^2=R$. Moreover, by Proposition \ref{prop:4.2}, $I^2$ is
+also $\tau$-dense in $R$. By hypothesis, there exists a maximal left ideal
+$H$ of $R$ containing $I^2$ but not containing $I$. Then $R=I+H$, so there
+exist an element $a$ of $I$ and an element $b$ of $H$ satisfying $1=a+b$.
+Then $a=a^2+ab\in H$, and so $1\in H$, which is a contradiction. Thus
+$I^2=I$.
+\end{proof}
+
+Examples of rings which are not left noetherian but for which the Goldie
+torsion theory $\tau_G$ satisfies the hypothesis of Proposition
+\ref{prop:4.13} are given by Ahsan and Enochs.
+
+\begin{proposition}
+\label{prop:4.14}
+The following conditions on a ring $R$ are equivalent:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item $\xi(M)=\xi(E(M))$ for every simple left $R$-module $M$;
+  \item every left ideal of $R$ can be written as $\bigcap H_j$, where for
+  each $j$ there exists a simple left $R$-module $M_j$ such that $H_j$ is
+  $\xi(M_j)$-dense in $R$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2): Let $I$ be a left ideal of $R$. If $I=R$, then $I$ is
+$\xi(M)$-dense in $R$ for any simple left $R$-module $M$, so we may assume
+that $I$ is proper. To show that $I$ satisfies the condition in (2) it
+suffices to show that for every $r\in R\setminus I$ there exist a simple left
+$R$-module $M$ and a $\xi(M)$-dense left ideal $H$ of $R$ satisfying
+$I\subseteq H$ and $r\notin H$.
+
+Indeed, let $\mathcal{A}$ be the set of all left ideals of $R$ containing
+$I$ but not $r$. This set is nonempty since $I$ belongs to it. By Zorn's
+Lemma, $\mathcal{A}$ has a maximal element $H'$. Then
+$M=[Rr+H']/H'$ is a large simple submodule of $R/H'$. Since $M$ is large in
+$R/H'$, the injective hulls $E(M)$ and $E(R/H')$ coincide. Hence $R/H'$
+embeds in $E(M)$. By (1), $\xi(M)=\xi(E(M))$, and $E(M)$ is torsion with
+respect to $\xi(E(M))$. Thus $E(M)$, and hence its submodule $R/H'$, is
+$\xi(M)$-torsion. Therefore $H'$ is $\xi(M)$-dense in $R$, with
+$I\subseteq H'$ and $r\notin H'$.
+
+(2)$\Rightarrow$(1): We first claim that if $I$ is a left ideal of $R$ such
+that $R/I$ contains a large simple submodule $M$, then $I$ must be
+$\xi(M)$-dense in $R$. Indeed, choose an element $r$ of $R$ such that
+$M=[Rr+I]/I$. By (2), there exist a simple left $R$-module $M'$ and a
+$\xi(M')$-dense left ideal $H$ of $R$ such that $I\subseteq H$ and $r\notin
+H$. Since $M$ is large in $R/I$, it follows that $H=I$: if $H/I\neq0$, then
+it meets $M$ nontrivially, so $M\subseteq H/I$, contrary to $r\notin H$.
+Now $M$ is a simple $\xi(M')$-torsion module, so $M\cong M'$ (otherwise
+$\xi(M)$ and $\xi(M')$ would be distinct simple torsion theories with
+$\xi(M)\leqq\xi(M')$, contradicting the description of the atoms of
+$R$-$\mathbf{tors}$ after Proposition \ref{prop:2.10}). Hence
+$I$ is $\xi(M)$-dense in $R$.
+
+Now let $M$ be an arbitrary simple left $R$-module. If $x$ is a nonzero
+element of $E(M)$, then $Rx$ contains $M$ as a large simple submodule.
+Indeed, $M$ is large in $E(M)$ and $Rx$ is a nonzero submodule of $E(M)$, so
+$M\cap Rx\neq0$; since $M$ is simple, $M\subseteq Rx$. By the claim,
+$(0:x)$ is $\xi(M)$-dense in $R$, whence $Rx$ is $\xi(M)$-torsion. Thus
+$E(M)$ is $\xi(M)$-torsion, and so $\xi(E(M))\leqq\xi(M)$. The reverse
+inequality is a consequence of Proposition \ref{prop:2.9}, and so we have
+equality.
+\end{proof}
+
+The intersection of all $\tau$-dense submodules of a left $R$-module $M$
+will be denoted by $L_\tau(M)$. In general, $L_\tau(M)$ is not a
+$\tau$-dense submodule of $M$. If $L_\tau(M)=(0)$, then we say that the left
+$R$-module $M$ is \emph{$\tau$-separated}. Note that $L_\tau(R)$ is the
+intersection of all $\tau$-dense left ideals of $R$. Since
+$\mathcal{L}_\tau$ is a Gabriel filter, this must in fact be an ideal of
+$R$.
+
+\begin{definition}[$\tau$-separated module]
+\label{def:4.3}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $M$ be a left
+$R$-module. Put $L_\tau(M)=\bigcap\{N\mid N\in\mathcal{L}_\tau(M)\}$. We say
+that $M$ is \emph{$\tau$-separated} if $L_\tau(M)=(0)$.
+\end{definition}
+
+\begin{example}
+\label{ex:4.15}
+In Example \ref{ex:3.3} we saw that a left $R$-module $P$ is pseudoprojective
+if and only if there exists a jansian torsion theory $\eta(P)$ on
+$R$-$\mathbf{Mod}$ defined by the condition that a left $R$-module $M$ is
+$\eta(P)$-torsion when and only when $\operatorname{Hom}_R(P,M)=(0)$. In
+this case
+\[
+  L_{\eta(P)}(R)=\sum\{P\alpha\mid\alpha\in\operatorname{Hom}_R(P,R)\}.
+\]
+\end{example}
+
+\begin{example}
+\label{ex:4.16}
+The left $R$-module $L_\tau(R)$ need not be $\tau$-torsionfree, even if
+$\tau$ is jansian. For example, let $F$ be a field and let $R$ be the ring
+of all $2\times2$ upper-triangular matrices $[a_{ij}]$ over $F$. Let $H$ be
+the idempotent ideal of $R$ consisting of all such matrices satisfying
+$a_{11}=0$. Then there exists a jansian torsion theory $\tau$ on
+$R$-$\mathbf{Mod}$ satisfying $L_\tau(R)=H$. If $[b_{ij}]$ is the element of
+$H$ defined by $b_{11}=b_{22}=0$ and $b_{12}=1$, then $H[b_{ij}]=(0)$ and so
+$[b_{ij}]\in T_\tau(H)$. Thus $L_\tau(R)$ is not $\tau$-torsionfree.
+\end{example}
+
+\begin{proposition}
+\label{prop:4.17}
+For a torsion theory $\tau$ on $R$-$\mathbf{Mod}$ the following conditions
+are equivalent:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item $\tau$ is jansian;
+  \item $L_\tau(R)$ is a $\tau$-dense left ideal of $R$;
+  \item $L_\tau(R)$ is an idempotent ideal of $R$ and every left $R$-module
+  $M$ satisfying $\operatorname{Hom}_R(L_\tau(R),M)=(0)$ is $\tau$-torsion;
+  \item a left $R$-module $M$ is $\tau$-torsion if and only if
+  $\operatorname{Hom}_R(L_\tau(R),M)=(0)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2): Clearly $L_\tau(R)$ is the kernel of the canonical
+$R$-homomorphism from $R$ to $\prod\{R/I\mid I\in\mathcal{L}_\tau\}$ given
+by $r\mapsto\langle r+I\rangle$. If $\tau$ is jansian, the image of this map
+is $\tau$-torsion and so $L_\tau(R)$ is $\tau$-dense in $R$.
+
+(2)$\Rightarrow$(3): By (2) and Proposition \ref{prop:4.2},
+$L_\tau(R)^2$ is $\tau$-dense in $R$ and so, by definition,
+$L_\tau(R)\subseteq L_\tau(R)^2$. The reverse containment is immediate, and
+so $L_\tau(R)$ is idempotent. If $M$ is a left $R$-module which is not
+$\tau$-torsion, then there exists an element $m$ of $M$ satisfying
+$L_\tau(R)m\neq(0)$, and so $m$ defines a nonzero $R$-homomorphism from
+$L_\tau(R)$ to $M$ given by $a\mapsto am$.
+
+(3)$\Rightarrow$(4): Let $L=L_\tau(R)$. Since $L$ is idempotent, we have
+$\operatorname{Hom}_R(L,R/L)=(0)$, and so $R/L$ is $\tau$-torsion by (3).
+Let $M$ be a $\tau$-torsion left $R$-module and let
+$\alpha\in\operatorname{Hom}_R(L,M)$. Then $L/\ker(\alpha)$ is
+$\tau$-torsion, and so, from the exactness of the sequence
+\[
+  0\longrightarrow L/\ker(\alpha)\longrightarrow R/\ker(\alpha)
+  \longrightarrow R/L\longrightarrow 0,
+\]
+we see that $R/\ker(\alpha)$ is $\tau$-torsion. Therefore
+$L\subseteq\ker(\alpha)$ and so we have equality. Thus $\alpha$ is the
+zero map, proving that $\operatorname{Hom}_R(L,M)=(0)$. This, together with
+(3), proves (4).
+
+(4)$\Rightarrow$(1): If $\{M_j\mid j\in\Omega\}$ is a family of
+$\tau$-torsion left $R$-modules, then, by (4),
+\[
+  \operatorname{Hom}_R\Bigl(L_\tau(R),\prod_{j\in\Omega}M_j\Bigr)
+  =\prod_{j\in\Omega}\operatorname{Hom}_R(L_\tau(R),M_j)=(0)
+\]
+and so, by (4) again, $\prod_{j\in\Omega}M_j$ is $\tau$-torsion, proving
+(1).
+\end{proof}
+
+\begin{proposition}
+\label{prop:4.18}
+For any ring $R$ there exist bijective correspondences between the following
+sets:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item the set of all jansian torsion theories on $R$-$\mathbf{Mod}$;
+  \item the set of all idempotent ideals of $R$;
+  \item the set of all idempotent subfunctors $F(\ )$ of the identity
+  endofunctor on $R$-$\mathbf{Mod}$ satisfying the condition that
+  $F(M)=F(R)M$ for any left $R$-module $M$;
+  \item the set of all sets $\mathcal{A}$ of left ideals of $R$ satisfying
+  the following conditions:
+  \begin{enumerate}[label=(\roman*), leftmargin=1.5em]
+    \item $\mathcal{A}$ is closed under taking submodules and arbitrary
+    sums;
+    \item if $I\in\mathcal{A}$ and $r\in R$, then $Ir\in\mathcal{A}$;
+    \item the sum of all elements of $\mathcal{A}$ is an idempotent ideal
+    of $R$.
+  \end{enumerate}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+If $\tau$ is a jansian torsion theory on $R$-$\mathbf{Mod}$, then
+$L_\tau(R)$ is a $\tau$-dense ideal of $R$ which is idempotent by
+Proposition \ref{prop:4.17}. Conversely, let $I$ be an idempotent ideal of
+$R$. Then there exists a torsion theory $\tau$ on $R$-$\mathbf{Mod}$ defined
+by the condition that a left $R$-module $M$ is $\tau$-torsion if and only if
+$IM=(0)$. A left ideal $H$ of $R$ is $\tau$-dense in $R$ if and only if
+$I(R/H)=(0)$, that is, if and only if $I\subseteq H$. Therefore
+$I=L_\tau(R)$ and $\tau$ is jansian.
+
+Thus to every jansian torsion theory there canonically corresponds an
+idempotent ideal of $R$, and to every idempotent ideal of $R$ there
+canonically corresponds a jansian torsion theory. To show that these
+correspondences are bijective, it suffices to show that if $\tau$ is a
+jansian torsion theory on $R$-$\mathbf{Mod}$ and if $M$ is a $\tau$-torsion
+left $R$-module, then $L_\tau(R)M=(0)$. Indeed, assume that this is not the
+case. Then there exists an element $m$ of $M$ such that $L_\tau(R)m\neq(0)$,
+and so there exists a left ideal $H$ of $R$, contained in $L_\tau(R)$, with
+$L_\tau(R)m\cong L_\tau(R)/H$. In particular, $L_\tau(R)/H$ is
+$\tau$-torsion. By the exactness of the sequence
+\[
+  0\longrightarrow L_\tau(R)/H\longrightarrow R/H
+  \longrightarrow R/L_\tau(R)\longrightarrow 0,
+\]
+it follows that $H$ is $\tau$-dense in $R$, and so $H\supseteq L_\tau(R)$.
+Thus we have equality, contradicting the assumption that $L_\tau(R)m$ is
+nonzero. This shows that $L_\tau(R)M=(0)$.
+
+If $\tau$ is a jansian torsion theory on $R$-$\mathbf{Mod}$, define the
+subfunctor $H_\tau(\ )$ of the identity endofunctor on $R$-$\mathbf{Mod}$ on
+objects by $H_\tau(M)=L_\tau(R)M$. Then $H_\tau(\ )$ is idempotent since
+$L_\tau(R)$ is, and clearly $H_\tau(M)=H_\tau(R)M$ for any left $R$-module
+$M$. Conversely, let $F(\ )$ be an idempotent subfunctor of the identity
+endofunctor on $R$-$\mathbf{Mod}$ satisfying $F(M)=F(R)M$ for any left
+$R$-module $M$. Then $F(R)$ must be an ideal of $R$. Moreover,
+$F(R)=F(F(R))=F(R)F(R)$, and so $F(R)$ is idempotent. Thus there exists a
+unique jansian torsion theory $\tau$ on $R$-$\mathbf{Mod}$ with
+$F(R)=L_\tau(R)$. Hence we have established a correspondence between the
+sets in (1) and (3).
+
+If $\tau$ is a jansian torsion theory on $R$-$\mathbf{Mod}$, let
+$\mathcal{B}_\tau$ be the set of all left ideals of $R$ contained in
+$L_\tau(R)$; then this set clearly satisfies the conditions of (4).
+Conversely, if $\mathcal{A}$ is a set of left ideals satisfying the
+conditions of (4), then there exists a unique jansian torsion theory $\tau$
+on $R$-$\mathbf{Mod}$ satisfying $L_\tau(R)=\sum\mathcal{A}$. In this case
+$\mathcal{A}=\mathcal{B}_\tau$. Thus we have established a bijective
+correspondence between the sets in (1) and (4).
+\end{proof}
+
+\begin{example}[Kawada]
+\label{ex:4.19}
+Let $W$ be a projective right $R$-module having endomorphism ring $S$ and let
+$I$ be the trace of $W$ in $R$. Then $I$ is an idempotent ideal of $R$, and
+so, by Proposition \ref{prop:4.18}, there exists a jansian torsion theory
+$\tau$ on $R$-$\mathbf{Mod}$ satisfying $L_\tau(R)=I$. Indeed, $\tau=\chi(R)$
+if and only if $W$ is faithful as a right $R$-module and every simple factor
+module of ${}_SW$ is embeddable in $\operatorname{soc}({}_SW)$.
+\end{example}
+
+\begin{proposition}
+\label{prop:4.20}
+If $\tau$ is a jansian torsion theory on $R$-$\mathbf{Mod}$, then
+\[
+  T_\tau(M)\cong\operatorname{Hom}_R(R/L_\tau(R),M)
+\]
+for any left $R$-module $M$.
+\end{proposition}
+
+\begin{proof}
+Define a map $\psi$ from $\operatorname{Hom}_R(R/L_\tau(R),M)$ to $M$ by
+$\alpha\mapsto(1+L_\tau(R))\alpha$. This map is clearly an
+$R$-monomorphism whose image is contained in $T_\tau(M)$. If $m$ is an
+element of $T_\tau(M)$, then $L_\tau(R)m=(0)$, and so there exists an
+$R$-homomorphism $\alpha$ from $R/L_\tau(R)$ to $M$ satisfying
+$(1+L_\tau(R))\alpha=m$. Thus $\psi$ is the isomorphism we seek.
+\end{proof}
+
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$, we let
+\[
+  W(\tau)=L_\tau(R)\otimes_R L_\tau(R).
+\]
+Then $W(\tau)$ is an object of $R$-$\mathbf{Mod}$-$R$, and we have a
+canonical $(R,R)$-homomorphism from $W(\tau)$ to $R$ given by
+$\sum(a_i\otimes b_i)\mapsto\sum a_ib_i$, the image of which is
+$L_\tau(R)^2$. This module is especially important in the study of jansian
+torsion theories, as the following result shows.
+
+\begin{proposition}
+\label{prop:4.21}
+If $\tau$ is a jansian torsion theory on $R$-$\mathbf{Mod}$, then the
+following conditions on a left $R$-module $M$ are equivalent:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item $M$ is $\tau$-torsion;
+  \item $\operatorname{Hom}_R(W(\tau),M)=(0)$;
+  \item $W(\tau)\otimes_R M=(0)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2): Assume that $M$ is a $\tau$-torsion left $R$-module and
+let $\alpha\colon W(\tau)\to M$ be a nonzero $R$-homomorphism. Pick an
+element $w=\sum(a_i\otimes b_i)$ of $W(\tau)$ with $w\alpha\neq0$. Since
+$\tau$ is jansian, $L_\tau(R)$ is idempotent, and so we can write each $a_i$
+as $\sum_j c_{ij}d_{ij}$, where the $c_{ij}$ and the $d_{ij}$ are elements of
+$L_\tau(R)$. Therefore
+\[
+  w\alpha=\Bigl(\sum_i\sum_j c_{ij}d_{ij}\otimes b_i\Bigr)\alpha
+  =\sum_i\sum_j c_{ij}(d_{ij}\otimes b_i)\alpha .
+\]
+But $M$ is $\tau$-torsion, and so $L_\tau(R)M=(0)$. Therefore $w\alpha=0$,
+a contradiction. Hence (2) holds.
+
+Conversely, assume that $M$ is a left $R$-module satisfying
+$\operatorname{Hom}_R(W(\tau),M)=(0)$. For each element $m$ of $M$ we have
+an $R$-homomorphism from $W(\tau)$ to $M$ defined by
+$\sum(a_i\otimes b_i)\mapsto\sum a_ib_im$. By assumption, this must be the
+zero map, and so $L_\tau(R)m=(0)$ for each element $m$ of $M$. Therefore
+$L_\tau(R)M=(0)$, proving (1).
+
+(1)$\Leftrightarrow$(3): Let $M$ be a $\tau$-torsion left $R$-module and
+assume that $\sum(a_i\otimes b_i\otimes m_i)$ is an element of
+$W(\tau)\otimes_RM$. Then each $b_i$ can be written as $\sum_j c_{ij}d_{ij}$,
+where the $c_{ij}$ and the $d_{ij}$ are elements of $L_\tau(R)$. Therefore
+\[
+  \sum_i(a_i\otimes b_i\otimes m_i)
+  =\sum_i\sum_j(a_i\otimes c_{ij}d_{ij}\otimes m_i)
+  =\sum_i\sum_j(a_ic_{ij}\otimes d_{ij}m_i).
+\]
+But $d_{ij}m_i=0$ for each $i$ and each $j$, since $d_{ij}\in L_\tau(R)$ and
+$M$ is $\tau$-torsion. Therefore
+$\sum_i(a_i\otimes b_i\otimes m_i)=0$, and so we have (3).
+
+Conversely, suppose that $M$ is a left $R$-module satisfying
+$W(\tau)\otimes_RM=(0)$. Then the $R$-homomorphism $\alpha$ from
+$W(\tau)\otimes_RM$ to $L_\tau(R)M$ given by
+$\sum(a_i\otimes b_i\otimes m_i)\mapsto\sum a_ib_im_i$ is an
+$R$-epimorphism. By assumption, we have $L_\tau(R)M=(0)$, which implies (1).
+\end{proof}
+
+\begin{corollary}
+\label{cor:4.22}
+A torsion theory on $R$-$\mathbf{Mod}$ is jansian if and only if it is of
+the form $\eta(P)$, where $P$ is a pseudoprojective left $R$-module.
+\end{corollary}
+
+\begin{proof}
+As a direct consequence of Proposition \ref{prop:4.21}, we note that if
+$\tau$ is a jansian torsion theory on $R$-$\mathbf{Mod}$, then $W(\tau)$ is
+pseudoprojective and $\tau=\eta(W(\tau))$. The converse was observed in
+Example \ref{ex:3.3}.
+\end{proof}
+
+\begin{proposition}
+\label{prop:4.23}
+If $\tau$ is a jansian torsion theory on $R$-$\mathbf{Mod}$, then
+\[
+  L_\tau(R)=\bigcap\{I_R\subseteq R\mid IW(\tau)=W(\tau)\}.
+\]
+\end{proposition}
+
+\begin{proof}
+By Proposition \ref{prop:4.17} and by the definition of $W(\tau)$, we know
+that $L_\tau(R)W(\tau)=W(\tau)$. Therefore
+$\bigcap\{I_R\subseteq R\mid IW(\tau)=W(\tau)\}$ is contained in
+$L_\tau(R)$. Conversely, if $IW(\tau)=W(\tau)$ for some right ideal $I$ of
+$R$, and if $\alpha\colon W(\tau)\to L_\tau(R)$ is the canonical
+epimorphism, then
+\[
+  L_\tau(R)=W(\tau)\alpha=[IW(\tau)]\alpha
+  =I[W(\tau)\alpha]\subseteq I,
+\]
+and so we have equality.
+\end{proof}
+
+\begin{proposition}
+\label{prop:4.24}
+If $U$ is a nonempty set of jansian torsion theories on $R$-$\mathbf{Mod}$,
+then
+\[
+  L_{\bigwedge U}(R)=\sum\{L_\tau(R)\mid\tau\in U\}.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $H=\sum\{L_\tau(R)\mid\tau\in U\}$. We have already noted that the meet
+of an arbitrary set of jansian torsion theories on $R$-$\mathbf{Mod}$ is
+jansian. In particular, $R/L_{\bigwedge U}(R)$ is $\bigwedge U$-torsion,
+and so it is $\tau$-torsion for each $\tau$ in $U$. Thus
+$L_\tau(R)\subseteq L_{\bigwedge U}(R)$ for each $\tau$ in $U$, so
+$H\subseteq L_{\bigwedge U}(R)$. Clearly $H^2\subseteq H$. Conversely, for
+any $\tau\in U$, we have $L_\tau(R)=L_\tau(R)^2\subseteq H^2$, so
+$H\subseteq H^2$. Thus $H$ is idempotent. By Proposition \ref{prop:4.18},
+there exists a jansian torsion theory $\sigma$ on $R$-$\mathbf{Mod}$
+satisfying $L_\sigma(R)=H$. For each $\tau$ in $U$ we have
+$L_\tau(R)\subseteq L_\sigma(R)\subseteq L_{\bigwedge U}(R)$, and so
+$\tau\geqq\sigma\geqq\bigwedge U$. Thus $\bigwedge U=\sigma$, proving the
+desired result.
+\end{proof}
+
+\section{The linear topology defined by a torsion theory}
+\label{sec:4.3}
+
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. We can endow each left
+$R$-module $M$ with a linear topological structure by defining a topology
+$\mathcal{X}_\tau(M)$ on $M$ a basis of neighborhoods of $0$ in which is the
+family of all $\tau$-dense submodules of $M$. If each left $R$-module is
+endowed with such a topology, then every $R$-homomorphism becomes a
+continuous map of topological $R$-modules. However, we should note that, in
+general, if $N$ is a submodule of a left $R$-module $M$, then the topology
+$\mathcal{X}_\tau(N)$ need not coincide with the restriction of the topology
+$\mathcal{X}_\tau(M)$ to $N$.
+
+\begin{proposition}
+\label{prop:4.25}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$ and if $N$ is a
+$\tau$-dense submodule of a left $R$-module $M$, then $\mathcal{X}_\tau(N)$
+coincides with the restriction of $\mathcal{X}_\tau(M)$ to $N$.
+\end{proposition}
+
+\begin{proof}
+If $N'$ is a submodule of $N$, then, from the short exact sequence
+\[
+  0\longrightarrow N/N'\longrightarrow M/N'\longrightarrow M/N\longrightarrow 0,
+\]
+we see that $N'$ is $\tau$-dense in $N$ if and only if it is $\tau$-dense
+in $M$.
+\end{proof}
+
+\begin{proposition}
+\label{prop:4.26}
+The following conditions on a torsion theory $\tau$ in
+$R$-$\mathbf{tors}$ are equivalent:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item $\tau$ is stable;
+  \item if $N$ is a submodule of a left $R$-module $M$, then the restriction
+  of $\mathcal{X}_\tau(M)$ to $N$ coincides with $\mathcal{X}_\tau(N)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2): Let $N$ be a submodule of a left $R$-module $M$ and let
+$M'$ be a $\tau$-dense submodule of $N$. We must find a $\tau$-dense
+submodule $M''$ of $M$ such that $M''\cap N=M'$. By Zorn's Lemma, we can
+pick a submodule $M''$ of $M$ maximal with respect to the property that
+$M''\cap N=M'$. Then
+\[
+  N/M'=N/[M'\cap N]\cong[N+M'']/M''
+\]
+is a large submodule of $M/M''$. Since $N/M'$ is $\tau$-torsion, its
+injective hull is $\tau$-torsion by (1). The injective hull of $N/M'$ is
+also the injective hull of $M/M''$, because $N/M'$ is large in $M/M''$.
+Hence $M/M''$ is a submodule of a $\tau$-torsion module, so it is
+$\tau$-torsion. Thus $M''$ is $\tau$-dense in $M$, as desired.
+
+(2)$\Rightarrow$(1): Let $M$ be a $\tau$-torsion left $R$-module and assume
+that $E(M)$ is not $\tau$-torsion. Then $N=T_\tau(E(M))$ is large in
+$E(M)$. Let $x\in E(M)\setminus N$. Then $K=(N:x)$ is a left ideal of $R$
+which is not $\tau$-dense in $R$. Set $I=(0:x)$. If $a\in K$, then
+$(I:a)=(0:ax)\in\mathcal{L}_\tau$, and so $I$ is a $\tau$-dense submodule
+of $K$: for every $a\in K$ the left ideal $(I:a)$ is $\tau$-dense, so
+Proposition \ref{prop:4.1}(5) applies with $N=I$ and $N'=K$ in the module
+$K$. By (2), there then exists a $\tau$-dense left ideal $I'$ of $R$ such
+that $I=K\cap I'$. We claim that $K/I$ is large in $R/I$. Indeed, if
+$r\in R\setminus K$, then $rx\notin N$. By the largeness of $N$ in $E(M)$,
+there exists an element $a$ of $R$ satisfying $0\neq arx\in N$. Therefore
+$ar\in K\setminus I$, and so $0\neq a(r+I)\in K/I$. This establishes our
+claim. But $(K/I)\cap(I'/I)=(0)$, and so we must have $I=I'\in\mathcal{L}_\tau$,
+whence $K\in\mathcal{L}_\tau$. This is a contradiction. Therefore $E(M)$
+must be torsion, proving (1).
+\end{proof}
+
+\begin{corollary}
+\label{cor:4.27}
+If $\tau$ is a stable torsion theory on $R$-$\mathbf{Mod}$ and if $M$ is a
+left $R$-module, then $L_\tau(M)$ has no proper $\tau$-dense submodules.
+\end{corollary}
+
+\begin{proof}
+This is a direct consequence of Proposition \ref{prop:4.26}: a dense
+submodule $N_0$ of $L_\tau(M)$ has the form $L_\tau(M)\cap M''$ for some
+dense submodule $M''$ of $M$. Since $L_\tau(M)\subseteq M''$, we get
+$N_0=L_\tau(M)$.
+\end{proof}
+
+\begin{proposition}
+\label{prop:4.28}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $M$ be a left
+$R$-module. Then the following conditions on $M$ are equivalent:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item the topology $\mathcal{X}_\tau(M)$ is Hausdorff;
+  \item $M$ is $\tau$-separated;
+  \item $M$ can be embedded in a direct product of $\tau$-torsion left
+  $R$-modules.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Leftrightarrow$(2): Assume that $\mathcal{X}_\tau(M)$ is Hausdorff and
+let $m$ be a nonzero element of $M$. Then there exist $\tau$-dense
+submodules $N_1$ and $N_2$ of $M$ satisfying
+$(0+N_1)\cap(m+N_2)=\varnothing$. In particular, this implies that $m$ is
+not an element of $N_1$, and so surely $m\notin L_\tau(M)$. This proves that
+$M$ is $\tau$-separated. Conversely, if $M$ is $\tau$-separated and if $m$
+and $m'$ are distinct elements of $M$, then $m-m'\notin L_\tau(M)$, and so
+there exists a $\tau$-dense submodule $N$ of $M$ which does not contain
+$m-m'$. In particular, $(m+N)\cap(m'+N)=\varnothing$, and so
+$\mathcal{X}_\tau(M)$ is Hausdorff.
+
+(2)$\Leftrightarrow$(3): If $M$ is $\tau$-separated, then there exists a
+canonical $R$-monomorphism from $M$ to
+$\prod\{M/N\mid N\text{ is }\tau\text{-dense in }M\}$. Conversely, if
+$\{M_j\mid j\in\Omega\}$ is a set of $\tau$-torsion left $R$-modules for
+which there exists an $R$-monomorphism $\alpha\colon M\to\prod_{j\in\Omega}M_j$,
+and if $\pi_h\colon\prod M_j\to M_h$ is the canonical surjection for each
+element $h$ of $\Omega$, then $N_h=\ker(\alpha\pi_h)$ is a $\tau$-dense
+submodule of $M$ for each $h$, and
+$L_\tau(M)\subseteq\bigcap_{h\in\Omega}N_h=(0)$. Therefore $M$ is
+$\tau$-separated.
+\end{proof}
+
+\begin{example}[Goldman]
+\label{ex:4.29}
+By Proposition \ref{prop:1.7}, there exists a torsion theory $\tau$ on
+$R$-$\mathbf{Mod}$ defined by the condition that a left $R$-module $M$ is
+$\tau$-torsion if and only if it is projective and completely reducible.
+This torsion theory defines a topology $\mathcal{X}_\tau(R)$ on $R$, a basis
+of neighborhoods of $0$ in which consists of all those left ideals $I$ of
+$R$ such that $R/I$ is projective and completely reducible. This topology is
+discrete if and only if the ring $R$ is completely reducible. Moreover, it
+is complete if and only if $R$ is isomorphic to a cartesian product of
+endomorphism rings of vector spaces over division rings. This can be seen as
+a generalization of the Wedderburn-Artin structure theorem for rings.
+\end{example}
+
+\section{Exercises}
+\label{sec:4.4}
+
+\begin{exercise}
+\label{exer:4.1}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$ and if $N$ is a
+$\tau$-dense submodule of $M$, show that $N+T_\tau(M)$ is a large submodule
+of $M$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:4.2}
+Show that a nonempty set $\mathcal{L}$ of left ideals of $R$ is a Gabriel
+filter if and only if the following conditions are satisfied:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item if $I\in\mathcal{L}$ and if $H$ is a left ideal of $R$ containing
+  $I$, then $H\in\mathcal{L}$;
+  \item if $I\in\mathcal{L}$ and if $H_a\in\mathcal{L}$ for each $a\in I$,
+  then $\sum_{a\in I}H_aa\in\mathcal{L}$;
+  \item if $I,H\in\mathcal{L}$ and if $a\in\operatorname{Hom}_R(I,R)$, then
+  $Ha^{-1}\in\mathcal{L}$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exer:4.3}
+Let $R$ be a product of countably many copies of the field of real numbers.
+Show that there exists a torsion theory $\tau$ on $R$-$\mathbf{Mod}$ defined
+by the condition that a left ideal $I$ of $R$ is $\tau$-dense in $R$ if and
+only if there exists a natural number $n$ such that
+$\langle a_i\rangle\in I$ implies that $a_i=0$ for all $i<n$. What is
+$T_\tau(R)$?
+\end{exercise}
+
+\begin{exercise}
+\label{exer:4.4}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$ and if $M$ is a left
+$R$-module, show that the following conditions are equivalent:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item every $\tau$-dense submodule of $M$ is a direct summand of $M$;
+  \item for any submodule $N$ of $M$ there exists a submodule $N'$ of $M$
+  satisfying $N\cap N'=(0)$ and such that $N+N'+M'=M$ for every
+  $\tau$-dense submodule $M'$ of $M$;
+  \item the socle of $M$ is $\tau$-dense in $M$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exer:4.5}
+Show that $\tau\geqq\tau_G$ in $R$-$\mathbf{tors}$ if and only if for every
+left ideal $I$ of $R$ there exists a left ideal $H$ of $R$ disjoint from $I$
+such that $I\oplus H$ is $\tau$-dense in $R$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:4.6}
+Let $I$ be an ideal of a ring $R$ satisfying the condition that every
+$\chi(R/I)$-dense left ideal of $R$ contains an element regular modulo $I$.
+Show that $\chi(R/I)=\mu(C(I))$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:4.7}
+If $\tau$ is a jansian torsion theory on $R$-$\mathbf{Mod}$ then we can
+define a multiplication operation $*$ on $W(\tau)$ by setting
+\[
+  \Bigl(\sum a_i\otimes b_i\Bigr)*\Bigl(\sum c_j\otimes d_j\Bigr)
+  =\sum_{i,j}a_ib_ic_j\otimes d_j.
+\]
+Show that this defines on $W(\tau)$ the structure of a ring which, in
+general, does not have a unit element. Show that this ring has a unit element
+if and only if $L_\tau(R)=Re$ for some central idempotent element $e$ of $R$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:4.8}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $M$ be a left
+$R$-module. Show that $L_\tau(M)$ is $\tau$-dense in $M$ if and only if
+$M/L_\tau(M)$ is $\tau$-separated.
+\end{exercise}
+
+\section*{Selected answers}
+\addcontentsline{toc}{section}{Selected answers}
+
+\noindent\textbf{Exercise \ref{exer:4.1}.} Let $K$ be a nonzero submodule of
+$M$ and suppose that $K\cap(N+T_\tau(M))=(0)$. Then $K\cap N=(0)$ and
+$K\cap T_\tau(M)=(0)$. The image $(K+N)/N\cong K/(K\cap N)$ lies in $M/N$,
+which is $\tau$-torsion, so $K$ is $\tau$-torsion. Hence
+$K\subseteq T_\tau(M)$, and therefore $K=(0)$, a contradiction.
+
+\noindent\textbf{Exercise \ref{exer:4.4}.} For (1)$\Rightarrow$(3), note
+that any submodule of $M$ that is not contained in the socle can be chosen
+with a simple quotient; applying the direct summand property to dense
+submodules and using the maximality of the socle shows that the socle is
+dense. For (3)$\Rightarrow$(1), if $\operatorname{soc}(M)$ is dense in $M$,
+then any dense submodule contains the socle, and one checks directly that a
+dense submodule containing the socle splits off. The equivalence with (2)
+follows by taking $N'$ to be a complement of $N$ and applying the direct
+summand property to $M'$.
+
+\noindent\textbf{Exercise \ref{exer:4.5}.} If $\tau\geqq\tau_G$ and $I$ is
+a left ideal, take a maximal left ideal $K$ containing $I$? Choosing a
+submodule $H$ maximal with $I\cap H=(0)$ and using that
+$\tau_G$ is generated by the dense left ideals gives the required direct
+sum. Conversely, the stated property implies that every large left ideal is
+$\tau$-dense, which means $\tau\geqq\tau_G$.
+
+\noindent\textbf{Exercise \ref{exer:4.7}.} Associativity and distributivity
+follow from the relations $b_ic_j\in L_\tau(R)^2=L_\tau(R)$ and the
+commutation of the left and right $R$-actions. If $W(\tau)$ has a unit
+element, its image in $L_\tau(R)$ under $\sum a_i\otimes b_i\mapsto\sum a_ib_i$
+is a central idempotent $e$ with $L_\tau(R)=Re$. Conversely, if
+$L_\tau(R)=Re$ for a central idempotent $e$, then $e\otimes e$ is a unit
+element for $*$.
+
+\noindent\textbf{Exercise \ref{exer:4.8}.} The intersection of the
+$\tau$-dense submodules of $M/L_\tau(M)$ is $L_\tau(M)/L_\tau(M)=(0)$
+precisely when $L_\tau(M)$ is itself $\tau$-dense in $M$, by the
+correspondence between submodules of $M$ containing $L_\tau(M)$ and
+submodules of $M/L_\tau(M)$.

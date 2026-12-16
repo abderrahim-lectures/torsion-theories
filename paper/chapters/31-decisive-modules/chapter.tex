@@ -1,0 +1,641 @@
+\chapter{Decisive modules}
+\label{chap:31}
+
+This chapter studies modules that are easy to separate by torsion theories.
+We work over a fixed ring $R$ with identity, and all modules are unital left
+$R$-modules. We follow Golan \cite[Chapter 31]{Golan1986}.
+
+Recall that R-tors is the lattice of torsion theories on $R$-mod, ordered by
+\[
+  \tau \leq \sigma
+  \quad\Longleftrightarrow\quad
+  \mathcal{T}_{\tau} \subseteq \mathcal{T}_{\sigma},
+\]
+where \(\mathcal{T}_{\tau}\) is the class of \(\tau\)-torsion modules. Thus
+\(\tau\leq\sigma\) means that every \(\tau\)-torsion module is
+\(\sigma\)-torsion. The least element is the zero torsion theory
+\(\xi\), and the greatest element is the theory \(\chi\) for which every
+module is torsion. For a module \(M\), let
+\[
+  \xi(M)=\bigwedge\{\tau\in\mathrm{R\text{-}tors}\mid M\text{ is }\tau\text{-torsion}\},
+  \qquad
+  \chi(M)=\bigvee\{\tau\in\mathrm{R\text{-}tors}\mid M\text{ is }\tau\text{-torsionfree}\}.
+\]
+These elements exist because R-tors is a complete lattice. In particular,
+\(M\) is \(\tau\)-torsion if and only if \(\xi(M)\leq\tau\), and \(M\) is
+\(\tau\)-torsionfree if and only if \(\tau\leq\chi(M)\). We write
+\(T_{\tau}(M)\) for the \(\tau\)-torsion submodule of \(M\). A module is
+\emph{uniform} when any two nonzero submodules have nonzero intersection.
+Recall also that a nonzero module is \emph{cocritical} when it is
+\(\tau\)-cocritical for some torsion theory \(\tau\) (Chapter 14).
+
+\begin{definition}[Decisive module]
+\label{def:31.1}
+A nonzero left \(R\)-module \(M\) is \emph{decisive} if, for every
+\(\tau\in\mathrm{R\text{-}tors}\), the module \(M\) is either
+\(\tau\)-torsion or \(\tau\)-torsionfree.
+\end{definition}
+
+\lean{TorsionBook.Chapter31.TorsionSetup}
+\lean{TorsionBook.Chapter31.IsDecisive}
+\lean{TorsionBook.Chapter31.xi}
+\lean{TorsionBook.Chapter31.chi}
+\leancaption{Lean definitions: torsion setup, decisive module, \(\xi(M)\) and \(\chi(M)\)}
+\begin{leancode}
+-- Lean definitions: torsion setup, decisive module, xi and chi.
+import Mathlib
+
+namespace TorsionBook.Chapter31
+
+universe u
+
+/-- Basic data for torsion theories on left modules over a ring `R`.
+`Theory` is the complete lattice of torsion theories. `Torsion τ M` and
+`TorsionFree τ M` say that a module `M` is torsion or torsionfree for `τ`.
+The fields record the parts of the basic theory used in the chapter. -/
+structure TorsionSetup (R : Type u) [Ring R] where
+  Theory : Type u
+  [lattice : CompleteLattice Theory]
+  Torsion : Theory → ∀ (M : Type u) [AddCommGroup M] [Module R M], Prop
+  TorsionFree : Theory → ∀ (M : Type u) [AddCommGroup M] [Module R M], Prop
+  top_torsion : ∀ (M : Type u) [AddCommGroup M] [Module R M],
+    Torsion ⊤ M
+  bottom_torsionfree : ∀ (M : Type u) [AddCommGroup M] [Module R M],
+    TorsionFree ⊥ M
+  torsion_mono : ∀ {τ σ : Theory} (M : Type u) [AddCommGroup M] [Module R M],
+    τ ≤ σ → Torsion τ M → Torsion σ M
+  torsionfree_antitone : ∀ {τ σ : Theory} (M : Type u) [AddCommGroup M] [Module R M],
+    τ ≤ σ → TorsionFree σ M → TorsionFree τ M
+  not_both : ∀ {τ : Theory} (M : Type u) [AddCommGroup M] [Module R M] [Nontrivial M],
+    Torsion τ M → TorsionFree τ M → False
+  torsion_of_submodule : ∀ {τ : Theory} (M : Type u) [AddCommGroup M] [Module R M]
+    (N : Submodule R M), Torsion τ M → Torsion τ N
+  torsionfree_of_submodule : ∀ {τ : Theory} (M : Type u) [AddCommGroup M] [Module R M]
+    (N : Submodule R M), TorsionFree τ M → TorsionFree τ N
+  torsion_inf_iff : ∀ {τ σ : Theory} (M : Type u) [AddCommGroup M] [Module R M],
+    Torsion (τ ⊓ σ) M ↔ Torsion τ M ∧ Torsion σ M
+  torsion_sInf_iff : ∀ (U : Set Theory) (M : Type u) [AddCommGroup M] [Module R M],
+    Torsion (sInf U) M ↔ ∀ τ ∈ U, Torsion τ M
+  torsionfree_sSup_iff : ∀ (U : Set Theory) (M : Type u) [AddCommGroup M] [Module R M],
+    TorsionFree (sSup U) M ↔ ∀ τ ∈ U, TorsionFree τ M
+  torsionfree_iff_no_torsion_submodule :
+    ∀ {τ : Theory} (M : Type u) [AddCommGroup M] [Module R M],
+      TorsionFree τ M ↔ ∀ (N : Submodule R M), N ≠ ⊥ → ¬ Torsion τ N
+
+attribute [instance] TorsionSetup.lattice
+
+/-- A nonzero module is decisive when it is torsion or torsionfree for
+every torsion theory. -/
+def IsDecisive {R : Type u} [Ring R] (D : TorsionSetup R)
+    (M : Type u) [AddCommGroup M] [Module R M] : Prop :=
+  ∀ τ : D.Theory, D.Torsion τ M ∨ D.TorsionFree τ M
+
+/-- The least torsion theory for which `M` is torsion. -/
+def xi {R : Type u} [Ring R] (D : TorsionSetup R)
+    (M : Type u) [AddCommGroup M] [Module R M] : D.Theory :=
+  sInf {τ | D.Torsion τ M}
+
+/-- The greatest torsion theory for which `M` is torsionfree. -/
+def chi {R : Type u} [Ring R] (D : TorsionSetup R)
+    (M : Type u) [AddCommGroup M] [Module R M] : D.Theory :=
+  sSup {τ | D.TorsionFree τ M}
+\end{leancode}
+
+A simple module is decisive, because a simple module is either torsion or
+torsionfree for every torsion theory. The next example records this fact and
+several other sources of decisive modules.
+
+\section{First examples and basic properties}
+\label{sec:31.1}
+
+\begin{example}[Golan 31.1]
+\label{ex:31.1}
+Every simple left \(R\)-module is decisive. More generally, a left
+\(R\)-module \(M\) is \emph{compressible} if every nonzero submodule of \(M\)
+contains an isomorphic copy of \(M\). A compressible module is decisive: if
+\(M\) is not \(\tau\)-torsionfree, then \(T_{\tau}(M)\neq(0)\), and this
+submodule contains a copy of \(M\); hence \(M\) is \(\tau\)-torsion.
+
+Thus, if \(I\) is a prime ideal of a commutative ring \(R\), then \(R/I\) is
+decisive as a left \(R\)-module. The ring of integers \(\mathbb{Z}\) is
+compressible as a left module over itself, so \(\mathbb{Z}\) is decisive.
+Compressible modules over left noetherian rings are cocritical
+\cite[Storrer, 1972]{Golan1986}. If \(I\) is an ideal of a commutative ring
+\(R\) and \(R/I\) is decisive, then \(I\) is primary
+\cite[Bican, Jambor, Kepka \& Nemec, 1973]{Golan1986}. Every cocritical
+module over a commutative noetherian ring has a nonzero compressible
+submodule. Goodearl \cite[1980]{Golan1986} gave an example of a cocritical
+module over a noncommutative left and right noetherian ring with no nonzero
+compressible submodules. Compressible cocritical modules were first studied
+by Koh and Mewborn \cite[1966]{Golan1986}.
+\end{example}
+
+\begin{proposition}[Golan 31.2]
+\label{prop:31.2}
+A left \(R\)-module \(M\) is decisive if and only if
+\(\xi(M)=\xi(N)\) for every nonzero submodule \(N\) of \(M\). Moreover, a
+sufficient condition for \(M\) to be decisive is that \(M\) is contained in
+every nonzero fully-invariant submodule of \(E(M)\).
+\end{proposition}
+
+Here \(E(M)\) is the injective hull of \(M\). A submodule \(K\) of \(E(M)\) is
+\emph{fully-invariant} when \(K f\subseteq K\) for every endomorphism \(f\) of
+\(E(M)\).
+
+\begin{proof}
+Assume first that \(M\) is decisive, and let \(N\neq(0)\) be a submodule of
+\(M\). Since \(M\) is \(\xi(M)\)-torsion, its submodule \(N\) is also
+\(\xi(M)\)-torsion. Hence \(\xi(N)\leq\xi(M)\). For the reverse inequality,
+suppose that \(\xi(N)\nleq\xi(M)\). Then \(M\) is not \(\xi(M)\)-torsion,
+so \(M\) is \(\xi(M)\)-torsionfree by decisiveness. Every submodule of a
+torsionfree module is torsionfree, so \(N\) is \(\xi(M)\)-torsionfree. On the
+other hand, \(N\) is \(\xi(N)\)-torsion and \(\xi(N)\leq\xi(M)\), so \(N\) is
+\(\xi(M)\)-torsion. Since \(N\neq(0)\), this is impossible. Therefore
+\(\xi(N)=\xi(M)\).
+
+Conversely, assume that \(\xi(M)=\xi(N)\) for every nonzero submodule
+\(N\) of \(M\). Let \(\tau\in\mathrm{R\text{-}tors}\) and suppose that \(M\)
+is not \(\tau\)-torsion. If \(M\) were not \(\tau\)-torsionfree either, then
+\(T_{\tau}(M)\) would be a nonzero \(\tau\)-torsion submodule \(N\) of
+\(M\). Then \(\xi(N)\leq\tau\), and the hypothesis gives
+\(\xi(M)=\xi(N)\leq\tau\). Thus \(M\) would be \(\tau\)-torsion, a
+contradiction. Hence \(M\) is \(\tau\)-torsionfree. This shows that \(M\) is
+decisive.
+
+Now assume that \(M\) is contained in every nonzero fully-invariant submodule
+of \(E(M)\). Let \(\tau\) be a torsion theory and assume that \(M\) is not
+\(\tau\)-torsionfree. Then \(T_{\tau}(E(M))\neq(0)\). This submodule is
+fully-invariant: if \(f\) is an endomorphism of \(E(M)\), then \(f\) maps
+\(\tau\)-torsion elements to \(\tau\)-torsion elements. By hypothesis,
+\(M\subseteq T_{\tau}(E(M))\). Therefore \(M\) is \(\tau\)-torsion. Thus
+\(M\) is decisive.
+\end{proof}
+
+\lean{TorsionBook.Chapter31.decisive_iff_xi_eq_submodules}
+\leancaption{Lean proof of Proposition~\ref{prop:31.2} (first statement)}
+\begin{leancode}
+-- Lean proof of Proposition 31.2 (first statement).
+import Mathlib
+
+namespace TorsionBook.Chapter31
+
+universe u
+
+/-- Basic data for torsion theories on left modules over a ring `R`.
+`Theory` is the complete lattice of torsion theories. `Torsion τ M` and
+`TorsionFree τ M` say that a module `M` is torsion or torsionfree for `τ`.
+The fields record the parts of the basic theory used in the chapter. -/
+structure TorsionSetup (R : Type u) [Ring R] where
+  Theory : Type u
+  [lattice : CompleteLattice Theory]
+  Torsion : Theory → ∀ (M : Type u) [AddCommGroup M] [Module R M], Prop
+  TorsionFree : Theory → ∀ (M : Type u) [AddCommGroup M] [Module R M], Prop
+  top_torsion : ∀ (M : Type u) [AddCommGroup M] [Module R M],
+    Torsion ⊤ M
+  bottom_torsionfree : ∀ (M : Type u) [AddCommGroup M] [Module R M],
+    TorsionFree ⊥ M
+  torsion_mono : ∀ {τ σ : Theory} (M : Type u) [AddCommGroup M] [Module R M],
+    τ ≤ σ → Torsion τ M → Torsion σ M
+  torsionfree_antitone : ∀ {τ σ : Theory} (M : Type u) [AddCommGroup M] [Module R M],
+    τ ≤ σ → TorsionFree σ M → TorsionFree τ M
+  not_both : ∀ {τ : Theory} (M : Type u) [AddCommGroup M] [Module R M] [Nontrivial M],
+    Torsion τ M → TorsionFree τ M → False
+  torsion_of_submodule : ∀ {τ : Theory} (M : Type u) [AddCommGroup M] [Module R M]
+    (N : Submodule R M), Torsion τ M → Torsion τ N
+  torsionfree_of_submodule : ∀ {τ : Theory} (M : Type u) [AddCommGroup M] [Module R M]
+    (N : Submodule R M), TorsionFree τ M → TorsionFree τ N
+  torsion_inf_iff : ∀ {τ σ : Theory} (M : Type u) [AddCommGroup M] [Module R M],
+    Torsion (τ ⊓ σ) M ↔ Torsion τ M ∧ Torsion σ M
+  torsion_sInf_iff : ∀ (U : Set Theory) (M : Type u) [AddCommGroup M] [Module R M],
+    Torsion (sInf U) M ↔ ∀ τ ∈ U, Torsion τ M
+  torsionfree_sSup_iff : ∀ (U : Set Theory) (M : Type u) [AddCommGroup M] [Module R M],
+    TorsionFree (sSup U) M ↔ ∀ τ ∈ U, TorsionFree τ M
+  torsionfree_iff_no_torsion_submodule :
+    ∀ {τ : Theory} (M : Type u) [AddCommGroup M] [Module R M],
+      TorsionFree τ M ↔ ∀ (N : Submodule R M), N ≠ ⊥ → ¬ Torsion τ N
+
+attribute [instance] TorsionSetup.lattice
+
+/-- A nonzero module is decisive when it is torsion or torsionfree for
+every torsion theory. -/
+def IsDecisive {R : Type u} [Ring R] (D : TorsionSetup R)
+    (M : Type u) [AddCommGroup M] [Module R M] : Prop :=
+  ∀ τ : D.Theory, D.Torsion τ M ∨ D.TorsionFree τ M
+
+/-- The least torsion theory for which `M` is torsion. -/
+def xi {R : Type u} [Ring R] (D : TorsionSetup R)
+    (M : Type u) [AddCommGroup M] [Module R M] : D.Theory :=
+  sInf {τ | D.Torsion τ M}
+
+/-- The greatest torsion theory for which `M` is torsionfree. -/
+def chi {R : Type u} [Ring R] (D : TorsionSetup R)
+    (M : Type u) [AddCommGroup M] [Module R M] : D.Theory :=
+  sSup {τ | D.TorsionFree τ M}
+
+private theorem torsion_xi {R : Type u} [Ring R] (D : TorsionSetup R)
+    (M : Type u) [AddCommGroup M] [Module R M] : D.Torsion (xi D M) M :=
+  (D.torsion_sInf_iff {τ | D.Torsion τ M} M).mpr (fun τ hτ => hτ)
+
+private theorem torsionfree_chi {R : Type u} [Ring R] (D : TorsionSetup R)
+    (M : Type u) [AddCommGroup M] [Module R M] : D.TorsionFree (chi D M) M :=
+  (D.torsionfree_sSup_iff {τ | D.TorsionFree τ M} M).mpr (fun τ hτ => hτ)
+
+private theorem xi_le_iff {R : Type u} [Ring R] (D : TorsionSetup R)
+    (M : Type u) [AddCommGroup M] [Module R M] (τ : D.Theory) :
+    xi D M ≤ τ ↔ D.Torsion τ M := by
+  constructor
+  · intro h
+    exact D.torsion_mono M h (torsion_xi D M)
+  · intro h
+    exact sInf_le (show τ ∈ {σ | D.Torsion σ M} from h)
+
+private theorem le_chi_iff {R : Type u} [Ring R] (D : TorsionSetup R)
+    (M : Type u) [AddCommGroup M] [Module R M] (τ : D.Theory) :
+    τ ≤ chi D M ↔ D.TorsionFree τ M := by
+  constructor
+  · intro h
+    exact D.torsionfree_antitone M h (torsionfree_chi D M)
+  · intro h
+    exact le_sSup (show τ ∈ {σ | D.TorsionFree σ M} from h)
+
+/-- Proposition 31.2 (first statement): a nonzero module `M` is decisive
+if and only if `ξ(M) = ξ(N)` for every nonzero submodule `N` of `M`. -/
+theorem decisive_iff_xi_eq_submodules {R : Type u} [Ring R] (D : TorsionSetup R)
+    (M : Type u) [AddCommGroup M] [Module R M] [Nontrivial M] :
+    IsDecisive D M ↔
+      ∀ (N : Submodule R M), N ≠ ⊥ → xi D N = xi D M := by
+  constructor
+  · intro hD N hN
+    apply le_antisymm
+    · apply (xi_le_iff D N (xi D M)).mpr
+      exact D.torsion_of_submodule M N (torsion_xi D M)
+    · by_cases hMN : D.Torsion (xi D N) M
+      · exact (xi_le_iff D M (xi D N)).mpr hMN
+      · have hMfree : D.TorsionFree (xi D N) M := by
+          rcases hD (xi D N) with h | h
+          · exact absurd h hMN
+          · exact h
+        have hNfree : D.TorsionFree (xi D N) N :=
+          D.torsionfree_of_submodule M N hMfree
+        have hNtor : D.Torsion (xi D N) N := torsion_xi D N
+        haveI : Nontrivial N := Submodule.nontrivial_iff_ne_bot.mpr hN
+        exact False.elim (D.not_both N hNtor hNfree)
+  · intro hEq τ
+    by_cases h : ∃ N : Submodule R M, N ≠ ⊥ ∧ D.Torsion τ N
+    · rcases h with ⟨N, hN, hNtor⟩
+      left
+      have hxiN : xi D N ≤ τ := (xi_le_iff D N τ).mpr hNtor
+      have hxiM : xi D M ≤ τ := by
+        rw [← hEq N hN]
+        exact hxiN
+      exact (xi_le_iff D M τ).mp hxiM
+    · right
+      rw [D.torsionfree_iff_no_torsion_submodule M]
+      intro N hN
+      intro hNtor
+      exact h ⟨N, hN, hNtor⟩
+
+end TorsionBook.Chapter31
+\end{leancode}
+
+\begin{proposition}[Golan 31.3]
+\label{prop:31.3}
+If \(M\) is a decisive left \(R\)-module, then:
+\begin{enumerate}[label=(\arabic*)]
+  \item any nonzero submodule of \(M\) is decisive; and
+  \item \(M^{(\Omega)}\) is decisive for every index set \(\Omega\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Let \(N\neq(0)\) be a submodule of \(M\). If \(K\neq(0)\) is a submodule
+of \(N\), then \(K\) is a nonzero submodule of \(M\). By Proposition
+\ref{prop:31.2}, \(\xi(K)=\xi(M)=\xi(N)\). Applying Proposition
+\ref{prop:31.2} again, we see that \(N\) is decisive.
+
+(2) Write \(M^{(\Omega)}=\bigoplus_{\omega\in\Omega}M\). Let \(\tau\) be a
+torsion theory for which \(M^{(\Omega)}\) is not \(\tau\)-torsionfree. Then
+there is a nonzero element \(x\in T_{\tau}(M^{(\Omega)})\). Since \(x\) has
+only finitely many nonzero coordinates, there is a canonical projection
+\(\pi_{\omega}\colon M^{(\Omega)}\to M\) such that \(x\pi_{\omega}\neq0\).
+The image \(x\pi_{\omega}\) belongs to \(T_{\tau}(M)\), so
+\(T_{\tau}(M)\neq(0)\). Thus \(M\) is not \(\tau\)-torsionfree. Since \(M\)
+is decisive, \(M\) is \(\tau\)-torsion. A direct sum of torsion modules is
+torsion, so \(M^{(\Omega)}\) is \(\tau\)-torsion. Therefore
+\(M^{(\Omega)}\) is decisive.
+\end{proof}
+
+\begin{proposition}[Golan 31.4]
+\label{prop:31.4}
+A uniform left \(R\)-module has a unique maximal decisive submodule.
+\end{proposition}
+
+\begin{proof}
+Let \(M\) be uniform. If \((0)\) is the only decisive submodule of \(M\),
+there is nothing to prove. Assume that \(M\) has nonzero decisive
+submodules. For two such submodules \(N\) and \(N'\), uniformity gives
+\(N\cap N'\neq(0)\). Proposition \ref{prop:31.2} gives
+\[
+  \xi(N)=\xi(N\cap N')=\xi(N').
+\]
+Let \(M'\) be the sum of all nonzero decisive submodules of \(M\). By
+Proposition 2.9 of \cite[Chapter 2]{Golan1986}, we have
+\(\xi(M')=\xi(N)\) for every nonzero decisive submodule \(N\) of \(M\).
+Now let \(M''\) be a nonzero submodule of \(M'\). For any nonzero decisive
+submodule \(N\) of \(M\), uniformity gives \(M''\cap N\neq(0)\), and hence
+\[
+  \xi(M')=\xi(N)=\xi(N\cap M'')\leq\xi(M'')\leq\xi(M').
+\]
+Therefore \(\xi(M'')=\xi(M')\). By Proposition \ref{prop:31.2}, the module
+\(M'\) is decisive. It contains every decisive submodule of \(M\) by
+construction, so it is the unique maximal decisive submodule.
+\end{proof}
+
+\begin{proposition}[Golan 31.5]
+\label{prop:31.5}
+A left \(R\)-module \(M\) is decisive if and only if \(M\) is
+\(\tau\)-torsionfree for every \(\tau<\xi(M)\).
+\end{proposition}
+
+\begin{proof}
+If \(M\) is decisive and \(\tau<\xi(M)\), then \(M\) is not
+\(\tau\)-torsion: otherwise \(\xi(M)\leq\tau\), contrary to the choice of
+\(\tau\). Thus \(M\) is \(\tau\)-torsionfree.
+
+Conversely, assume that \(M\) is \(\tau\)-torsionfree for every
+\(\tau<\xi(M)\). Let \(\sigma\in\mathrm{R\text{-}tors}\) and suppose that
+\(M\) is not \(\sigma\)-torsion. Then \(\xi(M)\nleq\sigma\), so
+\[
+  \sigma\wedge\xi(M)<\xi(M).
+\]
+Let \(N=T_{\sigma}(M)\). The module \(N\) is \(\sigma\)-torsion. It is also
+\(\xi(M)\)-torsion, because it is a submodule of the \(\xi(M)\)-torsion
+module \(M\). Therefore \(N\) is \([\sigma\wedge\xi(M)]\)-torsion. On the
+other hand, \(M\) is \([\sigma\wedge\xi(M)]\)-torsionfree by hypothesis, and
+so \(N\) is \([\sigma\wedge\xi(M)]\)-torsionfree. Hence \(N=(0)\). Thus
+\(M\) is \(\sigma\)-torsionfree. Since \(\sigma\) was arbitrary, \(M\) is
+decisive.
+\end{proof}
+
+\begin{example}[Golan 31.6]
+\label{ex:31.2}
+A left \(R\)-module \(M\) is \emph{strongly prime} if the following
+condition holds:
+\[
+  \tag{*}
+  \text{For every }m'\in M\text{ and every }0\neq m\in M,
+  \text{ there exist }a_1,\ldots,a_n\in R
+  \text{ with } \bigcap_{i=1}^{n}(0:a_i m)\subseteq(0:m').
+\]
+A module is strongly semiprime if and only if it is contained in every
+nonzero fully-invariant submodule of its injective hull. Strongly prime
+modules are prime, and they are decisive. To see the last claim, let \(M\) be
+strongly prime, let \(\tau\) be a torsion theory, and let
+\(0\neq m\in T_{\tau}(M)\). For \(m'\in M\), choose
+\(a_1,\ldots,a_n\in R\) satisfying \((*)\), and let
+\[
+  N=\{(ra_1m,\ldots,ra_nm)\mid r\in R\}\subseteq M^n.
+\]
+Then \(N\) is \(\tau\)-torsion. The map
+\[
+  \alpha\colon N\longrightarrow Rm',\qquad
+  (ra_1m,\ldots,ra_nm)\longmapsto rm'
+\]
+is a well-defined \(R\)-epimorphism by \((*)\). Hence \(M\) is
+\(\tau\)-torsion.
+
+Compressible modules are strongly prime, but the converse fails. For
+example, if \(R\) is the full \(2\times2\) matrix ring over a field, then
+\(R\) is strongly prime as a left \(R\)-module but is not compressible. If
+\(M\) is strongly prime, then its endomorphism ring need not be left
+strongly prime. For example, let \(R\) be a division ring and let \(M\) be an
+infinite-dimensional vector space over \(R\). If \(M\) is a strongly prime
+left \(R\)-module that is faithful as a right module over its endomorphism
+ring \(S\), and the trace of \(M\) in \(S\) contains a regular element, then
+\(S\) is left strongly prime \cite[J. Hutchinson, 1984]{Golan1986}. This
+holds in particular when \(M\) is strongly prime, finitely generated, and
+projective \cite[Beachy \& Blair, 1975]{Golan1986}.
+\end{example}
+
+\section{Decisive quotient modules and complements}
+\label{sec:31.2}
+
+\begin{proposition}[Golan 31.7]
+\label{prop:31.7}
+If \(I\) is an ideal of \(R\), then \(R/I\) is decisive as a left
+\(R\)-module if and only if every nonzero injective left \((R/I)\)-module is
+faithful.
+\end{proposition}
+
+\begin{proof}
+Put \(S=R/I\), and first assume that \(S\) is decisive as a left
+\(R\)-module. Let \(N\) be a nonzero injective left \(S\)-module, and let
+\(E\) be its injective hull in \(R\)-mod. Then
+\[
+  N=\{x\in E\mid Ix=(0)\}.
+\]
+Since \(\operatorname{Hom}_R(S,N)\neq(0)\), the module \(S\) is not
+\(\chi(E)\)-torsion. By decisiveness, \(S\) is \(\chi(E)\)-torsionfree.
+Hence \(S\) embeds into a direct product of copies of \(E\). The image lies
+in the corresponding product of copies of \(N=\{x\in E\mid Ix=0\}\), so
+there is an \(S\)-monomorphism \(S\to N^{\Omega}\) for some set \(\Omega\).
+Thus \(N\) is faithful as a left \(S\)-module.
+
+Conversely, assume that every nonzero injective left \(S\)-module is
+faithful. Let \(\tau\) be a torsion theory on \(R\)-mod for which \(S\) is
+not \(\tau\)-torsion. Take \(E\in\mathcal{T}_{\tau}\). Then there is a
+nonzero \(R\)-homomorphism \(S\to E\), because \(S\) is not
+\(\tau\)-torsionfree. Therefore
+\[
+  N=\{x\in E\mid Ix=0\}
+\]
+is a nonzero left \(S\)-module. By assumption, \(N\) is faithful, so there
+is an \(S\)-monomorphism \(S\to N^{\Omega}\) for some set \(\Omega\). This
+map is an \(R\)-homomorphism, and it extends to an \(R\)-homomorphism
+\(S\to E^{\Omega}\). Hence \(S\) embeds into a product of \(\tau\)-torsion
+modules. Products of torsion modules are torsion, so \(S\) is
+\(\tau\)-torsionfree. Thus \(S\) is decisive.
+\end{proof}
+
+\begin{proposition}[Golan 31.8]
+\label{prop:31.8}
+If \(M\) and \(N\) are decisive left \(R\)-modules, then
+\[
+  \chi(M)<\chi(N)\quad\Longleftrightarrow\quad \xi(M)<\xi(N).
+\]
+\end{proposition}
+
+\begin{proof}
+Assume first that \(\chi(M)<\chi(N)\). Then \(M\) is not
+\(\chi(N)\)-torsionfree: otherwise maximality of \(\chi(M)\) would give
+\(\chi(N)\leq\chi(M)\). Since \(M\) is decisive, it is
+\(\chi(N)\)-torsion, and hence \(\xi(M)\leq\chi(N)\).
+
+We cannot have \(\xi(M)=\xi(N)\). Indeed, the nonzero decisive module
+\(N\) satisfies \(\xi(N)\nleq\chi(N)\). If \(\xi(N)\leq\chi(N)\), then
+\(N\) would be both \(\xi(N)\)-torsion and \(\chi(N)\)-torsion, while also
+being \(\chi(N)\)-torsionfree, which is impossible. Hence
+\(\xi(M)\neq\xi(N)\). To prove \(\xi(M)<\xi(N)\), it remains to rule out
+\(\xi(M)\nleq\xi(N)\). If \(\xi(M)\nleq\xi(N)\), then \(M\) is not
+\(\xi(N)\)-torsion. By decisiveness, \(M\) is \(\xi(N)\)-torsionfree, so
+\[
+  \xi(N)\leq\chi(M)<\chi(N),
+\]
+which contradicts \(\xi(N)\nleq\chi(N)\). Therefore
+\(\xi(M)\leq\xi(N)\), and the strict inequality follows.
+
+Conversely, assume that \(\xi(M)<\xi(N)\). Then \(N\) is not
+\(\xi(M)\)-torsion: otherwise \(\xi(N)\leq\xi(M)\). By decisiveness, \(N\)
+is \(\xi(M)\)-torsionfree, so \(\xi(M)\leq\chi(N)\). We cannot have
+\(\chi(M)=\chi(N)\). Also, if \(N\) were not \(\chi(M)\)-torsionfree, then
+\(N\) would be \(\chi(M)\)-torsion and
+\[
+  \xi(M)<\xi(N)\leq\chi(M),
+\]
+so \(\xi(M)\leq\chi(M)\). This contradicts \(\xi(M)\nleq\chi(M)\), which
+holds because \(M\) is nonzero and decisive. Thus \(N\) is
+\(\chi(M)\)-torsionfree, and maximality of \(\chi(N)\) gives
+\(\chi(M)\leq\chi(N)\). The equality case is excluded, as noted above.
+Hence \(\chi(M)<\chi(N)\).
+\end{proof}
+
+For a torsion theory \(\tau\) on \(R\)-mod, define
+\[
+  \tau^{\nabla}=\bigwedge\{\sigma\in\mathrm{R\text{-}tors}\mid \sigma\nleq\tau\}.
+\]
+This definition has two immediate consequences:
+\[
+  \left(\bigwedge U\right)^{\nabla}
+    =\bigwedge\{\tau^{\nabla}\mid\tau\in U\}
+\]
+for every nonempty subset \(U\subseteq\mathrm{R\text{-}tors}\), and
+\(\tau\leq\sigma\) implies \(\tau^{\nabla}\leq\sigma^{\nabla}\).
+
+\begin{proposition}[Golan 31.9]
+\label{prop:31.9}
+A left \(R\)-module \(M\) is decisive if and only if
+\[
+  \xi(M)=\chi(M)^{\nabla}.
+\]
+\end{proposition}
+
+\begin{proof}
+Assume that \(M\) is decisive. Since \(M\) is nonzero, \(M\) cannot be both
+\(\xi(M)\)-torsion and \(\chi(M)\)-torsionfree. Also
+\(\xi(M)\nleq\chi(M)\): if \(\xi(M)\leq\chi(M)\), then the
+\(\xi(M)\)-torsion module \(M\) would be \(\chi(M)\)-torsion, contrary to
+the definition of \(\chi(M)\). Thus \(\chi(M)\) belongs to the set of
+theories \(\sigma\nleq\chi(M)\). By the definition of the meet,
+\[
+  \chi(M)^{\nabla}\leq\xi(M).
+\]
+Now let \(\tau\nleq\chi(M)\). Then \(M\) is not \(\tau\)-torsionfree:
+otherwise \(\tau\leq\chi(M)\). By decisiveness, \(M\) is
+\(\tau\)-torsion, so \(\xi(M)\leq\tau\). This holds for every
+\(\tau\nleq\chi(M)\), and hence \(\xi(M)\leq\chi(M)^{\nabla}\). Therefore
+\(\xi(M)=\chi(M)^{\nabla}\).
+
+Conversely, assume that \(\xi(M)=\chi(M)^{\nabla}\). Let
+\(\tau\in\mathrm{R\text{-}tors}\) and suppose that \(M\) is not
+\(\tau\)-torsionfree. Then \(\tau\nleq\chi(M)\), so
+\[
+  \tau\geq\bigwedge\{\sigma\mid\sigma\nleq\chi(M)\}
+  =\chi(M)^{\nabla}=\xi(M).
+\]
+Therefore \(M\) is \(\tau\)-torsion. Since \(\tau\) was arbitrary, \(M\) is
+decisive.
+\end{proof}
+
+\begin{proposition}[Golan 31.10]
+\label{prop:31.10}
+If \(M\) is a decisive left \(R\)-module and
+\(\xi(M)=\bigvee U\) for some nonempty subset \(U\) of R-tors, then
+\(\xi(M)\in U\).
+\end{proposition}
+
+\begin{proof}
+By hypothesis, \(M\) is \((\bigvee U)\)-torsion. If \(M\) were
+\(\tau\)-torsionfree for every \(\tau\in U\), then every such \(\tau\)
+would satisfy \(\tau\leq\chi(M)\). Hence \(\bigvee U\leq\chi(M)\), and
+therefore \(M\) would be \(\chi(M)\)-torsion, contradicting its
+\(\chi(M)\)-torsionfreeness. Thus there exists \(\tau\in U\) such that
+\(M\) is not \(\tau\)-torsionfree. By decisiveness, \(M\) is
+\(\tau\)-torsion, so
+\[
+  \xi(M)\leq\tau\leq\bigvee U=\xi(M).
+\]
+Therefore \(\xi(M)=\tau\in U\).
+\end{proof}
+
+\begin{proposition}[Golan 31.11]
+\label{prop:31.11}
+If \(\chi(M)\) is semistable for every cocritical left \(R\)-module \(M\),
+then every cocritical left \(R\)-module is decisive. The converse holds if
+the endomorphism ring of every indecomposable injective left \(R\)-module is
+a division ring.
+\end{proposition}
+
+Recall that a torsion theory is \emph{semistable} when every
+indecomposable injective module is either torsion or torsionfree.
+
+\begin{proof}
+Assume that \(\chi(M)\) is semistable for every cocritical module \(M\).
+Let \(M\) be a cocritical module, and let \(\tau\) be a torsion theory such
+that \(M\) is not \(\tau\)-torsion. Then \(E(M)\) is not \(\tau\)-torsion:
+if \(E(M)\) were \(\tau\)-torsion, its submodule \(M\) would also be
+\(\tau\)-torsion. Since \(M\) is uniform, its injective hull \(E(M)\) is
+indecomposable injective. By semistability, \(E(M)\) is
+\(\tau\)-torsionfree, and hence its submodule \(M\) is
+\(\tau\)-torsionfree. Thus \(M\) is decisive.
+
+Conversely, assume that every cocritical module is decisive and that the
+endomorphism ring of every indecomposable injective module is a division
+ring. By Corollary 14.30 of \cite[Chapter 14]{Golan1986}, every uniform
+module is cocritical. In particular, every indecomposable injective module
+is cocritical. Let \(N\) be a cocritical module. Then \(E(N)\) is uniform
+and cocritical, and \(\chi(N)=\chi(E(N))\).
+
+We show that \(\chi(N)\) is semistable. Let \(E\) be an indecomposable
+injective module that is not \(\chi(N)\)-torsion. By the description of
+cocritical modules in Proposition 14.25 of \cite[Chapter 14]{Golan1986},
+there is a nonzero \(R\)-homomorphism \(\alpha\colon E\to N\). Its image
+\(\operatorname{im}\alpha\) is cocritical. Since \(E\) is cocritical and
+decisive, the image of a nonzero map from \(E\) cannot be both
+\(\chi(N)\)-torsion and \(\chi(N)\)-torsionfree. Thus
+\(\chi(E)\geq\chi(N)\); equivalently, \(E\) is
+\(\chi(N)\)-torsionfree. Therefore \(\chi(N)\) is semistable.
+\end{proof}
+
+\section{Exercises}
+\label{sec:31.3}
+
+\begin{exercise}[Golan E31.1, Hongan 1982]
+\label{exr:31.1}
+A left \(R\)-module \(M\) is \emph{quasi-strongly prime} if, for every
+nonzero proper submodule \(N\) of \(M\), there is an element \(x\in N\) such
+that \(\operatorname{Hom}_R(Rx,M/N)\neq(0)\). Show that every
+quasi-strongly prime module is decisive.
+\end{exercise}
+
+\begin{exercise}[Golan E31.2, Handelman \& Lawrence 1975]
+\label{exr:31.2}
+Let \(I\) be an ideal of a ring \(R\). Show that a sufficient condition
+for \(R/I\) to be decisive as a left \(R\)-module is that the ring \(R/I\)
+is left strongly prime. Give an example showing that the converse is
+false.
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\textbf{Answer to Exercise \ref{exr:31.1}.}
+Let \(M\) be quasi-strongly prime and let \(\tau\) be a torsion theory such
+that \(M\) is not \(\tau\)-torsionfree. Put \(N=T_{\tau}(M)\). If
+\(N\neq M\), then \(N\) is a nonzero proper submodule of \(M\), and
+\(M/N\) is \(\tau\)-torsionfree. By hypothesis, there is \(x\in N\) and a
+nonzero map \(Rx\to M/N\). Its image is both \(\tau\)-torsion (as an image
+of a submodule of \(N\)) and \(\tau\)-torsionfree (as a submodule of
+\(M/N\)), a contradiction. Hence \(N=M\), so \(M\) is \(\tau\)-torsion.
+
+The second exercise is left as a guide to the literature. The forward
+implication follows from Example \ref{ex:31.2}: a strongly prime left
+\(R/I\)-module is strongly prime as a left \(R\)-module, hence decisive.

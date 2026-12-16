@@ -1,0 +1,1345 @@
+\chapter{The relative Jacobson radical}
+\label{chap:24}
+
+This chapter studies the analogue of the Jacobson radical for a torsion
+theory $\tau$.  Instead of maximal submodules, we intersect the submodules
+whose quotients are $\tau$-cocritical.  We follow Golan
+\cite[Chapter 24]{Golan1986}.
+
+\section{The relative radical and small submodules}
+\label{sec:24.1}
+
+Let $\tau$ be a torsion theory on $R$-mod.  For a left $R$-module $M$,
+define the \emph{$\tau$-Jacobson radical} of $M$ by
+\[
+  \tau\text{-}\operatorname{rad}(M)
+    =\bigcap\{N\mid M/N\text{ is a }\tau\text{-cocritical left }R\text{-module}\}.
+\]
+By convention, the intersection of an empty family of subsets of $M$ is
+$M$.  Each submodule $N$ in the intersection is $\tau$-pure in $M$, so
+$\tau\text{-}\operatorname{rad}(M)$ is a $\tau$-pure submodule of $M$ and
+contains $T_{\tau}(M)$.  Also
+\[
+  \tau\text{-}\operatorname{rad}\bigl(
+    M/\tau\text{-}\operatorname{rad}(M)\bigr)=(0)
+\]
+for every left $R$-module $M$.  In general,
+$\tau\text{-}\operatorname{rad}(M)=(0)$ if and only if $M$ embeds in a
+direct product of $\tau$-cocritical left $R$-modules.
+
+\begin{example}[Golan 24.1]\label{ex:24.1}
+For the trivial torsion theory $\xi$, one has
+\[
+  \xi\text{-}\operatorname{rad}(M)=J(M)
+\]
+for every left $R$-module $M$.  Indeed, the $\xi$-cocritical modules are
+exactly the simple left $R$-modules (because $\xi$ makes every module
+torsionfree, and cocritical means simple), and the Jacobson radical of $M$
+is the intersection of the maximal submodules of $M$.
+\end{example}
+
+\begin{proposition}[Golan 24.2]\label{prop:24.2}
+If $\tau$ is a torsion theory on $R$-mod, then
+$\tau\text{-}\operatorname{rad}(-)$ is a subfunctor of the identity
+endofunctor on $R$-mod.
+\end{proposition}
+
+\begin{proof}
+Let $\alpha\colon M\to N$ be an $R$-homomorphism.  Suppose that $N'$ is a
+submodule of $N$ with $N/N'$ $\tau$-cocritical.  Then
+$M/N'\alpha^{-1}$ is either $(0)$ or a $\tau$-cocritical left
+$R$-module, because it is isomorphic to a submodule of $N/N'$.  In either
+case,
+\[
+  \tau\text{-}\operatorname{rad}(M)\subseteq N'\alpha^{-1}.
+\]
+Hence
+\[
+  \bigl[\tau\text{-}\operatorname{rad}(M)\bigr]\alpha
+    \subseteq\tau\text{-}\operatorname{rad}(N).
+\]
+Thus $\tau\text{-}\operatorname{rad}(-)$ is a subfunctor of the identity
+endofunctor on $R$-mod.
+\end{proof}
+
+\lean{TorsionBook.Chapter24.comap_sInf}
+\leancaption{Lean proof: preimages preserve intersections of submodules}
+\begin{leancode}
+-- Lean proof: preimages preserve intersections of submodules.
+import Mathlib.LinearAlgebra.Quotient.Basic
+
+noncomputable section
+
+namespace TorsionBook.Chapter24
+
+universe u v w
+
+variable {R : Type u} [Ring R] {M : Type v} [AddCommGroup M] [Module R M]
+variable {N : Type w} [AddCommGroup N] [Module R N]
+
+/-- Preimages under a linear map preserve arbitrary intersections of
+submodules. -/
+theorem comap_sInf (f : M →ₗ[R] N) (S : Set (Submodule R N)) :
+    (sInf S).comap f =
+      sInf {K : Submodule R M | ∃ L ∈ S, K = L.comap f} := by
+  ext x
+  simp only [Submodule.mem_comap, Submodule.mem_sInf, exists_prop]
+  constructor
+  · intro h K hK
+    obtain ⟨L, hL, rfl⟩ := hK
+    exact h L hL
+  · intro h L hL
+    exact h (L.comap f) ⟨L, hL, rfl⟩
+
+end TorsionBook.Chapter24
+\end{leancode}
+
+\lean{TorsionBook.Chapter24.sInf_le_comap_sInf}
+\leancaption{Lean proof: the lattice step in Proposition~\ref{prop:24.2}}
+\begin{leancode}
+-- Lean proof: the lattice step in Proposition 24.2.
+import Mathlib.LinearAlgebra.Quotient.Basic
+
+noncomputable section
+
+namespace TorsionBook.Chapter24
+
+universe u v w
+
+variable {R : Type u} [Ring R] {M : Type v} [AddCommGroup M] [Module R M]
+variable {N : Type w} [AddCommGroup N] [Module R N]
+
+/-- Preimages under a linear map preserve arbitrary intersections of
+submodules. -/
+theorem comap_sInf (f : M →ₗ[R] N) (S : Set (Submodule R N)) :
+    (sInf S).comap f =
+      sInf {K : Submodule R M | ∃ L ∈ S, K = L.comap f} := by
+  ext x
+  simp only [Submodule.mem_comap, Submodule.mem_sInf, exists_prop]
+  constructor
+  · intro h K hK
+    obtain ⟨L, hL, rfl⟩ := hK
+    exact h L hL
+  · intro h L hL
+    exact h (L.comap f) ⟨L, hL, rfl⟩
+
+/-- If every submodule in a family `P` of submodules of `M` contains the
+preimage of every member of a family `S` of submodules of `N`, then the
+intersection of `P` lies in the preimage of the intersection of `S`. -/
+theorem sInf_le_comap_sInf (f : M →ₗ[R] N) (S : Set (Submodule R N))
+    (P : Set (Submodule R M))
+    (hP : ∀ L ∈ S, L.comap f ∈ P) :
+    sInf P ≤ (sInf S).comap f := by
+  rw [comap_sInf]
+  apply le_sInf
+  intro K hK
+  obtain ⟨L, hL, rfl⟩ := hK
+  exact sInf_le (hP L hL)
+
+end TorsionBook.Chapter24
+\end{leancode}
+
+Before the next proposition, recall that the $\tau$-purification of a
+submodule $N$ of $M$ is the smallest $\tau$-pure submodule $N'$ of $M$
+containing $N$.  It is given by $N'/N=T_{\tau}(M/N)$.
+
+\begin{definition}[$\tau$-small submodule]\label{def:24.1}
+Let $\tau$ be a torsion theory on $R$-mod, let $M$ be a left $R$-module,
+and let $N$ be a submodule of $M$ with $\tau$-purification $N'$ in $M$.
+We say that $N$ is \emph{$\tau$-small} in $M$ when there is no proper
+$\tau$-pure submodule $N''$ of $M$ such that $N'+N''$ is $\tau$-dense in
+$M$.
+\end{definition}
+
+\begin{proposition}[Golan 24.3]\label{prop:24.3}
+If $\tau$ is a torsion theory on $R$-mod and $M$ is a left $R$-module,
+then $\tau\text{-}\operatorname{rad}(M)$ contains the sum of all
+$\tau$-small submodules of $M$.
+\end{proposition}
+
+\begin{proof}
+Let $N$ be a $\tau$-small submodule of $M$ with $\tau$-purification $N'$
+in $M$, and let $W$ be a submodule of $M$ such that $M/W$ is
+$\tau$-cocritical.  Then $W$ is $\tau$-pure in $M$.  If $N'+W$ properly
+contains $W$, then $(N'+W)/W$ is a nonzero submodule of the
+$\tau$-cocritical module $M/W$, hence is $\tau$-dense in $M/W$.  This
+contradicts the $\tau$-smallness of $N$.  Therefore $N'+W=W$, and so
+$N'\subseteq W$.  Thus $N\subseteq\tau\text{-}\operatorname{rad}(M)$ for
+every $\tau$-small submodule $N$ of $M$.  Consequently, the sum of all
+$\tau$-small submodules of $M$ is contained in
+$\tau\text{-}\operatorname{rad}(M)$.
+\end{proof}
+
+\begin{proposition}[Golan 24.4]\label{prop:24.4}
+If $\tau$ is a torsion theory on $R$-mod and $M$ is a left $R$-module,
+then
+\[
+  \tau\text{-}\operatorname{rad}(M)/T_{\tau}(M)
+    =\tau\text{-}\operatorname{rad}(U_{\tau}(M)).
+\]
+\end{proposition}
+
+\begin{proof}
+A submodule $N$ of $M$ makes $M/N$ $\tau$-cocritical if and only if
+$T_{\tau}(M)\subseteq N$ and
+\[
+  U_{\tau}(M)/[N/T_{\tau}(M)]
+\]
+is $\tau$-cocritical.  The result now follows directly from the definition
+of the relative radical.
+\end{proof}
+
+\begin{proposition}[Golan 24.5]\label{prop:24.5}
+If $\tau$ is a torsion theory on $R$-mod, then
+\[
+  \tau\text{-}\operatorname{rad}(R)
+    =\bigcap\{(0:M)\mid M\text{ is a }\tau\text{-cocritical left }R\text{-module}\},
+\]
+and this equals
+\[
+  \bigcap\{(0:M)\mid
+    M\text{ is a }\tau\text{-injective }\tau\text{-cocritical
+    left }R\text{-module}\}.
+\]
+\end{proposition}
+
+\begin{proof}
+If $M$ is a $\tau$-cocritical left $R$-module, then $Rm$ is
+$\tau$-cocritical for every nonzero $m\in M$.  Hence
+\[
+  (0:M)=\bigcap\{(0:Rm)\mid 0\neq m\in M\}\supseteq
+  \tau\text{-}\operatorname{rad}(R).
+\]
+Therefore
+\[
+  \bigcap\{(0:M)\mid M\text{ is a }\tau\text{-cocritical left }R\text{-module}\}
+  \supseteq\tau\text{-}\operatorname{rad}(R).
+\]
+Conversely, if $a$ belongs to the left-hand intersection, then
+$a(R/I)=(0)$ for every left ideal $I$ of $R$ such that $R/I$ is
+$\tau$-cocritical.  Thus $a\in I$ for every such $I$, so
+$a\in\tau\text{-}\operatorname{rad}(R)$.
+
+If $M$ is a $\tau$-cocritical left $R$-module, then by Proposition 14.3
+of \cite[Chapter 14]{Golan1986}, $E_{\tau}(M)$ is also $\tau$-cocritical.
+Moreover, $(0:M)\supseteq(0:E_{\tau}(M))$.  Therefore
+\[
+  \bigcap\{(0:M)\mid M\text{ is }\tau\text{-injective and
+    }\tau\text{-cocritical}\}\subseteq\tau\text{-}\operatorname{rad}(R).
+\]
+The reverse containment is trivial, so we obtain the second equality.
+\end{proof}
+
+\begin{proposition}[Golan 24.6]\label{prop:24.6}
+Let $\tau$ be a torsion theory on $R$-mod such that
+$\tau\text{-}\operatorname{rad}(R)/T_{\tau}(R)$ has a
+$\tau$-composition series of length $n$.  Then
+\[
+  \bigl[\tau\text{-}\operatorname{rad}(R)\bigr]^{n+1}M=(0)
+\]
+for every $\tau$-torsionfree left $R$-module $M$.
+\end{proposition}
+
+\begin{proof}
+Since $\tau\text{-}\operatorname{rad}(R)$ annihilates every
+$\tau$-cocritical left $R$-module, the $\tau$-composition series of
+length $n$ for $\tau\text{-}\operatorname{rad}(R)/T_{\tau}(R)$ shows that
+\[
+  \bigl[\tau\text{-}\operatorname{rad}(R)\bigr]^{n+1}\subseteq T_{\tau}(R).
+\]
+Hence, for any $\tau$-torsionfree left $R$-module $M$,
+\[
+  \bigl[\tau\text{-}\operatorname{rad}(R)\bigr]^{n+1}M
+    \subseteq T_{\tau}(R)M=(0).
+\]
+\end{proof}
+
+In particular, if $\tau$ is a torsion theory on $R$-mod such that $R$ is
+$\tau$-artinian, then $R$ is also $\tau$-noetherian by
+Proposition 21.14 of \cite[Chapter 21]{Golan1986}.  By Propositions 20.3
+and 21.3 of the previous chapters,
+$\tau\text{-}\operatorname{rad}(R)/T_{\tau}(R)$ is both
+$\tau$-noetherian and $\tau$-artinian, hence has a
+$\tau$-composition series by Proposition 22.4 of
+\cite[Chapter 22]{Golan1986}.
+
+An ideal $H$ of $R$ is \emph{$\tau$-primitive} when it has the form
+$(0:M)$ for some cyclic $\tau$-cocritical left $R$-module $M$.  Since
+$\tau\text{-}\operatorname{rad}(R)$ is an ideal, Proposition~\ref{prop:24.5}
+shows that $\tau\text{-}\operatorname{rad}(R)$ is the intersection of all
+$\tau$-primitive ideals of $R$.  Note also that $(0)$ is a
+$\tau$-primitive ideal if and only if there exists a faithful cyclic
+$\tau$-cocritical left $R$-module.
+
+\section{Behaviour over relatively artinian rings}
+\label{sec:24.2}
+
+\begin{proposition}[Golan 24.7]\label{prop:24.7}
+Let $\tau$ be a torsion theory on $R$-mod such that $R$ satisfies the
+descending chain condition on ideals that are $\tau$-pure as left ideals.
+If $M$ is a left $R$-module such that
+$\tau\text{-}\operatorname{ssoc}(M)$ is $\tau$-torsionfree, then:
+\begin{enumerate}[label=(\arabic*)]
+  \item $(0:\tau\text{-}\operatorname{ssoc}(M))$ is a finite
+        intersection of $\tau$-primitive ideals; and
+  \item there exists a $\tau$-semicocritical submodule $N$ of
+        $\tau\text{-}\operatorname{ssoc}(M)$ satisfying
+        $(0:\tau\text{-}\operatorname{ssoc}(M))=(0:N)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $N_1$ be a $\tau$-semicocritical submodule of $M$ and put
+$H_1=(0:N_1)$.  Then $H_1$ is a finite intersection of $\tau$-primitive
+ideals.  If $H_1(\tau\text{-}\operatorname{ssoc}(M))\neq(0)$, then there
+is a $\tau$-semicocritical submodule $N_2$ of $M$ such that $H_1N_2\neq(0)$.
+Put $H_2=(0:N_2)$.  Then
+\[
+  (0:N_1+N_2)=H_1\cap H_2\subsetneq H_1.
+\]
+Moreover, $H_1\cap H_2$ is $\tau$-pure in $R$ and is a finite
+intersection of $\tau$-primitive ideals of $R$.  Continuing in this
+manner, we obtain a chain
+\[
+  R\supsetneq H_1\supsetneq H_1\cap H_2\supsetneq\cdots
+\]
+of ideals of $R$ that are $\tau$-pure as left ideals.  By hypothesis, the
+chain terminates after finitely many steps.  Hence there is a least
+integer $k$ such that $\tau\text{-}\operatorname{ssoc}(M)$ is annihilated
+by $H_1\cap\cdots\cap H_k$.  By Proposition 16.8 of
+\cite[Chapter 16]{Golan1986}, $N=N_1+\cdots+N_k$ is a
+$\tau$-semicocritical submodule of $M$.  Also
+\[
+  (0:\tau\text{-}\operatorname{ssoc}(M))=(0:N)=H_1\cap\cdots\cap H_k.
+\]
+\end{proof}
+
+\begin{proposition}[Golan 24.8]\label{prop:24.8}
+Let $\tau$ be a torsion theory on $R$-mod and let $M$ be a left
+$R$-module.  Then
+\[
+  \bigl[\tau\text{-}\operatorname{rad}(R)\bigr]M
+    \subseteq\tau\text{-}\operatorname{rad}(M).
+\]
+\end{proposition}
+
+\begin{proof}
+Every element $m$ of $M$ defines an $R$-homomorphism $R\to M$ by
+$r\mapsto rm$.  By Proposition~\ref{prop:24.2},
+\[
+  \bigl[\tau\text{-}\operatorname{rad}(R)\bigr]m
+    \subseteq\tau\text{-}\operatorname{rad}(M)
+\]
+for each such $m$.  The result follows immediately.
+\end{proof}
+
+\begin{proposition}[Golan 24.9]\label{prop:24.9}
+For a torsion theory $\tau$ on $R$-mod the following conditions are
+equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\tau\text{-}\operatorname{rad}(M)=(0)$ for every
+        $\tau$-torsionfree left $R$-module $M$;
+  \item (i) injective hulls of $\tau$-cocritical left $R$-modules are
+        $\tau$-cocritical, and (ii) every nonzero $\tau$-torsionfree left
+        $R$-module has a $\tau$-cocritical homomorphic image;
+  \item there is a member of $\tau$ which is a direct product of injective
+        $\tau$-cocritical modules.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$(1)\Rightarrow(3)$:  Let $E$ be a member of $\tau$.  Since
+$\tau\text{-}\operatorname{rad}(E)=(0)$ by (1), we have a canonical
+embedding
+\[
+  E\to E'=\prod(E/N_i),
+\]
+where each $E/N_i$ is $\tau$-cocritical.  Then $E_i=E(E/N_i)$ is also
+$\tau$-cocritical for each $i$ by (2), and
+$\tau=\xi(E)\geq\xi(\prod E_i)$.  Conversely, each $E_i$ is
+$\tau$-torsionfree, so $\xi(\prod E_i)\geq\tau$.  Hence $\prod E_i$ is a
+member of $\tau$.
+
+$(3)\Rightarrow(2)$:  If $M$ is a $\tau$-torsionfree left $R$-module,
+then by (3) there is an $R$-monomorphism
+$\alpha\colon M\to E=\prod E_i$, where each $E_i$ is an injective
+$\tau$-cocritical left $R$-module.  Let $\pi_i\colon E\to E_i$ be the
+canonical projection.  There is some $h$ with $M\alpha\pi_h\neq(0)$.
+Then $M\alpha\pi_h$ is a $\tau$-cocritical homomorphic image of $M$,
+proving (2ii).  If $M$ is $\tau$-cocritical, then $\alpha\pi_h$ must be
+monic, because $E_h$ is $\tau$-torsionfree.  Hence
+$E_h\cong E(M)$, so $E(M)$ is also $\tau$-cocritical, proving (2i).
+
+$(2)\Rightarrow(1)$:  Let $M$ be a $\tau$-torsionfree left $R$-module,
+and suppose that $\tau\text{-}\operatorname{rad}(M)\neq(0)$.  Then
+$\tau\text{-}\operatorname{rad}(M)$ is a $\tau$-torsionfree left
+$R$-module, so by (2ii) it has a $\tau$-cocritical homomorphic image
+$N'=\tau\text{-}\operatorname{rad}(M)/N$.  Then $E(N')$ is also
+$\tau$-cocritical, and the canonical surjection
+$\tau\text{-}\operatorname{rad}(M)\to N'$ can be extended to a nonzero
+$R$-homomorphism $\beta\colon M\to E(N')$.  Then $M/\ker(\beta)$ is a
+$\tau$-cocritical homomorphic image of $M$, so
+$\tau\text{-}\operatorname{rad}(M)\subseteq\ker(\beta)$, a
+contradiction.  Thus $\tau\text{-}\operatorname{rad}(M)=(0)$.
+\end{proof}
+
+\begin{proposition}[Golan 24.10]\label{prop:24.10}
+Let $\tau$ be a torsion theory on $R$-mod.  A nonzero left $R$-module $M$
+is $\tau$-semicocritical if and only if it is $\tau$-artinian and
+$\tau\text{-}\operatorname{rad}(M)=(0)$.
+\end{proposition}
+
+\begin{proof}
+Assume that $M$ is $\tau$-semicocritical.  By Proposition 16.5 of
+\cite[Chapter 16]{Golan1986}, $M$ has a $\tau$-dense submodule
+$N=N_1\oplus\cdots\oplus N_n$, where the $N_i$ are $\tau$-cocritical
+left $R$-modules.  Each $N_i$ is $\tau$-artinian, so $N$ is
+$\tau$-artinian by Proposition 21.3 of \cite[Chapter 21]{Golan1986}.
+Since $M/N$ is $\tau$-torsion, it is $\tau$-artinian.  Another application
+of Proposition 21.3 shows that $M$ is $\tau$-artinian.
+
+Because $M$ is $\tau$-semicocritical, there is an $R$-monomorphism
+$\alpha$ from $M$ into a finite direct sum
+$M_1\oplus\cdots\oplus M_t$ of $\tau$-cocritical left $R$-modules.  For
+each $1\leq k\leq t$, let $v_k$ be the projection onto the $k$th summand
+and let $W_k=\ker(\alpha v_k)$.  Then $M/W_k$ is isomorphic to a
+submodule of $M_k$, so it is $\tau$-cocritical.  Moreover,
+\[
+  \tau\text{-}\operatorname{rad}(M)\subseteq\bigcap W_k=(0),
+\]
+so $\tau\text{-}\operatorname{rad}(M)=(0)$.
+
+Conversely, assume that $M$ is $\tau$-artinian and
+$\tau\text{-}\operatorname{rad}(M)=(0)$.  Let
+$\{N_i\mid i\in\Omega\}$ be the set of all submodules of $M$ such that
+$M/N_i$ is $\tau$-cocritical.  We may assume that $\Omega$ is linearly
+ordered.  For each $i$, put
+\[
+  W_i=\bigcap\{N_j\mid j\leq i\}.
+\]
+Each $N_j$ is $\tau$-pure in $M$, hence so is each $W_i$.  Moreover,
+$W_1\supseteq W_2\supseteq\cdots$, so by assumption there is a natural
+number $t$ such that $W_i=W_t$ for all $i\geq t$.  Therefore
+\[
+  W_t=\bigcap_{i\in\Omega}N_i
+    =\tau\text{-}\operatorname{rad}(M)=(0).
+\]
+Thus we have a canonical $R$-monomorphism from $M$ to
+$M/N_1\oplus\cdots\oplus M/N_t$, which proves that $M$ is
+$\tau$-semicocritical.
+\end{proof}
+
+\begin{corollary}[Golan 24.11]\label{cor:24.11}
+If $\tau$ is a torsion theory on $R$-mod and $M$ is a $\tau$-artinian
+left $R$-module, then $M/\tau\text{-}\operatorname{rad}(M)$ is
+$\tau$-semicocritical.
+\end{corollary}
+
+\begin{proof}
+Put $R'=\tau\text{-}\operatorname{rad}(M)$.  The quotient $M/R'$ is
+$\tau$-artinian by Proposition 21.3, and
+\[
+  \tau\text{-}\operatorname{rad}(M/R')=(0)
+\]
+by the definition of $\tau$-$\operatorname{rad}(M)$ (or
+Proposition~\ref{prop:24.10}).  Hence $M/R'$ is $\tau$-semicocritical.
+\end{proof}
+
+\begin{corollary}[Golan 24.12]\label{cor:24.12}
+Let $\tau$ be a torsion theory on $R$-mod such that $R$ is a
+$\tau$-artinian ring.  Then
+\[
+  \tau\text{-}\operatorname{rad}(R)=T_{\tau}(R)
+\]
+if and only if $U_{\tau}(R)$ is $\tau$-semicocritical.
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{prop:24.4} applied to $M=R$,
+\[
+  \tau\text{-}\operatorname{rad}(R)/T_{\tau}(R)
+    =\tau\text{-}\operatorname{rad}(U_{\tau}(R)).
+\]
+Since $U_{\tau}(R)$ is $\tau$-torsionfree, it is also $\tau$-artinian
+by Proposition 21.3.  Proposition~\ref{prop:24.10} now gives the
+equivalence.
+\end{proof}
+
+\begin{proposition}[Golan 24.13]\label{prop:24.13}
+If $\tau$ is a torsion theory on $R$-mod and $R$ is $\tau$-artinian,
+then $R/I$ is $\tau$-semicocritical for every $\tau$-primitive ideal $I$
+of $R$.
+\end{proposition}
+
+\begin{proof}
+By definition, $I=(0:N)$ for some cyclic $\tau$-cocritical left
+$R$-module $N$.  Thus
+\[
+  I=\bigcap\{(0:x)\mid x\in N\}.
+\]
+Each $(0:x)$ is $\tau$-pure in $R$, and the family of all $\tau$-pure
+left ideals of $R$ is closed under arbitrary intersections.  The
+$\tau$-artinian condition on $R$ gives elements $x_1,\dots,x_n$ of $N$
+such that
+\[
+  I=\bigcap_{i=1}^n(0:x_i).
+\]
+Hence there is a canonical embedding of $R/I$ into
+$Rx_1\oplus\cdots\oplus Rx_n$, where each $Rx_i$ is $\tau$-cocritical.
+Therefore $R/I$ is $\tau$-semicocritical.
+\end{proof}
+
+\begin{proposition}[Golan 24.14]\label{prop:24.14}
+Let $\tau$ be a torsion theory on $R$-mod such that $R$ is
+$\tau$-artinian.  Let $M$ be a $\tau$-torsionfree left $R$-module and
+let $H_1,\dots,H_n$ be $\tau$-primitive ideals of $R$ satisfying
+\[
+  H_1\cap\cdots\cap H_n\subseteq
+  (0:\tau\text{-}\operatorname{ssoc}(M)).
+\]
+Then
+\[
+  \tau\text{-}\operatorname{ssoc}(M)
+    =\{x\in M\mid (H_1\cap\cdots\cap H_n)x=(0)\}.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $H=H_1\cap\cdots\cap H_n$ and let
+$N=\{x\in M\mid Hx=(0)\}$.  By hypothesis,
+$\tau\text{-}\operatorname{ssoc}(M)\subseteq N$, so we must show the
+reverse inclusion.  By Proposition~\ref{prop:24.13}, each $R/H_i$ is
+$\tau$-semicocritical, hence $R/H$ is also $\tau$-semicocritical.  If $x$
+is a nonzero element of $N$, then $Rx$ is a $\tau$-torsionfree
+homomorphic image of $R/H$, so by Proposition 16.10 of
+\cite[Chapter 16]{Golan1986}, $Rx$ is also $\tau$-semicocritical.  By
+Proposition 16.8 of the same chapter, every finitely generated submodule
+of $N$ is $\tau$-semicocritical.  Thus $N\subseteq
+\tau\text{-}\operatorname{ssoc}(M)$.
+\end{proof}
+
+\begin{proposition}[Golan 24.15]\label{prop:24.15}
+Let $\tau$ be a torsion theory on $R$-mod such that $R$ is
+$\tau$-artinian, and let $M$ be a $\tau$-torsionfree left $R$-module.
+Then:
+\begin{enumerate}[label=(\arabic*)]
+  \item there exists a least natural number
+        $h\leq\operatorname{len}_{\tau}\bigl(
+          \tau\text{-}\operatorname{rad}(R)/T_{\tau}(R)\bigr)+1$
+        such that $\bigl[\tau\text{-}\operatorname{rad}(R)\bigr]M=(0)$;
+        and
+  \item $\tau\text{-}\operatorname{ssoc}_i(M)
+        =\{x\in M\mid[\tau\text{-}\operatorname{rad}(R)]^i x=(0)\}$
+        for all $i\leq h$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:24.6}, (1) holds for
+$h=\operatorname{len}_{\tau}(\tau\text{-}\operatorname{rad}(R)/
+T_{\tau}(R))+1$, so we can choose the least such $h$.  Since $R$ is
+$\tau$-artinian, $\tau\text{-}\operatorname{rad}(R)$ is the
+intersection of finitely many $\tau$-primitive ideals of $R$ (see
+Proposition 24.26 below).  Hence Proposition~\ref{prop:24.14} gives
+\[
+  \tau\text{-}\operatorname{ssoc}(M)
+    =\{x\in M\mid[\tau\text{-}\operatorname{rad}(R)]x=(0)\}.
+\]
+This proves (2) for $i=1$.
+
+We claim that $\tau\text{-}\operatorname{ssoc}(M)$ is $\tau$-pure in
+$M$.  By Proposition 21.14 of \cite[Chapter 21]{Golan1986}, $R$ is
+$\tau$-noetherian.  If $x$ is an element of the $\tau$-purification of
+$\tau\text{-}\operatorname{ssoc}(M)$ in $M$, then
+$(\tau\text{-}\operatorname{ssoc}(M):x)$ contains a finitely generated
+$\tau$-dense left ideal $I$ of $R$, by Proposition 20.17 of
+\cite[Chapter 20]{Golan1986}.  In particular, $Ix$ is a nonzero finitely
+generated submodule of $\tau\text{-}\operatorname{ssoc}(M)$, so by
+Proposition 16.8 of \cite[Chapter 16]{Golan1986}, it is contained in a
+$\tau$-cocritical submodule $N$ of $M$.  Thus $Rx\cap N$ is nonzero and
+$\tau$-semicocritical.  Moreover, there is a canonical $R$-epimorphism
+from $R/I$ to $R/[Rx\cap N]$, so $Rx\cap N$ is $\tau$-dense in $Rx$.
+Also $Rx$ has finite uniform dimension, so by Proposition 16.7 of
+\cite[Chapter 16]{Golan1986}, $Rx$ is $\tau$-semicocritical.  Therefore
+$x\in\tau\text{-}\operatorname{ssoc}(M)$, proving the claim.
+
+Now $M'=M/\tau\text{-}\operatorname{ssoc}(M)$ is $\tau$-torsionfree.
+By Proposition~\ref{prop:24.14},
+\[
+  \tau\text{-}\operatorname{ssoc}_2(M')
+    =\tau\text{-}\operatorname{ssoc}(M')
+    =\{x\in M'\mid[\tau\text{-}\operatorname{rad}(R)]x=(0)\}
+    =\tau\text{-}\operatorname{ssoc}_2(M)/\tau\text{-}\operatorname{ssoc}(M).
+\]
+Hence
+\[
+  \tau\text{-}\operatorname{ssoc}_2(M)
+    =\{x\in M\mid[\tau\text{-}\operatorname{rad}(R)]^2x=(0)\}.
+\]
+Continuing in this way proves (2) for every $i\leq h$.
+\end{proof}
+
+\begin{corollary}[Golan 24.16]\label{cor:24.16}
+Let $\tau$ be a torsion theory on $R$-mod such that $R$ is
+$\tau$-artinian and let $\{M_i\mid i\in\Omega\}$ be a set of
+$\tau$-torsionfree left $R$-modules.  Then
+\[
+  \tau\text{-}\operatorname{ssoc}\Bigl(\bigoplus_{i\in\Omega}M_i\Bigr)
+    =\bigoplus_{i\in\Omega}\tau\text{-}\operatorname{ssoc}(M_i).
+\]
+\end{corollary}
+
+\begin{proof}
+Let $M=\bigoplus_{i\in\Omega}M_i$.  If $m=\sum m_i$ is an element of
+$M$, with $m_i\in M_i$ for each $i$, then
+$[\tau\text{-}\operatorname{rad}(R)]m=(0)$ if and only if
+$[\tau\text{-}\operatorname{rad}(R)]m_i=(0)$ for all $i$.  Therefore
+Proposition~\ref{prop:24.15} gives the desired equality.
+\end{proof}
+
+\begin{proposition}[Golan 24.17]\label{prop:24.17}
+Let $\tau$ be a torsion theory on $R$-mod such that $R$ is
+$\tau$-artinian.  Then every noetherian $\tau$-torsionfree left
+$R$-module has a $\tau$-composition series.
+\end{proposition}
+
+\begin{proof}
+Let $M$ be a noetherian $\tau$-torsionfree left $R$-module.  By
+Proposition~\ref{prop:24.15}, there is a natural number $n$ such that
+$M=\tau\text{-}\operatorname{ssoc}_n(M)$.  Since $M$ is noetherian, each
+\[
+  W_i=\tau\text{-}\operatorname{ssoc}_{i+1}(M)/
+      \tau\text{-}\operatorname{ssoc}_i(M)
+\]
+is finitely generated.  By Proposition 16.8 of
+\cite[Chapter 16]{Golan1986}, each $W_i$ is $\tau$-semicocritical.  In
+particular, there is an irredundant set $\{N_1,\dots,N_k\}$ of submodules
+of $W_i$ such that $\bigcap N_j=(0)$ and $W_i/N_j$ is $\tau$-cocritical
+for every $1\leq j\leq k$.  Then
+\[
+  W_i\supsetneq N_1\supsetneq N_1\cap N_2\supsetneq\cdots
+    \supsetneq\bigcap N_j=(0)
+\]
+is a $\tau$-composition series for $W_i$.  Concatenating these series for
+all $i\leq n$ gives a $\tau$-composition series for $M$.
+\end{proof}
+
+\section{The relativized Nakayama lemma}
+\label{sec:24.3}
+
+\begin{proposition}[Golan 24.18]\label{prop:24.18}
+For a torsion theory $\tau$ on $R$-mod the following conditions are
+equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item if $M$ is a left $R$-module, then
+        $\tau\text{-}\operatorname{rad}(M)$ is the $\tau$-purification
+        of $[\tau\text{-}\operatorname{rad}(R)]M$ in $M$;
+  \item if $M$ is a left $R$-module satisfying
+        $[\tau\text{-}\operatorname{rad}(R)]M\subseteq T_{\tau}(M)$,
+        then $\tau\text{-}\operatorname{rad}(M)=T_{\tau}(M)$;
+  \item if $\alpha\colon M\to N$ is an $R$-epimorphism, then the
+        $\tau$-purification of
+        $[\tau\text{-}\operatorname{rad}(M)]\alpha$ in $N$ is
+        $\tau\text{-}\operatorname{rad}(N)$;
+  \item the class of all left $R$-modules $M$ satisfying
+        $\tau\text{-}\operatorname{rad}(M)=T_{\tau}(M)$ is closed under
+        taking homomorphic images.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$(1)\Rightarrow(2)$:  Clearly (1) implies (2).  Conversely, assume (2)
+and let $M$ be a left $R$-module.  Put
+$M'=M/[\tau\text{-}\operatorname{rad}(R)]M$.  Then
+$[\tau\text{-}\operatorname{rad}(R)]M'=(0)\subseteq T_{\tau}(M')$, so
+by (2), $\tau\text{-}\operatorname{rad}(M')=T_{\tau}(M')$.  By
+Proposition~\ref{prop:24.2},
+\[
+  \tau\text{-}\operatorname{rad}(M)/
+    [\tau\text{-}\operatorname{rad}(R)]M
+    \subseteq\tau\text{-}\operatorname{rad}(M').
+\]
+On the other hand, $\tau\text{-}\operatorname{rad}(M)/
+[\tau\text{-}\operatorname{rad}(R)]M$ is $\tau$-pure in $M'$, so the
+reverse containment holds.  Hence
+\[
+  T_{\tau}(M')=\tau\text{-}\operatorname{rad}(M)/
+    [\tau\text{-}\operatorname{rad}(R)]M,
+\]
+which says that $\tau\text{-}\operatorname{rad}(M)$ is the
+$\tau$-purification of $[\tau\text{-}\operatorname{rad}(R)]M$ in $M$.
+This proves (1).
+
+$(1)\Rightarrow(3)$:  Let $M'=[\tau\text{-}\operatorname{rad}(R)]M$ and
+$M''=\tau\text{-}\operatorname{rad}(M)$.  By (1), $M''$ is the
+$\tau$-purification of $M'$ in $M$, so $M''/M'$ is $\tau$-torsion.
+Therefore $M''\alpha$ is $\tau$-dense in $M''\alpha$ and $M'\alpha$ and
+$M''\alpha$ have the same $\tau$-purification $N'$ in $N$.  But
+\[
+  M'\alpha=[\tau\text{-}\operatorname{rad}(R)]M\alpha
+    =[\tau\text{-}\operatorname{rad}(R)]N,
+\]
+so by (1), its $\tau$-purification in $N$ is
+$\tau\text{-}\operatorname{rad}(N)$.  Hence the $\tau$-purification of
+$M''\alpha$ in $N$ is $\tau\text{-}\operatorname{rad}(N)$.
+
+$(3)\Rightarrow(4)$:  If $\alpha\colon M\to N$ is an $R$-epimorphism
+and $\tau\text{-}\operatorname{rad}(M)=T_{\tau}(M)$, then by (3),
+$\tau\text{-}\operatorname{rad}(N)$ is the $\tau$-purification of
+$T_{\tau}(M)\alpha$ in $N$.  Since $T_{\tau}(M)\alpha\subseteq T_{\tau}(N)$
+and their $\tau$-purifications coincide, we get
+$\tau\text{-}\operatorname{rad}(N)=T_{\tau}(N)$.
+
+$(4)\Rightarrow(1)$:  Let $M$ be a left $R$-module and choose a free
+left $R$-module $F=R^{(\Omega)}$ with an $R$-epimorphism
+$\alpha\colon F\to M$ having kernel $W$.  By
+Proposition~\ref{prop:24.2},
+\[
+  \tau\text{-}\operatorname{rad}(F)
+    =[\tau\text{-}\operatorname{rad}(R)]^{(\Omega)}
+    =[\tau\text{-}\operatorname{rad}(R)]F.
+\]
+Hence $\tau\text{-}\operatorname{rad}(F/[\tau\text{-}\operatorname{rad}(R)]F)
+=(0)$, so
+\[
+  T_{\tau}(F/[\tau\text{-}\operatorname{rad}(R)]F)=(0).
+\]
+By (4),
+\[
+  \tau\text{-}\operatorname{rad}(M/[\tau\text{-}\operatorname{rad}(R)]F\alpha)
+    =T_{\tau}(M/[\tau\text{-}\operatorname{rad}(R)]F\alpha).
+\]
+On the other hand, if $N'$ is a submodule of a left $R$-module $M'$
+satisfying $\tau\text{-}\operatorname{rad}(M'/N')=T_{\tau}(M'/N')$,
+then $\tau\text{-}\operatorname{rad}(M')$ is contained in the
+$\tau$-purification of $N'$ in $M'$.  Thus $\tau\text{-}\operatorname{rad}(M)$
+is contained in the $\tau$-purification of
+$[\tau\text{-}\operatorname{rad}(R)]F\alpha=[\tau\text{-}\operatorname{rad}(R)]M$
+in $M$.  The reverse containment follows from Proposition~\ref{prop:24.8},
+and equality follows.
+\end{proof}
+
+\begin{proposition}[Golan 24.19]\label{prop:24.19}
+Suppose that $R$ is $\tau$-noetherian for a torsion theory $\tau$ on
+$R$-mod.  If $M$ is a $\tau$-finitely generated left $R$-module, then the
+following conditions on a submodule $N$ of $M$ are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $N$ is $\tau$-small in $M$;
+  \item if $N'$ is a submodule of $M$, then $N+N'$ is $\tau$-dense in $M$
+        if and only if $N'$ is $\tau$-dense in $M$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$(1)\Rightarrow(2)$:  Assume (1) and let $N'$ be a submodule of $M$.  If
+$N'$ is $\tau$-dense in $M$, then $N+N'$ is also $\tau$-dense.
+Conversely, assume that $N'$ is not $\tau$-dense in $M$, and let $N''$ be
+the $\tau$-purification of $N'$ in $M$.  Then $N''$ is a proper
+$\tau$-pure submodule of $M$, so by Proposition 20.5 of
+\cite[Chapter 20]{Golan1986}, $N''$ is contained in a maximal proper
+$\tau$-pure submodule $W$ of $M$.  Therefore $M/W$ is a
+$\tau$-cocritical left $R$-module.  By (1), $N\subseteq W$, and hence
+$N+N'\subseteq W$.  Since $M/W$ is a $\tau$-torsionfree homomorphic image
+of $M/[N+N']$, the module $N+N'$ is not $\tau$-dense in $M$.
+
+$(2)\Rightarrow(1)$:  Let $M'$ be a submodule of $M$ such that $M/M'$ is
+$\tau$-cocritical.  If $N\not\subseteq M'$, then $M/[N+M']$ is a proper
+homomorphic image of $M/M'$, so it is $\tau$-torsion.  By (2), this
+implies that $M/M'$ is $\tau$-torsion, a contradiction.  Thus
+$N\subseteq M'$, which proves (1).
+\end{proof}
+
+\begin{proposition}[Golan 24.20, Relativized Lemma of Nakayama]\label{prop:24.20}
+If $\tau$ is a torsion theory on $R$-mod and $I$ is a left ideal of $R$,
+then the following conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $I\subseteq\tau\text{-}\operatorname{rad}(R)$;
+  \item if $M$ is a $\tau$-finitely generated left $R$-module, then
+        $M/IM$ is $\tau$-torsion if and only if $M$ is;
+  \item if $M$ is a $\tau$-finitely generated left $R$-module and $N$ is
+        a submodule of $M$, then $M/[N+IM]$ is $\tau$-torsion if and only
+        if $M/N$ is.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$(1)\Rightarrow(3)$:  Condition (1) follows from (3) by taking $M=R$.
+Now assume (1).  If $M/N$ is $\tau$-torsion, then so is its homomorphic
+image $M/[N+IM]$.  Conversely, assume that $M/[N+IM]$ is $\tau$-torsion.
+By Proposition~\ref{prop:24.8} and (1),
+\[
+  IM\subseteq[\tau\text{-}\operatorname{rad}(R)]M
+    \subseteq\tau\text{-}\operatorname{rad}(M).
+\]
+By Proposition~\ref{prop:24.19}, it follows that $M/N$ is $\tau$-torsion.
+
+$(2)\Rightarrow(3)$:  Clearly (3) implies (2).  Conversely, (3) follows
+from (2) because $M/N$ is $\tau$-finitely generated whenever $M$ is.
+\end{proof}
+
+\begin{proposition}[Golan 24.21]\label{prop:24.21}
+If $R$ is $\tau$-noetherian for some torsion theory $\tau$ on $R$-mod
+and $I$ is an ideal of $R$ some finite power of which is contained in
+$T_{\tau}(R)$, then $I\subseteq\tau\text{-}\operatorname{rad}(R)$.  The
+converse holds if $R$ is $\tau$-artinian.
+\end{proposition}
+
+\begin{proof}
+Let $M$ be a $\tau$-finitely generated left $R$-module and assume that
+$M/IM$ is $\tau$-torsion.  Then $IM/I^2M$ is also $\tau$-torsion, and
+from the exact sequence
+\[
+  0\to IM/I^2M\to M/I^2M\to M/IM\to 0
+\]
+we see that $M/I^2M$ is $\tau$-torsion.  Continuing in this manner, we
+find that $M/I^kM$ is $\tau$-torsion for every natural number $k$.  By
+hypothesis, there is $k$ such that $I^k\subseteq T_{\tau}(R)$, so
+$I^kM$ is $\tau$-torsion and hence contained in $T_{\tau}(M)$.  This
+implies that $U_{\tau}(M)$ is $\tau$-torsion, so $M=T_{\tau}(M)$.
+Thus $M$ is $\tau$-torsion, and Proposition~\ref{prop:24.20} gives
+$I\subseteq\tau\text{-}\operatorname{rad}(R)$.
+
+Now assume that $R$ is $\tau$-artinian and let
+$K=\tau\text{-}\operatorname{rad}(R)$.  It suffices to show that
+$K^n\subseteq T_{\tau}(R)$ for some $n$.  By
+Proposition~\ref{prop:24.20}, there is a natural number $n$ such that
+$K^{n+1}$ is $\tau$-dense in $K^n$.  Put $H=K^n$.  If
+$H\subseteq T_{\tau}(R)$, we are done.  Otherwise, $H/HK$ is
+$\tau$-torsion and $HK$ is not $\tau$-torsion.  If $K'$ is the
+$\tau$-purification of $K$ in $R$, then $HK'$ also cannot be
+$\tau$-torsion.  Therefore
+\[
+  \{K'\in\mathcal{P}_{\tau}(R)\mid HK'\text{ is not }\tau\text{-torsion}\}
+\]
+is nonempty and, since $R$ is $\tau$-artinian, it has a minimal element
+$K_0$.  Note that $(HK)K_0=H(KK_0)$ and that
+$(HK_0)/(HK)K_0$ is $\tau$-torsion, since it is a homomorphic image of
+$H/HK$.  Therefore $H(KK_0)$ cannot be $\tau$-torsion.  Since
+$KK_0\subseteq K_0$, minimality of $K_0$ gives that $KK_0$ is
+$\tau$-dense in $K_0$.
+
+We claim that $K_0$ is $\tau$-finitely generated.  There must exist an
+element $x$ of $K_0$ such that $Hx$ is not $\tau$-torsion, since $HK_0$
+is not $\tau$-torsion.  Therefore $H(Rx)$ is not $\tau$-torsion, so
+$K_0/Rx$ is $\tau$-torsion by the minimality of $K_0$.  This proves the
+claim.
+
+But then $K_0/KK_0$ is $\tau$-torsion and $K_0$ is $\tau$-finitely
+generated.  By Proposition~\ref{prop:24.20}, this implies that $K_0$ is
+$\tau$-torsion, a contradiction.  Thus $H\subseteq T_{\tau}(R)$, as
+desired.
+\end{proof}
+
+\section{Injective modules and minimal primitive ideals}
+\label{sec:24.4}
+
+\begin{proposition}[Golan 24.22]\label{prop:24.22}
+Let $\tau$ be a torsion theory on $R$-mod such that $R$ is
+$\tau$-artinian.  Let $N$ and $N'$ be $\tau$-cocritical left
+$R$-modules satisfying
+\[
+  (0:Rx)\subseteq(0:N')
+\]
+for some nonzero element $x$ of $N$.  Then $E(N)\cong E(N')$.
+\end{proposition}
+
+\begin{proof}
+Since $N$ is uniform, $E(N)=E(Rx)$; hence we may assume $N=Rx$.
+Similarly, we may assume that $N'$ is cyclic.  Set $I=(0:N)$ and
+$I'=(0:N')$.  By Proposition~\ref{prop:24.13}, both $R/I$ and $R/I'$
+are $\tau$-semicocritical, and by Corollary 21.10 of
+\cite[Chapter 21]{Golan1986}, both are $\tau$-full.  Indeed, the proof
+of Proposition~\ref{prop:24.13} produces natural numbers $k$ and $m$ and
+canonical $R$-homomorphisms $R/I\to N^k$ and $R/I'\to(N')^m$.
+
+Moreover, $I\subseteq I'$ gives a canonical $R$-epimorphism
+$\varphi\colon R/I\to R/I'$.  Since $R/I$ is $\tau$-full and $R/I'$ is
+$\tau$-torsionfree, $\ker(\varphi)$ cannot be large in $R/I$.  Hence
+there is a nonzero submodule $W$ of $R/I$ with
+$W\cap\ker(\varphi)=(0)$.  Choose a projection $N^k\to N$ such that the
+composition
+\[
+  \pi\colon R/I\to N^k\to N
+\]
+satisfies $W\pi\neq(0)$.  Since $R/I$ is $\tau$-full, so is $W$.
+Therefore there is a nonzero submodule $W'$ of $W$ with
+$W'\cap\ker(\pi)=(0)$.  Moreover, $W'\varphi\neq(0)$, because
+$W'\subseteq W$.  Since $R/I'$ is $\tau$-full, so is $W'\varphi$.
+Thus there is a projection $(N')^m\to N'$ such that the composition
+\[
+  \pi'\colon W'\varphi\to(N')^m\to N'
+\]
+is nonzero.
+
+Since $N'$ is $\tau$-torsionfree and $W'\varphi$ is $\tau$-full, there
+is a nonzero submodule $V$ of $W'$ with $V\cap\ker(\pi')=(0)$.  Then
+$V\pi'$ is a nonzero submodule of $N'$, and
+\[
+  (0)\neq V\pi'\cong V\varphi\cap W'
+    =[V\varphi\cap W']\pi\subseteq N.
+\]
+Both $N$ and $N'$ are uniform, so
+\[
+  E(N)=E([V\varphi\cap W']\pi)\cong E(V\pi')=E(N').
+\]
+\end{proof}
+
+\begin{proposition}[Golan 24.23]\label{prop:24.23}
+Let $\tau$ be a torsion theory on $R$-mod such that $R$ is
+$\tau$-artinian.  Let $E$ be a $\tau$-torsionfree indecomposable
+injective left $R$-module and let $I_0$ be a minimal member of the set of
+those $\tau$-primitive ideals of $R$ which annihilate nonzero elements of
+$E$.  Then
+\[
+  I_0=(0:\tau\text{-}\operatorname{ssoc}(E)).
+\]
+\end{proposition}
+
+\begin{proof}
+Set $S=R/I_0$, and let $x$ be a nonzero element of $E$ with $I_0x=(0)$.
+Then $Rx$ is a uniform $\tau$-torsionfree left $R$-module which is also
+uniform as a left $S$-module.  By Proposition~\ref{prop:24.13}, $S$ is
+$\tau$-semicocritical as a left $R$-module, hence is $\tau$-full.  If
+$\alpha\colon S\to Rx$ is the $R$-homomorphism defined by $s\mapsto sx$,
+then $\ker(\alpha)$ is not large in $S$, because $Rx$ is
+$\tau$-torsionfree.  Hence there is an element $a'$ of $S$ with
+\[
+  (0)=Ra'\cap\ker(\alpha).
+\]
+Therefore $Ra'$ is isomorphic to a submodule of $Rx$.  Moreover, $Ra'$
+is $\tau$-semicocritical and uniform, so it must be $\tau$-cocritical.
+Thus Proposition~\ref{prop:24.22} shows that if $N$ is a
+$\tau$-cocritical left $R$-module satisfying
+$(0:Ra')\subseteq(0:N)$, then
+\[
+  E(N)\cong E(Ra')\cong E.
+\]
+This holds in particular for a $\tau$-cocritical left $R$-module $N$
+satisfying $I_0=(0:N)$.  Thus $E$ contains a $\tau$-cocritical submodule
+$N'$ satisfying $(0:N')=I_0$.  Hence
+\[
+  (0:\tau\text{-}\operatorname{ssoc}(E))\subseteq(0:N')=I_0.
+\]
+
+For the reverse containment, it suffices to show that
+$(0:\tau\text{-}\operatorname{ssoc}(E))$ is $\tau$-primitive.  Since $E$
+is indecomposable and $\tau$-torsionfree, any $\tau$-semicocritical
+submodule of $E$ is $\tau$-cocritical.  Thus the result follows from
+Proposition~\ref{prop:24.7}.
+\end{proof}
+
+\begin{proposition}[Golan 24.25]\label{prop:24.25}
+Let $\tau$ be a torsion theory on $R$-mod such that $R$ is
+$\tau$-artinian, and let $E$ be a $\tau$-torsionfree injective left
+$R$-module.  Then there exists a finite set $\{K_i\mid i\in\Lambda\}$ of
+minimal $\tau$-primitive ideals of $R$ satisfying
+\[
+  (0:\tau\text{-}\operatorname{ssoc}(E))=\bigcap_{i\in\Lambda}K_i.
+\]
+\end{proposition}
+
+The hypothesis that $R$ is $\tau$-artinian is needed in the proof below;
+the source leaves it implicit in the statement of this proposition.
+
+\begin{proof}
+By Proposition 21.14 of \cite[Chapter 21]{Golan1986}, $R$ is also
+$\tau$-noetherian, so by Proposition 20.4 of
+\cite[Chapter 20]{Golan1986}, we can write
+\[
+  E=\bigoplus_{i\in\Omega}E_i,
+\]
+where the $E_i$ are indecomposable injective left $R$-modules.  Since
+each $E_i$ is uniform, every $\tau$-semicocritical submodule of $E_i$ is
+$\tau$-cocritical.  Moreover, if $M$ is a cyclic $\tau$-torsionfree left
+$R$-module, then it is also $\tau$-artinian and so has a
+$\tau$-cocritical submodule by Proposition 21.6 of
+\cite[Chapter 21]{Golan1986}.  In particular, each $E_i$ has a
+$\tau$-cocritical submodule, and so
+$\tau\text{-}\operatorname{ssoc}(E_i)\neq(0)$ for all $i\in\Omega$.  By
+Proposition~\ref{prop:24.7},
+\[
+  K_i=(0:\tau\text{-}\operatorname{ssoc}(E_i))
+\]
+is a $\tau$-primitive ideal of $R$.  Since $\tau$-primitive ideals of $R$
+are $\tau$-pure in $R$, $K_i$ contains a minimal $\tau$-primitive ideal
+of $R$.  By Proposition~\ref{prop:24.23}, it is itself a minimal
+$\tau$-primitive ideal of $R$.
+
+Note that
+\[
+  (0:\tau\text{-}\operatorname{ssoc}(E))=\bigcap_{i\in\Omega}K_i.
+\]
+Since $R$ is $\tau$-artinian, there is a finite subset $\Lambda$ of
+$\Omega$ such that
+\[
+  (0:\tau\text{-}\operatorname{ssoc}(E))=\bigcap_{i\in\Lambda}K_i.
+\]
+Restricting $\Lambda$ further if necessary, we may assume this
+intersection is irredundant.
+
+Now suppose that we have an irredundant representation
+\[
+  (0:\tau\text{-}\operatorname{ssoc}(E))=H_1\cap\cdots\cap H_m,
+\]
+where the $H_i$ are minimal $\tau$-primitive ideals of $R$.  We claim
+that for each $1\leq k\leq m$ there is $i\in\Lambda$ such that $H_k$
+annihilates some nonzero element of $E_i$.  Indeed, suppose this is not
+the case for some $k$.  Then $H_k\neq(0)$ for every nonzero element $x$
+of $E'=\bigoplus_{i\in\Lambda}E_i$.  If
+$H'=\bigcap_{j\neq k}H_j$, then
+\[
+  H_kH'[\tau\text{-}\operatorname{ssoc}(E)]
+    \subseteq(H\cap H')[\tau\text{-}\operatorname{ssoc}(E')]=(0),
+\]
+so $H'[\tau\text{-}\operatorname{ssoc}(E')]=(0)$.  This contradicts the
+irredundancy of the original intersection of the $H_j$.  Therefore, by
+Proposition~\ref{prop:24.23}, each $H_k$ is $K_i$ for some $i\in\Lambda$.
+Conversely, since $\bigcap K_i$ is irredundant, each $K_i$ must be one of
+the $H_k$.  This gives the uniqueness of the representation.
+\end{proof}
+
+\begin{proposition}[Golan 24.26]\label{prop:24.26}
+If $R$ is $\tau$-artinian for some torsion theory $\tau$ on $R$-mod, then
+$R$ has only finitely many minimal $\tau$-primitive ideals.
+\end{proposition}
+
+\begin{proof}
+By Proposition 21.6 of \cite[Chapter 21]{Golan1986}, there exists a
+$\tau$-cocritical left $R$-module, and hence there exist
+$\tau$-primitive ideals of $R$.  Such ideals are $\tau$-pure in $R$, so
+since $R$ is $\tau$-artinian, there is at least one minimal
+$\tau$-primitive ideal of $R$.  Moreover, $\tau\text{-}\operatorname{rad}(R)$
+is the intersection of the minimal $\tau$-primitive ideals of $R$.
+Again by the $\tau$-artinian condition, there is a finite set
+$\{H_1,\dots,H_n\}$ of minimal $\tau$-primitive ideals of $R$ such that
+\[
+  \tau\text{-}\operatorname{rad}(R)=\bigcap_{j=1}^nH_j.
+\]
+Let $H$ be any minimal $\tau$-primitive ideal of $R$, and let $M$ be a
+$\tau$-cocritical left $R$-module satisfying $H=(0:M)$.  Then
+$\tau\text{-}\operatorname{rad}(R)\subseteq H$, so
+\[
+  \Bigl(\bigcap_{j=1}^nH_j\Bigr)M=(0).
+\]
+This implies $H_n\cdots H_1M=(0)$, so there is a nonzero element $x$ of
+$M$ and a number $k$ between $1$ and $n$ such that $H_kx=(0)$.  By
+Proposition~\ref{prop:24.23},
+\[
+  H_k=(0:\tau\text{-}\operatorname{ssoc}(E(M)))\subseteq(0:M)=H.
+\]
+By the minimality of $H$, we have equality.  Thus
+$H_1,\dots,H_n$ are the only minimal $\tau$-primitive ideals of $R$.
+\end{proof}
+
+\begin{proposition}[Golan 24.27]\label{prop:24.27}
+Let $\tau$ be a torsion theory on $R$-mod and let $I$ be a
+$\tau$-primitive ideal of $R$.  Let $M$ be a $\tau$-torsionfree left
+$R$-module having a $\tau$-composition series.  If $I$ annihilates some
+factor of this series, then $I$ annihilates a nonzero submodule of
+\[
+  \tau\text{-}\operatorname{ssoc}_i(M)/
+  \tau\text{-}\operatorname{ssoc}_{i-1}(M)
+\]
+for some $i$.  Moreover, if $I$ is a minimal $\tau$-primitive ideal of
+$R$, the converse holds.
+\end{proposition}
+
+\begin{proof}
+Suppose that $I$ annihilates a factor $N/N'$ in a $\tau$-composition
+series for $M$.  By Proposition 16.14 of
+\cite[Chapter 16]{Golan1986},
+\[
+  \tau\text{-}\operatorname{ssoc}_{i+1}(N)/
+  \tau\text{-}\operatorname{ssoc}_i(N)
+\]
+is isomorphic to a submodule of
+$\tau\text{-}\operatorname{ssoc}_{i+1}(M)/
+\tau\text{-}\operatorname{ssoc}_i(M)$ for all $i$, so it suffices to
+prove the result for $N$.  Since $M$ has a $\tau$-composition series, so
+does $N$.  Thus $N$ is $\tau$-noetherian, and there is a positive
+integer $n$ such that $\tau\text{-}\operatorname{ssoc}_n(N)=N$.
+
+By Proposition 22.6 of \cite[Chapter 22]{Golan1986}, the series
+\[
+  N=\tau\text{-}\operatorname{ssoc}_n(N)\supset\cdots\supset
+  \tau\text{-}\operatorname{ssoc}_1(N)\supset(0)
+\]
+can be refined to a $\tau$-composition series
+\[
+  N=N_m\supset\cdots\supset N_1\supset N_0=(0).
+\]
+By Proposition 22.2 of \cite[Chapter 22]{Golan1986},
+$E(N/N')\cong E(N_j/N_{j-1})$ for some index $j$.  Let $t$ be the
+largest integer such that
+$\tau\text{-}\operatorname{ssoc}_t(N)\subseteq N_{j-1}$.  Then
+$N_{j-1}\subseteq\tau\text{-}\operatorname{ssoc}_{t+1}(N)$, since
+$\tau\text{-}\operatorname{ssoc}_{t+1}(N)=N_k$ for some $k$ with
+$t<k\leq m$.  In particular, $N_j\subseteq
+\tau\text{-}\operatorname{ssoc}_{t+1}(N)$, and
+$\tau\text{-}\operatorname{ssoc}_t(N)$ is $\tau$-pure in $N_j$
+because
+\[
+  N_j/\tau\text{-}\operatorname{ssoc}_t(N)
+    \subseteq\tau\text{-}\operatorname{ssoc}_{t+1}(N)/
+      \tau\text{-}\operatorname{ssoc}_t(N).
+\]
+Pick $y\in N_j\setminus N_{j-1}$.  Then $(N:y)$ is $\tau$-pure in $R$,
+and $(\tau\text{-}\operatorname{ssoc}(N/\tau\text{-}\operatorname{ssoc}_t(N)):y)$
+is $\tau$-dense in $R$.  Hence there is $r\in R$ such that, with
+$x=ry$, the element $x+\tau\text{-}\operatorname{ssoc}_t(N)$ is a
+nonzero element of
+\[
+  \tau\text{-}\operatorname{ssoc}(N/\tau\text{-}\operatorname{ssoc}_t(N))
+  \cap\bigl[N/\tau\text{-}\operatorname{ssoc}_t(N)\bigr].
+\]
+By Proposition 16.8 of \cite[Chapter 16]{Golan1986} and the remarks at
+the beginning of that chapter,
+\[
+  W=[\tau\text{-}\operatorname{ssoc}_t(N)+Rx]/
+    [\tau\text{-}\operatorname{ssoc}_t(N)]
+\]
+is $\tau$-semicocritical and hence $\tau$-full.  Put
+\[
+  W'=[\tau\text{-}\operatorname{ssoc}_t(N)+(Rx\cap N_j)]/
+    [\tau\text{-}\operatorname{ssoc}_t(N)].
+\]
+Then $W/W'$ is isomorphic to
+$Rx/[Rx\cap N_{j-1}]$, which embeds in $N/N_{j-1}$ and is hence
+$\tau$-torsionfree.  Thus, by $\tau$-fullness, $W'$ is not large in $W$,
+so there is a submodule $W''$ of $W$ such that
+\[
+  \tau\text{-}\operatorname{ssoc}_t(N)\subset W''\subset N_j,
+  \qquad W''\cap N_{j-1}=\tau\text{-}\operatorname{ssoc}_t(N).
+\]
+Since $N_j/N_{j-1}$ is $\tau$-cocritical, it is uniform, and
+\[
+  E(N_j/N_{j-1})\cong E(W/\tau\text{-}\operatorname{ssoc}_t(N))
+    \subseteq E\bigl(
+      \tau\text{-}\operatorname{ssoc}_{t+1}(N)/
+      \tau\text{-}\operatorname{ssoc}_t(N)\bigr).
+\]
+Because $I$ annihilates $N/N'$ and $E(N/N')\cong E(N_j/N_{j-1})$, we see
+that $I$ annihilates a nonzero submodule of
+$\tau\text{-}\operatorname{ssoc}_{t+1}(N)/
+\tau\text{-}\operatorname{ssoc}_t(N)$.
+
+Conversely, assume that $I$ is a minimal $\tau$-primitive ideal of $R$
+which annihilates a nonzero submodule of
+$\tau\text{-}\operatorname{ssoc}_i(M)/
+\tau\text{-}\operatorname{ssoc}_{i-1}(M)$.  Then $I$ annihilates a
+cyclic submodule, say
+\[
+  [\tau\text{-}\operatorname{ssoc}_{i-1}(M)+Rx]/
+  \tau\text{-}\operatorname{ssoc}_{i-1}(M).
+\]
+Since $\tau\text{-}\operatorname{ssoc}_{i-1}(M)$ is $\tau$-pure in $M$,
+the ideal $(\tau\text{-}\operatorname{ssoc}_{i-1}(M):x)$ is $\tau$-pure
+in $R$.  Since the module
+\[
+  \tau\text{-}\operatorname{ssoc}\bigl(
+    M/\tau\text{-}\operatorname{ssoc}_{i-1}(M)\bigr)
+\]
+is large in its $\tau$-purification in
+$M/\tau\text{-}\operatorname{ssoc}_{i-1}(M)$, the ideal
+\[
+  \bigl(\tau\text{-}\operatorname{ssoc}
+    (M/\tau\text{-}\operatorname{ssoc}_{i-1}(M)):x\bigr)
+\]
+is $\tau$-dense in $R$, hence is not contained in
+$(\tau\text{-}\operatorname{ssoc}_{i-1}(M):x)$.  Choose $r$ in the
+difference and put $y=rx$.  Then
+$y+\tau\text{-}\operatorname{ssoc}_{i-1}(M)$ is a nonzero element of
+$\tau\text{-}\operatorname{ssoc}
+  (M/\tau\text{-}\operatorname{ssoc}_{i-1}(M))$, and
+\[
+  [\tau\text{-}\operatorname{ssoc}_{i-1}(M)+Ry]/
+  \tau\text{-}\operatorname{ssoc}_{i-1}(M)
+\]
+is annihilated by $I$.  By Proposition 16.8 of
+\cite[Chapter 16]{Golan1986}, this module is $\tau$-semicocritical and so
+has a $\tau$-cocritical submodule $W$.  Clearly $IW=(0)$.
+
+By Proposition 22.6 of \cite[Chapter 22]{Golan1986}, both
+$\tau\text{-}\operatorname{ssoc}_i(M)$ and
+$\tau\text{-}\operatorname{ssoc}_{i-1}(M)$ appear in a
+$\tau$-composition series for $M$.  Let
+\[
+  W'=E_{\tau}(W)\cap
+    \bigl[M/\tau\text{-}\operatorname{ssoc}_{i-1}(M)\bigr].
+\]
+This is the largest $\tau$-cocritical submodule of
+$M/\tau\text{-}\operatorname{ssoc}_{i-1}(M)$ containing $W$.  Since $M$
+has a $\tau$-composition series and $W'$ is $\tau$-pure in
+$\tau\text{-}\operatorname{ssoc}_i(M)/
+\tau\text{-}\operatorname{ssoc}_{i-1}(M)$, it follows that $W'$ appears
+in a $\tau$-composition series of
+$\tau\text{-}\operatorname{ssoc}_i(M)/
+\tau\text{-}\operatorname{ssoc}_{i-1}(M)$ and hence of $M$.  Since
+$(0:W')$ is $\tau$-primitive and $W\subseteq W'$, we get
+$(0:W')=I$ by the minimality of $I$.
+\end{proof}
+
+\begin{proposition}[Golan 24.28]\label{prop:24.28}
+Let $\tau$ be a torsion theory on $R$-mod such that $R$ is
+$\tau$-artinian.  Let $E$ be a $\tau$-torsionfree indecomposable
+injective left $R$-module and put
+$H=(0:\tau\text{-}\operatorname{ssoc}(E))$.  Then the following
+conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\tau\text{-}\operatorname{soc}(E)\neq E$;
+  \item $H$ annihilates a $\tau$-cocritical factor in a
+        $\tau$-composition series for
+        $\tau\text{-}\operatorname{rad}(R)/T_{\tau}(R)$;
+  \item $E\cong E(N)$, where $N$ is a $\tau$-cocritical factor in some
+        $\tau$-composition series for
+        $\tau\text{-}\operatorname{rad}(R)/T_{\tau}(R)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$(1)\Rightarrow(2)$:  Since $R$ is $\tau$-artinian,
+Propositions 21.9 and 21.17 of \cite[Chapter 21]{Golan1986} show that
+$R/\tau\text{-}\operatorname{rad}(R)$ is $\tau$-semicocritical.  If
+$[\tau\text{-}\operatorname{rad}(R)]E=(0)$, then by
+Proposition~\ref{prop:24.14} and the uniformity of $E$,
+\[
+  E=\{x\in E\mid[\tau\text{-}\operatorname{rad}(R)]x=(0)\}
+    =\tau\text{-}\operatorname{ssoc}(E)
+    =\tau\text{-}\operatorname{soc}(E),
+\]
+contradicting (1).  Therefore
+$[\tau\text{-}\operatorname{rad}(R)]E\neq(0)$.
+
+By Propositions 22.4 and 21.14, $U_{\tau}(R)$ has a
+$\tau$-composition series.  Hence the quotient
+\[
+  \tau\text{-}\operatorname{rad}(R)/T_{\tau}(R)
+\]
+also has one.  Thus there is a descending chain
+\[
+  \tau\text{-}\operatorname{rad}(R)=K_t\supset K_{t-1}\supset\cdots
+  \supset K_0=T_{\tau}(R)
+\]
+such that each $K_i/K_{i-1}$ is $\tau$-cocritical.  For each
+$1\leq i\leq t$, put
+\[
+  H_i=(0:\tau\text{-}\operatorname{ssoc}(E(K_i/K_{i-1}))).
+\]
+Then
+\[
+  H_t\cdots H_1[\tau\text{-}\operatorname{rad}(R)]E
+    \subseteq T_{\tau}(R)E=(0).
+\]
+Thus some $H_i$ annihilates a nonzero element of $E$.  By
+Proposition~\ref{prop:24.23}, $H_i=H$, so $H$ annihilates
+$K_i/K_{i-1}$, proving (2).
+
+$(2)\Rightarrow(1)$:  Suppose that
+$H=(0:\tau\text{-}\operatorname{ssoc}(E))$ annihilates a nonzero
+$\tau$-cocritical factor in a $\tau$-composition series for
+$\tau\text{-}\operatorname{rad}(R)/T_{\tau}(R)$.  For each $i\geq 0$,
+put
+\[
+  K_i/T_{\tau}(R)=\tau\text{-}\operatorname{ssoc}_i(
+    \tau\text{-}\operatorname{rad}(R)/T_{\tau}(R)).
+\]
+By Proposition~\ref{prop:24.27}, $H$ annihilates a submodule
+$W'=W/K_{i-1}$ of some $K_i/K_{i-1}$.  Since $R$ is $\tau$-artinian,
+$W'$ contains a $\tau$-cocritical left $R$-module, so we may assume that
+$W'$ is $\tau$-cocritical.
+
+Let $E'$ be a $\tau$-torsionfree indecomposable injective left
+$(R/K_{i-1})$-module not isomorphic to $E(W')$.  Then $W'E'=(0)$;
+otherwise there is $x\in E'$ with $W'x\neq(0)$.  Since $W'$ is
+$\tau$-cocritical and $E'$ is $\tau$-torsionfree, this implies
+$W'x\cong W'$ and hence $E'=E(W'x)\cong E(W')$, contradicting the
+assumption.  Thus $W'$ annihilates every $\tau$-torsionfree
+indecomposable left $(R/K_{i-1})$-module.  By
+Proposition~\ref{prop:24.22}, $E(W')\cong E$.  It therefore suffices to
+show that $\tau\text{-}\operatorname{soc}(E(W'))\neq E(W')$.
+
+Assume that $\tau\text{-}\operatorname{soc}(E(W'))=E(W')$.  Then
+$[\tau\text{-}\operatorname{rad}(R)]E(W')=(0)$.  Since
+$K_{i-1}\subseteq\tau\text{-}\operatorname{rad}(R)$, the module
+$E(W')$ is canonically a left $(R/K_{i-1})$-module, and it is the
+injective hull of $W'$ in $(R/K_{i-1})$-mod.  Since
+$W\subseteq\tau\text{-}\operatorname{rad}(R)$, we have
+$W'E(W')=(0)$.  But $E(R/K_{i-1})$ is a direct sum of
+$\tau$-torsionfree indecomposable injective left $R$-modules by
+Proposition 20.17 of \cite[Chapter 20]{Golan1986}, so $W'$ annihilates
+$E(R/K_{i-1})$.  Thus $W\subseteq K_{i-1}$, contradicting
+$W'\neq(0)$.  This proves (1).
+
+$(1)\Leftrightarrow(3)$:  This follows from the equivalence of (1) and
+(2) using Propositions~\ref{prop:24.22} and~\ref{prop:24.23}.
+\end{proof}
+
+\section{Exercises}
+\label{sec:24.5}
+
+\begin{exercise}[Golan E24.1, Garcia 1983a]\label{exr:24.1}
+Let $\tau$ be a torsion theory on $R$-mod such that the functor
+$\tau\text{-}\operatorname{rad}(-)$ is right exact.  Show that
+\[
+  \tau\text{-}\operatorname{rad}(M)
+    =[\tau\text{-}\operatorname{rad}(R)]M
+\]
+for every left $R$-module $M$.
+\end{exercise}
+
+\begin{exercise}[Golan E24.2, Benander 1980]\label{exr:24.2}
+Let $\tau$ be a torsion theory on $R$-mod and let $M$ be a left
+$R$-module having a $\tau$-composition series.  Show that
+$\tau\text{-}\operatorname{rad}(M)$ equals the sum of all
+$\tau$-small submodules of $M$.
+\end{exercise}
+
+\begin{exercise}[Golan E24.3, Porter 1982]\label{exr:24.3}
+Let $\tau$ be a torsion theory on $R$-mod satisfying:
+\begin{enumerate}[label=(\arabic*)]
+  \item any nonzero finitely generated left $R$-module has a
+        $\tau$-cocritical homomorphic image; and
+  \item for each $a\in R$ there exists a left ideal $I$ of $R$ such that
+        $Ra\cap I\subseteq T_{\tau}(R)$ and $Ra+I$ is $\tau$-dense in
+        $R$.
+\end{enumerate}
+Show that $\tau\text{-}\operatorname{rad}(R)=T_{\tau}(R)$.
+\end{exercise}
+
+\begin{exercise}[Golan E24.4, Porter 1982]\label{exr:24.4}
+Let $\tau$ be a torsion theory on $R$-mod such that the sublattice of
+$\mathcal{P}_{\tau}(R)$ formed by all $\tau$-pure $\tau$-finitely
+generated left ideals is artinian.  Show that for every element $a$ of
+$\tau\text{-}\operatorname{rad}(R)$ there is a positive integer $n$ with
+$a^n\in T_{\tau}(R)$.
+\end{exercise}
+
+\begin{exercise}[Golan E24.5, Garcia 1983b]\label{exr:24.5}
+Let $\tau$ be a torsion theory on $R$-mod.  The ring $R$ is
+\emph{$\tau$-local} if and only if $R/\tau\text{-}\operatorname{rad}(R)$
+is a $\tau$-cocritical left $R$-module.  Show that $R$ is $\tau$-local if
+and only if there exists a unique maximal proper $\tau$-pure left ideal
+of $R$.
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\textbf{Answer to Exercise~\ref{exr:24.2}.}
+The sum of all $\tau$-small submodules is contained in
+$\tau\text{-}\operatorname{rad}(M)$ by Proposition~\ref{prop:24.3}.  For
+the converse, take a $\tau$-composition series
+$T_{\tau}(M)=M_0\subset\cdots\subset M_n=M$.  Since the relative radical
+is functorial and vanishes on quotients by itself, one checks by
+induction on the length that each $M_i$ plus the sum of the
+$\tau$-small submodules equals the radical of the quotient; using that
+each factor is $\tau$-cocritical and the quotient map has
+$\tau$-cocritical image yields the reverse inclusion.
+
+\textbf{Hint for Exercise~\ref{exr:24.5}.}
+If $R/\tau\text{-}\operatorname{rad}(R)$ is $\tau$-cocritical, then
+$\tau\text{-}\operatorname{rad}(R)$ is a maximal proper $\tau$-pure left
+ideal, since any $\tau$-pure ideal strictly containing it gives a proper
+quotient of a $\tau$-cocritical module.  Conversely, a unique maximal
+proper $\tau$-pure left ideal $W$ is the intersection of all submodules
+$N$ with $R/N$ $\tau$-cocritical, so $W=\tau\text{-}\operatorname{rad}(R)$;
+then $R/W$ is $\tau$-cocritical by the uniqueness of $W$.

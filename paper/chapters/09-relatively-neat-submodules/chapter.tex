@@ -1,0 +1,726 @@
+\chapter{Relatively neat submodules}\label{chap:9}
+
+In this chapter we study a relative version of purity that is weaker than
+$\tau$-purity and is described by an extension property. A homomorphism is
+$\tau$-neat when partial extensions into its target correspond exactly to
+partial extensions into its source. This passage from maps to submodules
+gives the relatively neat submodules. We follow Golan
+\cite[Chapter 9]{Golan1986}.
+
+\section{Neat homomorphisms}\label{sec:9.1}
+
+Let us first look at the absolute case, where $\tau=\xi$ is the trivial
+torsion theory. Then the only $\xi$-dense submodule of a module $N$ is $N$
+itself. For a homomorphism $\psi\colon M'\to M$ and a submodule $N$ of $N$,
+the condition that a map $N\to M'$ has a proper extension becomes the
+condition that every map $N\to M'$ extends to a larger submodule. The
+relative definition below allows all $\tau$-dense submodules.
+
+\begin{definition}[Neat homomorphism]\label{def:9.1-neat}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. An $R$-homomorphism
+$\psi\colon M'\to M$ is \emph{$\tau$-neat} if and only if the following
+conditions are equivalent for every $\tau$-dense submodule $N'$ of a left
+$R$-module $N$ and for every $R$-homomorphism $\alpha\colon N'\to M'$:
+\begin{enumerate}[label=(\arabic*)]
+  \item there exists a submodule $W$ of $N$ properly containing $N'$ and an
+  $R$-homomorphism $\beta\colon W\to M$ the restriction of which to $N'$ is
+  $\alpha\psi$;
+  \item there exists a submodule $W'$ of $N$ properly containing $N'$ and an
+  $R$-homomorphism $\beta'\colon W'\to M'$ the restriction of which to $N'$
+  is $\alpha$.
+\end{enumerate}
+\end{definition}
+
+By a variation of the argument used in Proposition 8.2, one can show that
+it suffices to consider the case $N=R$.
+
+\begin{proposition}\label{prop:9.1}
+Let $\tau$ be a torsion theory defined on $R$-$\mathbf{Mod}$.
+\begin{enumerate}[label=(\arabic*)]
+  \item If $\alpha\colon M'\to M$ and $\beta\colon M\to M''$ are
+  $\tau$-neat $R$-homomorphisms, then $\alpha\beta$ is also $\tau$-neat.
+  \item If $\alpha\colon M'\to M$ and $\beta\colon M\to M''$ are
+  $R$-homomorphisms with $\alpha\beta$ $\tau$-neat, then $\alpha$ is
+  $\tau$-neat.
+  \item A left $R$-module $M$ is $\tau$-injective if and only if the zero
+  map $M\to(0)$ is a $\tau$-neat $R$-homomorphism.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+These are immediate consequences of the definitions. For (1), an extension
+of $\alpha$ into $M'$ gives, after composing with $\beta$, an extension of
+$\alpha\beta$ into $M''$, and conversely an extension into $M''$ gives first
+an extension into $M$ and then an extension into $M'$. For (2), an extension
+of $\alpha$ into $M$ gives, after composing with $\beta$, an extension of
+$\alpha\beta$ into $M''$, and the neatness of $\alpha\beta$ turns this into
+an extension of $\alpha$ into $M'$. Part (3) follows because a map
+$N'\to(0)$ is always zero, so condition (1) of
+Definition~\ref{def:9.1-neat} always holds; condition (2) says exactly that
+every map from a $\tau$-dense submodule extends, which is
+Definition~\ref{def:8.1-injective}.
+\end{proof}
+
+\lean{TorsionBook.Chapter9.IsNeat}
+\leancaption{Lean definition: $\tau$-neat homomorphism (Definition~\ref{def:9.1-neat})}
+\begin{leancode}
+-- Lean definition: τ-neat homomorphism.
+import Mathlib.Algebra.Module.Submodule.Basic
+import Mathlib.Algebra.Module.Submodule.Ker
+import Mathlib.Algebra.Module.Submodule.Lattice
+import Mathlib.Algebra.Module.Submodule.Map
+import Mathlib.Algebra.Module.Submodule.Range
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Quotient.Defs
+
+universe u
+
+namespace TorsionBook.Chapter9
+
+structure TorsionTheory (R : Type u) [Ring R] where
+  T : ∀ (M : Type u) [AddCommGroup M] [Module R M], Submodule R M
+  map_le : ∀ {M N : Type u} [AddCommGroup M] [AddCommGroup N]
+    [Module R M] [Module R N] (f : M →ₗ[R] N), (T M).map f ≤ T N
+  idem : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (T M) = ⊤
+  quot : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (M ⧸ T M) = ⊥
+  comap_subtype : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = (T M).comap N.subtype
+  extension : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = ⊤ → T (M ⧸ N) = ⊤ → T M = ⊤
+
+variable {R : Type u} [Ring R]
+
+def IsTorsion (τ : TorsionTheory R) (M : Type u) [AddCommGroup M]
+    [Module R M] : Prop :=
+  τ.T M = ⊤
+
+/-- A homomorphism `ψ : M' → M` is τ-neat when over every τ-dense left ideal
+a partial extension into `M` exists exactly when one into `M'` exists. -/
+def IsNeat (τ : TorsionTheory R) {M' M : Type u} [AddCommGroup M']
+    [AddCommGroup M] [Module R M'] [Module R M] (ψ : M' →ₗ[R] M) : Prop :=
+  ∀ (I : Submodule R R), IsTorsion τ (R ⧸ I) → ∀ (α : I →ₗ[R] M'),
+    (∃ (J : Submodule R R) (h : I < J) (β : J →ₗ[R] M),
+      β.comp (Submodule.inclusion (le_of_lt h)) = ψ.comp α) ↔
+    (∃ (J : Submodule R R) (h : I < J) (β' : J →ₗ[R] M'),
+      β'.comp (Submodule.inclusion (le_of_lt h)) = α)
+
+end TorsionBook.Chapter9
+\end{leancode}
+
+\lean{TorsionBook.Chapter9.IsNeatSubmodule}
+\leancaption{Lean definition: $\tau$-neat submodule (Definition~\ref{def:9.6-neat-submodule})}
+\begin{leancode}
+-- Lean definition: τ-neat submodule.
+import Mathlib.Algebra.Module.Submodule.Basic
+import Mathlib.Algebra.Module.Submodule.Ker
+import Mathlib.Algebra.Module.Submodule.Lattice
+import Mathlib.Algebra.Module.Submodule.Map
+import Mathlib.Algebra.Module.Submodule.Range
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Quotient.Defs
+
+universe u
+
+namespace TorsionBook.Chapter9
+
+structure TorsionTheory (R : Type u) [Ring R] where
+  T : ∀ (M : Type u) [AddCommGroup M] [Module R M], Submodule R M
+  map_le : ∀ {M N : Type u} [AddCommGroup M] [AddCommGroup N]
+    [Module R M] [Module R N] (f : M →ₗ[R] N), (T M).map f ≤ T N
+  idem : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (T M) = ⊤
+  quot : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (M ⧸ T M) = ⊥
+  comap_subtype : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = (T M).comap N.subtype
+  extension : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = ⊤ → T (M ⧸ N) = ⊤ → T M = ⊤
+
+variable {R : Type u} [Ring R]
+
+def IsTorsion (τ : TorsionTheory R) (M : Type u) [AddCommGroup M]
+    [Module R M] : Prop :=
+  τ.T M = ⊤
+
+def IsNeat (τ : TorsionTheory R) {M' M : Type u} [AddCommGroup M']
+    [AddCommGroup M] [Module R M'] [Module R M] (ψ : M' →ₗ[R] M) : Prop :=
+  ∀ (I : Submodule R R), IsTorsion τ (R ⧸ I) → ∀ (α : I →ₗ[R] M'),
+    (∃ (J : Submodule R R) (h : I < J) (β : J →ₗ[R] M),
+      β.comp (Submodule.inclusion (le_of_lt h)) = ψ.comp α) ↔
+    (∃ (J : Submodule R R) (h : I < J) (β' : J →ₗ[R] M'),
+      β'.comp (Submodule.inclusion (le_of_lt h)) = α)
+
+/-- A submodule `N` of `M` is τ-neat when its inclusion map is τ-neat. -/
+def IsNeatSubmodule (τ : TorsionTheory R) {M : Type u} [AddCommGroup M]
+    [Module R M] (N : Submodule R M) : Prop :=
+  IsNeat τ N.subtype
+
+end TorsionBook.Chapter9
+\end{leancode}
+
+\lean{TorsionBook.Chapter9.isNeat_comp}
+\leancaption{Lean proof of Proposition~\ref{prop:9.1}(1) (composition of neat maps)}
+\begin{leancode}
+-- Lean proof of Proposition 9.1(1): a composition of neat maps is neat.
+import Mathlib.Algebra.Module.Submodule.Basic
+import Mathlib.Algebra.Module.Submodule.Ker
+import Mathlib.Algebra.Module.Submodule.Lattice
+import Mathlib.Algebra.Module.Submodule.Map
+import Mathlib.Algebra.Module.Submodule.Range
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Quotient.Defs
+
+universe u
+
+namespace TorsionBook.Chapter9
+
+structure TorsionTheory (R : Type u) [Ring R] where
+  T : ∀ (M : Type u) [AddCommGroup M] [Module R M], Submodule R M
+  map_le : ∀ {M N : Type u} [AddCommGroup M] [AddCommGroup N]
+    [Module R M] [Module R N] (f : M →ₗ[R] N), (T M).map f ≤ T N
+  idem : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (T M) = ⊤
+  quot : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (M ⧸ T M) = ⊥
+  comap_subtype : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = (T M).comap N.subtype
+  extension : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = ⊤ → T (M ⧸ N) = ⊤ → T M = ⊤
+
+variable {R : Type u} [Ring R]
+
+def IsTorsion (τ : TorsionTheory R) (M : Type u) [AddCommGroup M]
+    [Module R M] : Prop :=
+  τ.T M = ⊤
+
+def IsNeat (τ : TorsionTheory R) {M' M : Type u} [AddCommGroup M']
+    [AddCommGroup M] [Module R M'] [Module R M] (ψ : M' →ₗ[R] M) : Prop :=
+  ∀ (I : Submodule R R), IsTorsion τ (R ⧸ I) → ∀ (α : I →ₗ[R] M'),
+    (∃ (J : Submodule R R) (h : I < J) (β : J →ₗ[R] M),
+      β.comp (Submodule.inclusion (le_of_lt h)) = ψ.comp α) ↔
+    (∃ (J : Submodule R R) (h : I < J) (β' : J →ₗ[R] M'),
+      β'.comp (Submodule.inclusion (le_of_lt h)) = α)
+
+/-- Proposition 9.1(1): a composition of τ-neat homomorphisms is τ-neat. -/
+theorem isNeat_comp (τ : TorsionTheory R) {M' M M'' : Type u}
+    [AddCommGroup M'] [AddCommGroup M] [AddCommGroup M'']
+    [Module R M'] [Module R M] [Module R M'']
+    {α : M' →ₗ[R] M} {β : M →ₗ[R] M''}
+    (hα : IsNeat τ α) (hβ : IsNeat τ β) : IsNeat τ (β.comp α) := by
+  intro I hI γ
+  constructor
+  · rintro ⟨H, hH, ε, hε⟩
+    have hext : ∃ (J : Submodule R R) (h : I < J) (β₁ : J →ₗ[R] M),
+        β₁.comp (Submodule.inclusion (le_of_lt h)) = α.comp γ := by
+      refine (hβ I hI (α.comp γ)).mp ⟨H, hH, ε, ?_⟩
+      rw [← LinearMap.comp_assoc]
+      exact hε
+    exact (hα I hI γ).mp hext
+  · rintro ⟨J, hJ, δ, hδ⟩
+    have hext : ∃ (J : Submodule R R) (h : I < J) (β₁ : J →ₗ[R] M),
+        β₁.comp (Submodule.inclusion (le_of_lt h)) = α.comp γ :=
+      ⟨J, hJ, α.comp δ, by rw [LinearMap.comp_assoc, hδ]⟩
+    obtain ⟨H, hH, ε, hε⟩ := (hβ I hI (α.comp γ)).mpr hext
+    refine ⟨H, hH, ε, ?_⟩
+    rw [LinearMap.comp_assoc]
+    exact hε
+
+end TorsionBook.Chapter9
+\end{leancode}
+
+\lean{TorsionBook.Chapter9.isNeat_of_comp}
+\leancaption{Lean proof of Proposition~\ref{prop:9.1}(2) (cancelling a neat map)}
+\begin{leancode}
+-- Lean proof of Proposition 9.1(2): if β ∘ α is τ-neat then α is τ-neat.
+import Mathlib.Algebra.Module.Submodule.Basic
+import Mathlib.Algebra.Module.Submodule.Ker
+import Mathlib.Algebra.Module.Submodule.Lattice
+import Mathlib.Algebra.Module.Submodule.Map
+import Mathlib.Algebra.Module.Submodule.Range
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Quotient.Defs
+
+universe u
+
+namespace TorsionBook.Chapter9
+
+structure TorsionTheory (R : Type u) [Ring R] where
+  T : ∀ (M : Type u) [AddCommGroup M] [Module R M], Submodule R M
+  map_le : ∀ {M N : Type u} [AddCommGroup M] [AddCommGroup N]
+    [Module R M] [Module R N] (f : M →ₗ[R] N), (T M).map f ≤ T N
+  idem : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (T M) = ⊤
+  quot : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (M ⧸ T M) = ⊥
+  comap_subtype : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = (T M).comap N.subtype
+  extension : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = ⊤ → T (M ⧸ N) = ⊤ → T M = ⊤
+
+variable {R : Type u} [Ring R]
+
+def IsTorsion (τ : TorsionTheory R) (M : Type u) [AddCommGroup M]
+    [Module R M] : Prop :=
+  τ.T M = ⊤
+
+def IsNeat (τ : TorsionTheory R) {M' M : Type u} [AddCommGroup M']
+    [AddCommGroup M] [Module R M'] [Module R M] (ψ : M' →ₗ[R] M) : Prop :=
+  ∀ (I : Submodule R R), IsTorsion τ (R ⧸ I) → ∀ (α : I →ₗ[R] M'),
+    (∃ (J : Submodule R R) (h : I < J) (β : J →ₗ[R] M),
+      β.comp (Submodule.inclusion (le_of_lt h)) = ψ.comp α) ↔
+    (∃ (J : Submodule R R) (h : I < J) (β' : J →ₗ[R] M'),
+      β'.comp (Submodule.inclusion (le_of_lt h)) = α)
+
+/-- Proposition 9.1(2): if `β ∘ α` is τ-neat, then `α` is τ-neat. -/
+theorem isNeat_of_comp (τ : TorsionTheory R) {M' M M'' : Type u}
+    [AddCommGroup M'] [AddCommGroup M] [AddCommGroup M'']
+    [Module R M'] [Module R M] [Module R M'']
+    {α : M' →ₗ[R] M} {β : M →ₗ[R] M''}
+    (hβα : IsNeat τ (β.comp α)) : IsNeat τ α := by
+  intro I hI γ
+  constructor
+  · rintro ⟨J, hJ, δ, hδ⟩
+    have hext : ∃ (J : Submodule R R) (h : I < J) (β₁ : J →ₗ[R] M''),
+        β₁.comp (Submodule.inclusion (le_of_lt h)) =
+          (β.comp α).comp γ :=
+      ⟨J, hJ, β.comp δ, by rw [LinearMap.comp_assoc, hδ, ← LinearMap.comp_assoc]⟩
+    exact (hβα I hI γ).mp hext
+  · rintro ⟨J, hJ, δ, hδ⟩
+    exact ⟨J, hJ, α.comp δ, by rw [LinearMap.comp_assoc, hδ]⟩
+
+end TorsionBook.Chapter9
+\end{leancode}
+
+\begin{proposition}\label{prop:9.2}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. For $1\leqslant
+i\leqslant n$, let $\psi_i\colon W_i\to M_i$ be a $\tau$-neat
+$R$-homomorphism. Then the $R$-homomorphism
+$\bigoplus_i\psi_i\colon\bigoplus_iW_i\to\bigoplus_iM_i$ is also
+$\tau$-neat.
+\end{proposition}
+
+\begin{proof}
+Let $M=\bigoplus_iM_i$ and let $W=\bigoplus_iW_i$. To prove the
+proposition, it suffices to consider the case $n=2$ and then proceed by
+induction. Therefore, for $i=1,2$, let $\rho_i\colon W\to W_i$ and
+$\pi_i\colon M\to M_i$ be the canonical projections. Let $I'$ be a
+$\tau$-dense left ideal of $R$ and let $\alpha$ be an $R$-homomorphism from
+$I'$ to $W$. Let $I$ be a left ideal of $R$ properly containing $I'$ and let
+$\beta\colon I\to M$ be an $R$-homomorphism extending $\alpha\psi$, where
+$\psi=\psi_1\oplus\psi_2$. Then $\beta\pi_1\colon I\to M_1$ extends
+$\alpha\rho_1\psi_1\colon I'\to M_1$, and so, by the $\tau$-neatness of
+$\psi_1$, there exist a left ideal $I_1$ of $R$ contained in $I$ and properly
+containing $I'$ and an $R$-homomorphism $\beta_1$ from $I_1$ to $W_1$ which
+extends $\alpha\rho_1\colon I'\to W_1$. Furthermore, the restriction of
+$\beta\pi_2$ to $I_1$ extends $\alpha\rho_2\psi_2\colon I'\to M_2$, and so
+there exists a left ideal $I_2$ of $R$ contained in $I_1$ and properly
+containing $I'$ and an $R$-homomorphism $\beta_2$ from $I_2$ to $W_2$ which
+extends $\alpha\rho_2$. Define $\beta'\colon I_2\to M$ by
+$\beta'\colon a\mapsto a\beta_1+a\beta_2$. Then $\beta'$ extends $\alpha$,
+proving the $\tau$-neatness of $\psi$.
+\end{proof}
+
+\begin{proposition}\label{prop:9.3}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let
+\[
+  \begin{tikzcd}
+    N' \arrow[r, "\psi'"] \arrow[d, "\alpha'"'] & M' \arrow[d, "\alpha"] \\
+    M \arrow[r, "\psi"'] & N
+  \end{tikzcd}
+\]
+be a pullback diagram of left $R$-modules in which $N$ is $\tau$-torsionfree
+and $\psi'$ is an $R$-monomorphism. Then $\alpha'$ is $\tau$-neat whenever
+$\alpha$ is.
+\end{proposition}
+
+\begin{proof}
+Let $I$ be a $\tau$-dense left ideal of $R$ and let $I'$ be a left ideal of
+$R$ properly containing $I$. Assume that we have $R$-homomorphisms
+$\beta\colon I\to N'$ and $\theta\colon I'\to M$ satisfying
+$\beta\alpha'=\lambda\theta$, where $\lambda\colon I\to I'$ is the canonical
+inclusion map. By the $\tau$-neatness of $\alpha$ there then exists a left
+ideal $H$ of $R$ contained in $I'$ and properly containing $I$, together
+with an $R$-homomorphism $\varphi\colon H\to M'$ satisfying
+$\beta\psi'=\lambda'\varphi$, where $\lambda'\colon I\to H$ is the canonical
+inclusion map.
+
+We claim that $\varphi\alpha=\theta'\psi$, where $\theta'$ is the
+restriction of $\theta$ to $H$. Indeed, if
+$\delta=\varphi\alpha-\theta'\psi$, then
+$\lambda'\delta=\lambda'\varphi\alpha-\lambda'\theta'\psi
+=\beta\psi'\alpha-\lambda'\theta'\psi=0$, and so $\delta$ induces an
+$R$-homomorphism from $H/I$ to $N$. But $H/I$ is $\tau$-torsion and $N$ is
+$\tau$-torsionfree, so this must be the zero map. Thus $\delta=0$.
+
+By the definition of a pullback, there exists an $R$-homomorphism $\mu$ from
+$H$ to $N'$ such that $\theta'=\mu\alpha'$ and $\varphi=\mu\psi'$. In
+particular, $\beta\psi'=\lambda'\varphi=\lambda'\mu\psi'$. Since $\psi'$ is
+an $R$-monomorphism, this implies that $\beta=\lambda'\mu$, and so $\alpha'$
+is $\tau$-neat.
+\end{proof}
+
+\begin{proposition}\label{prop:9.4}
+For a torsion theory $\tau$ defined on $R$-$\mathbf{Mod}$ the following
+conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item every $\tau$-dense left ideal of $R$ is projective;
+  \item the class of all $\tau$-injective left $R$-modules is closed under
+  taking homomorphic images;
+  \item if $\alpha$ and $\beta$ are $R$-epimorphisms for which $\alpha\beta$
+  is defined, then $\alpha\beta$ is $\tau$-neat if and only if both $\alpha$
+  and $\beta$ are.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$(1)\Rightarrow(3)$. If $\alpha$ and $\beta$ are $\tau$-neat then
+$\alpha\beta$ is $\tau$-neat by Proposition~\ref{prop:9.1}(1). Conversely,
+assume that $\alpha\beta$ is $\tau$-neat. Then $\alpha$ is $\tau$-neat by
+Proposition~\ref{prop:9.1}(2). If $I$ is a $\tau$-dense left ideal of $R$,
+let $H$ be a left ideal of $R$ and consider a commutative diagram of the form
+\[
+  \begin{tikzcd}
+    (0) \arrow[r] & I \arrow[r, "\lambda"] \arrow[d, "\psi"'] & H \arrow[d, "\theta"] \\
+    M' \arrow[r, "\alpha"] & M \arrow[r, "\beta"] & M''
+  \end{tikzcd}
+\]
+Since $I$ is projective, there exists an $R$-homomorphism $\varphi$ from $I$
+to $M'$ satisfying $\varphi\alpha=\psi$. Since $\alpha\beta$ is $\tau$-neat,
+there exists a submodule $H'$ of $H$ properly containing $I$ and an
+$R$-homomorphism $\varphi'$ from $H'$ to $M'$ satisfying $\lambda\varphi'=
+\varphi$, where $\lambda\colon I\to H'$ is the inclusion. Therefore
+$\varphi'\beta\colon H\to M$ extends $\psi$, proving that $\beta$ is
+$\tau$-neat.
+
+$(3)\Rightarrow(2)$. Let $M$ be a $\tau$-injective left $R$-module and let
+$\alpha\colon M\to N$ be an $R$-epimorphism. If $\beta\colon N\to(0)$ is
+the zero map, then, by Proposition~\ref{prop:9.1}(3), $\alpha\beta$ is
+$\tau$-neat, and so, by (3), $\beta$ is $\tau$-neat. By
+Proposition~\ref{prop:9.1}(3), this proves that $N$ is $\tau$-injective.
+
+$(2)\Rightarrow(1)$. Let $I$ be a $\tau$-dense left ideal of $R$ and let
+$M$ be a $\tau$-injective left $R$-module. Let $\alpha\colon M\to N$ be an
+$R$-epimorphism. By (2), $N$ is also $\tau$-injective. If $\beta$ is an
+$R$-homomorphism from $I$ to $N$, then it extends to an $R$-homomorphism
+$\varphi$ from $R$ to $N$. By the projectivity of $R$, there exists an
+$R$-homomorphism $\psi$ from $R$ to $M$ satisfying $\varphi=\psi\alpha$. Then
+$\beta$ is the restriction of $\psi\alpha$ to $I$, and so $I$ is projective
+with respect to $\alpha$. Now let $M$ be an arbitrary left $R$-module and
+let $\alpha\colon M\to N$ be an $R$-epimorphism with kernel $K$. Let
+$\nu$ be the canonical $R$-epimorphism from $E_\tau(M)$ to
+$E_\tau(M)/K\lambda$, where $\lambda$ is the canonical inclusion of $M$ into
+$E_\tau(M)$. Since $N\cong M/K$, there exists an $R$-monomorphism
+$\iota\colon N\to E_\tau(M)/K\lambda$ satisfying $\alpha\iota=\lambda\nu$.
+Let $\beta\in\operatorname{Hom}_R(I,N)$. By the preceding argument, there
+exists an $R$-homomorphism $\psi\colon I\to E_\tau(M)$ satisfying
+$\psi\nu=\beta\iota$. Moreover,
+$\operatorname{im}(\psi)\subseteq M\lambda+\ker(\nu)
+=M\lambda+K\lambda\subseteq M\lambda$. Therefore $\psi\lambda^{-1}$ is a
+well defined $R$-homomorphism from $I$ to $M$ satisfying
+$(\psi\lambda^{-1})\alpha=\beta$, proving that $I$ is projective.
+\end{proof}
+
+\begin{proposition}\label{prop:9.5}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ satisfying the
+condition that the class of all $\tau$-injective left $R$-modules is closed
+under taking homomorphic images. Then every $\tau$-dense submodule of a free
+left $R$-module is a direct sum of left $R$-modules each isomorphic to a
+$\tau$-dense left ideal of $R$.
+\end{proposition}
+
+\begin{proof}
+Let $M$ be a free left $R$-module, say $M=\bigoplus_{i\in\Omega}Rx_i$,
+where $\Omega$ is a totally ordered index set and $Rx_i\cong R$ for each $i$.
+For each $i$, set $M_i=\bigoplus_{j\leqslant i}Rx_j$. Let $N$ be a
+$\tau$-dense submodule of $M$ and, for each $i$, let $N_i=N\cap M_i$. If
+$x\in N_i$, then $x=y+rx_i$ for $y\in M_{i-1}$ and $r\in R$. Furthermore,
+this representation is unique. Let
+\[
+  H_i=\{r\in R\mid rx_i+M_{i-1}\in[N_i+M_{i-1}]/M_{i-1}\}.
+\]
+We have an $R$-monomorphism
+$M_i/N_i=M_i/[M_i\cap N]\cong[M_i+N]/N\hookrightarrow M/N$, and so $N_i$
+is $\tau$-dense in $M_i$. Therefore $[N_i+M_{i-1}]/M_{i-1}$ is
+$\tau$-dense in $M_i/M_{i-1}$, and so $H_i$ is a $\tau$-dense left ideal of
+$R$.
+
+Let $\alpha_i$ be the $R$-epimorphism from $N_i$ to $H_i$ defined by
+$\alpha_i\colon y+rx_i\mapsto r$. The kernel of this map is $N_{i-1}$. By
+hypothesis, $H_i$ is projective and so $N_i=N_{i-1}\oplus W_i$, where
+$W_i\cong H_i$. We claim that the sum $\sum\{W_i\mid i\in\Omega\}$ is
+direct. Indeed, suppose that for $1\leqslant j\leqslant n$ we have distinct
+elements $i(j)$ of $\Omega$ and elements $w_{i(j)}\in W_{i(j)}$ such that
+$\sum_jw_{i(j)}=0$. Without loss of generality, we can assume that
+$i(j)<i(k)$ for $1\leqslant j<k\leqslant n$. Then
+$w_{i(1)}+\cdots+w_{i(n-1)}\in N\cap M_{i(n-1)}=N_{i(n-1)}
+\subseteq\ker(\alpha_{i(n)})=N_{i(n)-1}$. Since
+$N_{i(n)-1}\cap W_{i(n)}=(0)$, we have $w_{i(n)}=0$ and
+$w_{i(1)}+\cdots+w_{i(n-1)}=0$. Repeating this argument, we obtain
+$w_{i(j)}=0$ for all $j$, and so $W=\sum W_i$ is a direct sum. Clearly
+$W\subseteq N$. Assume this inclusion is proper. For each element $w$ of
+$N\setminus W$ let $k(w)=\min\{i\in\Omega\mid w\in N_i\}$. Let
+$k=k(w_0)=\min\{k(w)\mid w\in N\setminus W\}$. Then $w_0=y_0+z_0$, where
+$y_0\in N_{k-1}$ and $z_0\in W_k$. Since $w_0\notin W$, we have
+$y_0\notin W$ and $k(y_0)<k(w_0)=k$, contradicting the minimality of $k$.
+Thus we must have $W=N$.
+\end{proof}
+
+A submodule $N$ of a left $R$-module $M$ is \emph{$\tau$-neat} if and only
+if the inclusion map $N\to M$ is a $\tau$-neat $R$-monomorphism.
+
+\begin{definition}[$\tau$-neat submodule]\label{def:9.6-neat-submodule}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. A submodule $N$ of a
+left $R$-module $M$ is \emph{$\tau$-neat} in $M$ when the inclusion map
+$N\to M$ is $\tau$-neat.
+\end{definition}
+
+\begin{proposition}\label{prop:9.6}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. A submodule $N$ of a
+left $R$-module $M$ is $\tau$-neat if and only if
+$E_\tau(N)\cap M=N$.
+\end{proposition}
+
+\begin{proof}
+Assume that $N$ is $\tau$-neat and that it is a proper submodule of
+$E_\tau(N)\cap M$. By $\tau$-neatness, there exists a submodule $N'$ of
+$E_\tau(N)\cap M$ properly containing $N$ and an $R$-homomorphism
+$\alpha'\colon N'\to N$ which restricts to the identity map on $N$.
+Therefore $N$ is a proper direct summand of $N'$. But this is impossible
+since $N$ is large in $E_\tau(N)\cap M$ and hence in $N'$. Thus we must have
+$N=E_\tau(N)\cap M$.
+
+Conversely, assume that this equality holds for a submodule $N$ of $M$ and
+let $I\subset H$ be $\tau$-dense left ideals of $R$. Let $\alpha$ be an
+$R$-homomorphism from $I$ to $N$ and let $\beta\colon H\to M$ be an
+$R$-homomorphism which extends $\alpha$. If there exists an element $h$ of
+$H\setminus I$ satisfying $h\beta\in N$, then $\alpha$ can be extended to an
+$R$-homomorphism from $I+Rh$ to $N$ by the restriction of $\beta$. Therefore
+assume that $h\beta\notin N$ for all $h\in H\setminus I$.
+
+If $H\beta\cap N$ is a large submodule of $H\beta$, then
+$H\beta/[H\beta\cap N]\cong[H\beta+N]/N$, and this module is
+$\tau$-torsion since it is a homomorphic image of $H/I$ under the map
+$h+I\mapsto h\beta+N$. Therefore $H\beta+N\subseteq E_\tau(N)\cap M=N$, and
+so $H\beta\subseteq N$, contradicting our assumption. Therefore
+$H\beta\cap N$ is not large in $H\beta$, and so there exists an element $h$
+of $H\setminus I$ not in the kernel of $\beta$ such that
+$[H\beta\cap N]\cap R(h\beta)=(0)$. Thus we can define an $R$-homomorphism
+$\alpha'\colon I+Rh\to N$ extending $\alpha$ by $a+rh\mapsto a$. This proves
+that $N$ is $\tau$-neat in $M$.
+\end{proof}
+
+\begin{corollary}\label{cor:9.7}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $N$ be a
+submodule of a left $R$-module $M$. Then the family of all $\tau$-neat
+submodules of $M$ containing $N$ has a minimal member.
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{prop:9.6}, $E_\tau(N)\cap M$ is such a minimal member.
+\end{proof}
+
+\begin{example}\label{ex:9.8}
+[Goodearl, 1976] Let $R=\mathbb{Z}$, let $M=\mathbb{Z}\oplus
+(\mathbb{Z}/2\mathbb{Z})$, and consider the submodules $N=\mathbb{Z}(0,1)$
+and $N'=\mathbb{Z}(1,1)$ of $M$. Then $M=N\oplus\mathbb{Z}(0,1)'$ and
+$M=N'\oplus\mathbb{Z}(0,1)$, and so $N$ and $N'$ are both
+$\tau_G$-neat submodules of $M$. On the other hand, $N\cap N'=\mathbb{Z}(2,0)$
+and this is a large submodule of both $N$ and $N'$. Indeed, $N$ and $N'$
+are both minimal $\tau_G$-neat submodules of $M$ containing $N\cap N'$. Thus
+the minimal $\tau$-neat submodule containing a given submodule, shown to
+exist in Corollary~\ref{cor:9.7}, is not necessarily unique. Moreover, we
+also see that the intersection of two $\tau$-neat submodules of a left
+$R$-module need not be $\tau$-neat.
+\end{example}
+
+\begin{proposition}\label{prop:9.9}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $N$ be a
+submodule of a left $R$-module $M$. If $N$ is $\tau$-pure in $M$ then it is
+$\tau$-neat. The converse holds if the left $R$-module $M$ is
+$\tau$-torsionfree.
+\end{proposition}
+
+\begin{proof}
+If $N$ is $\tau$-pure in $M$ then $E_\tau(N)\cap M=N\cap M=N$ and so $N$ is
+$\tau$-neat by Proposition~\ref{prop:9.6}. Now assume that $M$ is
+$\tau$-torsionfree and that $N$ is a submodule of $M$ which is $\tau$-neat
+but not $\tau$-pure. Let $W$ be the $\tau$-purification of $N$ in $M$.
+Since $N$ is $\tau$-dense in $W$, we know by $\tau$-neatness that there
+exists a submodule $W'$ of $W$ properly containing $N$ and an
+$R$-homomorphism $\beta\colon W'\to N$ which restricts to the identity map
+on $N$. Thus $N$ is a direct summand of $W'$, and hence $W'/N$ is
+isomorphic to a submodule of $W'$ and so is $\tau$-torsionfree because $M$
+is. But $W'/N$ is a nonzero submodule of $W/N$ and so is $\tau$-torsion.
+Thus we have a contradiction, proving that every $\tau$-neat submodule of
+$M$ is $\tau$-pure.
+\end{proof}
+
+\begin{proposition}\label{prop:9.10}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$ and if
+$\alpha\colon M\to N$ is a $\tau$-neat homomorphism then any $\tau$-neat
+submodule of $\ker(\alpha)$ is $\tau$-injective.
+\end{proposition}
+
+\begin{proof}
+If $M'$ is a $\tau$-neat submodule of $\ker(\alpha)$ and if $\lambda$ is
+the inclusion map from $M'$ to $\ker(\alpha)$, then, by
+Proposition~\ref{prop:9.1}(1) we see that $\lambda\alpha$ is $\tau$-neat.
+But $\lambda\alpha$ is the zero map, and so, by
+Proposition~\ref{prop:9.1}(3), $M'$ is $\tau$-injective.
+\end{proof}
+
+\begin{proposition}\label{prop:9.11}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$, then any $\tau$-neat
+submodule of a $\tau$-injective left $R$-module is $\tau$-injective.
+\end{proposition}
+
+\begin{proof}
+Let $N$ be a $\tau$-neat submodule of a $\tau$-injective left $R$-module
+$M$. Let $I$ be a $\tau$-dense left ideal of $R$ and let $\alpha$ be an
+$R$-homomorphism from $I$ to $N$. By the $\tau$-injectivity of $M$ there
+exists an $R$-homomorphism $\beta\colon R\to M$ the restriction of which to
+$I$ is $\alpha$. By $\tau$-neatness, there exists a left ideal $H$ of $R$
+properly containing $I$ and an $R$-homomorphism $\alpha'\colon H\to N$
+extending $\alpha$. Moreover, by Zorn's Lemma, there exists a maximal such
+left ideal $H_0$ and $R$-homomorphism $\alpha_0\colon H_0\to N$. Assume that
+$H_0\neq R$. Then by $\tau$-injectivity there exists an $R$-homomorphism
+$\beta_0\colon R\to M$ extending $\alpha_0$. Moreover, by the
+$\tau$-neatness of $N$ there exists a left ideal $H_1$ of $R$ properly
+containing $H_0$ and an $R$-homomorphism $\alpha_1\colon H_1\to N$
+extending $\alpha_0$. This contradicts the maximality of $\alpha_0$, and so
+we must have $H_0=R$. Thus $N$ is $\tau$-injective.
+\end{proof}
+
+\begin{corollary}\label{cor:9.12}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$ then the following
+conditions on a left $R$-module $M$ are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $M$ is $\tau$-injective;
+  \item $M$ is a $\tau$-neat submodule of any left $R$-module containing
+  it;
+  \item $M$ is a $\tau$-neat submodule of $E_\tau(M)$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Clearly $(1)\Rightarrow(2)\Rightarrow(3)$. Moreover, (3) implies (1) by
+Proposition~\ref{prop:9.11}.
+\end{proof}
+
+\begin{proposition}\label{prop:9.13}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let
+$N_1,\ldots,N_t$ be submodules of a left $R$-module $M$ such that the sum
+$N=\sum_iN_i$ is direct. Then $N$ is a $\tau$-neat submodule of $M$ if and
+only if each of the $N_i$ is a $\tau$-neat submodule of $M$.
+\end{proposition}
+
+\begin{proof}
+One direction of the proof follows immediately from
+Proposition~\ref{prop:9.2}. The other direction is trivial.
+\end{proof}
+
+\begin{proposition}\label{prop:9.14}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $N$ be a
+$\tau$-neat submodule of a left $R$-module $M$. The following conditions on
+a submodule $N'$ of $M$ containing $N$ are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $N'$ is a $\tau$-neat submodule of $M$;
+  \item $N'/N$ is a $\tau$-neat submodule of $M/N$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Fix injective hulls $E(M)$ of $M$ and $E(M/N)$ of $M/N$. If
+$\nu\colon M\to M/N$ is the canonical $R$-epimorphism then there exists an
+$R$-homomorphism $\beta$ from $E(M)$ to $E(M/N)$ extending $\nu$. We can
+take $E(N')$ to be a submodule of $E(M)$ and $E(N'/N)$ to be a submodule of
+$E(M/N)$. Moreover, if $x\in E_\tau(N')$ then
+$(N':x)(x\nu)\subseteq N'\nu=N'/N$, so $x\nu\in E_\tau(N'/N)$.
+
+Now assume (1). Let $x$ be an element of $M$ satisfying
+$x\nu\in E_\tau(N'/N)\cap M/N$. Then there exists a $\tau$-dense left ideal
+$I$ of $R$ satisfying $I(x\nu)\subseteq N'/N$. In particular,
+$Ix\subseteq N'+\ker(\nu)=N'$, and so $x\in E_\tau(N')\cap M$. By (1) and
+Proposition~\ref{prop:9.6}, $x$ belongs to $N'$ and so $x\nu$ belongs to
+$N'/N$. Therefore, by Proposition~\ref{prop:9.6}, $N'/N$ is $\tau$-neat in
+$M/N$, proving (2).
+
+Conversely, assume (2). If $x\in E_\tau(N)\cap M$ then
+$x\nu\in E_\tau(N'/N)\cap(M/N)=N'/N$. This implies that $x\in N'$, and so,
+by Proposition~\ref{prop:9.6}, $N'$ is $\tau$-neat in $M$.
+\end{proof}
+
+\begin{proposition}\label{prop:9.15}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let
+$\varphi\colon M\to N$ be a $\tau$-neat $R$-homomorphism, where $M$ is
+$\tau$-torsionfree. Then the following conditions on a submodule $M'$ of
+$\ker(\varphi)$ are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $M'$ is $\tau$-injective;
+  \item $M'$ is a $\tau$-pure submodule of $M$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$(1)\Rightarrow(2)$. Let $M''$ be the $\tau$-purification of $M'$ in $M$.
+By the $\tau$-injectivity of $M'$, the identity endomorphism of $M'$
+extends to an $R$-homomorphism from $M''$ to $M'$, and so the exact sequence
+$(0)\to M'\to M''\to M''/M'\to(0)$ splits. Thus $M''/M'$ is isomorphic to a
+submodule of $M''$ and hence to a submodule of $M$. But $M$ is
+$\tau$-torsionfree, so this is a contradiction unless $M''=M'$, proving (2).
+
+$(2)\Rightarrow(1)$. Let $I$ be a $\tau$-dense left ideal of $R$ and let
+$\alpha$ be an $R$-homomorphism from $I$ to $M'$. By an argument similar to
+the proof of $(2)\Rightarrow(1)$ in Proposition~\ref{prop:8.2}, there exists
+a maximal extension $\alpha'\colon I'\to M'$ of $\alpha$, where $I'$ is some
+left ideal of $R$ containing $I$. By Proposition~\ref{prop:8.2}, it suffices
+to show that $I'=R$. Indeed, assume that $I'$ is a proper submodule of $R$.
+The zero map from $R$ to $N$ properly extends $\alpha'\varphi$, and so by
+the $\tau$-neatness of $\varphi$ there exist a left ideal $H$ of $R$
+properly containing $I'$ and an $R$-homomorphism $\beta\colon H\to M$
+extending $\alpha'$. By the maximality of $I'$, $H\beta$ is not contained in
+$M'$, and so $(0)\neq[H\beta+M']/M'\subseteq M/M'$. Since $M'$ is
+$\tau$-pure in $M$, it is $\tau$-pure in $H\beta+M'$. But, by the
+maximality of $I'$, $[H\beta]/M'\cong H\beta/[H\beta\cap M']=H\beta/I'\beta$,
+and this is $\tau$-torsion since $H/I'$ is a submodule of the $\tau$-torsion
+left $R$-module $R/I'$. Therefore we have a contradiction, proving $I'=R$.
+\end{proof}
+
+\section{Exercises}\label{sec:9.2}
+
+\begin{exercise}[Harui and Teply, 1982]
+Show that the following conditions on a torsion theory $\tau$ on
+$R$-$\mathbf{Mod}$ are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item every $\tau$-dense left ideal of $R$ is $\tau$-neat in $R$;
+  \item every submodule of a left $R$-module is $\tau$-neat in it.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Harui and Teply, 1982]
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let
+$N\subseteq N'\subseteq M$ be left $R$-modules satisfying the condition that
+$N$ is a $\tau$-neat submodule of $M$. Show that $N'$ is a $\tau$-neat
+submodule of $M$ if and only if $N'/N$ is a $\tau$-neat submodule of $M/N$.
+\end{exercise}
+
+\begin{exercise}[Helzer, 1966]
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. Show that the class of
+all $\tau$-injective left $R$-modules is closed under taking both
+homomorphic images and direct sums if and only if every $\tau$-dense left
+ideal of $R$ is finitely generated and projective.
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\textbf{9.1.} If every $\tau$-dense left ideal is $\tau$-neat, then for a
+submodule $N$ of a module $M$ and a $\tau$-dense left ideal $I$ with a map
+$I\to N$, the composite into $M$ extends across the inclusion by neatness of
+$I$ in $R$; the Zorn argument then gives condition (2) for $N\subseteq M$.
+The converse follows by taking $M=R$.
+
+\textbf{9.2.} Use Proposition~\ref{prop:9.6} twice: $N'$ is $\tau$-neat in
+$M$ exactly when $E_\tau(N')\cap M=N'$, while $N'/N$ is $\tau$-neat in
+$M/N$ exactly when $E_\tau(N'/N)\cap M/N=N'/N$. The two conditions are
+equivalent by the correspondence between submodules of $M/N$ and
+submodules of $M$ containing $N$.
+
+\textbf{9.3.} By Proposition~\ref{prop:9.4}, closure under homomorphic
+images is equivalent to every $\tau$-dense left ideal being projective.
+Closure under direct sums then gives finite generation: write $I$ as the
+directed union of its finitely generated subideals and use compactness of
+maps from $I$ to a direct sum.

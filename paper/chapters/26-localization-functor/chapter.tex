@@ -1,0 +1,1829 @@
+\chapter{The Localization Functor}\label{chap:26}
+
+A torsion theory gives more than a way to split a module into a torsion part
+and a torsionfree quotient. It also produces a new module $Q_\tau(M)$, the
+localization of $M$ at $\tau$. The map $M \to Q_\tau(M)$ kills the torsion
+submodule and extends the quotient $U_\tau(M)$ to a $\tau$-injective module.
+In this chapter we build the functor $Q_\tau$ and study its main properties.
+We follow Golan \cite[Chapter 26]{Golan1986} closely. The later chapters use
+this functor to define rings of quotients and to relate different torsion
+theories.
+
+\section{The localization functor and its first properties}\label{sec:26.1}
+
+We begin by recalling the basic notions from
+\cite[Chapters 3, 4, 8, 10, and 23]{Golan1986}. Let $\tau$ be a torsion
+theory on $R$-$\mathbf{Mod}$. For a left $R$-module $M$:
+
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+  \item $T_\tau(M)$ is the unique maximal $\tau$-torsion submodule of $M$;
+  \item $U_\tau(M)=M/T_\tau(M)$ is the torsionfree quotient;
+  \item $E_\tau(M)$ is the $\tau$-injective hull of $M$, that is, the
+        $\tau$-purification of $M$ in $E(M)$;
+  \item a left ideal $I$ of $R$ is $\tau$-dense in $R$ when $R/I$ is
+        $\tau$-torsion, and $\mathcal{L}_\tau$ denotes the family of all
+        $\tau$-dense left ideals of $R$;
+  \item $\tau$ is \emph{faithful} when $R$ is $\tau$-torsionfree,
+        \emph{jansian} when the class of $\tau$-torsion modules is closed
+        under direct products, and \emph{stable} when that class is closed
+        under injective hulls.
+\end{itemize}
+
+We keep Golan's convention that homomorphisms of left $R$-modules act on the
+right. Thus the image of $m\in M$ under $\alpha\colon M\to N$ is written
+$m\alpha$, and $\alpha\beta$ means first $\alpha$ and then $\beta$. For
+instance, the canonical surjection $M\to U_\tau(M)$ is written $M\to U_\tau(M)$
+and we write $m\mapsto m+T_\tau(M)$. All other maps act on the left.
+
+\begin{definition}[Localization at a torsion theory]\label{def:26.1}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. For every left
+$R$-module $M$, set
+\[
+  Q_\tau(M)=E_\tau\bigl(U_\tau(M)\bigr).
+\]
+The \emph{$\tau$-localization functor} $Q_\tau(\ )$ is defined on objects by
+this rule. Let $\alpha\colon M\to N$ be an $R$-homomorphism. Then
+\[
+  T_\tau(M)\alpha\subseteq T_\tau(N)
+\]
+by \cite[Proposition 1.7]{Golan1986}. Thus $\alpha$ induces an
+$R$-homomorphism $\alpha'\colon U_\tau(M)\to U_\tau(N)$. By
+\cite[Proposition 10.1(4)]{Golan1986}, the map $\alpha'$ extends uniquely
+to an $R$-homomorphism from $Q_\tau(M)$ to $Q_\tau(N)$. We define
+$Q_\tau(\alpha)$ to be this unique extension.
+\end{definition}
+
+The natural map from $M$ to its localization is the composite of the canonical
+surjection and the canonical embedding:
+\[
+  \lambda^\tau_M \colon M \longrightarrow Q_\tau(M),
+  \qquad
+  m\longmapsto \bigl(m+T_\tau(M)\bigr)\in U_\tau(M)\subseteq Q_\tau(M).
+\]
+This map is natural in $M$. For every left $R$-module $M$,
+\[
+  \ker(\lambda^\tau_M)=T_\tau(M).
+\]
+Therefore $\lambda^\tau_M$ is an $R$-monomorphism if and only if $M$ is
+$\tau$-torsionfree, and $\lambda^\tau_M$ is the zero map if and only if $M$
+is $\tau$-torsion. The module $Q_\tau(M)$ is $\tau$-torsionfree and
+$\tau$-injective. Hence it is absolutely $\tau$-pure
+\cite[Chapter 10]{Golan1986}. This fact is used repeatedly below.
+
+\begin{example}\label{ex:26.1}
+By \cite[Chapter 23]{Golan1986}, a torsion theory $\tau$ on $R$-$\mathbf{Mod}$
+is cohereditary if and only if $Q_\tau(M)=U_\tau(M)$ for every left $R$-module
+$M$. Let us see why. If $\tau$ is cohereditary, then the class of
+$\tau$-torsionfree modules is closed under homomorphic images. Take a
+$\tau$-torsionfree module $N$. The exact sequence
+\[
+  0\longrightarrow N\longrightarrow E_\tau(N)\longrightarrow E_\tau(N)/N
+  \longrightarrow 0
+\]
+has $E_\tau(N)/N$ $\tau$-torsion and $E_\tau(N)$ $\tau$-torsionfree. Since
+$\tau$ is cohereditary, $E_\tau(N)/N$ is also $\tau$-torsionfree, so it is
+zero. Thus $E_\tau(N)=N$. Applying this to $N=U_\tau(M)$ gives
+$Q_\tau(M)=U_\tau(M)$. Conversely, suppose that $Q_\tau(M)=U_\tau(M)$ for
+every $M$. Then every $\tau$-torsionfree module $N$ satisfies
+$N=U_\tau(N)=Q_\tau(N)$, so $N$ is $\tau$-injective. Thus every
+$\tau$-torsionfree module is absolutely $\tau$-pure. By
+\cite[Corollary 10.2]{Golan1986}, this is equivalent to $\tau$ being
+cohereditary.
+\end{example}
+
+\begin{proposition}\label{prop:26.2}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$, then for every left
+$R$-module $M$ there is an isomorphism
+\[
+  Q_\tau(M)\cong
+  \varinjlim\bigl\{\operatorname{Hom}_R(I,U_\tau(M))\mid I\in\mathcal{L}_\tau\bigr\}.
+\]
+\end{proposition}
+
+\begin{proof}
+This is a direct consequence of the definition and of
+\cite[Proposition 10.4]{Golan1986}. The right-hand side is the usual direct
+limit over the downward-directed family $\mathcal{L}_\tau$ of $\tau$-dense
+left ideals. Its universal property gives an isomorphism with the
+$\tau$-injective hull of $U_\tau(M)$, which is $Q_\tau(M)$.
+\end{proof}
+
+\begin{proposition}\label{prop:26.3}
+If $\tau$ is a stable torsion theory on $R$-$\mathbf{Mod}$, then
+\[
+  Q_\tau(M)\cong
+  \varinjlim\bigl\{\operatorname{Hom}_R(I,M)\mid I\in\mathcal{L}_\tau\bigr\}
+\]
+for every left $R$-module $M$.
+\end{proposition}
+
+\begin{proof}
+Let
+\[
+  F(\ )=\varinjlim\bigl\{\operatorname{Hom}_R(I,\ )\mid I\in\mathcal{L}_\tau\bigr\}
+\]
+be the endofunctor of $R$-$\mathbf{Mod}$. It is left exact. Take a left
+$R$-module $M$. There is an exact sequence
+\[
+  0\to F(T_\tau(M))\to F(M)\to F(U_\tau(M))
+  \to \varinjlim_{I\in\mathcal{L}_\tau}\operatorname{Ext}^1_R(I,T_\tau(M)).
+\]
+By Proposition~\ref{prop:26.2}, $F(T_\tau(M))=0$. Let $E=E(T_\tau(M))$.
+Because $\tau$ is stable, $E$ is $\tau$-torsion, and so is $E/T_\tau(M)$.
+The exact sequence
+\[
+  0\to T_\tau(M)\to E\to E/T_\tau(M)\to 0
+\]
+gives an exact sequence
+\[
+  F(E/T_\tau(M))\to
+  \varinjlim_{I\in\mathcal{L}_\tau}\operatorname{Ext}^1_R(I,T_\tau(M))
+  \to 0.
+\]
+The left-hand term is zero by Proposition~\ref{prop:26.2}, because
+$E/T_\tau(M)$ is $\tau$-torsion. Hence the middle term is zero. Therefore
+$F(M)\to F(U_\tau(M))$ is an isomorphism. By
+Proposition~\ref{prop:26.2}, $F(U_\tau(M))\cong Q_\tau(M)$, and the result
+follows.
+\end{proof}
+
+\begin{proposition}\label{prop:26.4}
+If $\tau$ is a jansian torsion theory on $R$-$\mathbf{Mod}$, then
+\[
+  Q_\tau(M)\cong \operatorname{Hom}_R(L_\tau(R),U_\tau(M))
+\]
+for every left $R$-module $M$. Here $L_\tau(R)$ is the intersection of all
+$\tau$-dense left ideals of $R$.
+\end{proposition}
+
+\begin{proof}
+Let $M$ be a left $R$-module and put $M'=U_\tau(M)$. Take an $R$-homomorphism
+$\alpha\colon L_\tau(R)\to M'$. Since $Q_\tau(M)$ is $\tau$-injective and
+$L_\tau(R)$ is $\tau$-dense in $R$, there is a unique $R$-homomorphism
+$\beta\colon R\to Q_\tau(M)$ extending $\alpha$. Define
+\[
+  \varphi\colon \operatorname{Hom}_R(L_\tau(R),M')\to Q_\tau(M),
+  \qquad
+  \alpha\longmapsto 1\beta.
+\]
+The uniqueness of $\beta$ makes $\varphi$ a well-defined $R$-homomorphism.
+It is clearly monic.
+
+To prove that $\varphi$ is epic, take $x\in Q_\tau(M)$. It determines an
+$R$-homomorphism $\beta_x\colon R\to Q_\tau(M)$ by $r\mapsto rx$. Let
+$\nu\colon Q_\tau(M)\to Q_\tau(M)/M$ be the canonical surjection. The module
+$Q_\tau(M)/M'$ is $\tau$-torsion, so $R\beta_x\nu$ is $\tau$-torsion.
+Therefore $\ker(\beta_x\nu)$ is $\tau$-dense in $R$ and so it contains
+$L_\tau(R)$. Thus the restriction of $\beta_x$ to $L_\tau(R)$ has image in
+$M'$. Call this restriction $\alpha$. Then $1\beta_x=\varphi(\alpha)$, so
+$\varphi$ is epic. Hence $\varphi$ is an isomorphism.
+\end{proof}
+
+\begin{proposition}\label{prop:26.5}
+For every torsion theory $\tau$ on $R$-$\mathbf{Mod}$, the endofunctor
+$Q_\tau(\ )$ is idempotent and left exact.
+\end{proposition}
+
+\begin{proof}
+Idempotence follows directly from the definition: $Q_\tau(M)$ is
+$\tau$-torsionfree and $\tau$-injective, so $T_\tau(Q_\tau(M))=0$ and
+$Q_\tau(Q_\tau(M))=Q_\tau(M)$ canonically.
+
+Let $\alpha\colon M\to N$ be an $R$-monomorphism. Then the induced map
+$\alpha'\colon U_\tau(M)\to N/T_\tau(M)$ is also monic by
+\cite[Proposition 1.7]{Golan1986}: if $m+T_\tau(M)$ maps to zero, then
+$m\alpha\in T_\tau(N)$, and since $M\alpha\cong M$ is $\tau$-torsionfree, we
+get $m\in T_\tau(M)$. Now $U_\tau(M)$ is large in $Q_\tau(M)$ by construction.
+If $x\in Q_\tau(M)$ satisfies $xQ_\tau(\alpha)=0$, choose a $\tau$-dense left
+ideal $I$ with $Ix\subseteq U_\tau(M)$. Then $I(xQ_\tau(\alpha))=0$, so $x$ is
+$\tau$-torsion. Since $Q_\tau(M)$ is $\tau$-torsionfree, $x=0$. Hence
+$Q_\tau(\alpha)$ is monic. Therefore $Q_\tau$ is left exact.
+\end{proof}
+
+\begin{proposition}\label{prop:26.6}
+For a torsion theory $\tau$ on $R$-$\mathbf{Mod}$, the functor $Q_\tau(\ )$
+commutes with direct products if and only if $\tau$ is jansian.
+\end{proposition}
+
+\begin{proof}
+Suppose that $Q_\tau$ commutes with direct products. Let $\{M_i\mid i\in\Omega\}$
+be a family of $\tau$-torsion left $R$-modules. Then
+\[
+  Q_\tau\Bigl(\prod_{i\in\Omega}M_i\Bigr)
+  \cong \prod_{i\in\Omega}Q_\tau(M_i)=0.
+\]
+Hence $\prod_{i\in\Omega}M_i$ is $\tau$-torsion, so $\tau$ is jansian.
+
+Conversely, suppose that $\tau$ is jansian. Let $\{M_i\mid i\in\Omega\}$ be a
+family of left $R$-modules and put $M=\prod_{i\in\Omega}M_i$. By
+Proposition~\ref{prop:26.4},
+\[
+  Q_\tau(M)\cong \operatorname{Hom}_R\bigl(L_\tau(R),U_\tau(M)\bigr).
+\]
+Since $U_\tau$ commutes with direct products when $\tau$ is jansian, and
+$\operatorname{Hom}_R(L_\tau(R),-)$ commutes with products, we obtain
+\[
+  Q_\tau(M)\cong
+  \operatorname{Hom}_R\Bigl(L_\tau(R),\prod_{i\in\Omega}U_\tau(M_i)\Bigr)
+  \cong \prod_{i\in\Omega}\operatorname{Hom}_R\bigl(L_\tau(R),U_\tau(M_i)\bigr)
+  \cong \prod_{i\in\Omega}Q_\tau(M_i).
+\]
+This proves the result.
+\end{proof}
+
+\section{Exactness, density, and stability}\label{sec:26.2}
+
+In this section we collect criteria for a map to become an isomorphism after
+localization, and we relate stability of $\tau$ to preservation of essential
+extensions.
+
+\begin{proposition}\label{prop:26.7}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$, and let
+$\alpha\colon M\to N$ be an $R$-homomorphism whose kernel is $\tau$-torsion.
+Then the following conditions are equivalent:
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em, itemsep=1pt]
+  \item $M\alpha$ is $\tau$-dense in $M$;
+  \item $Q_\tau(\alpha)$ is an isomorphism.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Put $M'=M/\ker(\alpha)$ and $N'=N/M\alpha$. Let
+$\alpha'\colon M'\to N$ be the monomorphism induced by $\alpha$. Its cokernel
+is $N'$. Since $\ker(\alpha)$ is $\tau$-torsion, $Q_\tau(M')=Q_\tau(M)$.
+By Proposition~\ref{prop:26.5}, $Q_\tau(\alpha)$ is a monomorphism with
+cokernel contained in $Q_\tau(N')$: indeed, $Q_\tau(\alpha)$ is the composite
+of $Q_\tau(M)\cong Q_\tau(M')$ with $Q_\tau(\alpha')$, and
+$Q_\tau(\alpha')$ is monic.
+
+If (1) holds, then $N'=N/M\alpha$ is $\tau$-torsion, so $Q_\tau(N')=0$.
+Thus $Q_\tau(\alpha)$ is an isomorphism, proving (2).
+
+Conversely, assume (2). Consider the commutative diagram
+\[
+  \begin{tikzcd}
+    N \arrow[r] \arrow[d, two heads] & U_\tau(N) \arrow[r] \arrow[d, "\nu'"] & Q_\tau(N) \arrow[d, "Q_\tau(\nu)"] \\
+    N' \arrow[r] & U_\tau(N') \arrow[r] & Q_\tau(N')
+  \end{tikzcd}
+\]
+where the rows are the canonical factorizations. The right-hand vertical map
+is $Q_\tau(\nu)$, where $\nu\colon N\to N'$ is the canonical surjection. By
+(2), $Q_\tau(\nu)=0$. Hence $\nu'=0$. Since $\nu$ is an epimorphism, so is
+$\nu'$. Therefore $N'=T_\tau(N')$, that is, $N'$ is $\tau$-torsion. This is
+condition (1).
+\end{proof}
+
+\begin{proposition}\label{prop:26.8}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $W$ be an object
+of $R$-$\mathbf{Mod}$-$R$. Then:
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em, itemsep=1pt]
+  \item $Q_\tau(W)$ is also an object of $R$-$\mathbf{Mod}$-$R$;
+  \item $\lambda^\tau_W\colon W\to Q_\tau(W)$ is a morphism of
+        $R$-$R$-bimodules;
+  \item for every left $R$-module $M$ there is an isomorphism
+        \[
+          Q_\tau(W\otimes_R M)\cong Q_\tau\bigl(Q_\tau(W)\otimes_R M\bigr).
+        \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Each $r\in R$ induces an $R$-endomorphism $\rho_r$ of ${}_RW$ by
+$w\mapsto wr$. Since $T_\tau(W)$ is a right $R$-submodule of $W$, the
+quotient $W'=U_\tau(W)$ has a right $R$-module structure. Let $\psi_r$ be the
+endomorphism of ${}_RW'$ induced by $\rho_r$. By
+\cite[Proposition 10.1]{Golan1986}, there is a unique endomorphism $\theta_r$
+of $Q_\tau(W)$ extending $\psi_r$. Define $q\,r=q\theta_r$ for $q\in Q_\tau(W)$
+and $r\in R$. The uniqueness of $\theta_r$ shows that this makes $Q_\tau(W)$
+an $R$-$R$-bimodule.
+
+(2) By construction, $\lambda^\tau_W\theta_r=\rho_r\lambda^\tau_W$ for every
+$r\in R$. Hence $(w\lambda^\tau_W)r=(wr)\lambda^\tau_W$, so
+$\lambda^\tau_W$ is a bimodule map.
+
+(3) By (2), the map $\lambda^\tau_W\otimes M$ induces an $R$-homomorphism
+\[
+  \varphi\colon W\otimes_R M\to Q_\tau(W)\otimes_R M.
+\]
+Choose a presentation $R^{(\Omega)}\to R^{(\Lambda)}\to M\to 0$ of $M$.
+Tensoring with $W$ and with $Q_\tau(W)$ gives a commutative diagram with
+exact rows. For $i=1,2$ the kernel of $\varphi_i$ is isomorphic to a direct
+sum of copies of $T_\tau(W)$, hence is $\tau$-torsion. Similarly,
+$\operatorname{coker}(\varphi_i)$ is $\tau$-torsion. By
+\cite[Proposition 3.16]{Golan1986}, both the kernel and the cokernel of
+$\varphi$ are $\tau$-torsion. Proposition~\ref{prop:26.7} now shows that
+localizing $\varphi$ gives an isomorphism, which is the required formula.
+\end{proof}
+
+\begin{proposition}\label{prop:26.9}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. Then the following
+conditions on an $R$-homomorphism $\alpha\colon M\to N$ are equivalent:
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em, itemsep=1pt]
+  \item (i) $\ker(\alpha)$ and $\operatorname{coker}(\alpha)$ are
+        $\tau$-torsion, and (ii) $N$ and $E(N)/N$ are $\tau$-torsionfree;
+  \item there exists a unique $R$-homomorphism
+        $\beta\colon N\to Q_\tau(M)$ such that
+        $\lambda^\tau_M=\alpha\beta$. Moreover, $\beta$ is an isomorphism.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2). Since $\ker(\alpha)$ is $\tau$-torsion, it is contained
+in $T_\tau(M)=\ker(\lambda^\tau_M)$. In fact, $\ker(\alpha)=T_\tau(M)$:
+otherwise, since $T_\tau(M)/\ker(\alpha)$ is $\tau$-torsion and embeds into
+$M/\ker(\alpha)\cong M\alpha\subseteq N$, there would be a nonzero
+$R$-homomorphism from a $\tau$-torsion module to the $\tau$-torsionfree module
+$N$, which is impossible. Thus $\alpha$ and $\lambda^\tau_M$ induce
+monomorphisms
+\[
+  \alpha^*\colon U_\tau(M)\to N,
+  \qquad
+  (\lambda^\tau_M)^*\colon U_\tau(M)\to Q_\tau(M).
+\]
+The module $Q_\tau(M)$ is $\tau$-injective. By (1)(ii) and
+\cite[Proposition 8.2]{Golan1986}, $N$ is also $\tau$-injective. Hence there
+exist $R$-homomorphisms $\beta\colon N\to Q_\tau(M)$ and
+$\beta'\colon Q_\tau(M)\to N$ with
+\[
+  \alpha^*\beta=(\lambda^\tau_M)^*,
+  \qquad
+  (\lambda^\tau_M)^*\beta'=\alpha^*.
+\]
+By \cite[Proposition 10.1]{Golan1986} these maps are unique. For the same
+reason, $\beta'\beta=1_{Q_\tau(M)}$ and $\beta\beta'=1_N$. Thus $\beta$ is an
+isomorphism. Uniqueness follows again from \cite[Proposition 10.1]{Golan1986}.
+
+(2)$\Rightarrow$(1). From $\lambda^\tau_M=\alpha\beta$ we get
+\[
+  \ker(\alpha)=\ker(\lambda^\tau_M)=T_\tau(M),
+\]
+which is $\tau$-torsion, and
+\[
+  \operatorname{coker}(\alpha)\cong E_\tau(U_\tau(M))/U_\tau(M),
+\]
+which is $\tau$-torsion. Also $N\cong Q_\tau(M)$ is $\tau$-torsionfree and
+$E(N)/N\cong E(U_\tau(M))/Q_\tau(M)$ is $\tau$-torsionfree, since $Q_\tau(M)$
+is $\tau$-pure in $E(U_\tau(M))$. This proves (1).
+\end{proof}
+
+In particular, if $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$ and $M$ is
+a left $R$-module, then $M=Q_\tau(M)$ if and only if both $M$ and $E(M)/M$
+are $\tau$-torsionfree.
+
+\begin{proposition}\label{prop:26.10}
+If $\tau$ is a jansian torsion theory on $R$-$\mathbf{Mod}$, then the functor
+$Q_\tau(\ )$ is naturally equivalent to
+$\operatorname{Hom}_R(W(\tau),\ )$, where
+$W(\tau)=L_\tau(R)\otimes_R L_\tau(R)$.
+\end{proposition}
+
+\begin{proof}
+There is a natural transformation $\beta$ from the identity functor to
+$\operatorname{Hom}_R(W(\tau),\ )$. For a left $R$-module $M$, the map
+$\beta_M\colon M\to\operatorname{Hom}_R(W(\tau),M)$ is given by
+\[
+  m\beta_M\colon \sum_i(a_i\otimes b_i)\longmapsto \sum_i a_i b_i m.
+\]
+By \cite[Proposition 11.12]{Golan1986},
+$\operatorname{Hom}_R(W(\tau),M)$ is absolutely $\tau$-pure. If
+$m\in\ker(\beta_M)$, then the image of $\beta_M$ is $L_\tau(R)m=0$, so
+$m\in T_\tau(M)$. Thus $\ker(\beta_M)$ is $\tau$-torsion.
+
+Next, take $\varphi\in\operatorname{Hom}_R(W(\tau),M)$ and
+$c\in L_\tau(R)$. Write $c=\sum_j d_j e_j$ with $d_j,e_j\in L_\tau(R)$. Put
+$x=(\sum_j d_j\otimes e_j)\varphi\in M$. For every
+$\sum_i(a_i\otimes b_i)\in W(\tau)$, a direct computation gives
+\[
+  \Bigl(\sum_i a_i\otimes b_i\Bigr)(x\beta_M)
+  =\Bigl(\sum_i a_i\otimes b_i\Bigr)c\varphi.
+\]
+Hence $x\beta_M=c\varphi$, so $L_\tau(R)\varphi\subseteq\operatorname{im}(\beta_M)$.
+Therefore $\operatorname{coker}(\beta_M)$ is $\tau$-torsion. By
+Proposition~\ref{prop:26.9}, $\beta_M$ is the localization of $M$ at $\tau$.
+Thus $Q_\tau(M)\cong\operatorname{Hom}_R(W(\tau),M)$ naturally in $M$.
+\end{proof}
+
+\begin{example}[Fleury, 1979]\label{ex:26.11}
+Let $I$ be a right ideal of a ring $R$ contained in a unique maximal right
+ideal $H$ of $R$, where $H$ is not an ideal. Let
+$S=\{r\in R\mid rI\subseteq I\}$ be the idealizer of $I$ in $R$. Then $R$ is
+a projective right $S$-module whose trace in $S$ is $I$. Let $\tau$ be the
+jansian torsion theory on $S$-$\mathbf{Mod}$ with $L_\tau(S)=I$. Then
+\[
+  Q_\tau(M)\cong R\otimes_S M
+\]
+for every left $S$-module $M$.
+\end{example}
+
+\begin{proposition}\label{prop:26.12}
+If $\tau\le\sigma$ in $R$-$\mathbf{tors}$, then for each left $R$-module $M$
+there exists a unique $R$-homomorphism
+$\alpha_M\colon Q_\tau(M)\to Q_\sigma(M)$ such that
+$\lambda^\sigma_M=\lambda^\tau_M\alpha_M$. Moreover,
+\[
+  \ker(\alpha_M)=Q_\tau\bigl(T_\sigma(M)\bigr)
+  \cong T_\sigma\bigl(Q_\tau(M)\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+Put $N'=T_\sigma(M)/T_\tau(M)\subseteq U_\tau(M)$. The map
+$\lambda^\tau_M$ induces a monomorphism $\beta\colon U_\tau(M)\to Q_\tau(M)$.
+Its image is $\tau$-dense in $Q_\tau(M)$, hence also $\sigma$-dense there.
+Since $Q_\sigma(M)$ is $\sigma$-injective, there exists at least one
+$R$-homomorphism $\alpha_M\colon Q_\tau(M)\to Q_\sigma(M)$ with
+$\lambda^\sigma_M=\lambda^\tau_M\alpha_M$. It is unique by
+\cite[Proposition 10.1]{Golan1986}.
+
+Put $N''=U_\sigma(M)$. We have an exact sequence
+\[
+  0\to N'\to U_\tau(M)\to N''\to 0.
+\]
+Applying the left exact functor $Q_\tau(\ )$ gives an exact sequence
+\[
+  0\to Q_\tau(N')\to Q_\tau(M)\to Q_\tau(N'').
+\]
+Since $\tau\le\sigma$, the module $N''$ is $\tau$-torsionfree, so
+$N''\subseteq Q_\tau(N'')$ and hence $\alpha_{N''}$ is monic. By uniqueness,
+$\alpha_M=\pi\alpha_{N''}$, where $\pi\colon Q_\tau(M)\to Q_\tau(N'')$ is the
+map from the displayed sequence. Hence
+\[
+  \ker(\alpha_M)=\ker(\pi)=Q_\tau(N')=Q_\tau\bigl(T_\sigma(M)\bigr).
+\]
+
+It remains to show that $Q_\tau(T_\sigma(M))\cong T_\sigma(Q_\tau(M))$.
+First, $N'=T_\sigma(U_\tau(M))$. From the embedding of $U_\tau(M)$ into
+$Q_\tau(M)$ we obtain an embedding $\beta$ of $N'$ into $T_\sigma(Q_\tau(M))$.
+Its kernel is zero, hence $\tau$-torsion, and its image is
+$\tau$-torsionfree. If $x\in T_\sigma(Q_\tau(M))$, there is a $\tau$-dense
+left ideal $I$ of $R$ with $Ix\subseteq U_\tau(M)$. Then $Ix$ is
+$\sigma$-torsion, so $Ix\subseteq T_\sigma(U_\tau(M))=N'$. Thus
+$\operatorname{coker}(\beta)$ is $\tau$-torsion. Finally,
+$Q_\tau(M)/T_\sigma(Q_\tau(M))$ is $\sigma$-torsionfree, hence
+$\tau$-torsionfree. Therefore $T_\sigma(Q_\tau(M))$ is absolutely
+$\tau$-pure, and Proposition~\ref{prop:26.9} gives the desired isomorphism.
+\end{proof}
+
+\begin{proposition}\label{prop:26.13}
+If $\tau$ and $\sigma$ are torsion theories on $R$-$\mathbf{Mod}$ with
+$\sigma\ge\tau\ge\tau_G$, then $Q_\sigma(M)$ is isomorphic to a direct
+summand of $Q_\tau(M)$ for every left $R$-module $M$.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:26.12}, there is a unique $R$-homomorphism
+$\alpha\colon Q_\tau(M)\to Q_\sigma(M)$ with
+$\lambda^\tau_M\alpha=\lambda^\sigma_M$. Let $N=\ker(\alpha)$. Then $N$ is
+$\tau$-pure in $Q_\tau(M)$ because $\operatorname{im}(\alpha)$ is
+$\sigma$-torsionfree and hence $\tau$-torsionfree. By
+\cite[Proposition 8.4]{Golan1986}, $N$ is $\tau$-injective, and hence
+absolutely $\tau$-pure. By \cite[Propositions 10.14 and 10.16]{Golan1986},
+$N$ is injective, so the exact sequence
+\[
+  0\to N\to Q_\tau(M)\to\operatorname{im}(\alpha)\to 0
+\]
+splits. By \cite[Proposition 10.14]{Golan1986}, $Q_\tau(M)$ is injective as
+well, and so $\operatorname{im}(\alpha)$ is injective. Since
+$\operatorname{im}(\lambda^\sigma_M)\subseteq\operatorname{im}(\alpha)$, this
+forces $\operatorname{im}(\alpha)=Q_\sigma(M)$. Thus $Q_\sigma(M)$ is a
+direct summand of $Q_\tau(M)$.
+\end{proof}
+
+\begin{proposition}\label{prop:26.14}
+If $\tau\le\sigma$ in $R$-$\mathbf{tors}$, then
+\[
+  Q_\sigma Q_\tau(M)\cong Q_\sigma(M)
+\]
+for every left $R$-module $M$.
+\end{proposition}
+
+\begin{proof}
+Let $M$ be a left $R$-module and let
+$\lambda'\colon Q_\tau(M)\to Q_\sigma Q_\tau(M)$ be the canonical map. Set
+$\beta=\lambda^\tau_M\lambda'\colon M\to Q_\sigma Q_\tau(M)$. If
+$N=\ker(\beta)$, then
+\[
+  N/T_\tau(M)=U_\tau(M)\cap T_\sigma Q_\tau(M)=T_\sigma U_\tau(M).
+\]
+Clearly $T_\sigma(M)\subseteq N$. Since $\tau\le\sigma$ and
+\[
+  0\to T_\sigma(M)\to N\to N/T_\sigma(M)\to 0
+\]
+is exact, we see that $N$ is $\sigma$-torsion, so
+$N\subseteq T_\sigma(M)$. Hence $N=T_\sigma(M)$.
+
+We also claim that $\operatorname{coker}(\beta)$ is $\sigma$-torsion. There
+is an exact sequence
+\[
+  0\to Q_\tau(M)/M\lambda^\tau_M
+  \to Q_\sigma Q_\tau(M)/M\beta
+  \to Q_\sigma Q_\tau(M)/Q_\tau(M)\lambda'\to 0.
+\]
+The first and last terms are $\sigma$-torsion, so
+$\operatorname{coker}(\beta)$ is $\sigma$-torsion.
+
+By construction, $Q_\sigma Q_\tau(M)$ and
+$E(Q_\tau(M))/Q_\sigma Q_\tau(M)$ are $\sigma$-torsionfree. Therefore
+Proposition~\ref{prop:26.9} gives an isomorphism
+$\theta\colon Q_\sigma Q_\tau(M)\to Q_\sigma(M)$ with
+$\lambda^\tau_M\lambda'\theta=\lambda^\sigma_M$.
+\end{proof}
+
+\begin{proposition}\label{prop:26.15}
+If $\sigma\le\tau$ in $R$-$\mathbf{tors}$ and $M$ is a $\tau$-cocritical
+left $R$-module, then $Q_\sigma(M)$ is also $\tau$-cocritical.
+\end{proposition}
+
+\begin{proof}
+Since $\sigma\le\tau$, every $\tau$-torsionfree module is
+$\sigma$-torsionfree, so $M$ is $\sigma$-torsionfree. Thus we may view $M$
+as a large submodule of $Q_\sigma(M)$. In particular, $Q_\sigma(M)$ is
+$\tau$-torsionfree. Let $N$ be a nonzero submodule of $Q_\sigma(M)$. Then
+$M\cap N\neq 0$. The sequence
+\[
+  0\to M/[M\cap N]\to Q_\sigma(M)/N\to Q_\sigma(M)/[M+N]\to 0
+\]
+is exact. Since $M$ is $\tau$-cocritical, $M/[M\cap N]$ is $\tau$-torsion.
+Also $Q_\sigma(M)/M$ is a submodule of $Q_\tau(M)/M$ and hence is
+$\tau$-torsion; this implies that $Q_\sigma(M)/[M+N]$ is $\tau$-torsion.
+Therefore $Q_\sigma(M)/N$ is $\tau$-torsion. Thus $Q_\sigma(M)$ is
+$\tau$-cocritical.
+\end{proof}
+
+\begin{proposition}\label{prop:26.16}
+For every torsion theory $\tau$ on $R$-$\mathbf{Mod}$, the functor
+$Q_\tau(\ )$ commutes with finite direct sums.
+\end{proposition}
+
+\begin{proof}
+Let $M_1,\dots,M_n$ be left $R$-modules. Put $M=\bigoplus_{i=1}^n M_i$ and
+$N=\bigoplus_{i=1}^n Q_\tau(M_i)$. There is a canonical $R$-homomorphism
+$M\to N$ with kernel $\bigoplus_i T_\tau(M_i)$ and cokernel
+$N/M\cong\bigoplus_i Q_\tau(M_i)/M_i$. Both kernel and cokernel are
+$\tau$-torsion. Moreover, $N$ is $\tau$-torsionfree and $\tau$-injective by
+\cite[Proposition 8.4]{Golan1986}. Hence $E(N)/N$ is $\tau$-torsionfree by
+\cite[Proposition 8.2]{Golan1986}. Proposition~\ref{prop:26.9} now gives
+$N\cong Q_\tau(M)$.
+\end{proof}
+
+Torsion theories $\tau$ for which $Q_\tau(\ )$ commutes with arbitrary direct
+sums are characterized in Chapter 41 of \cite{Golan1986}.
+
+\begin{proposition}\label{prop:26.17}
+A torsion theory $\tau$ on $R$-$\mathbf{Mod}$ is stable if and only if the
+functor $Q_\tau(\ )$ preserves essential extensions.
+\end{proposition}
+
+\begin{proof}
+Suppose first that $\tau$ is stable. Let $N$ be a large submodule of a left
+$R$-module $M$. Write
+\[
+  E(N)=E\bigl(T_\tau(N)\bigr)\oplus E',
+\]
+where $E'$ is a $\tau$-torsionfree injective left $R$-module. Put
+$N'=E'\cap N$. Then $N'$ is large in $E'$ and $E'=E(N')$. Since $N'$ is
+$\tau$-torsionfree, $Q_\tau(N')=E_\tau(N')\subseteq E'$. Because $E'$ is
+injective and $\tau$-torsionfree, $E'=Q_\tau(E(N))$, and
+\[
+  N'\subseteq Q_\tau(N')\subseteq Q_\tau(N)\subseteq Q_\tau(E(N))=E'.
+\]
+Thus $Q_\tau(N)$ is large in $E'$. Since $N$ is large in $M$, we have
+$E(N)=E(M)$. Put $M'=E'\cap M$. Then $N'\subseteq M'$ and $E'=E(M')$.
+Consequently
+\[
+  Q_\tau(N)\subseteq Q_\tau(M)\subseteq Q_\tau(E(M))=E',
+\]
+so $Q_\tau(N)$ is large in $Q_\tau(M)$.
+
+Conversely, suppose that $Q_\tau$ preserves essential extensions. If $M$ is
+$\tau$-torsion, then $M$ is large in $E(M)$. Hence $0=Q_\tau(M)$ is large
+in $Q_\tau(E(M))$. Therefore $Q_\tau(E(M))=0$, so $E(M)$ is $\tau$-torsion.
+This shows that $\tau$ is stable.
+\end{proof}
+
+\begin{proposition}\label{prop:26.18}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. Then the following
+conditions on submodules $N$ and $N'$ of a left $R$-module $M$ are equivalent:
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em, itemsep=1pt]
+  \item $Q_\tau(M)=Q_\tau(N)\oplus Q_\tau(N')$;
+  \item $N\cap N'$ is $\tau$-torsion and $N+N'$ is $\tau$-dense in $M$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $\nu\colon M\to U_\tau(M)$ be the canonical surjection.
+
+(1)$\Rightarrow$(2). If $x\in(N\cap N')\setminus T_\tau(M)$, then $x\nu$ is
+a nonzero element of $U_\tau(M)$ contained in $Q_\tau(N)\cap Q_\tau(N')$.
+This contradicts the directness of the sum in (1). Thus
+$N\cap N'\subseteq T_\tau(M)$, proving the first part of (2). Moreover, by
+Proposition~\ref{prop:26.5} the sequence
+\[
+  0\to Q_\tau\bigl([N+N']\nu\bigr)\to Q_\tau(M\nu)
+  \to Q_\tau\bigl(M\nu/[N+N']\nu\bigr)\to 0
+\]
+is exact. By Proposition~\ref{prop:26.16},
+\[
+  Q_\tau(M\nu)=Q_\tau(M)
+  =Q_\tau(N)\oplus Q_\tau(N')
+  =Q_\tau(N\nu)\oplus Q_\tau(N'\nu)
+  =Q_\tau\bigl([N+N']\nu\bigr).
+\]
+Hence $Q_\tau(M\nu/[N+N']\nu)=0$. Thus $[N+N']\nu$ is $\tau$-dense in
+$M\nu$, so $N+N'$ is $\tau$-dense in $M$. This proves the second part of (2).
+
+(2)$\Rightarrow$(1). By (2), $M/[N+N']$ is $\tau$-torsion, so
+$Q_\tau(M/[N+N'])=0$. Proposition~\ref{prop:26.5} gives an exact sequence
+\[
+  0\to Q_\tau(N+N')\to Q_\tau(M)\to 0,
+\]
+so $Q_\tau(N+N')=Q_\tau(M)$. By Proposition~\ref{prop:26.16},
+\[
+  Q_\tau(N+N')=Q_\tau\bigl([N+N']\nu\bigr)
+  =Q_\tau(N\nu\oplus N'\nu)
+  =Q_\tau(N)\oplus Q_\tau(N').
+\]
+This is (1).
+\end{proof}
+
+\begin{proposition}\label{prop:26.19}
+Suppose that $R$ is a left noetherian ring, that $N$ is a finitely generated
+left $R$-module, and that $\mathcal{U}$ is a nonempty set of stable torsion
+theories on $R$-$\mathbf{Mod}$. Then:
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em, itemsep=1pt]
+  \item $Q_{\bigvee\mathcal{U}}(N)\cong
+        \varinjlim\{Q_\tau(N)\mid \tau\in\mathcal{U}\}$ if
+        $\mathcal{U}$ is upward-directed;
+  \item $Q_{\bigwedge\mathcal{U}}(N)\cong
+        \varprojlim\{Q_\tau(N)\mid \tau\in\mathcal{U}\}$ if
+        $\mathcal{U}$ is downward-directed.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+If $\tau\le\sigma$ are torsion theories on $R$-$\mathbf{Mod}$, then by
+Proposition~\ref{prop:26.12} there is a unique $R$-homomorphism
+$\alpha_{\tau\sigma}\colon Q_\tau(N)\to Q_\sigma(N)$ satisfying
+\[
+  \lambda^\tau_N\alpha_{\tau\sigma}=\lambda^\sigma_N.
+\]
+For each $\tau\in\mathcal{U}$ write
+$\alpha_\tau=\alpha_{\tau,\bigvee\mathcal{U}}$ in case (1), and
+$\beta_\tau=\alpha_{\bigwedge\mathcal{U},\tau}$ in case (2).
+
+(1) For $\tau\le\sigma$ in $\mathcal{U}$ we have
+$\alpha_\tau=\alpha_{\tau\sigma}\alpha_\sigma$. Suppose that $M$ is a left
+$R$-module and that for every $\tau\in\mathcal{U}$ there is an
+$R$-homomorphism $\psi_\tau\colon Q_\tau(N)\to M$ with
+$\psi_\tau=\alpha_{\tau\sigma}\psi_\sigma$ for all $\tau\le\sigma$ in
+$\mathcal{U}$. We need an $R$-homomorphism $\alpha\colon
+Q_{\bigvee\mathcal{U}}(N)\to M$ such that $\psi_\tau=\alpha_\tau\alpha$ for
+all $\tau$.
+
+Since $R$ is left noetherian, $\bigvee\mathcal{U}$ is stable by
+\cite[Propositions 5.20 and 5.21]{Golan1986}. Thus
+\[
+  E(N)=T_{\bigvee\mathcal{U}}(E(N))\oplus W
+\]
+for a submodule $W$ of $E(N)$.
+\begin{sloppypar}
+Moreover, there are indecomposable injective
+left $R$-modules $E_1,\dots,E_k$ and positive integers $h(1),\dots,h(k)$
+such that
+\end{sloppypar}
+\[
+  T_{\bigvee\mathcal{U}}(E(N))\cong
+  E_1^{h(1)}\oplus\cdots\oplus E_k^{h(k)}.
+\]
+Let $q\in Q_{\bigvee\mathcal{U}}(N)$. Then there is a
+$(\bigvee\mathcal{U})$-dense left ideal $I$ of $R$ satisfying
+\[
+  Iq\subseteq N/T_{\bigvee\mathcal{U}}(N).
+\]
+The left module $R/I$ has a finite injective resolution with indecomposable
+injective summands $E_{k+1},\dots,E_m$ and multiplicities
+$h(k+1),\dots,h(m)$. By stability of $\bigvee\mathcal{U}$, all modules
+$E_1,\dots,E_m$ are $(\bigvee\mathcal{U})$-torsion. For each
+$1\le i\le m$ there is some $\tau_i\in\mathcal{U}$ such that $\chi(E_i)\not\ge
+\tau_i$. Since $\mathcal{U}$ is upward-directed, some $\tau'\in\mathcal{U}$
+satisfies $\chi(E_i)\not\ge\tau'$ for all $i\le m$. Thus none of the $E_i$
+is $\tau'$-torsionfree, and stability shows that all are $\tau'$-torsion.
+In particular, for every generalization $\sigma$ of $\tau'$ in
+$\mathcal{U}$, the module $T_{\bigvee\mathcal{U}}(N)$ is $\sigma$-torsion,
+so it lies in $T_\sigma(N)$. Since $\sigma\le\bigvee\mathcal{U}$, the reverse
+containment also holds, and therefore
+\[
+  T_\sigma(N)=T_{\bigvee\mathcal{U}}(N).
+\]
+Also $R/I$ is $\sigma$-torsion for every such $\sigma$, so $I$ is
+$\sigma$-dense in $R$. Thus for each such $\sigma$ there is $q_\sigma\in
+Q_\sigma(N)$ with $q=q_\sigma\alpha_\sigma$ and
+$q_\sigma=q_{\tau'}\alpha_{\tau'\sigma}$. We define
+$q\alpha=q_\sigma\psi_\sigma$ for any such $\sigma$. The defining relation
+shows that this is independent of $\sigma$. One checks directly that
+$\alpha$ is $R$-linear and that $\alpha_\tau\alpha=\psi_\tau$ for every
+$\tau\in\mathcal{U}$. This gives the required universal property.
+
+(2) For $\tau\le\sigma$ in $\mathcal{U}$ we have
+$\beta_\sigma=\beta_\tau\alpha_{\tau\sigma}$. Suppose that $M$ is a left
+$R$-module and that for every $\tau\in\mathcal{U}$ there is an
+$R$-homomorphism $\varphi_\tau\colon M\to Q_\tau(N)$ with
+$\varphi_\sigma=\varphi_\tau\alpha_{\tau\sigma}$ for all $\tau\le\sigma$.
+We need $\beta\colon M\to Q_{\bigwedge\mathcal{U}}(N)$ with
+$\varphi_\tau=\beta\alpha_\tau$ for every $\tau\in\mathcal{U}$.
+
+Every member of $\mathcal{U}$ is stable, so $\bigwedge\mathcal{U}$ is stable.
+In particular, $E(N)=T_{\bigwedge\mathcal{U}}(E(N))\oplus W$ for some
+submodule $W$ of $E(N)$, and
+\[
+  W\cong E_1^{h(1)}\oplus\cdots\oplus E_k^{h(k)}
+\]
+for indecomposable injective modules $E_i$ and positive integers $h(i)$. Each
+$E_i$ is $(\bigwedge\mathcal{U})$-torsionfree, so for each $i\le k$ there is
+$\tau_i\in\mathcal{U}$ such that $E_i$ is not $\tau_i$-torsion. Since
+$\mathcal{U}$ is downward-directed, there is $\tau'\in\mathcal{U}$ such that
+none of the $E_i$ is $\tau'$-torsion. By stability, each $E_i$ is
+$\sigma$-torsionfree for every specialization $\sigma$ of $\tau'$ in
+$\mathcal{U}$. Therefore $T_\sigma(N)\subseteq T_{\bigwedge\mathcal{U}}(N)$
+for such $\sigma$. Since $\bigwedge\mathcal{U}\le\sigma$, equality holds:
+\[
+  T_\sigma(N)=T_{\bigwedge\mathcal{U}}(N).
+\]
+Hence for each specialization $\sigma$ of $\tau'$ in $\mathcal{U}$ we have
+\[
+  Q_{\bigwedge\mathcal{U}}(N)\subseteq Q_\sigma(N)\subseteq
+  E\bigl(N/T_{\bigwedge\mathcal{U}}(N)\bigr),
+\]
+and $\lambda^{\sigma}_N$ is just the inclusion map. It follows that
+\[
+  Q_{\bigwedge\mathcal{U}}(N)=
+  \bigcap\{Q_\sigma(N)\mid \sigma\in\mathcal{U},\ \sigma\le\tau'\},
+\]
+which can be identified with the inverse limit. If $\tau'\ge\sigma\ge\sigma'$
+in $\mathcal{U}$, then $\alpha_{\sigma\sigma'}$ is the inclusion map. Define
+$m\beta=m\varphi_\sigma$ for any specialization $\sigma$ of $\tau'$ in
+$\mathcal{U}$. Then $m\beta\in Q_{\bigwedge\mathcal{U}}(N)$, and the
+compatibility conditions show that the result does not depend on the choice
+of $\sigma$. Thus $\beta$ has the required property.
+\end{proof}
+
+\begin{proposition}\label{prop:26.20}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$ and $M$ is a left
+$R$-module, then the map $N\mapsto Q_\tau(N)$ is a bijection between the
+$\tau$-pure submodules of $M$ and the $\tau$-pure submodules of
+$Q_\tau(M)$.
+\end{proposition}
+
+\begin{proof}
+If $N$ is a $\tau$-pure submodule of $M$ and $\nu\colon M\to M/N$ is the
+canonical surjection, then $T_\tau(M)\subseteq N$. Thus $N/T_\tau(M)$ is
+$\tau$-pure in $U_\tau(M)$ if and only if $N$ is $\tau$-pure in $M$. So we
+may assume that $M$ is $\tau$-torsionfree. Then $\lambda^\tau_M$ is a
+monomorphism from $M$ to $Q_\tau(M)$, and we identify $M$ with its image. For
+every submodule $Y$ of $Q_\tau(M)$ we have
+\[
+  Y(\lambda^\tau_M)^{-1}=Y\cap M.
+\]
+If $N$ is a $\tau$-pure submodule of $M$, then by Proposition~\ref{prop:26.5}
+the sequence
+\[
+  0\to Q_\tau(N)\to Q_\tau(M)\to Q_\tau(M/N)
+\]
+is exact, so $Q_\tau(M)/Q_\tau(N)$ is isomorphic to a submodule of
+$Q_\tau(M/N)$ and hence is $\tau$-torsionfree. Therefore $Q_\tau(N)$ is
+$\tau$-pure in $Q_\tau(M)$.
+
+Conversely, if $Y$ is a $\tau$-pure submodule of $Q_\tau(M)$, then
+\[
+  M/[Y\cap M]\cong [M+Y]/Y,
+\]
+which is a submodule of the $\tau$-torsionfree module $Q_\tau(M)/Y$.
+Therefore $Y\cap M$ is $\tau$-pure in $M$.
+
+If $N$ is a $\tau$-pure submodule of $M$, then $[M\cap Q_\tau(N)]/N$ is a
+submodule of $M/N$ and so is $\tau$-torsionfree. On the other hand, it is a
+submodule of $Q_\tau(N)/N$ and so is $\tau$-torsion. Hence
+$N=M\cap Q_\tau(N)$. Thus the map $N\mapsto Q_\tau(N)\mapsto M\cap Q_\tau(N)$
+is the identity.
+
+Finally, let $Y$ be a $\tau$-pure submodule of $Q_\tau(M)$. Then
+\[
+  Y/[Y\cap M]\cong [Y+M]/M,
+\]
+which is a submodule of the $\tau$-torsion module $Q_\tau(M)/M$. Hence
+$Y/[Y\cap M]\subseteq Q_\tau(Y\cap M)/[Y\cap M]$, and
+$\lambda^\tau_{Y\cap M}$ is given by the composition of inclusions
+$Y\cap M\to Y\to Q_\tau(Y\cap M)$. Since $Y\subseteq Q_\tau(M)$, the module
+$Y$ is $\tau$-torsionfree. From the exact sequence
+\[
+  0\to Q_\tau(M)/Y\to E(M)/Y\to E(M)/Q_\tau(M)\to 0
+\]
+and the facts that $Q_\tau(M)/Y$ is $\tau$-torsionfree (by the purity of $Y$)
+and $E(M)/Q_\tau(M)$ is $\tau$-torsionfree, we see that $E(M)/Y$ is
+$\tau$-torsionfree. Proposition~\ref{prop:26.9} shows that the inclusion
+$Y\to Q_\tau(Y\cap M)$ is an isomorphism. Thus the map
+$Y\mapsto Y\cap M\mapsto Q_\tau(Y\cap M)$ is the identity. Hence the
+correspondence is bijective.
+\end{proof}
+
+\section{The bicommutator and the ring of quotients}\label{sec:26.3}
+
+We now recall the bicommutator construction from \cite[Chapter 3]{Golan1986}.
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $E$ be a fixed
+member of $\tau$. Let $S$ be the endomorphism ring of $E$, and let $B_E(\ )$
+be the endofunctor of $R$-$\mathbf{Mod}$ defined by
+\[
+  B_E(M)=\operatorname{Hom}_S\bigl(\operatorname{Hom}_R(M,E),E\bigr).
+\]
+There is a canonical natural transformation $\delta$ from the identity
+endofunctor to $B_E(\ )$ such that for every $m\in M$ and every
+$\alpha\in\operatorname{Hom}_R(M,E)$ we have
+\[
+  (m\delta_M)(\alpha)=m\alpha.
+\]
+By \cite[Proposition 3.14]{Golan1986}, $\ker(\delta_M)=T_\tau(M)$ for every
+left $R$-module $M$.
+
+\begin{proposition}\label{prop:26.21}
+Let $E$ be a member of a torsion theory $\tau$ on $R$-$\mathbf{Mod}$ and let
+$M$ be a left $R$-module. Then there exists a unique $R$-monomorphism
+$\gamma_M\colon Q_\tau(M)\to B_E(M)$ such that
+\[
+  \lambda^\tau_M\gamma_M=\delta_M.
+\]
+Moreover, $\gamma_M$ is an isomorphism if and only if
+\[
+  \operatorname{Hom}(\delta_M,1_E)\colon
+  \operatorname{Hom}_R(B_E(M),E)\longrightarrow \operatorname{Hom}_R(M,E)
+\]
+is an isomorphism.
+\end{proposition}
+
+\begin{proof}
+Let $S$ be the endomorphism ring of $E$. By \cite[Proposition 10.8]{Golan1986},
+the left $R$-module $N=B_E(M)=\operatorname{Hom}_S(\operatorname{Hom}_R(M,E),E)$
+is absolutely $\tau$-pure. The existence of the map $\gamma_M$ now follows
+from \cite[Propositions 3.14 and 10.1]{Golan1986}. Moreover,
+$\operatorname{im}(\lambda^\tau_M)$ is large in $Q_\tau(M)$. To show that
+$\gamma_M$ is monic, it is enough to show that
+$\operatorname{im}(\lambda^\tau_M)\cap\ker(\gamma_M)=0$. But if
+$m\lambda^\tau_M\gamma_M=0$, then $m\delta_M=0$, so
+$m\in\ker(\delta_M)=T_\tau(M)$ and hence $m\lambda^\tau_M=0$.
+
+It remains to prove the last assertion. By injectivity of $E$ there is an
+exact sequence
+\[
+  0\to\operatorname{Hom}_R\bigl(N/\operatorname{im}(\gamma_M),E\bigr)
+  \to\operatorname{Hom}_R(N,E)
+  \to\operatorname{Hom}_R(\operatorname{im}(\gamma_M),E)\to 0.
+\]
+Hence $\operatorname{Hom}(\delta_M,1_E)$ is an isomorphism if and only if
+$\operatorname{Hom}_R(N/\operatorname{im}(\gamma_M),E)=0$, which happens if
+and only if $\operatorname{im}(\gamma_M)$ is $\tau$-dense in $N$. But $N$ is
+absolutely $\tau$-pure by \cite[Proposition 10.8]{Golan1986}, and
+$\operatorname{im}(\gamma_M)$ is absolutely $\tau$-pure as well. By
+\cite[Proposition 10.11]{Golan1986}, $\operatorname{im}(\gamma_M)$ is
+$\tau$-dense in $N$ if and only if it equals $N$, which is equivalent to
+$\gamma_M$ being an isomorphism.
+\end{proof}
+
+\begin{corollary}\label{cor:26.22}
+If $E$ is a member of a torsion theory $\tau$ on $R$-$\mathbf{Mod}$, and if
+$M$ is an absolutely $\tau$-pure submodule of $E^n$ for some natural number
+$n$, then $\gamma_M$ is an isomorphism.
+\end{corollary}
+
+\begin{proof}
+This follows from \cite[Proposition 10.9]{Golan1986} and
+Proposition~\ref{prop:26.21}.
+\end{proof}
+
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$, we denote the
+endomorphism ring of the left $R$-module $Q_\tau(R)$ by $R_\tau$. This ring
+is called the \emph{ring of quotients of $R$ at $\tau$}.
+
+\begin{proposition}\label{prop:26.23}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$, then $R_\tau$ is
+canonically a left $R$-module isomorphic to $Q_\tau(R)$.
+\end{proposition}
+
+\begin{proof}
+If $q\in Q_\tau(R)$, then $q$ induces an $R$-homomorphism
+$\beta_q\colon R\to Q_\tau(R)$ by $r\mapsto rq$. Since $Q_\tau(R)$ is
+$\tau$-torsionfree, $T_\tau(R)\subseteq\ker(\beta_q)$ for every such $q$.
+Therefore each $\beta_q$ induces an $R$-homomorphism from $U_\tau(R)$ to
+$Q_\tau(R)$, which by \cite[Proposition 10.1]{Golan1986} extends uniquely to
+an $R$-endomorphism $\theta_q$ of $Q_\tau(R)$.
+
+If $r\in R$, let $r'=r+T_\tau(R)$. Define a left $R$-module structure on
+$R_\tau$ by $r\alpha=\theta_r\alpha$ for $r\in R$ and
+$\alpha\in R_\tau$. The proof that this is indeed a left $R$-module
+structure is straightforward and uses the uniqueness of $\theta_q$. Let
+\[
+  \theta\colon Q_\tau(R)\to R_\tau,
+  \qquad
+  q\longmapsto \theta_q.
+\]
+We claim that $\theta$ is an $R$-homomorphism. If $x,y\in Q_\tau(R)$, then
+$x\theta+y\theta$ and $(x+y)\theta$ both extend the map from $U_\tau(R)$ to
+$Q_\tau(R)$ induced by $\beta_x+\beta_y$, so they are equal. Similarly, if
+$r\in R$ and $x\in Q_\tau(R)$, then $r(x\theta)$ and $(rx)\theta$ are equal.
+Thus $\theta$ is an $R$-homomorphism. It is epic: if $\alpha\in R_\tau$, then
+$\alpha$ is the image of $(1+T_\tau(R))\alpha$ under $\theta$. Finally,
+$\theta$ is monic: if $x\neq 0$, then
+\[
+  (1+T_\tau(R))\theta_x=x\neq 0,
+\]
+so $x\theta\neq 0$. Hence $\theta$ is the required isomorphism.
+\end{proof}
+
+The isomorphism $\theta$ of Proposition~\ref{prop:26.23}, composed with
+$\lambda^\tau_R\colon R\to Q_\tau(R)$, defines a map
+\[
+  \lambda^\tau\colon R\to R_\tau.
+\]
+
+\begin{example}[Prince, 1974]\label{ex:26.24}
+Let $R=\mathbb{Z}_4[X]$, and let $\tau$ be the torsion theory on
+$R$-$\mathbf{Mod}$ defined by the condition that a left ideal $I$ of $R$ is
+$\tau$-dense in $R$ if and only if $RX^i\subseteq I$ for some positive
+integer $i$. Then $R_\tau\cong R_S$, where $S$ is the multiplicative set of
+all positive powers of $X$.
+\end{example}
+
+\begin{example}\label{ex:26.25}
+Let $D$ be the set of regular elements of a left Ore ring $R$ (see
+\cite[Example 1.13]{Golan1986}). Then $R_{\tau(D)}$ is called the
+\emph{classical ring of quotients} of $R$. It satisfies the following
+conditions:
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em, itemsep=1pt]
+  \item if $d\in D$, then $d^{-1}$ exists in $R_{\tau(D)}$;
+  \item for each $q\in R_{\tau(D)}$ there exist $a\in R$ and $d\in D$
+        with $q=d^{-1}a$.
+\end{enumerate}
+In particular, every $\tau(D)$-dense left ideal of $R$ contains an
+invertible element of $R_{\tau(D)}$. If $S$ is a ring, then there is a
+subring $R$ of $S$ with $S=R_{\tau(D)}$ if and only if every regular element
+of $S$ has a two-sided inverse (Elizarov, 1967). Classical rings of
+quotients do not always exist. Golan \cite[Example 26.25]{Golan1986} lists
+several examples and sufficient conditions, due to Albrecht, Vasconcelos,
+Blair, Chatters, Bergman, J\o ndrup, Sandomierski, and Tachikawa.
+\end{example}
+
+\begin{example}\label{ex:26.26}
+The ring $R_{\chi(R)}$ is called the \emph{maximal ring of quotients}, or
+\emph{Utumi ring of quotients}, of $R$. It was also studied by Johnson
+(1951). If $R$ is a left seminoetherian ring over which the Goldie torsion
+theory is faithful, then the Goldie torsion theory equals $\chi(R)$ and
+$R_{\chi(R)}$ is a direct product of full linear rings (Gordon and Robson,
+1973; Dlab, 1969, 1972). If $R$ is a finite-dimensional algebra over a field
+$K$, then $\chi(R)$ is jansian, and $R_{\chi(R)}$ has an explicit matrix
+description (Storrer, 1971); see \cite[Example 26.27]{Golan1986}. For further
+results on the maximal ring of quotients, its projectivity, flatness,
+artinianness, and polynomial identities, we refer to
+\cite[Example 26.26]{Golan1986}.
+\end{example}
+
+\begin{example}\label{ex:26.27}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. It is usually difficult
+to give an explicit description of $R_\tau$. One exception, noted by Storrer
+(1971), occurs when $R$ is a finite-dimensional algebra over a field $K$:
+then the Lambek torsion theory $\chi(R)$ is jansian. Let
+$\{x_1,\dots,x_m\}$ be a basis of $Q_{\chi(R)}(R)$ over $K$. For each
+$r\in R$, write
+\[
+  rx_j=\sum_i a_{ij}(r)x_i,
+  \qquad
+  x_jr=\sum_i b_{ij}(r)x_i
+\]
+with $a_{ij}(r),b_{ij}(r)\in K$. Then $R_{\chi(R)}$ is isomorphic to the
+ring of all $m\times m$ matrices $C$ over $K$ satisfying
+$C[b_{ij}(r)]=[b_{ij}(r)]C$, and the map
+$\lambda^{\chi(R)}\colon R\to R_{\chi(R)}$ is given by
+$r\mapsto[a_{ij}(r)]$.
+\end{example}
+
+\begin{proposition}\label{prop:26.28}
+A sufficient condition for a faithful torsion theory $\tau$ on
+$R$-$\mathbf{Mod}$ to equal $\chi(R)$ is that $R_\tau$ contain a completely
+reducible subring $S$ containing $R$.
+\end{proposition}
+
+\begin{proof}
+Assume that such a subring $S$ exists and let $I$ be a $\chi(R)$-dense left
+ideal of $R$. Then $I$ is large in $R$ by \cite[Proposition 5.7]{Golan1986},
+so $SI$ is a large left ideal of $S$. Since $S$ is completely reducible, this
+implies $SI=S$. Hence we can write $1=s_1a_1+\cdots+s_na_n$ with $s_i\in S$
+and $a_i\in I$. Then
+\[
+  H=\bigcap_i (R:s_i)
+\]
+is a $\tau$-dense left ideal of $R$. Moreover, $H=H\cdot 1\subseteq
+\sum_i Hs_i a_i\subseteq I$, so $I$ is $\tau$-dense in $R$. Therefore
+$\chi(R)\le\tau$. Since $\tau$ is faithful, the reverse inequality holds, so
+$\tau=\chi(R)$.
+\end{proof}
+
+\begin{proposition}\label{prop:26.29}
+If $R$ is a semiprime (respectively, prime) ring and $\tau$ is a faithful
+torsion theory on $R$-$\mathbf{Mod}$, then $R_\tau$ is semiprime
+(respectively, prime).
+\end{proposition}
+
+\begin{proof}
+Assume that $R$ is semiprime and let $q$ be a nonzero element of $R_\tau$
+satisfying $qR_\tau q=0$. Since $R$ is a large left $R$-submodule of
+$R_\tau$, there is an element $r\in R$ with $0\neq rq\in R$. Then
+$qRrq\subseteq qR_\tau q=0$. This implies $(RrqR)^2=0$, and semiprimeness
+gives $RrqR=0$. In particular, $rq=0$, a contradiction. Thus
+$qR_\tau q\neq 0$ for every nonzero $q\in R_\tau$, and $R_\tau$ is
+semiprime.
+
+Now assume that $R$ is prime and let $q,s$ be nonzero elements of $R_\tau$
+with $qR_\tau s=0$. Since $q,s\in Q_\tau(R)$, there exist $\tau$-dense left
+ideals $I,H$ of $R$ such that $Iq\subseteq R$ and $Hs\subseteq R$ are
+nonzero subsets of $R$. Pick $0\neq a\in Iq$ and $0\neq b\in Hs$. Then
+$Rb\subseteq RHs=Hs$, so
+\[
+  aRb\subseteq IqHs\subseteq IqR_\tau s=0.
+\]
+This contradicts the primality of $R$. Hence $R_\tau$ is prime.
+\end{proof}
+
+\begin{example}\label{ex:26.30}
+Let $R$ be a semiprime ring which is $\tau$-noetherian for some faithful
+torsion theory $\tau$ on $R$-$\mathbf{Mod}$. Then $\tau\le\tau_G$. If
+$a\in R$, then $(0:a)$ is a $\tau$-pure left ideal of $R$, so $R$ satisfies
+the ascending chain condition on annihilator left ideals. Since $R$ is also
+semiprime, this implies that $R$ is left nonsingular and hence
+$\tau_G=\chi(R)$. By \cite[Proposition 20.10]{Golan1986}, $R$ is also
+$\chi(R)$-noetherian. We claim that $R$ is a left Goldie ring and that
+$R_{\chi(R)}$ coincides with the classical ring of quotients of $R$. Indeed,
+if $H=\bigoplus_j I_j$ is an infinite direct sum of nonzero left ideals of
+$R$ contained in $R$, then $H$ is also $\tau$-noetherian by
+\cite[Proposition 20.4]{Golan1986}, which is impossible since every finite
+direct sum of the $I_j$ is a $\tau$-pure submodule of $H$. Thus $R$ contains
+no infinite direct sums of nonzero left ideals, so $R$ is a left Goldie
+ring. By Goldie's Theorem, $R$ is a left Ore ring and has a classical ring of
+quotients $S$ which is completely reducible. Since $R$ is semiprime, every
+large left ideal of $R$ contains a regular element, which shows that
+$S=R_{\chi(R)}$.
+\end{example}
+
+\begin{example}[Goel, Jain, and Singh, 1977]\label{ex:26.31}
+If $R$ is a semiprime ring and $\tau$ is a faithful torsion theory on
+$R$-$\mathbf{Mod}$, then $R$ is left $\tau$-artinian if and only if $R$ is a
+left Goldie ring and $R_\tau$ is the classical ring of quotients of $R$. In
+this case $\tau=\chi(R)$. For a variant of this result, see
+\cite[Proposition 56.23]{Golan1986}.
+\end{example}
+
+\begin{proposition}\label{prop:26.32}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$, then
+$\lambda^\tau\colon R\to R_\tau$ is a homomorphism of rings.
+\end{proposition}
+
+\begin{proof}
+If $r,r'\in R$, then $\lambda^\tau(rr')$ and
+$\lambda^\tau(r)\lambda^\tau(r')$ are both endomorphisms of $Q_\tau(R)$
+that extend the $R$-homomorphism from $U_\tau(R)$ to $Q_\tau(R)$ given by
+\[
+  a+T_\tau(R)\longmapsto arr'+T_\tau(R).
+\]
+By \cite[Proposition 10.1]{Golan1986}, these two endomorphisms are equal.
+Thus $\lambda^\tau$ is a ring homomorphism.
+\end{proof}
+
+In particular, if $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$ and $M$
+is a left $R_\tau$-module, then the ring homomorphism $\lambda^\tau$ induces
+on $M$ the structure of a left $R$-module. Not every left $R$-module has this
+structure. The next result shows that every absolutely $\tau$-pure left
+$R$-module does.
+
+\begin{proposition}\label{prop:26.33}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$, then every absolutely
+$\tau$-pure left $R$-module has the structure of a left $R_\tau$-module which
+naturally extends its left $R$-module structure. Moreover, any
+$R$-homomorphism between absolutely $\tau$-pure left $R$-modules is naturally
+an $R_\tau$-homomorphism.
+\end{proposition}
+
+\begin{sloppypar}
+\begin{proof}
+Let $N$ be an absolutely $\tau$-pure left $R$-module. Each element $x\in N$
+defines an $R$-homomorphism $R\to N$ by $r\mapsto rx$. Clearly
+$T_\tau(R)$ lies in the kernel of this map, so we get an $R$-homomorphism
+$U_\tau(R)\to N$. By \cite[Proposition 10.1]{Golan1986}, this map extends
+uniquely to an $R$-homomorphism $\beta_x\colon Q_\tau(R)\to N$. For
+$\alpha\in R_\tau$, define
+\[
+  \alpha\cdot x=(1+T_\tau(R))\alpha\beta_x\in N.
+\]
+This gives $N$ a left $R_\tau$-module structure. If
+$\alpha=\lambda^\tau(r)$ for some $r\in R$, then $\alpha\cdot x=rx$, so the
+$R_\tau$-module structure extends the $R$-module structure.
+
+Now let $\alpha\colon M\to N$ be an $R$-homomorphism between absolutely
+$\tau$-pure left $R$-modules. For $m\in M$, define
+\[
+  \alpha_m\colon R_\tau/\operatorname{im}(\lambda^\tau)\to N,\qquad
+  q+\operatorname{im}(\lambda^\tau)\longmapsto (qm)\alpha-q(m\alpha).
+\]
+This is a well-defined $R$-homomorphism. By construction,
+$R_\tau/\operatorname{im}(\lambda^\tau)$ is $\tau$-torsion and
+$N$ is $\tau$-torsionfree, so $\alpha_m=0$. Thus
+$(qm)\alpha=q(m\alpha)$ for all $q\in R_\tau$, and $\alpha$ is an
+$R_\tau$-homomorphism.
+\end{proof}
+\end{sloppypar}
+
+\begin{proposition}\label{prop:26.34}
+If $\tau\le\sigma$ in $R$-$\mathbf{tors}$, then there exists a unique ring
+homomorphism $\varphi\colon R_\tau\to R_\sigma$ satisfying
+$\lambda^\tau\varphi=\lambda^\sigma$.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:26.23} we can identify $R_\tau\cong Q_\tau(R)$ and
+$R_\sigma\cong Q_\sigma(R)$ as left $R$-modules. Proposition~\ref{prop:26.12}
+then gives a unique $R$-homomorphism $\varphi\colon R_\tau\to R_\sigma$ with
+$\lambda^\tau\varphi=\lambda^\sigma$.
+
+To prove that $\varphi$ is a ring homomorphism, take
+$a,b\in R_\tau$ and let $r'=r+T_\tau(R)$ and $r''=r+T_\sigma(R)$ for
+$r\in R$. Put $I=(U_\tau(R):a)$. Then $I$ is a $\tau$-dense left ideal of
+$R$. For every $r\in I$ we have $ra=a'$ for some $a'\in R$ (identified with
+its image in $U_\tau(R)$). Hence
+\[
+  r\bigl[(ab)\varphi-(a\varphi)(b\varphi)\bigr]
+  =(ra b)\varphi-(ra)\varphi(b\varphi)
+  =a''(b\varphi)-a''(b\varphi)=0.
+\]
+Thus $I$ annihilates $(ab)\varphi-(a\varphi)(b\varphi)$. Therefore
+\[
+  (ab)\varphi=(a\varphi)(b\varphi),
+\]
+because $T_\tau(R_\sigma)=0$ and $I$ is $\tau$-dense. Thus $\varphi$ is a
+ring homomorphism.
+\end{proof}
+
+\begin{example}\label{ex:26.35}
+Let $D$ be the set of regular elements of a left Ore ring $R$. Then
+$\tau(D)\le\chi(R)$. Indeed, if $r\in R$ and $(0:r)$ is
+$\tau(D)$-dense in $R$, then $(0:r)$ contains a regular element $d\in R$, so
+$dr=0$, which is impossible. Thus $\tau(D)$ is faithful, proving the claim.
+By Proposition~\ref{prop:26.34}, $R_{\tau(D)}$ is isomorphic to a subring of
+$R_{\chi(R)}$. These rings need not be equal. For example, let $R$ be the
+ring of upper-triangular $2\times2$ matrices over a field $F$. Then $R$ is
+artinian, so every regular element of $R$ is invertible. Hence
+$R=R_{\tau(D)}$. On the other hand, $R_{\chi(R)}$ is isomorphic to the full
+ring of $2\times2$ matrices over $F$. In general,
+$R_{\tau(D)}=R_{\chi(R)}$ if and only if $(R:q)\cap D\neq\varnothing$ for
+all $q\in R_{\chi(R)}$.
+\end{example}
+
+\begin{proposition}\label{prop:26.36}
+If $\tau$ is a faithful torsion theory on $R$-$\mathbf{Mod}$, then an
+element $q\in R_\tau$ lies in the center of $R_\tau$ if and only if $q$
+commutes with all elements of $R$.
+\end{proposition}
+
+\begin{proof}
+Elements of the center of $R_\tau$ clearly commute with all elements of $R$.
+Conversely, let $q\in R_\tau$ commute with all elements of $R$, and let
+$s\in R_\tau$ be arbitrary. Put $I=(R:q)$ and $I'=(R:s)$. Then
+$Iq\cup I's\subseteq R$. If $a\in I$ and $b\in I'$, then
+\[
+  (ab)(sq)=a(bs)q=aq(bs)=a(qb)s=a(bq)s=(ab)(qs),
+\]
+so $ab(qs-sq)=0$. Therefore $II'(qs-sq)=0$. Since $II'$ is a
+$\tau$-dense left ideal of $R$ and $\tau$ is faithful, $qs-sq\in T_\tau(R)=0$.
+Thus $qs=sq$, so $q$ is central.
+\end{proof}
+
+\begin{proposition}\label{prop:26.37}
+If $\tau$ is a jansian torsion theory on $R$-$\mathbf{Mod}$ such that
+$L_\tau(R)$ is a $\tau$-projective left $R$-module, then $R_\tau$ is
+isomorphic to the endomorphism ring of $L_\tau(R)$.
+\end{proposition}
+
+\begin{proof}
+By Propositions~\ref{prop:26.4} and~\ref{prop:26.23}, $R_\tau$ is
+isomorphic as a left $R$-module to
+\[
+  \operatorname{Hom}_R(L_\tau(R),U_\tau(R)).
+\]
+By
+\cite[Proposition 11.13]{Golan1986} there is an exact sequence
+\[
+  \begin{aligned}
+    0=\operatorname{Hom}_R(L_\tau(R),T_\tau(R))
+    &\to\operatorname{Hom}_R(L_\tau(R),R)\\
+    &\to\operatorname{Hom}_R(L_\tau(R),U_\tau(R))
+    \to\operatorname{Ext}^1_R(L_\tau(R),T_\tau(R))=0.
+  \end{aligned}
+\]
+Hence
+\[
+  \operatorname{Hom}_R(L_\tau(R),U_\tau(R))
+  \cong\operatorname{Hom}_R(L_\tau(R),R).
+\]
+Similarly, $\operatorname{Hom}_R(L_\tau(R),R/L_\tau(R))=0$, so there is an
+exact sequence
+\[
+  0\to\operatorname{Hom}_R(L_\tau(R),L_\tau(R))
+  \to\operatorname{Hom}_R(L_\tau(R),R)
+  \to\operatorname{Hom}_R(L_\tau(R),R/L_\tau(R))=0.
+\]
+Thus $\operatorname{Hom}_R(L_\tau(R),R)\cong
+\operatorname{Hom}_R(L_\tau(R),L_\tau(R))$ as left $R$-modules. As in the
+proof of Proposition~\ref{prop:26.23}, this is also an isomorphism of rings.
+\end{proof}
+
+\begin{proposition}\label{prop:26.38}
+If $\tau$ is a jansian torsion theory on $R$-$\mathbf{Mod}$, then $R_\tau$
+is isomorphic to
+\[
+  \operatorname{Hom}_R(W(\tau),W(\tau))
+\]
+as a left $R$-module and as a ring.
+\end{proposition}
+
+\begin{proof}
+By \cite[Proposition 11.12]{Golan1986}, the left $R$-module
+$N=\operatorname{Hom}_R(W(\tau),W(\tau))$ is absolutely $\tau$-pure. Consider
+the $R$-homomorphism $\beta\colon R\to N$ given by
+$r\mapsto\sum(a_i\otimes b_i)\mapsto\sum(a_i\otimes b_i)r$. If
+$c\in L_\tau(R)$, write $c=\sum a_ib_i$ with $a_i,b_i\in L_\tau(R)$. Then
+\[
+  \Bigl(\sum a_i\otimes b_i\Bigr)r=0
+  \quad\Longrightarrow\quad
+  0=\sum a_ib_ir=cr.
+\]
+Thus $L_\tau(R)r=0$, so $r\in T_\tau(R)$. This proves that
+$\ker(\beta)$ is $\tau$-torsion.
+
+Next, take $\varphi\in N$ and $c\in L_\tau(R)$. Write
+$c=\sum_j d_je_j$ with $d_j,e_j\in L_\tau(R)$. If
+$(\sum_j d_j\otimes e_j)\varphi=\sum_k u_k\otimes v_k$ and
+$r=\sum_k u_kv_k$, then for every $\sum_i a_i\otimes b_i\in W(\tau)$ we have
+\[
+  \Bigl(\sum_i a_i\otimes b_i\Bigr)(c\varphi)
+  =\Bigl(\sum_i a_i\otimes b_i\Bigr)r
+  =\Bigl(\sum_i a_i\otimes b_i\Bigr)(r\beta).
+\]
+Hence $c\varphi=r\beta\in\operatorname{im}(\beta)$. Therefore
+$\operatorname{coker}(\beta)$ is $\tau$-torsion. Proposition~\ref{prop:26.9}
+now shows that $N\cong Q_\tau(R)$ as left $R$-modules. By
+Propositions~\ref{prop:26.23} and~\ref{prop:26.32}, this isomorphism is also
+a ring isomorphism.
+\end{proof}
+
+\begin{proposition}\label{prop:26.39}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $M$ be a left
+$R_\tau$-module which is $\tau$-torsionfree as a left $R$-module. Then $M$
+is injective in $R$-$\mathbf{Mod}$ if and only if it is injective in
+$R_\tau$-$\mathbf{Mod}$.
+\end{proposition}
+
+\begin{proof}
+Assume that $M$ is injective as a left $R$-module, and let $E$ be the
+injective hull of $M$ in $R_\tau$-$\mathbf{Mod}$. Since $M$ is injective in
+$R$-$\mathbf{Mod}$, there is an $R$-homomorphism $\alpha\colon E\to M$
+extending the identity map on $M$. By Proposition~\ref{prop:26.33}, $\alpha$
+is an $R_\tau$-homomorphism, so $M$ is a direct summand of $E$ in
+$R_\tau$-$\mathbf{Mod}$. Thus $M=E$, and $M$ is injective as an
+$R_\tau$-module.
+
+Conversely, assume that $M$ is injective as a left $R_\tau$-module and let
+$E$ be the injective hull of $M$ in $R$-$\mathbf{Mod}$. Since $M$ is
+$\tau$-torsionfree, so is $E$. Hence $E$ is absolutely $\tau$-pure, which
+means $E=Q_\tau(E)$. By Proposition~\ref{prop:26.33}, the inclusion
+$M\hookrightarrow E$ is an $R$-homomorphism, so by assumption there exists an
+$R_\tau$-homomorphism $\alpha\colon E\to M$ extending the identity map on
+$M$. Thus $M$ is a direct summand of $E$ in $R$-$\mathbf{Mod}$, and $M=E$.
+This proves that $M$ is injective as a left $R$-module.
+\end{proof}
+
+\begin{corollary}\label{cor:26.40}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $M$ be a left
+$R_\tau$-module which is $\tau$-torsionfree as a left $R$-module. Then the
+injective hull of $M$ in $R$-$\mathbf{Mod}$ and the injective hull of $M$ in
+$R_\tau$-$\mathbf{Mod}$ coincide.
+\end{corollary}
+
+\begin{proof}
+Since $M$ is $\tau$-torsionfree as a left $R$-module, $E(M)$ is absolutely
+$\tau$-pure and so, by Proposition~\ref{prop:26.33}, is a left
+$R_\tau$-module. By Proposition~\ref{prop:26.39}, it is injective in
+$R_\tau$-$\mathbf{Mod}$. Since $M$ is large in $E(M)$, the module $E(M)$ is
+the injective hull of $M$ in $R_\tau$-$\mathbf{Mod}$.
+\end{proof}
+
+\begin{corollary}\label{cor:26.41}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ such that $R_\tau$ is a
+left noetherian ring. If $\{M_i\mid i\in\Omega\}$ is a set of
+$\tau$-torsionfree left $R$-modules, then $\bigoplus_{i\in\Omega}E(M_i)$ is
+an injective left $R$-module.
+\end{corollary}
+
+\begin{proof}
+For each $i\in\Omega$, the module $E(M_i)$ is an injective left
+$R_\tau$-module by Proposition~\ref{prop:26.39} and
+Corollary~\ref{cor:26.40}. Since $R_\tau$ is left noetherian,
+$\bigoplus_{i\in\Omega}E(M_i)$ is injective as a left $R_\tau$-module. By
+Proposition~\ref{prop:26.39}, it is injective as a left $R$-module.
+\end{proof}
+
+\begin{proposition}\label{prop:26.42}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ such that $R_\tau$ is a
+left noetherian ring. Then $R$ is $\tau$-noetherian.
+\end{proposition}
+
+\begin{proof}
+This follows directly from Corollary~\ref{cor:26.41} and
+\cite[Proposition 20.17]{Golan1986}.
+\end{proof}
+
+\begin{proposition}\label{prop:26.43}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $M$ be a left
+$R_\tau$-module which is projective as a left $R$-module. Then $M$ is also
+projective in $R_\tau$-$\mathbf{Mod}$.
+\end{proposition}
+
+\begin{proof}
+Since $M$ is projective as a left $R$-module, the Dual Basis Theorem gives
+elements $\{m_i\mid i\in\Omega\}\subseteq M$ and
+$\{\alpha_i\mid i\in\Omega\}\subseteq\operatorname{Hom}_R(M,R)$ such that
+for every $m\in M$, $m\alpha_i=0$ for all but finitely many $i$ and
+\[
+  m=\sum_i(m\alpha_i)m_i.
+\]
+If $r\in R$, then $rm=\lambda^\tau(r)m$ for all $m\in M$, so
+\[
+  m=\sum_i\lambda^\tau(m\alpha_i)m_i.
+\]
+By Proposition~\ref{prop:26.33}, the map
+$m\mapsto\lambda^\tau(m\alpha_i)$ is an $R_\tau$-homomorphism for each $i$.
+The Dual Basis Theorem now shows that $M$ is projective as a left
+$R_\tau$-module.
+\end{proof}
+
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$ and $E$ is a member of
+$\tau$ with endomorphism ring $S$, then $B_E(R)$ is isomorphic to the
+bicommutator $B=\operatorname{Hom}_S(E,E)$ of $E$ and hence is also a ring.
+Moreover, the maps $\delta_R\colon R\to B$ and $\gamma_R\colon R_\tau\to B$
+are ring homomorphisms satisfying $\gamma_R\lambda^\tau=\delta_R$.
+
+\begin{proposition}\label{prop:26.44}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $E$ be a member
+of $\tau$ with endomorphism ring $S$ and bicommutator $B$. Then a sufficient
+condition for $R_\tau$ to be isomorphic to $B$ is that $E$ be finitely
+generated as a right $S$-module.
+\end{proposition}
+
+\begin{proof}
+Assume that $E=x_1S+\cdots+x_nS$. Then the $R$-homomorphism
+$\theta\colon B\to E^n$ defined by $\theta(\beta)=(\beta x_1,\dots,\beta x_n)$
+is monic: if $\beta x_1=\cdots=\beta x_n=0$, then $\beta E=0$ and hence
+$\beta=0$. The result now follows from Corollary~\ref{cor:26.22}.
+\end{proof}
+
+\begin{corollary}\label{cor:26.45}
+For every torsion theory $\tau$ on $R$-$\mathbf{Mod}$ there exists a member
+$E$ of $\tau$ whose bicommutator is isomorphic to $R_\tau$.
+\end{corollary}
+
+\begin{proof}
+This follows from Proposition~\ref{prop:26.44},
+\cite[Proposition 1.2]{Golan1986}, and \cite[Proposition 1.3]{Golan1986}.
+\end{proof}
+
+A member $E$ of a torsion theory $\tau$ on $R$-$\mathbf{Mod}$ whose
+bicommutator is isomorphic to $R_\tau$ is called a \emph{regular member} of
+$\tau$. By Corollary~\ref{cor:26.45}, every torsion theory has a regular
+member.
+
+\begin{proposition}\label{prop:26.46}
+If $E$ is a regular member of a torsion theory $\tau$ on $R$-$\mathbf{Mod}$,
+then the bicommutator of any direct sum of copies of $E$ is also isomorphic
+to $R_\tau$.
+\end{proposition}
+
+\begin{proof}
+Let $S$ be the endomorphism ring of ${}_RE$ and let $B$ be the endomorphism
+ring of $E_S$. Let $\Omega$ be an index set and put $E'=E^{(\Omega)}$. Set
+$S'=\operatorname{Hom}_R(E',E')$ and $B'=\operatorname{Hom}_{S'}(E',E')$.
+Write elements of $E'$ as $\langle x_j\rangle$ with $x_j\in E$ and index
+$j\in\Omega$. For $x\in E$ and $i\in\Omega$, let $w(i;x)$ denote the element
+of $E'$ with $i$-th coordinate $x$ and all other coordinates zero. Similarly,
+let $w(i,h;x,y)$ have coordinates $x$ at $i$, $y$ at $h$, and zero elsewhere.
+
+There is a canonical ring homomorphism $\Phi\colon B\to B'$ defined by
+$\Phi(\beta)(\langle x_i\rangle)=\langle\beta x_i\rangle$. Clearly $\Phi$ is
+monic, so we must show that it is epic. For each $i\in\Omega$, let
+$\gamma_i\in S'$ be defined by $\gamma_i(\langle x_j\rangle)=w(i;x_i)$. If
+$\beta'\in B'$ and $x\in E$, then
+\[
+  \beta'(w(i;x))=\beta'(w(i;x)\gamma_i)=[\beta'(w(i;x))]\gamma_i,
+\]
+so there exists $\beta_i\in B$ with
+$\beta'(w(i;x))=w(i;\beta_ix)$. We claim that $\beta_ix=\beta_hx$ for all
+$i\neq h$ in $\Omega$. Let $\delta_{ih}\in S'$ be defined by
+$\delta_{ih}(\langle x_j\rangle)=w(i,h;x_h,x_i)$. Then
+$w(h;x)=w(i;x)\delta_{ih}$, so
+\[
+  w(h;\beta_hx)=\beta'(w(h;x))
+  =\beta'(w(i;x)\delta_{ih})
+  =[\beta'(w(i;x))]\delta_{ih}
+  =w(i;\beta_ix)\delta_{ih},
+\]
+and hence $\beta_hx=\beta_ix$. Therefore $\beta'=\Phi(\beta_i)$ for all
+$i\in\Omega$, proving that $\Phi$ is epic.
+\end{proof}
+
+\begin{proposition}\label{prop:26.47}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ such that $R$ is
+$\tau$-artinian. Then every member of $\tau$ is regular.
+\end{proposition}
+
+\begin{proof}
+By \cite[Proposition 1.2]{Golan1986} and Proposition~\ref{prop:26.44}, it
+suffices to show that every member of $\tau$ is finitely cogenerating. Let
+$E$ be a member of $\tau$. Then
+\[
+  (0:E)=\bigcap\{(0:x)\mid x\in E\},
+\]
+and since $E$ is $\tau$-torsionfree, each left ideal $(0:x)$ is $\tau$-pure
+in $R$. Thus there exist $x_1,\dots,x_n\in E$ with
+\[
+  (0:E)=\bigcap_{i=1}^n(0:x_i),
+\]
+which shows that $E$ is finitely cogenerating.
+\end{proof}
+
+\begin{proposition}\label{prop:26.48}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$ such that $R$ is
+$\tau$-artinian, then $R_\tau$ is semiprimary.
+\end{proposition}
+
+\begin{proof}
+By Corollary~\ref{cor:26.45} there exists a regular member $E$ of $\tau$.
+The result now follows from \cite[Proposition 22.16]{Golan1986}.
+\end{proof}
+
+\begin{proposition}\label{prop:26.49}
+For a torsion theory $\tau$ on $R$-$\mathbf{Mod}$, the following conditions
+are equivalent:
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em, itemsep=1pt]
+  \item $R$ is $\tau$-artinian;
+  \item $R$ is $\tau$-noetherian and there exists a semiprimary subring $S$
+        of $R_\tau$ containing $U_\tau(R)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2). This follows from \cite[Proposition 21.13]{Golan1986} and
+Proposition~\ref{prop:26.48}.
+
+(2)$\Rightarrow$(1). By \cite[Proposition 21.3]{Golan1986}, it is enough to
+prove that $U_\tau(R)$ is left $\tau$-artinian. Hence we may assume that
+$\tau$ is faithful. By Corollary~\ref{cor:26.45}, there is a regular member
+$E$ of $\tau$. For any left ideal $I$ of $R$, put
+\[
+  N(I)=\{x\in E\mid Ix=0\}.
+\]
+Since $E$ is injective, $N(I\cap H)=N(I)+N(H)$ for all left ideals $I,H$ of
+$R$.
+
+Suppose that $I_1\supseteq I_2\supseteq\cdots$ is a descending chain of
+$\tau$-pure left ideals of $R$. For each $j\ge 1$ we claim that there is a
+finitely generated $\tau$-pure left ideal $H_j$ of $R$ such that
+\[
+  N(H_j)=N(I_j)
+  \qquad\text{and}\qquad
+  H_{j+1}\subseteq I_{j+1}\cap H_j
+\]
+for every $j$. By \cite[Proposition 20.17]{Golan1986}, there is a finitely
+generated left ideal $H_0$ of $R$ that is $\tau$-dense in $I_0$. Then
+$N(I_0)\subseteq N(H_0)$. If $x\in N(H_0)\setminus N(I_0)$, then there is a
+nonzero $R$-homomorphism from $I_0/H_0$ to $E$ given by
+$a+H_0\mapsto ax$, a contradiction. Hence $N(H_0)=N(I_0)$. Repeating this
+argument with $I_j$ and $H_{j-1}\cap I_j$ in place of $I_0$ gives
+$H_j\subseteq H_{j-1}\cap I_j$ with $N(H_j)=N(I_j)$.
+
+Thus
+\[
+  SH_1\supseteq SH_2\supseteq\cdots
+\]
+is a descending chain of finitely generated left ideals of the semiprimary
+ring $S$, and $N(SH_j)=N(H_j)=N(I_j)$ for all $j$. Semiprimary rings satisfy
+the descending chain condition on finitely generated left ideals, so there
+is an integer $k$ with $SH_k=SH_{k+1}=\cdots$. This implies
+$N(I_k)=N(I_{k+1})=\cdots$, and hence $I_k=I_{k+1}=\cdots$. This proves
+(1).
+\end{proof}
+
+\section{Lean companion}\label{sec:26.lean}
+
+This section records the Lean~4 companion to Chapter~26. The declarations
+formalize this chapter's torsion radical, localization, and the basic closure properties. The block is self-contained: it starts with its imports
+and ends with the namespace, and it compiles with \texttt{lake env lean}.
+
+\lean{TorsionBook.Chapter26.TorsionRadicalData}
+\lean{TorsionBook.Chapter26.IsTorsion}
+\lean{TorsionBook.Chapter26.IsTorsionFree}
+\lean{TorsionBook.Chapter26.isTorsion_of_le}
+\lean{TorsionBook.Chapter26.isTorsionFree_of_le}
+\lean{TorsionBook.Chapter26.isTorsion_quotient}
+\lean{TorsionBook.Chapter26.quotient_torsionFree}
+\lean{TorsionBook.Chapter26.torsion_le_ker}
+\leancaption{Lean definitions and proofs for Chapter 26}
+\begin{leancode}
+-- Lean definitions and proofs for Chapter 26
+import Mathlib.Algebra.Module.Submodule.Basic
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.RingTheory.Ideal.Quotient.Basic
+
+/-!
+# Torsion Theories — Chapter 26, Lean companion
+
+This file contains formalized definitions and lemmas for Chapter 26.
+Each declaration matches a Lean tag tag in the LaTeX chapter.
+-/
+
+
+namespace TorsionBook.Chapter26
+
+universe u v
+
+structure TorsionRadicalData (R : Type u) [Ring R] where
+  T : ∀ (M : Type v) [AddCommGroup M] [Module R M], Submodule R M
+  map_le : ∀ {M N : Type v} [AddCommGroup M] [Module R M]
+    [AddCommGroup N] [Module R N] (f : M →ₗ[R] N),
+    Submodule.map f (T M) ≤ T N
+  left_exact : ∀ {M : Type v} [AddCommGroup M] [Module R M]
+    (N : Submodule R M),
+    Submodule.map N.subtype (T N) = N ⊓ T M
+  idem : ∀ {M : Type v} [AddCommGroup M] [Module R M],
+    T (M ⧸ T M) = ⊥
+
+variable {R : Type u} [Ring R] (D : TorsionRadicalData.{u, v} R)
+
+def IsTorsion (M : Type v) [AddCommGroup M] [Module R M] : Prop :=
+  D.T M = ⊤
+
+def IsTorsionFree (M : Type v) [AddCommGroup M] [Module R M] : Prop :=
+  D.T M = ⊥
+
+theorem isTorsion_of_le {M : Type v} [AddCommGroup M] [Module R M]
+    {N : Submodule R M} (h : IsTorsion D M) : IsTorsion D N := by
+  change D.T N = ⊤
+  apply Submodule.map_injective_of_injective (Submodule.subtype_injective N)
+  change Submodule.map N.subtype (D.T N) = Submodule.map N.subtype ⊤
+  rw [D.left_exact N, h, inf_top_eq, Submodule.map_subtype_top]
+
+theorem isTorsionFree_of_le {M : Type v} [AddCommGroup M] [Module R M]
+    {N : Submodule R M} (h : IsTorsionFree D M) : IsTorsionFree D N := by
+  change D.T N = ⊥
+  have h1 : Submodule.map N.subtype (D.T N) = (⊥ : Submodule R M) := by
+    rw [D.left_exact N, h, inf_bot_eq]
+  rw [Submodule.eq_bot_iff]
+  intro x hx
+  have hmem : (x : M) ∈ Submodule.map N.subtype (D.T N) := ⟨x, hx, rfl⟩
+  rw [h1] at hmem
+  have hx0 : (x : M) = 0 := (Submodule.mem_bot R).mp hmem
+  exact Subtype.ext hx0
+
+theorem isTorsion_quotient {M : Type v} [AddCommGroup M] [Module R M]
+    (N : Submodule R M) (h : IsTorsion D M) : IsTorsion D (M ⧸ N) := by
+  change D.T (M ⧸ N) = ⊤
+  have hmap := D.map_le (Submodule.mkQ N)
+  rw [h, Submodule.map_top, Submodule.range_mkQ N] at hmap
+  exact top_le_iff.mp hmap
+
+theorem quotient_torsionFree (M : Type v) [AddCommGroup M] [Module R M] :
+    IsTorsionFree D (M ⧸ D.T M) :=
+  D.idem
+
+theorem torsion_le_ker {M N : Type v} [AddCommGroup M] [Module R M]
+    [AddCommGroup N] [Module R N] (f : M →ₗ[R] N)
+    (hf : IsTorsionFree D N) : D.T M ≤ LinearMap.ker f := by
+  have hmap := D.map_le f
+  rw [show D.T N = ⊥ from hf] at hmap
+  intro x hx
+  have hmem : f x ∈ Submodule.map f (D.T M) := ⟨x, hx, rfl⟩
+  have h0 : f x = 0 := by
+    have : f x ∈ (⊥ : Submodule R N) := hmap hmem
+    exact (Submodule.mem_bot R).mp this
+  exact h0
+
+end TorsionBook.Chapter26
+\end{leancode}
+
+\section{Exercises}\label{sec:26.exercises}
+
+\begin{exercise}[E26.1]\label{exer:26.1}
+Let $E$ be a member of a torsion theory $\tau$ on $R$-$\mathbf{Mod}$. For
+any left $R$-module $M$, show that $\operatorname{im}(\gamma_M)$ is the
+$\tau$-purification of $\operatorname{im}(\delta_M)$ in $B_E(M)$.
+\end{exercise}
+
+\begin{exercise}[E26.2]\label{exer:26.2}
+If $M$ is a left $R$-module and $\tau$ is a torsion theory on
+$R$-$\mathbf{Mod}$, show that $M$ is $\tau$-noetherian if and only if
+$Q_\tau(M)$ is $\tau$-noetherian.
+\end{exercise}
+
+\begin{exercise}[E26.3]\label{exer:26.3}
+If $M$ is a left $R$-module and $\tau$ is a torsion theory on
+$R$-$\mathbf{Mod}$, show that $M$ is $\tau$-artinian if and only if
+$Q_\tau(M)$ is $\tau$-artinian.
+\end{exercise}
+
+\begin{exercise}[Elizarov, 1974]\label{exer:26.4}
+Let $\tau$ be a faithful torsion theory on $R$-$\mathbf{Mod}$ and let
+$\gamma$ be a ring endomorphism of $R_\tau$ which leaves the elements of
+$R$ fixed. Show that $\gamma$ is the identity map.
+\end{exercise}
+
+\begin{exercise}[Tachikawa, 1971]\label{exer:26.5}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $E$ be a member
+of $\tau$ with endomorphism ring $S$. For any submodule $N$ of $E$, show that
+\[
+  Q_\tau(N)\cong\{x\in E\mid N\alpha=0\Rightarrow x\alpha=0
+  \text{ for all }\alpha\in S\}.
+\]
+\end{exercise}
+
+\begin{exercise}[Sim, 1973]\label{exer:26.6}
+Show that the following conditions on a left $R$-module $M$ are equivalent:
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em, itemsep=1pt]
+  \item $M=0$;
+  \item $Q_\tau(M)=0$ for every proper torsion theory $\tau$ on
+        $R$-$\mathbf{Mod}$;
+  \item $Q_{\chi(N)}(M)=0$ for every simple left $R$-module $N$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Sim, 1973]\label{exer:26.7}
+If $\alpha\colon M\to M'$ is an $R$-homomorphism, show that the following
+conditions are equivalent:
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em, itemsep=1pt]
+  \item $\alpha$ is an $R$-monomorphism;
+  \item $Q_\tau(\alpha)$ is an $R_\tau$-monomorphism for every proper torsion
+        theory $\tau$ on $R$-$\mathbf{Mod}$;
+  \item $Q_{\chi(N)}(\alpha)$ is an $R_{\chi(N)}$-monomorphism for every
+        simple left $R$-module $N$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Sim, 1973]\label{exer:26.8}
+Show that the following conditions on an $R$-homomorphism
+$\alpha\colon M\to M'$ are equivalent:
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em, itemsep=1pt]
+  \item $\alpha$ is an $R$-isomorphism;
+  \item $Q_\tau(\alpha)$ is an $R_\tau$-isomorphism for every proper torsion
+        theory $\tau$ on $R$-$\mathbf{Mod}$;
+  \item $Q_{\chi(N)}(\alpha)$ is an $R_{\chi(N)}$-isomorphism for every
+        simple left $R$-module $N$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Kawada, 1979]\label{exer:26.9}
+Let $W$ be a projective right $R$-module with endomorphism ring $S$, and let
+$\tau$ be the jansian torsion theory on $R$-$\mathbf{Mod}$ such that
+$L_\tau(R)$ is the trace of $W$ in $R$. Show that $R_\tau$ is isomorphic to
+the bicommutator of $W_R$.
+\end{exercise}
+
+\begin{exercise}[Garcia and Gomez, 1985]\label{exer:26.10}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$ and $M$ is a left
+$R$-module, show that there is exactly one $\tau$-pure submodule $N$ of $M$
+satisfying
+\[
+  Q_\tau(N)=T\text{-}\mathrm{rad}\bigl(Q_\tau(M)\bigr),
+\]
+namely $N=T\text{-}\mathrm{rad}(M)$.
+\end{exercise}
+
+\begin{exercise}[Kashu, 1983b]\label{exer:26.11}
+Let $R$ and $S$ be rings and let $U$ be an object of $S$-$\mathbf{Mod}$-$R$
+that is flat as a right $R$-module. Let $W$ be an injective cogenerator of
+$S$-$\mathbf{Mod}$ and put $E=\operatorname{Hom}_S(U,W)$. Then $E$ is an
+injective left $R$-module. For any left $R$-module $M$, let
+\[
+  \varphi_M\colon M\to\operatorname{Hom}_S(U,U\otimes_R M)
+\]
+be given by $m\varphi_M(u)=u\otimes m$. Show that $Q_{\chi(E)}(M)$ is
+canonically isomorphic to the $\chi(E)$-purification of
+$\operatorname{im}(\varphi_M)$ in $\operatorname{Hom}_S(U,U\otimes_R M)$.
+\end{exercise}
+
+\begin{exercise}[Prince, 1974]\label{exer:26.12}
+Let $R=\mathbb{Z}[X]/(X^2-1)$ and let $x$ be the image of the indeterminate
+$X$ in $R$. Let $\tau$ be the torsion theory on $R$-$\mathbf{Mod}$ defined
+by the condition that an ideal $I$ of $R$ is $\tau$-dense in $R$ if and only
+if $2^k(x+1)\in I$ for some nonnegative integer $k$. Show that
+$U_\tau(R)\cong\mathbb{Z}$ and $R_\tau\cong\mathbb{Z}_S$, where $S$ is the
+multiplicative set of all nonnegative powers of $2$.
+\end{exercise}
+
+\begin{exercise}[Izawa, 1981a]\label{exer:26.13}
+Let $P$ be a $\chi(R)$-torsionfree generator of $R$-$\mathbf{Mod}$ and let
+$S$ be the endomorphism ring of $E(P)$. Show that the maximal ring of
+quotients of $R$ is isomorphic to $\operatorname{End}_S(E(P))$.
+\end{exercise}
+
+\begin{exercise}[Izawa, 1981a]\label{exer:26.14}
+Let $P$ be a $\chi(R)$-torsionfree generator of $R$-$\mathbf{Mod}$ with
+endomorphism ring $S$. Show that the maximal ring of quotients of $S$ is
+isomorphic to the endomorphism ring of ${}_RE(P)$ if and only if $P$ is a
+$\chi(R)$-dense submodule of $E(P)$.
+\end{exercise}
+
+\begin{exercise}\label{exer:26.15}
+Let $\tau$ be a faithful torsion theory on $R$-$\mathbf{Mod}$ and let $C$ be
+the center of the ring $R_\tau$. Show that for each element $s\in RC$ there
+is a $\tau$-dense left ideal $I$ of $R$ satisfying $Is\cup sI\subseteq R$.
+\end{exercise}
+
+\begin{exercise}[Huang, 1976]\label{exer:26.16}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. If $a$ belongs to the
+center of $R$, show that $\lambda^\tau(a)$ belongs to the center of $R_\tau$.
+\end{exercise}
+
+\begin{exercise}[Gilman, 1963]\label{exer:26.17}
+Let $R$ be the ring of $n\times n$ matrices over $\mathbb{Z}$ and let
+$\mathcal{S}$ be a nonempty family of prime ideals of $\mathbb{Z}$. Let $A$
+be the multiplicative set of those elements of $R$ each of whose entries
+belongs to at least one member of $\mathcal{S}$. Show that $A$ is a left Ore
+set and that $R_A$ is the set of all $n\times n$ matrices over
+$\mathbb{Q}$ having the property that the denominator of each entry belongs
+to at least one member of $\mathcal{S}$.
+\end{exercise}
+
+\begin{exercise}[Kato, 1976a]\label{exer:26.18}
+Show that $R$ has a left classical ring of quotients if and only if for every
+left $R$-module $M$ the set
+\[
+  \{m\in M\mid dm=0\text{ for some regular element }d\in R\}
+\]
+is a submodule of $M$.
+\end{exercise}
+
+\begin{exercise}[Zelmanowitz, 1978]\label{exer:26.19}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ such that
+$R_\tau=I\oplus H$, where $I$ and $H$ are ideals of $R$ and $I$ is injective
+as a left $R$-module. Show that there exists a generalization $\sigma$ of
+$\tau$ in $R$-$\mathbf{tors}$ satisfying $R_\sigma\cong I$.
+\end{exercise}
+
+\begin{exercise}[Beachy, 1972]\label{exer:26.20}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$ and $M$ is a
+$\tau$-torsionfree left $R$-module, show that the $R$-module structure on $M$
+can be extended uniquely to make $M$ a left $R_\tau$-module if and only if
+$M$ is a homomorphic image of a direct sum of copies of $Q_\tau(R)$.
+\end{exercise}
+
+\begin{exercise}[Beg, 1984]\label{exer:26.21}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$, show that the
+bicommutator of $E_\tau(R)$ is isomorphic to
+$R_\tau/\lambda^\tau(\chi(R))$.
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt]
+  \item \ref{exer:26.2}: By Proposition~\ref{prop:26.9}, the kernel and
+        cokernel of $\lambda^\tau_M$ are $\tau$-torsion, and
+        $Q_\tau(M)$ is $\tau$-torsionfree. A submodule of $M$ that contains
+        $T_\tau(M)$ corresponds to a submodule of $U_\tau(M)$, and
+        $\tau$-purity passes through the localization by
+        Proposition~\ref{prop:26.20}. Hence the $\tau$-noetherian condition
+        depends only on the isomorphism class of $Q_\tau(M)$.
+  \item \ref{exer:26.3}: Dualize the argument of \ref{exer:26.2}, using the
+        exactness of $Q_\tau$ on the relevant $\tau$-pure sequences and the
+        description in Proposition~\ref{prop:26.20}.
+  \item \ref{exer:26.4}: Let $s\in R_\tau$. Since $R$ is large in $R_\tau$
+        and $\gamma$ fixes $R$, the elements $r\gamma(s)$ and $s\gamma(r)$
+        coincide for suitable $r\in R$ with $rs\neq 0$; use the uniqueness
+        in Proposition~\ref{prop:26.23}. Alternatively, $\gamma$ is an
+        $R$-endomorphism of $R_\tau=Q_\tau(R)$ extending the identity on $R$;
+        the uniqueness in \cite[Proposition 10.1]{Golan1986} gives
+        $\gamma=1$.
+  \item \ref{exer:26.5}: Use the definition of $Q_\tau(N)=E_\tau(U_\tau(N))$
+        and the description of the $\tau$-injective hull of a submodule of
+        $E$ as the set of elements killed by every endomorphism of $E$ that
+        kills that submodule. The inclusion of the right-hand side in $E$
+        identifies it with $Q_\tau(N)$ because $E$ is $\tau$-torsionfree.
+  \item \ref{exer:26.9}: Apply Proposition~\ref{prop:26.38} with $W(\tau)$
+        replaced by the trace of $W$, and compare with the proof of
+        Proposition~\ref{prop:26.44}.
+  \item \ref{exer:26.20}: If an $R_\tau$-module structure on $M$ extends the
+        $R$-module structure, then every $R$-linear map $Q_\tau(R)\to M$ is
+        determined by the image of $1$, and $M$ is generated by these maps.
+        Conversely, a quotient of a direct sum of copies of $Q_\tau(R)$
+        inherits a left $R_\tau$-module structure. Uniqueness follows from
+        the density of $R$ in $R_\tau$ and the $\tau$-torsionfreeness of $M$.
+\end{itemize}

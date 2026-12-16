@@ -1,0 +1,919 @@
+\chapter{Relatively artinian modules}
+\label{chap:21}
+
+This chapter studies modules that satisfy a descending chain condition on
+their $\tau$-pure submodules.  We work over a fixed ring $R$ with identity,
+and all modules are unital left $R$-modules.  We follow Golan
+\cite[Chapter 21]{Golan1986}.
+
+Recall from \cite[Chapter 6]{Golan1986} that a submodule $N$ of a left
+$R$-module $M$ is \emph{$\tau$-pure} in $M$ when the quotient $M/N$ is
+$\tau$-torsionfree.  Write $\mathcal{P}_{\tau}(M)$ for the set of all
+$\tau$-pure submodules of $M$.  This set is closed under finite
+intersections and contains $M$; it is a lattice under inclusion.
+
+The easiest examples are the two extreme cases.  If $\tau=\xi$ is the
+trivial torsion theory, then every module is $\tau$-torsionfree.  Hence
+every submodule is $\tau$-pure, and a module is $\xi$-artinian exactly when
+it is artinian in the usual sense.  At the other extreme, if $M$ is
+$\tau$-torsion, then every quotient of $M$ is $\tau$-torsion.  A
+$\tau$-pure submodule $N$ of $M$ gives a quotient $M/N$ that is both
+$\tau$-torsion and $\tau$-torsionfree, so $N=M$.  Thus a
+$\tau$-torsion module is $\tau$-artinian.  For the same reason, a
+$\tau$-cocritical module has only the two $\tau$-pure submodules $(0)$ and
+$M$, and so it is also $\tau$-artinian.
+
+\begin{definition}[$\tau$-artinian module]\label{def:21.1}
+Let $\tau$ be a torsion theory on $R$-mod.  A left $R$-module $M$ is
+\emph{$\tau$-artinian} when the lattice $\mathcal{P}_{\tau}(M)$ of all
+$\tau$-pure submodules of $M$ satisfies the descending chain condition.
+\end{definition}
+
+\lean{TorsionBook.Chapter21.HasDCC}
+\leancaption{Lean definition: the descending chain condition for a family of submodules}
+\begin{leancode}
+-- Lean definition: the descending chain condition for a family of submodules.
+import Mathlib.LinearAlgebra.Quotient.Basic
+
+noncomputable section
+
+namespace TorsionBook.Chapter21
+
+universe u v
+
+variable {R : Type u} [Ring R] {M : Type v} [AddCommGroup M] [Module R M]
+
+/-- A family of submodules satisfies the descending chain condition when
+every descending chain in the family becomes constant. -/
+def HasDCC (P : Set (Submodule R M)) : Prop :=
+  ∀ f : ℕ → Submodule R M,
+    (∀ n, f n ∈ P) → (∀ n, f (n + 1) ≤ f n) →
+      ∃ k, ∀ n ≥ k, f n = f k
+
+end TorsionBook.Chapter21
+\end{leancode}
+
+The next proposition collects seven equivalent forms of the condition.  Its
+form (4) is the finite intersection property for $\tau$-pure submodules.
+It is often the easiest form to use.
+
+\begin{proposition}[Golan 21.1]\label{prop:21.1}
+Let $\tau$ be a torsion theory on $R$-mod.  Then the following conditions
+on a left $R$-module $M$ are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $M$ is $\tau$-artinian;
+  \item for any descending chain $M_1\supseteq M_2\supseteq\cdots$ of
+        submodules of $M$, there exists a natural number $k$ such that
+        $M/M_{i+1}$ is $\tau$-torsion for all $i\geq k$;
+  \item any nonempty set $\mathcal{A}$ of submodules of $M$ has an element
+        $N$ such that any element of $\mathcal{A}$ contained in $N$ is
+        $\tau$-dense in $N$;
+  \item for any nonempty set $\{N_i\mid i\in\Omega\}$ of $\tau$-pure
+        submodules of $M$, there exists a finite subset $\Lambda$ of
+        $\Omega$ such that
+        \[
+          \bigcap_{i\in\Omega}N_i=\bigcap_{i\in\Lambda}N_i;
+        \]
+  \item if $E$ is a member of $\tau$ and if $S=\operatorname{End}_R(E)$,
+        then $\operatorname{Hom}_R(M,E)$ is a noetherian right
+        $S$-module;
+  \item any homomorphic image of $M$ is $\tau$-cofinitely generated;
+  \item any $\tau$-torsionfree homomorphic image of $M$ is
+        $\tau$-cofinitely generated.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The equivalences $(1)\Leftrightarrow(2)\Leftrightarrow(3)$ are proved by
+the same argument as in Proposition 20.1 of \cite[Chapter 20]{Golan1986},
+with the orders reversed.  We give the remaining parts in full.
+
+$(1)\Leftrightarrow(4)$:  Assume (1).  If $\Omega$ is finite, there is
+nothing to prove.  Suppose that $\Omega$ is infinite and put
+$N'=\bigcap_{i\in\Omega}N_i$.  If (4) fails, we can choose a countably
+infinite subset $\{i(1),i(2),\dots\}$ of $\Omega$ such that the finite
+intersections
+\[
+  W_k=\bigcap_{1\leq j\leq k}N_{i(j)}
+\]
+satisfy $W_k\supsetneq W_{k+1}$ for every $k\geq 1$.  Each $W_k$ is
+$\tau$-pure in $M$, because the intersection of finitely many
+$\tau$-pure submodules is $\tau$-pure.  The strict descent
+$W_1\supsetneq W_2\supsetneq\cdots$ contradicts (1).
+
+Conversely, assume (4), and let $N_1\supseteq N_2\supseteq\cdots$ be a
+descending chain of $\tau$-pure submodules of $M$.  Apply (4) to the
+family $\{N_i\mid i\geq 1\}$.  We obtain a finite subfamily with the same
+intersection as the whole chain.  Since the chain is descending, its
+intersection equals $N_h$ for some $h$.  Hence
+$N_h=N_{h+1}=\cdots$, and $M$ is $\tau$-artinian.
+
+$(1)\Leftrightarrow(5)$:  Assume (1), and let
+$W_1\subseteq W_2\subseteq\cdots$ be an ascending chain of finitely
+generated right $S$-submodules of $W=\operatorname{Hom}_R(M,E)$.  For each
+$i$, set
+\[
+  N_i=\{m\in M\mid m\alpha=0\text{ for all }\alpha\in W_i\}.
+\]
+Then $N_i$ is a $\tau$-pure submodule of $M$: the quotient $M/N_i$ embeds
+in a product of copies of $E$ via the maps in $W_i$.  Also
+$N_1\supseteq N_2\supseteq\cdots$.  By (1), there exists $k$ with
+$N_k=N_{k+1}=\cdots$.  By Lemma 3.2 of Sandomierski (1972b), we have
+\[
+  W_i=\{\alpha\in W\mid m\alpha=0\text{ for all }m\in N_i\}
+\]
+for every $i$.  Hence $W_k=W_{k+1}=\cdots$, and $W$ is a noetherian right
+$S$-module.  The reverse implication is proved in the same way, using
+the same description of the $N_i$.
+
+$(1)\Rightarrow(6)$:  Write a homomorphic image of $M$ as $M/N$.  Let
+$\{M_i/N\mid i\in\Omega\}$ be a set of $\tau$-pure submodules of $M/N$
+whose intersection is $T_{\tau}(M/N)$.  For each finite subset $\Lambda$
+of $\Omega$, put $M_\Lambda=\bigcap_{i\in\Lambda}M_i$.  Each
+$M_\Lambda$ is $\tau$-pure in $M$, since each $M_i$ is $\tau$-pure in
+$M$.  By (1), the family $\{M_\Lambda\mid\Lambda\text{ finite}\}$ has a
+minimal element $M_\Lambda$.  Then
+\[
+  T_{\tau}(M/N)=\bigcap_{i\in\Omega}M_i/N=M_\Lambda/N.
+\]
+Thus $M/N$ is $\tau$-cofinitely generated by the definition recalled from
+\cite[Chapter 18]{Golan1986}.
+
+$(6)\Rightarrow(7)$:  This is immediate, because a $\tau$-torsionfree
+homomorphic image is a homomorphic image.
+
+$(7)\Rightarrow(1)$:  Let $N_1\supseteq N_2\supseteq\cdots$ be a
+descending chain of $\tau$-pure submodules of $M$, and put
+$N=\bigcap_i N_i$.  An intersection of $\tau$-pure submodules is
+$\tau$-pure, so $N$ is $\tau$-pure in $M$.  Hence $M/N$ is
+$\tau$-torsionfree.  By (7), $M/N$ is $\tau$-cofinitely generated.  The
+submodules $N_i/N$ are $\tau$-pure in $M/N$, and their intersection is
+$(0)=T_{\tau}(M/N)$.  Therefore a finite subfamily has intersection
+$(0)$.  Taking the smallest index in that subfamily gives
+$N_k/N=(0)$, so $N=N_k=N_{k-1}=\cdots$.  Thus $M$ is $\tau$-artinian.
+\end{proof}
+
+\lean{TorsionBook.Chapter21.HasFIP}
+\leancaption{Lean definition: the finite intersection property for a family of submodules}
+\begin{leancode}
+-- Lean definition: the finite intersection property for a family of submodules.
+import Mathlib.LinearAlgebra.Quotient.Basic
+
+noncomputable section
+
+namespace TorsionBook.Chapter21
+
+universe u v
+
+variable {R : Type u} [Ring R] {M : Type v} [AddCommGroup M] [Module R M]
+
+/-- Every nonempty subfamily of `P` has a finite subfamily with the same
+intersection. -/
+def HasFIP (P : Set (Submodule R M)) : Prop :=
+  ∀ Q : Set (Submodule R M), Q ⊆ P → Q.Nonempty →
+    ∃ A : Finset (Submodule R M),
+      (∀ x ∈ A, x ∈ Q) ∧ sInf Q = sInf (A : Set (Submodule R M))
+
+end TorsionBook.Chapter21
+\end{leancode}
+
+\lean{TorsionBook.Chapter21.hasDCC_of_hasFIP}
+\leancaption{Lean proof of Proposition~\ref{prop:21.1}: (4) implies (1)}
+\begin{leancode}
+-- Lean proof of Proposition 21.1: (4) implies (1).
+import Mathlib.LinearAlgebra.Quotient.Basic
+
+noncomputable section
+
+namespace TorsionBook.Chapter21
+
+universe u v
+
+variable {R : Type u} [Ring R] {M : Type v} [AddCommGroup M] [Module R M]
+
+/-- A family of submodules satisfies the descending chain condition when
+every descending chain in the family becomes constant. -/
+def HasDCC (P : Set (Submodule R M)) : Prop :=
+  ∀ f : ℕ → Submodule R M,
+    (∀ n, f n ∈ P) → (∀ n, f (n + 1) ≤ f n) →
+      ∃ k, ∀ n ≥ k, f n = f k
+
+/-- Every nonempty subfamily of `P` has a finite subfamily with the same
+intersection. -/
+def HasFIP (P : Set (Submodule R M)) : Prop :=
+  ∀ Q : Set (Submodule R M), Q ⊆ P → Q.Nonempty →
+    ∃ A : Finset (Submodule R M),
+      (∀ x ∈ A, x ∈ Q) ∧ sInf Q = sInf (A : Set (Submodule R M))
+
+/-- The finite-intersection property implies the descending chain
+condition. -/
+theorem hasDCC_of_hasFIP (P : Set (Submodule R M))
+    (hFIP : HasFIP P) : HasDCC P := by
+  intro f hfP hfanti
+  classical
+  have hrange_sub : Set.range f ⊆ P := by
+    rintro _ ⟨n, rfl⟩
+    exact hfP n
+  have hrange_ne : (Set.range f).Nonempty := ⟨f 0, 0, rfl⟩
+  obtain ⟨A, hAq, hAinf⟩ := hFIP (Set.range f) hrange_sub hrange_ne
+  have hanti : Antitone f := antitone_nat_of_succ_le hfanti
+  by_cases hAempty : A = ∅
+  · refine ⟨0, ?_⟩
+    intro n _
+    have htop : sInf (Set.range f) = ⊤ := by
+      rw [hAinf, hAempty]
+      simp
+    have h0 : f 0 = ⊤ := le_antisymm le_top (htop ▸ sInf_le ⟨0, rfl⟩)
+    have hn : f n = ⊤ := le_antisymm le_top (htop ▸ sInf_le ⟨n, rfl⟩)
+    exact hn.trans h0.symm
+  · have hAne : A.Nonempty := Finset.nonempty_iff_ne_empty.mpr hAempty
+    let idx : Submodule R M → ℕ := fun x =>
+      if h : ∃ n, f n = x then Classical.choose h else 0
+    have hidx : ∀ x ∈ A, f (idx x) = x := by
+      intro x hx
+      have h : ∃ n, f n = x := hAq x hx
+      simp [idx, h]
+      exact Classical.choose_spec h
+    obtain ⟨xmax, hxmaxA, hxmax⟩ := Finset.exists_max_image A idx hAne
+    refine ⟨idx xmax, ?_⟩
+    intro n hn
+    have hle1 : f n ≤ f (idx xmax) := hanti hn
+    have hle2 : f (idx xmax) ≤ f n := by
+      have hbound : f (idx xmax) ≤ sInf (A : Set (Submodule R M)) := by
+        apply le_sInf
+        intro x hx
+        have hix : idx x ≤ idx xmax := hxmax x hx
+        calc f (idx xmax) ≤ f (idx x) := hanti hix
+          _ = x := hidx x hx
+      calc f (idx xmax) ≤ sInf (A : Set (Submodule R M)) := hbound
+        _ = sInf (Set.range f) := hAinf.symm
+        _ ≤ f n := sInf_le ⟨n, rfl⟩
+    exact le_antisymm hle1 hle2
+
+end TorsionBook.Chapter21
+\end{leancode}
+
+\begin{corollary}[Golan 21.2]\label{cor:21.2}
+Let $\tau$ be a torsion theory on $R$-mod and let $I$ be an ideal of $R$.
+If $R$ is left $\tau$-artinian, then there exists a positive integer $n$
+such that $I^{n+k+1}$ is $\tau$-dense in $I^{n+k}$ for all $k\geq 0$.
+\end{corollary}
+
+\begin{proof}
+The powers form a descending chain
+\[
+  I\supseteq I^2\supseteq I^3\supseteq\cdots
+\]
+of submodules of the left $R$-module $R$.  By Proposition~\ref{prop:21.1},
+there exists $k_0$ such that $R/I^{i+1}$ is $\tau$-torsion for all
+$i\geq k_0$.  Take $n=k_0+1$.  For $k\geq 0$, the quotient
+$I^{n+k}/I^{n+k+1}$ is a submodule of the $\tau$-torsion module
+$R/I^{n+k+1}$, hence is $\tau$-torsion.  This says that
+$I^{n+k+1}$ is $\tau$-dense in $I^{n+k}$.
+\end{proof}
+
+\begin{proposition}[Golan 21.3]\label{prop:21.3}
+Let $\tau$ be a torsion theory on $R$-mod.  If $N$ is a submodule of a left
+$R$-module $M$, then $M$ is $\tau$-artinian if and only if both $N$ and
+$M/N$ are.
+\end{proposition}
+
+\begin{proof}
+This is the order-dual of Proposition 20.4 of
+\cite[Chapter 20]{Golan1986}.  For the reader's convenience we indicate the
+two reductions.  If $W$ is a $\tau$-pure submodule of $M/N$, its preimage
+in $M$ is $\tau$-pure in $M$.  Also, if $K$ is a $\tau$-pure submodule of
+$N$, its $\tau$-purification in $M$ is $\tau$-pure in $M$, and the map
+$K\mapsto K'$ is injective.  Thus a descending chain in $N$ or in $M/N$
+gives a descending chain of $\tau$-pure submodules of $M$.
+
+Conversely, let $N$ and $M/N$ be $\tau$-artinian, and let
+$M_1\supseteq M_2\supseteq\cdots$ be a descending chain of $\tau$-pure
+submodules of $M$.  Then $N\cap M_i$ is $\tau$-pure in $N$, so this chain
+stabilizes in $N$.  Replacing $M_i$ by the $\tau$-purification of $N+M_i$
+in $M$ gives another descending chain of $\tau$-pure submodules, which
+stabilizes because its quotients by $N$ are $\tau$-pure in $M/N$.  It
+follows that $M_1\supseteq M_2\supseteq\cdots$ stabilizes.
+\end{proof}
+
+\begin{corollary}[Golan 21.4]\label{cor:21.4}
+Let $\tau$ be a torsion theory on $R$-mod and let $M$ be a
+$\tau$-finitely generated left $R$-module.  Then $M$ is $\tau$-artinian
+whenever $R$ is.
+\end{corollary}
+
+\begin{proof}
+Because $M$ is $\tau$-finitely generated, it contains a finitely generated
+$\tau$-dense submodule $N$, as recalled from \cite[Chapter 17]{Golan1986}.
+The module $N$ is a quotient of some finite direct sum $R^m$.  Since $R$ is
+$\tau$-artinian, repeated use of Proposition~\ref{prop:21.3} shows that
+$R^m$ is $\tau$-artinian, and hence its quotient $N$ is $\tau$-artinian.
+The quotient $M/N$ is $\tau$-torsion, and so it is $\tau$-artinian by the
+first paragraph of the chapter.  Another use of
+Proposition~\ref{prop:21.3} shows that $M$ is $\tau$-artinian.
+\end{proof}
+
+\begin{proposition}[Golan 21.5]\label{prop:21.5}
+Let $\tau$ be a torsion theory on $R$-mod.  Then a left $R$-module $M$ is
+$\tau$-artinian if and only if $U_{\tau}(M)$ is.
+\end{proposition}
+
+\begin{proof}
+The submodule $T_{\tau}(M)$ is $\tau$-torsion, so it is $\tau$-artinian.
+Applying Proposition~\ref{prop:21.3} to the submodule $T_{\tau}(M)$ gives
+that $M$ is $\tau$-artinian if and only if
+$M/T_{\tau}(M)=U_{\tau}(M)$ is.
+\end{proof}
+
+\begin{proposition}[Golan 21.6]\label{prop:21.6}
+Let $\tau$ be a torsion theory on $R$-mod.  If $M$ is a $\tau$-artinian
+left $R$-module, then every nonzero $\tau$-torsionfree homomorphic image of
+$M$ has a $\tau$-cocritical submodule.
+\end{proposition}
+
+\begin{proof}
+Let $N$ be a nonzero $\tau$-torsionfree homomorphic image of $M$.  Then
+$N$ is $\tau$-artinian by Proposition~\ref{prop:21.3}.  By
+Proposition~\ref{prop:21.1}, $N$ is $\tau$-cofinitely generated.  By
+Proposition 18.3 of \cite[Chapter 18]{Golan1986}, a $\tau$-torsionfree
+$\tau$-cofinitely generated module has a large submodule that is a finite
+direct sum of $\tau$-cocritical submodules.  In particular, $N$ has a
+$\tau$-cocritical submodule.
+\end{proof}
+
+\begin{proposition}[Golan 21.7]\label{prop:21.7}
+If $\tau$ and $\sigma$ are torsion theories on $R$-mod, then:
+\begin{enumerate}[label=(\arabic*)]
+  \item if $\tau\leq\sigma$, then every $\tau$-artinian left $R$-module is
+        $\sigma$-artinian; and
+  \item a left $R$-module is $(\tau\wedge\sigma)$-artinian if and only if
+        it is both $\tau$-artinian and $\sigma$-artinian.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The proof is similar to that of Proposition 20.10 of
+\cite[Chapter 20]{Golan1986}.  For (1), note that $\tau\leq\sigma$ implies
+that every $\sigma$-torsionfree module is $\tau$-torsionfree.  Hence every
+$\sigma$-pure submodule is $\tau$-pure.  A descending chain of
+$\sigma$-pure submodules is therefore a descending chain of $\tau$-pure
+submodules, and it stabilizes.
+
+For (2), use the same argument as in Proposition 20.10 of
+\cite[Chapter 20]{Golan1986}, replacing ascending chains and
+$\tau$-noetherian modules by descending chains and $\tau$-artinian
+modules.  The key step is that if $M$ is both $\tau$-artinian and
+$\sigma$-artinian and $M_1\supseteq M_2\supseteq\cdots$ is a chain of
+$(\tau\wedge\sigma)$-pure submodules, then one passes to the
+$\tau$-purifications and then to the $\sigma$-purifications to see that
+the chain stabilizes.
+\end{proof}
+
+\begin{proposition}[Golan 21.8]\label{prop:21.8}
+Let $\tau$ be a torsion theory on $R$-mod and let $M$ be a
+$\tau$-artinian left $R$-module.  Then $M$ has finite uniform dimension if
+and only if $T_{\tau}(M)$ has the same property.
+\end{proposition}
+
+\begin{proof}
+If $M$ has finite uniform dimension, then so does its submodule
+$T_{\tau}(M)$.  Conversely, suppose that $T_{\tau}(M)$ has finite uniform
+dimension, and assume for a contradiction that $M$ does not.  Then $M$
+contains a direct sum $N=\bigoplus_{i\geq 0}N_i$ of infinitely many nonzero
+submodules.  For $k\geq 0$, put
+\[
+  W_k=\bigoplus_{i\geq k}N_i.
+\]
+This is a descending chain of submodules of $M$.  By
+Proposition~\ref{prop:21.1}, there exists $k$ such that $M/W_{i+1}$ is
+$\tau$-torsion for all $i\geq k$.  For $i>k$, the module
+\[
+  W_i/W_{i+1}\cong N_i
+\]
+is a submodule of $M/W_{i+1}$, so it is $\tau$-torsion.  Hence
+$\bigoplus_{i>k}N_i$ is contained in $T_{\tau}(M)$.  This contradicts the
+assumption that $T_{\tau}(M)$ has finite uniform dimension.
+\end{proof}
+
+\begin{proposition}[Golan 21.9]\label{prop:21.9}
+Let $\tau$ be a torsion theory on $R$-mod such that $U_{\tau}(R)$ is
+$\tau$-full.  For a left $R$-module $M$ that is not $\tau$-torsion, the
+following conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $U_{\tau}(M)$ is $\tau$-semicocritical;
+  \item $M$ is $\tau$-artinian;
+  \item $M$ is $\tau$-noetherian;
+  \item $U_{\tau}(M)$ has finite uniform dimension.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$(1)\Rightarrow(2),(3)$:  Every $\tau$-cocritical module is
+$\tau$-artinian and $\tau$-noetherian.  By Propositions 20.4 and 21.3,
+finite direct sums of $\tau$-cocritical modules are both $\tau$-artinian
+and $\tau$-noetherian.  Also, $\tau$-torsion modules are both
+$\tau$-artinian and $\tau$-noetherian.  By Proposition 16.5 of
+\cite[Chapter 16]{Golan1986}, $U_{\tau}(M)$ has a large $\tau$-dense
+submodule that is a finite direct sum of $\tau$-cocritical modules.
+Hence $U_{\tau}(M)$ is both $\tau$-artinian and $\tau$-noetherian.
+Applying Propositions 21.3 and 20.4 to the exact sequence
+\[
+  0\to T_{\tau}(M)\to M\to U_{\tau}(M)\to 0
+\]
+shows that $M$ is both $\tau$-artinian and $\tau$-noetherian.
+
+$(2),(3)\Rightarrow(4)$:  By Proposition~\ref{prop:21.8} and
+Proposition 20.12 of \cite[Chapter 20]{Golan1986}, both the
+$\tau$-artinian and the $\tau$-noetherian condition imply that
+$U_{\tau}(M)$ has finite uniform dimension.
+
+$(4)\Rightarrow(1)$:  By Proposition 16.6 of
+\cite[Chapter 16]{Golan1986}, it suffices to show that $U_{\tau}(M)$ is
+$\tau$-full.  By Proposition 15.3 of \cite[Chapter 15]{Golan1986}, it
+suffices to show that every nonzero cyclic submodule of $U_{\tau}(M)$ is
+$\tau$-full.  Let $x$ be a nonzero element of $U_{\tau}(M)$.  Because
+$Rx$ is $\tau$-torsionfree, the canonical surjection $R\to Rx$ has kernel
+containing $T_{\tau}(R)$.  It induces an isomorphism
+$Rx\cong U_{\tau}(R)/N$, where $N$ is a $\tau$-pure submodule of
+$U_{\tau}(R)$.  Proposition 15.2 of \cite[Chapter 15]{Golan1986} now shows
+that $Rx$ is $\tau$-full.  Hence $U_{\tau}(M)$ is $\tau$-full, and so it
+is $\tau$-semicocritical.
+\end{proof}
+
+\begin{corollary}[Golan 21.10]\label{cor:21.10}
+If $\tau$ is a torsion theory on $R$-mod, then a left $R$-module $M$ is
+$\tau$-semicocritical if and only if it is $\tau$-full, $\tau$-artinian,
+and $\tau$-torsionfree.
+\end{corollary}
+
+\begin{proof}
+If $M$ is $\tau$-semicocritical, then $M$ is $\tau$-torsionfree and
+$\tau$-full by Proposition 16.1 of \cite[Chapter 16]{Golan1986}.  It has
+finite uniform dimension, and its $\tau$-pure submodule lattice is
+complemented.  Proposition 16.6 of the same chapter gives
+$\tau$-semicocritical from $\tau$-full and finite uniform dimension;
+combined with Proposition~\ref{prop:21.9}, it gives the stated
+equivalence.  Conversely, if $M$ is $\tau$-full, $\tau$-artinian, and
+$\tau$-torsionfree, then $U_{\tau}(M)=M$ is $\tau$-full, so
+Proposition~\ref{prop:21.9} applies with $M$ in place of $U_{\tau}(M)$ and
+shows that $M$ is $\tau$-semicocritical.
+\end{proof}
+
+\begin{corollary}[Golan 21.11]\label{cor:21.11}
+Let $\tau$ be a torsion theory on $R$-mod and let $M$ be a
+$\tau$-torsionfree $\tau$-artinian left $R$-module.  Then $M$ is
+$\tau$-semicocritical if and only if it has a $\tau$-dense
+$\tau$-semicocritical submodule.
+\end{corollary}
+
+\begin{proof}
+Suppose that $M$ has a $\tau$-dense $\tau$-semicocritical submodule $N$.
+Then $N$ is $\tau$-full, and Proposition 15.4 of
+\cite[Chapter 15]{Golan1986} shows that $M$ is $\tau$-full.  Since $M$ is
+$\tau$-torsionfree and $\tau$-artinian, Corollary~\ref{cor:21.10} shows
+that $M$ is $\tau$-semicocritical.  The converse is trivial, because $M$
+is a $\tau$-dense submodule of itself.
+\end{proof}
+
+\begin{proposition}[Golan 21.12]\label{prop:21.12}
+Let $\tau$ be a torsion theory on $R$-mod and let $M$ be a quasi-injective
+left $R$-module that is both $\tau$-torsionfree and $\tau$-artinian.
+Then the endomorphism ring of $M$ is right noetherian.
+\end{proposition}
+
+\begin{proof}
+Let $S=\operatorname{End}_R(M)$ and let $H$ be a finitely generated right
+ideal of $S$.  Put
+\[
+  N_H=\bigcap\{\ker(\alpha)\mid\alpha\in H\}.
+\]
+As in the proof of Proposition 20.14 of
+\cite[Chapter 20]{Golan1986}, one shows that
+\[
+  H=\{\alpha\in S\mid N_H\subseteq\ker(\alpha)\},
+\]
+and that $N_H$ is $\tau$-pure in $M$.  Now let
+$H_1\subseteq H_2\subseteq\cdots$ be an ascending chain of finitely
+generated right ideals of $S$.  Then
+\[
+  N_{H_1}\supseteq N_{H_2}\supseteq\cdots
+\]
+is a descending chain of $\tau$-pure submodules of $M$.  Since $M$ is
+$\tau$-artinian, this chain stabilizes: $N_{H_k}=N_{H_{k+1}}=\cdots$ for
+some $k$.  The displayed description of $H$ then gives
+$H_k=H_{k+1}=\cdots$.  Thus $S$ satisfies the ascending chain condition on
+finitely generated right ideals, so $S$ is right noetherian.
+\end{proof}
+
+We say that the ring $R$ is \emph{$\tau$-artinian} when it is
+$\tau$-artinian as a left module over itself.
+
+\begin{proposition}[Golan 21.13]\label{prop:21.13}
+Let $\tau$ be a torsion theory on $R$-mod.  If $R$ is a $\tau$-artinian
+ring, then every $\tau$-artinian left $R$-module is also
+$\tau$-noetherian.
+\end{proposition}
+
+\begin{proof}
+Let $M$ be a $\tau$-artinian left $R$-module.  We construct an ascending
+chain of submodules of $M$ as follows:
+\begin{enumerate}[label=(\arabic*)]
+  \item $M_0=T_{\tau}(M)$;
+  \item for $j\geq 1$, choose $M_j/M_{j-1}$ to be a minimal nonzero
+        $\tau$-pure submodule of $M/M_{j-1}$.
+\end{enumerate}
+Such a module exists because $M/M_{j-1}$ is $\tau$-artinian by
+Proposition~\ref{prop:21.3}.
+
+Each quotient $M_j/M_{j-1}$ is $\tau$-cocritical.  Indeed, if
+$N/M_{j-1}$ is a proper submodule of $M_j/M_{j-1}$ with
+$M_j/N$ $\tau$-torsionfree, then from the exact sequence
+\[
+  0\to M_j/N\to M/M_{j-1}\to M/M_j\to 0
+\]
+we see that $N/M_{j-1}$ is $\tau$-pure in $M_j/M_{j-1}$, contradicting
+the minimality of $M_j/M_{j-1}$.  Also each $M_j$ is $\tau$-noetherian.
+This is clear for $j=0$, because $M_0$ is $\tau$-torsion.  If $M_{j-1}$
+is $\tau$-noetherian, the exact sequence
+\[
+  0\to M_{j-1}\to M_j\to M_j/M_{j-1}\to 0
+\]
+and the fact that $M_j/M_{j-1}$ is $\tau$-cocritical, hence
+$\tau$-noetherian, show that $M_j$ is $\tau$-noetherian.
+
+It remains to show that $M=M_k$ for some $k$.  Assume for a contradiction
+that $M_j\neq M$ for every $j$.  Let $K$ be the intersection of the
+annihilators $(0:W)$, where $W$ runs over the $\tau$-cocritical left
+$R$-modules.  Thus
+\[
+  K=\bigcap\{(0:W)\mid W\tau\text{-cocritical}\}.
+\]
+We define an increasing sequence $h(0),h(1),\dots$ of natural numbers.
+Set $h(0)=0$.  If $h(0),\dots,h(i)$ are defined, let
+\[
+  A_i=\{j\geq 0\mid Kx\subseteq M_{h(i)}\text{ for some }
+        x\in M_j\setminus M_{j-1}\}.
+\]
+Then $h(i)+1\in A_i$, because $M_{h(i)+1}/M_{h(i)}$ is
+$\tau$-cocritical and so is annihilated by $K$.
+
+We claim that each $A_i$ is finite.  Suppose not.  Then for an infinite
+set $\Omega$ of indices $j>h(i)+1$ we can choose
+$x_j\in M_j\setminus M_{j-1}$ with $Kx_j\subseteq M_{h(i)}$.  Since $R$
+is $\tau$-artinian, there exists a finite set $\{H_1,\dots,H_n\}$ of
+$\tau$-cocritical submodules of $R$ with $K=\bigcap H_t$.  Hence $R/K$
+embeds in $\bigoplus R/H_t$ and is $\tau$-semicocritical.  By
+Proposition 16.5 of \cite[Chapter 16]{Golan1986}, $R/K$ has a large
+$\tau$-dense submodule of the form
+$I_1/K\oplus\cdots\oplus I_n/K$, where each $I_t/K$ is
+$\tau$-cocritical.  In particular, $I=\sum_t I_t$ is a $\tau$-dense left
+ideal of $R$.
+
+For each $j\in\Omega$ there is an index $t$ with
+$I_t x_j\not\subseteq M_{h(i)}$; otherwise $Ix_j\subseteq M_{h(i)}$,
+contradicting the $\tau$-purity of $M_{h(i)}$ in $M$.  When this happens,
+one checks that
+\[
+  (I_t x_j+M_{h(i)})\cap M_{j-1}=M_{h(i)}.
+\]
+Indeed, otherwise $M_{h(i)}$ is a proper $\tau$-pure submodule of
+$I_t x_j+M_{h(i)}$, and the canonical map $I_t/K\to
+[I_t x_j+M_{h(i)}]/M_{h(i)}$ is an isomorphism because $I_t/K$ is
+$\tau$-cocritical.  Then the intersection would be a $\tau$-dense
+submodule of $I_t x_j+M_{h(i)}$, while its quotient by it embeds in
+$M/M_{j-1}$ and is $\tau$-torsionfree; this forces the intersection to
+equal the whole module, contradicting $I_t x_j\not\subseteq M_{h(i)}$.
+
+Order $\Omega=\{j(1),j(2),\dots\}$.  Define a decreasing chain
+$\{N_w\}$ of submodules of $M$ by $N_1=M$ and, for $w>1$, choose $N_w$
+maximal subject to the conditions
+\[
+  N_w\supseteq\sum_{1\leq m\leq w-1}(I_{t(j(m))}x_{j(m)}+M_{h(i)}),
+  \qquad N_w\subseteq N_{w-1},
+\]
+\[
+  N_w\cap\sum_{1\leq m\leq w-1}(I_{t(j(m))}x_{j(m)}+M_{h(i)})=M_{h(i)}.
+\]
+Such a module exists by Zorn's Lemma.  Then $\{N_w\}$ is a strictly
+descending chain of $\tau$-pure submodules of $M$, contradicting the
+assumption that $M$ is $\tau$-artinian.  This proves the claim.
+
+We may therefore define $h(i+1)$ to be the largest element of $A_i$.  For
+each $i$, the module $M_{h(i)+1}/M_{h(i)}$ is $\tau$-cocritical, so
+$K M_{h(i)+1}\subseteq M_{h(i)}$.  Hence
+$h(i+1)\geq h(i)+1>h(i)$, and $\{h(i)\}$ is strictly increasing.  By
+Corollary~\ref{cor:21.2}, there exists a positive integer $n$ such that
+$K^{n+r+1}$ is $\tau$-dense in $K^{n+r}$ for all $r\geq 0$.
+
+Choose $x\in M_{h(n)+1}\setminus M_{h(n)}$.  Then
+$Kx\subseteq M_{h(n-1)}$, so there is $a_1\in K$ with
+$a_1x\notin M_{h(n-1)}$.  Iterating, we find $a_2,\dots,a_n\in K$ such
+that
+\[
+  K a_{n-1}\cdots a_1 x\not\subseteq M_{h(0)}=M_0.
+\]
+Thus $K^n x\not\subseteq M_0$.  Since $x\in M_{h(n)+1}$, we also have
+$K^{h(n)+1}x\subseteq M_0$, because $M/M_{j-1}$ is $\tau$-cocritical for
+every $j\geq 1$.  It follows that there exists $n'\geq n$ such that
+$K^{n'}x\not\subseteq M_0$ but $K^{n'+1}x\subseteq M_0$.  Now
+$[Rx+M_0]/M_0$ is a homomorphic image of $R/K^{n'+1}$ via
+\[
+  a:r+K^{n'+1}\longmapsto rx+M_0,
+\]
+and $[K^{n'}/K^{n'+1}]a$ is $\tau$-torsionfree because it is a submodule
+of $M/M_0$.  But $n'\geq n$ implies that it is also $\tau$-torsion, a
+contradiction.  Therefore $M=M_k$ for some $k$.  Thus $M$ is
+$\tau$-noetherian.
+\end{proof}
+
+The following result generalizes the Hopkins--Levitzki Theorem.
+
+\begin{proposition}[Golan 21.14, Teply--Miller Theorem]\label{prop:21.14}
+If $R$ is $\tau$-artinian for some torsion theory $\tau$ on $R$-mod, then
+$R$ is also $\tau$-noetherian.
+\end{proposition}
+
+\begin{proof}
+Apply Proposition~\ref{prop:21.13} to the left $R$-module $M=R$.
+\end{proof}
+
+\begin{proposition}[Golan 21.15]\label{prop:21.15}
+The following conditions are equivalent for a torsion theory $\tau$ on
+$R$-mod:
+\begin{enumerate}[label=(\arabic*)]
+  \item $R$ is $\tau$-artinian;
+  \item every $\tau$-torsionfree injective left $R$-module is a direct sum
+        of injective hulls of $\tau$-cocritical left $R$-modules;
+  \item any member of $\tau$ is noetherian as a right module over its ring
+        of endomorphisms;
+  \item $R$ is $\tau$-noetherian and every nonzero $\tau$-torsionfree left
+        $R$-module has a $\tau$-cocritical submodule;
+  \item $R$ is $\tau$-noetherian and every proper generalization of $\tau$
+        in R-tors has the form $\bigwedge\chi(M_i)$, where the $M_i$ are
+        $\tau$-cocritical left $R$-modules.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$(1)\Leftrightarrow(3)$:  Apply Proposition~\ref{prop:21.1} (1)$\Leftrightarrow$
+(5) to $M=R$.  Since $\operatorname{Hom}_R(R,E)\cong E$ as a right module
+over $\operatorname{End}_R(E)$, this is exactly (3).
+
+$(1)\Rightarrow(2)$:  By Proposition~\ref{prop:21.14}, $R$ is also
+$\tau$-noetherian.  If $M$ is a $\tau$-torsionfree injective left
+$R$-module, then Proposition 20.17 of \cite[Chapter 20]{Golan1986} shows
+that $M$ is a direct sum of indecomposable injective left $R$-modules,
+and in fact a direct sum of injective hulls of $\tau$-cocritical modules.
+This proves (2).
+
+$(2)\Rightarrow(1)$:  Suppose that $I_1\supseteq I_2\supseteq\cdots$ is a
+descending chain of $\tau$-pure left ideals of $R$, and put
+$I=\bigcap_j I_j$.  Then $R/I$ is a cyclic $\tau$-torsionfree left
+$R$-module.  By (2), $E(R/I)$ has a large submodule of the form
+$M=\bigoplus_{1\leq i\leq n}M_i$, where the $M_i$ are $\tau$-cocritical
+left $R$-modules.  Then $M$ is both $\tau$-noetherian and
+$\tau$-artinian, and hence so is $M'=M\cap(R/I)$.  For each $j\geq 1$,
+put $H_j/I=M\cap(I_j/I)$.  We obtain a descending chain
+\[
+  M'=H_1/I\supseteq H_2/I\supseteq\cdots.
+\]
+We claim that each $H_j/I$ is $\tau$-pure in $M'$.  Let
+$v_j\colon(R/I)/(H_j/I)\cong R/H_j\to R/I_j$ be the canonical
+surjection, and let $\theta_j$ be its restriction to $M'/(H_j/I)$.  Then
+\[
+  \ker(\theta_j)=\ker(v_j)\cap[M/(H_j/I)]
+    =[(I_j/I)/(H_j/I)]\cap[M/(H_j/I)]=(0).
+\]
+So $\theta_j$ is a monomorphism.  Since $I_j$ is $\tau$-pure in $R$,
+this implies that $H_j/I$ is $\tau$-pure in $M'$.
+
+Because $M$ is $\tau$-artinian, there exists $k$ with
+$H_k/I=H_{k+1}/I=\cdots$.  Since $\bigcap_j I_j/I=(0)$, this gives
+$M\cap(I_k/I)=(0)$.  Because $M$ is large in $E(R/I)$, this forces
+$I_k/I=(0)$, hence $I_k=I$.  Thus $I_k=I_{k+1}=\cdots$, and $R$ is
+$\tau$-artinian.
+
+$(1)\Leftrightarrow(4)$:  Proposition~\ref{prop:21.14} and
+Proposition~\ref{prop:21.6} show that (1) implies (4).  Conversely, (4)
+implies (2) by Proposition 20.17 of \cite[Chapter 20]{Golan1986}, and
+(2) is equivalent to (1).
+
+$(1)\Rightarrow(5)$:  By Proposition~\ref{prop:21.14}, $R$ is
+$\tau$-noetherian.  Let $\sigma\geq\tau$ be a proper generalization of
+$\tau$, and let $E$ be a member of $\sigma$.  By (2), we can write
+\[
+  E=\bigoplus E(M_i),
+\]
+where each $M_i$ is a $\tau$-cocritical left $R$-module.  Therefore
+\[
+  \sigma=\chi(E)=\bigwedge\chi(E(M_i))=\bigwedge\chi(M_i),
+\]
+which proves (5).
+
+$(5)\Rightarrow(1)$:  We show (2).  Let $E$ be a $\tau$-torsionfree
+injective left $R$-module.  By Proposition 20.17 of
+\cite[Chapter 20]{Golan1986}, write $E=\bigoplus E_i$ with each $E_i$
+indecomposable injective.  We must show that each $E_i$ has a
+$\tau$-cocritical submodule.  Now
+\[
+  \chi>\chi(E_i)\geq\chi(E)\geq\tau,
+\]
+and so by (5) there exists a $\tau$-cocritical left $R$-module $M$ that
+is $\chi(E_i)$-torsionfree.  There is a nonzero $R$-homomorphism
+$\alpha\colon M\to E_i$.  If $\ker(\alpha)\neq(0)$, then $\ker(\alpha)$
+is $\tau$-dense in $M$ and hence $\chi(E_i)$-dense in $M$, which implies
+that $M\alpha$ is $\chi(E_i)$-torsion.  This cannot happen, so
+$\ker(\alpha)=(0)$.  Thus $M\alpha$ is a $\tau$-cocritical submodule of
+$E_i$.
+\end{proof}
+
+\begin{example}[Golan 21.16, N\u{a}st\u{a}sescu 1981a]\label{ex:21.16}
+If $\tau$ is a torsion theory on $R$-mod, then a sufficient condition for
+$R$ to be $\tau$-artinian is that every $\tau$-torsionfree left
+$R$-module be contained in a direct sum of finitely generated left
+$R$-modules.
+\end{example}
+
+\begin{proposition}[Golan 21.17]\label{prop:21.17}
+Let $\tau$ be a torsion theory on $R$-mod such that $R$ is
+$\tau$-artinian.  If $M$ is a $\tau$-cocritical left $R$-module, then
+$R/(0:M)$ is $\tau$-semicocritical.
+\end{proposition}
+
+\begin{proof}
+Clearly
+\[
+  (0:M)=\bigcap\{(0:x)\mid x\in M\}.
+\]
+Each $(0:x)$ is a $\tau$-pure left ideal of $R$, because
+$R/(0:x)\cong Rx$ is a submodule of the $\tau$-torsionfree module $M$.
+The family of all such ideals is closed under finite intersections, and
+its intersection over all $x\in M$ is $(0:M)$.  The
+$\tau$-artinian condition on $R$ gives elements $x_1,\dots,x_n\in M$
+such that
+\[
+  (0:M)=\bigcap_{i=1}^n(0:x_i).
+\]
+Therefore there is an $R$-monomorphism from $R/(0:M)$ into
+$\bigoplus_{i=1}^n Rx_i$.  Each $Rx_i$ is $\tau$-cocritical, since every
+nonzero submodule of a $\tau$-cocritical module is $\tau$-cocritical by
+Proposition 14.3 of \cite[Chapter 14]{Golan1986}.  Thus $R/(0:M)$ is
+$\tau$-semicocritical.
+\end{proof}
+
+\begin{proposition}[Golan 21.18]\label{prop:21.18}
+If $E$ is a member of a torsion theory $\tau$ on $R$-mod such that $R$ is
+$\tau$-artinian, then every direct product of copies of $E$ can be
+embedded in a direct sum of copies of $E$.
+\end{proposition}
+
+\begin{proof}
+Let $\Omega$ be an index set.  The module $E^\Omega$ is injective, since
+a product of injective modules is injective.  It is also
+$\tau$-torsionfree, since $\tau$-torsionfree modules are closed under
+direct products.  By Proposition~\ref{prop:21.15}(2), we can write
+\[
+  E^\Omega=\bigoplus_{j\in\Omega}E(M_j),
+\]
+where the $M_j$ are $\tau$-cocritical left $R$-modules.  Each $M_j$ is
+isomorphic to a submodule of a copy of $E$.  Since $E$ is injective, the
+injective hull $E(M_j)$ is a direct summand of that copy of $E$.
+Therefore $E^\Omega$ embeds in a direct sum of copies of $E$.
+\end{proof}
+
+\begin{proposition}[Golan 21.19]\label{prop:21.19}
+Let $P$ be a projective left $R$-module that is $\eta(P)$-artinian, where
+$\eta(P)$ is the torsion theory of Example 3.3.  Then $R$ is
+$\eta(P)$-artinian if and only if $L_{\eta(P)}(R)$ is a finitely generated
+left ideal of $R$.
+\end{proposition}
+
+\begin{proof}
+Set $\tau=\eta(P)$.  Assume first that $R$ is $\tau$-artinian.  Then
+$L_{\tau}(R)$ is a submodule of the $\tau$-artinian module $R$, so it is
+$\tau$-artinian by Proposition~\ref{prop:21.3}.  By
+Proposition~\ref{prop:21.14}, $R$ is $\tau$-noetherian.  Since
+$L_{\tau}(R)$ is $\tau$-cotorsionfree, Corollary 20.2 of
+\cite[Chapter 20]{Golan1986} shows that $L_{\tau}(R)$ is finitely
+generated.
+
+Conversely, assume that $L_{\tau}(R)$ is finitely generated.  By
+Example 4.15 of \cite[Chapter 4]{Golan1986}, we have
+\[
+  L_{\tau}(R)=\sum\{P\alpha\mid \alpha\in\operatorname{Hom}_R(P,R)\}.
+\]
+Hence there exist $R$-homomorphisms $\alpha_1,\dots,\alpha_n\colon P\to R$
+such that
+\[
+  L_{\tau}(R)=\sum_{i=1}^n P\alpha_i.
+\]
+Thus $L_{\tau}(R)$ is a homomorphic image of $P^n$, and so it is
+$\tau$-artinian by Proposition~\ref{prop:21.3}, since $P$ is
+$\tau$-artinian and a finite direct sum of $\tau$-artinian modules is
+$\tau$-artinian.  Because $\tau=\eta(P)$ is jansian, Proposition 4.17 of
+\cite[Chapter 4]{Golan1986} shows that $L_{\tau}(R)$ is $\tau$-dense in
+$R$.  Hence $R/L_{\tau}(R)$ is $\tau$-torsion, and therefore
+$\tau$-artinian.  Applying Proposition~\ref{prop:21.3} once more shows
+that $R$ is $\tau$-artinian.
+\end{proof}
+
+\section{Exercises}
+\label{sec:21.4}
+
+\begin{exercise}[Golan E21.1, N\u{a}st\u{a}sescu 1980]\label{exr:21.1}
+A projective left $R$-module $P$ is \emph{$\Pi$-projective} when every
+direct product of copies of $P$ is projective.  If $M$ is a left
+$R$-module that is both injective and $\Pi$-projective, show that $R$ is
+$\chi(M)$-artinian.
+\end{exercise}
+
+\begin{exercise}[Golan E21.2, N\u{a}st\u{a}sescu 1981a]\label{exr:21.2}
+Let $R$ be a commutative ring and let $\tau$ be a torsion theory on
+$R$-mod.  Show that $R$ is $\tau$-artinian if and only if every
+$\tau$-torsionfree injective left $R$-module is a direct sum of
+$\tau$-finitely generated left $R$-modules.
+\end{exercise}
+
+\begin{exercise}[Golan E21.3, N\u{a}st\u{a}sescu 1980]\label{exr:21.3}
+Let $R$ be a ring regular in the sense of von Neumann and let $\tau$ be a
+torsion theory on $R$-mod.  Show that $R$ is $\tau$-artinian if and only
+if it is $\tau$-noetherian.
+\end{exercise}
+
+\begin{exercise}[Golan E21.4, Teply 1983]\label{exr:21.4}
+For a $\tau$-full left $R$-module $M$, show that the following conditions
+are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $M$ is $\tau$-semicocritical;
+  \item $M$ is $\tau$-artinian;
+  \item $M$ has finite uniform dimension.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Golan E21.5]\label{exr:21.5}
+Let $\tau$ be a torsion theory on $R$-mod.  Let $\mathcal{A}_1$ be the
+class of all $\tau$-cocritical left $R$-modules, let $\mathcal{A}_2$ be
+the class of all $\tau$-artinian left $R$-modules, and let $\mathcal{A}_3$
+be the class of all left $R$-modules that are both $\tau$-artinian and
+$\tau$-noetherian.  Show that
+\[
+  \xi(\mathcal{A}_1)=\xi(\mathcal{A}_2)=\xi(\mathcal{A}_3).
+\]
+\end{exercise}
+
+\begin{exercise}[Golan E21.6, N\u{a}st\u{a}sescu 1981a]\label{exr:21.6}
+Let $R$ be a semiprime ring and let $\tau$ be a torsion theory on
+$R$-mod such that $E(R)$ is $\tau$-noetherian.  Show that $R$ is
+$\tau$-artinian if and only if it is $\tau$-noetherian.  Moreover, show
+that these equivalent conditions hold only when $\tau=\chi(R)$.
+\end{exercise}
+
+\begin{exercise}[Golan E21.7, N\u{a}st\u{a}sescu 1981a]\label{exr:21.7}
+Let $\tau$ be a torsion theory on $R$-mod and let $I$ be the intersection
+of all $\tau$-pure prime ideals of $R$.  If $E(R/I)$ is
+$\tau$-finitely generated, show that $R$ is $\tau$-artinian if and only
+if it is $\tau$-noetherian.
+\end{exercise}
+
+\begin{exercise}[Golan E21.8, N\u{a}st\u{a}sescu 1981a]\label{exr:21.8}
+Let $\tau$ be a torsion theory on $R$-mod and assume that every
+$\tau$-torsionfree indecomposable injective left $R$-module is finitely
+generated.  Show that $R$ is $\tau$-artinian if and only if it is
+$\tau$-noetherian.
+\end{exercise}
+
+\begin{exercise}[Golan E21.10, N\u{a}st\u{a}sescu 1981b]\label{exr:21.10}
+If $R$ is an order in a left artinian ring, show that it is
+$\chi(R/J(R))$-artinian.
+\end{exercise}
+
+\begin{exercise}[Golan E21.16, Garcia 1983a]\label{exr:21.16}
+Let $\tau$ be a torsion theory on $R$-mod.  Show that $R$ is
+$\tau$-artinian if and only if every finitely generated left $R$-module
+is $\tau$-cofinitely generated.
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\textbf{Answer to Exercise~\ref{exr:21.4}.}
+A $\tau$-full left $R$-module $M$ is $\tau$-torsionfree.  By
+Corollary~\ref{cor:21.10}, $M$ is $\tau$-semicocritical if and only if it
+is $\tau$-artinian.  Also, by Proposition 15.5 of
+\cite[Chapter 15]{Golan1986}, $M$ is $\tau$-full exactly when its
+$\tau$-pure submodule lattice is complemented.  Proposition~\ref{prop:21.9}
+applies with $U_{\tau}(M)=M$ and shows that $\tau$-artinian is equivalent
+to finite uniform dimension.  This gives the three equivalences.
+
+\textbf{Answer to Exercise~\ref{exr:21.16}.}
+If $R$ is $\tau$-artinian, every finitely generated left $R$-module is
+$\tau$-finitely generated, so Proposition~\ref{prop:21.1}(6) gives the
+forward implication.  Conversely, if every finitely generated left
+$R$-module is $\tau$-cofinitely generated, apply this to $R$ itself to get
+that $R$ is $\tau$-cofinitely generated.  By Proposition~\ref{prop:21.1},
+this is equivalent to $R$ being $\tau$-artinian.
+
+\textbf{Hint for Exercise~\ref{exr:21.3}.}
+Use Proposition~\ref{prop:21.13}.  The converse follows by applying the
+same result to $R$; a direct proof uses that over a regular ring every
+cyclic module is projective, and then one compares the two chain
+conditions on $\tau$-pure left ideals.

@@ -1,0 +1,802 @@
+\chapter{Symmetric torsion theories}
+\label{chap:37}
+
+Let $R$ be a ring with identity, and let $R$-mod be the category of
+unitary left $R$-modules. We write $\mathcal{L}_{\tau}$ for the Gabriel
+filter of all left ideals $I$ of $R$ that are $\tau$-dense in $R$; recall
+that $I$ is $\tau$-dense in $R$ when $R/I$ is $\tau$-torsion.
+
+\begin{definition}[Symmetric torsion theory]
+\label{def:37.symmetric}
+A torsion theory $\tau$ on $R$-mod is \emph{symmetric} when
+$\mathcal{L}_{\tau}$ has a cofinal subset consisting of ideals of $R$.
+That is, every $\tau$-dense left ideal of $R$ contains a $\tau$-dense
+ideal of $R$. We write $R\text{-}\mathrm{sym}$ for the set of all
+symmetric elements of $R$-tors.
+\end{definition}
+
+If $R$ is left noetherian, then every regular torsion theory on $R$-mod is
+symmetric \cite[Chapter 30]{Golan1986}. Throughout, an ideal means a
+two-sided ideal. We follow \cite[Chapter 37]{Golan1986}.
+
+\section{Symmetric filters built from ideals}
+\label{sec:37.1}
+
+The first example gives a large family of symmetric torsion theories. It
+generalizes Example 1.13 of \cite{Golan1986}.
+
+\begin{example}[Murdoch \& Van Oystaeyen, 1975b; Van Oystaeyen, 1975a; Golan 37.1]
+\label{ex:37.1}
+Let $R$ be a left noetherian ring, and let $A$ be a nonempty subset of $R$.
+Assume that for all $a,a'\in A$ there exists $r\in R$ such that
+$a r a'\in A$. Then there is a torsion theory $\mu^{*}(A)$ on $R$-mod
+defined as follows: a left $R$-module $M$ is $\mu^{*}(A)$-torsion if and
+only if $A\cap(0:m)\neq\varnothing$ for every nonzero $m\in M$. A left
+ideal $I$ of $R$ is $\mu^{*}(A)$-dense in $R$ if and only if there is
+$a\in A$ with $RaR\subseteq I$. In particular, $\mu^{*}(A)$ is symmetric.
+\end{example}
+
+The next proposition gives a general construction from a family of
+finitely-generated ideals. It is the main source of symmetric torsion
+theories.
+
+\begin{proposition}[Golan 37.2]
+\label{prop:37.2}
+Let $\mathcal{A}$ be a family of ideals of $R$ that are finitely generated
+as left ideals. Then there is a symmetric torsion theory $\zeta(\mathcal{A})$
+on $R$-mod defined by the condition that a left ideal $I$ of $R$ is
+$\zeta(\mathcal{A})$-dense in $R$ if and only if $I$ contains a product of
+finitely many members of $\mathcal{A}$. Moreover, if $R$ is left
+noetherian, then every symmetric torsion theory is obtainable in this way.
+\end{proposition}
+
+\begin{proof}
+Let $\mathcal{L}$ be the set of all left ideals of $R$ that contain a
+finite product of members of $\mathcal{A}$. We check that $\mathcal{L}$
+satisfies the conditions of a Gabriel filter.
+
+First, any left ideal containing a member of $\mathcal{L}$ belongs to
+$\mathcal{L}$. Next, let $I,H\in\mathcal{L}$. Choose
+$I_1,\dots,I_n,H_1,\dots,H_m\in\mathcal{A}$ with
+$I_1\cdots I_n\subseteq I$ and $H_1\cdots H_m\subseteq H$. Then
+\[
+  I_1\cdots I_nH_1\cdots H_m
+    \subseteq IH\cap I\cap H,
+\]
+so both $IH$ and $I\cap H$ belong to $\mathcal{L}$. Next, let
+$I\in\mathcal{L}$ and $a\in R$. Choose $I_1,\dots,I_n\in\mathcal{A}$
+with $I_1\cdots I_n\subseteq I$. For the colon ideal
+$(I:a)=\{r\in R\mid ra\in I\}$, we have
+\[
+  I_1\cdots I_n\subseteq (I_1\cdots I_n:a)\subseteq (I:a),
+\]
+so $(I:a)\in\mathcal{L}$.
+
+Finally, let $I$ be a left ideal of $R$, and let $H\in\mathcal{L}$ be such
+that $(I:h)\in\mathcal{L}$ for every $h\in H$. Choose
+$H_1,\dots,H_m\in\mathcal{A}$ with $H'=H_1\cdots H_m\subseteq H$. Each
+$H_j$ is finitely generated as a left ideal, so $H'$ is also finitely
+generated as a left ideal. Write $H'=Rb_1+\cdots+Rb_t$. For each $i$ we
+have $b_i\in H$, so $(I:b_i)\in\mathcal{L}$. Choose a finite product
+$P_i$ of members of $\mathcal{A}$ with $P_i\subseteq(I:b_i)$. Then
+$P=P_1\cdots P_t$ satisfies $P\subseteq P_i\subseteq(I:b_i)$ for every
+$i$, because a product of ideals lies in each factor. Hence
+$Pb_i\subseteq I$ for all $i$, and therefore $PH'\subseteq I$. Since
+$PH'$ is a finite product of members of $\mathcal{A}$ (the product
+$H_1\cdots H_m$ included), we get $I\in\mathcal{L}$.
+
+Thus $\mathcal{L}$ is the filter of dense left ideals of some torsion
+theory $\tau$ on $R$-mod \cite[Chapter 2]{Golan1986}. Every member of
+$\mathcal{L}$ contains a finite product of members of $\mathcal{A}$, which
+is an ideal in $\mathcal{L}$. Hence $\mathcal{L}$ has a cofinal subset
+of ideals, and $\tau$ is symmetric. We denote this torsion theory by
+$\zeta(\mathcal{A})$.
+
+Finally, assume that $R$ is left noetherian, and let $\tau$ be a symmetric
+torsion theory on $R$-mod. Let $\mathcal{A}$ be the set of all ideals of
+$R$ that are $\tau$-dense as left ideals. Each member of $\mathcal{A}$ is
+finitely generated as a left ideal, because $R$ is left noetherian. A left
+ideal $I$ is $\zeta(\mathcal{A})$-dense exactly when it contains a finite
+product of $\tau$-dense ideals. Such a product is $\tau$-dense, so every
+$\zeta(\mathcal{A})$-dense ideal is $\tau$-dense. Conversely, let $I$ be
+$\tau$-dense. Since $\tau$ is symmetric, $I$ contains a $\tau$-dense ideal
+$H$, and $H\in\mathcal{A}$. Then $I$ contains the product $H$, so $I$ is
+$\zeta(\mathcal{A})$-dense. Hence $\tau=\zeta(\mathcal{A})$.
+\end{proof}
+
+The next example shows why the finiteness assumption in Proposition
+\ref{prop:37.2} matters. It is due to Mark Teply.
+
+\begin{example}[Golan 37.3]
+\label{ex:37.3}
+Let $K$ be a field, and let $R=K[X_1,X_2,\dots]$ be the polynomial ring in
+countably many commuting indeterminates over $K$. Let $I$ be the maximal
+ideal of $R$ generated by $\{X_1,X_2,\dots\}$, and let $\mathcal{A}$ be the
+class of all left $R$-modules every element of which is annihilated by a
+power of $I$. We claim that there is no torsion theory $\tau$ on $R$-mod
+with $\mathcal{T}_{\tau}=\mathcal{A}$.
+
+Suppose that such a $\tau$ exists. Let
+\[
+  H=\sum_{j\geq 1} I^{j}X_j.
+\]
+Then $H$ is contained in $I$. Also, if $y\in I$ and
+$n=\max\{j\mid X_j \text{ appears in } y\}$, then $I^{n}y\subseteq H$.
+Indeed, every monomial in a product of $n$ elements of $I$ and $y$ has
+degree at least $n+1$, and $y$ contains some $X_k$ with $k\leq n$. Thus
+that monomial lies in $I^{k}X_k\subseteq H$. It follows that $I/H$
+belongs to $\mathcal{A}$. Clearly $R/I$ also belongs to $\mathcal{A}$.
+Since $\mathcal{A}=\mathcal{T}_{\tau}$ is closed under extensions, the
+exact sequence
+\[
+  0\to I/H\to R/H\to R/I\to 0
+\]
+implies that $R/H\in\mathcal{A}$. Hence $I^{n}\subseteq H$ for some
+natural number $n$. This is a contradiction, since
+$X_n^n\in I^n\setminus H$ for every natural number $n$.
+\end{example}
+
+\begin{proposition}[Golan 37.4]
+\label{prop:37.4}
+The set of all torsion theories on $R$-mod of the form
+$\zeta(\mathcal{A})$ is closed under taking arbitrary joins.
+\end{proposition}
+
+\begin{proof}
+For a family $\{\mathcal{A}_j\mid j\in J\}$ of families of ideals, the
+definition of $\zeta$ gives
+\[
+  \bigvee_{j\in J}\zeta(\mathcal{A}_j)
+    =\zeta\Bigl(\bigcup_{j\in J}\mathcal{A}_j\Bigr).
+\]
+A left ideal contains a finite product of members of the union exactly
+when it is dense for the join of the filters. Hence the join is again of
+the form $\zeta(\mathcal{A})$.
+\end{proof}
+
+\begin{proposition}[Golan 37.5]
+\label{prop:37.5}
+Let $\mathcal{A}$ be a family of ideals of $R$ that are finitely generated
+as left ideals. Then the following conditions on a
+$\zeta(\mathcal{A})$-torsionfree left $R$-module $M$ are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $M$ is $\zeta(\mathcal{A})$-injective;
+  \item If $I\in\mathcal{A}$, then every $R$-homomorphism from $I$ to $M$
+    can be extended to an $R$-homomorphism from $R$ to $M$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The implication (1)$\Rightarrow$(2) follows from the definition, since
+every $I\in\mathcal{A}$ is $\zeta(\mathcal{A})$-dense.
+
+Assume (2), and let $E$ be the $\zeta(\mathcal{A})$-injective hull of
+$M$. Suppose that $x\in E\setminus M$. Then $(M:x)$ is a
+$\zeta(\mathcal{A})$-dense left ideal of $R$. Choose
+$H_1,\dots,H_n\in\mathcal{A}$ with
+\[
+  H_1\cdots H_nRx\subseteq M
+\]
+and with $n$ minimal. Set $N=H_2\cdots H_nRx$. Thus $N\nsubseteq M$. For
+each $y\in N$ there is an $R$-homomorphism $H_1\to M$, $h\mapsto hy$.
+By (2) it extends to an $R$-homomorphism from $R$ to $M$. Therefore there
+is $m\in M$ with $hm=hy$ for all $h\in H_1$, so $H_1(y-m)=(0)$. Since $M$
+is $\zeta(\mathcal{A})$-torsionfree and $H_1$ is
+$\zeta(\mathcal{A})$-dense, this forces $y=m\in M$. Thus $N\subseteq M$,
+contradicting the choice of $N$. Hence $E=M$, and $M$ is
+$\zeta(\mathcal{A})$-injective.
+\end{proof}
+
+\begin{proposition}[Golan 37.6]
+\label{prop:37.6}
+If $\tau$ is a symmetric torsion theory on $R$-mod, then a left
+$R$-module $M$ is absolutely $\tau$-pure if and only if the
+$R$-homomorphism
+\[
+  \theta\colon M\to\operatorname{Hom}_R(I,M),
+  \qquad m\theta\colon a\mapsto am,
+\]
+is an isomorphism for every ideal $I$ of $R$ belonging to
+$\mathcal{L}_{\tau}$.
+\end{proposition}
+
+\begin{proof}
+Because $\tau$ is symmetric, every dense left ideal contains a dense
+ideal, and hence
+\[
+  \tau=\bigvee\{\xi(R/I)\mid I \text{ is an ideal belonging to }
+  \mathcal{L}_{\tau}\}.
+\]
+The statement is now a direct consequence of Proposition 10.6 and
+Proposition 30.6 of \cite{Golan1986}, applied to this join.
+\end{proof}
+
+For an arbitrary torsion theory $\tau$ on $R$-mod, let $\mathcal{A}$ be
+the set of all ideals of $R$ that are finitely generated and
+$\tau$-dense as left ideals. The torsion theory $\zeta(\mathcal{A})$ is
+called the \emph{symmetric core} of $\tau$, and is denoted by $\tau^{\circ}$.
+If $\mathcal{A}$ is empty, we set $\tau^{\circ}=\xi$. Then
+$\tau^{\circ}$ is a symmetric specialization of $\tau$. If $R$ is left
+noetherian, then $\tau^{\circ}$ is the unique maximal symmetric
+specialization of $\tau$ in $R$-tors. In particular, for $R$ left
+noetherian, a torsion theory is symmetric if and only if it equals its
+symmetric core.
+
+\section{Symmetric cores and prime ideals}
+\label{sec:37.2}
+
+\begin{proposition}[Golan 37.7]
+\label{prop:37.7}
+If $R$ is a left noetherian ring and $\tau$ is a symmetric torsion theory
+on $R$-mod, then
+\[
+  \tau=\bigwedge\{\chi(R/I)^{\circ}\mid I \text{ is an ideal of } R
+  \text{ maximal with respect to not belonging to } \mathcal{L}_{\tau}\}.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $I$ be an ideal of $R$ maximal with respect to not belonging to
+$\mathcal{L}_{\tau}$. Then $I$ is $\tau$-pure in $R$, so
+$\chi(R/I)\geq\tau$. Since $\chi(R/I)^{\circ}$ is the greatest symmetric
+specialization of $\chi(R/I)$, and $\tau$ is symmetric, we also get
+$\chi(R/I)^{\circ}\geq\tau$. Hence
+\[
+  \tau\leq
+  \bigwedge\{\chi(R/I)^{\circ}\mid I \text{ maximal not in }
+  \mathcal{L}_{\tau}\}.
+\]
+Suppose this inequality is strict. Then there exists a $\tau$-torsionfree
+left $R$-module $M$ which is $\chi(R/I)^{\circ}$-torsion for every such
+$I$. Let $m$ be a nonzero element of $M$. Then the ideal $K=(0:m)$
+annihilates $m$. It is $\chi(R/I)^{\circ}$-dense in $R$ for each such
+$I$, and it is not $\tau$-dense because $M$ is $\tau$-torsionfree. Choose
+an ideal $H$ of $R$ containing $K$ and maximal with respect to not
+belonging to $\mathcal{L}_{\tau}$. By the definition of $H$, the module
+$R/H$ is $\chi(R/H)^{\circ}$-torsion. On the other hand, $K$ is
+$\chi(R/H)^{\circ}$-dense and $K\subseteq H$, so $H$ is also
+$\chi(R/H)^{\circ}$-dense. Thus $R/H$ would be both
+$\chi(R/H)^{\circ}$-torsion and $\chi(R/H)^{\circ}$-torsionfree, a
+contradiction. Therefore equality holds.
+\end{proof}
+
+\begin{proposition}[Golan 37.8]
+\label{prop:37.8}
+If $H$ is a prime ideal of a left noetherian ring $R$, then a left ideal
+$I$ of $R$ is $\chi(R/H)^{\circ}$-dense in $R$ if and only if it contains
+an ideal of the form $RaR$ for some $a\in R\setminus H$.
+\end{proposition}
+
+\begin{proof}
+Let $\mathcal{L}$ be the set of all ideals $I$ of $R$ that contain $RaR$
+for some $a\in R\setminus H$. One checks directly that $\mathcal{L}$ is a
+Gabriel filter. Hence it is the filter of dense ideals of a symmetric
+torsion theory $\tau$ on $R$-mod. We identify $\tau$.
+
+First, $R/H$ is $\tau$-torsionfree. Indeed, suppose that $r+H\neq0$ and
+that $(H:r)$ is $\tau$-dense in $R$. Then there is $a\in R\setminus H$
+with $RaRr\subseteq H$, so $(RaR)(RrR)\subseteq H$. Since $H$ is prime,
+this implies $a\in H$ or $r\in H$, which is impossible. Thus $R/H$ is
+$\tau$-torsionfree, so $\tau\leq\chi(R/H)$. Since $\tau$ is symmetric,
+we get $\tau\leq\chi(R/H)^{\circ}$.
+
+Conversely, let $I$ be a $\chi(R/H)^{\circ}$-dense left ideal of $R$.
+Then $I$ contains an ideal $K$ that is $\chi(R/H)$-dense in $R$. In
+particular $K\nsubseteq H$. Choose $a\in K\setminus H$. Because $K$ is an
+ideal, we have $RaR\subseteq K\subseteq I$. Hence $I$ is $\tau$-dense.
+Thus $\chi(R/H)^{\circ}\leq\tau$, and equality holds.
+\end{proof}
+
+In other words, if $H$ is a prime ideal of a left noetherian ring $R$,
+then
+\[
+  \chi(R/H)^{\circ}
+    =\zeta(\{RaR\mid a\in R\setminus H\}).
+\]
+
+\begin{example}[Sim, 1975b; Golan 37.9]
+\label{ex:37.9}
+If $H$ is a prime ideal of $R$, then the symmetric torsion theory
+$\chi(R/H)^{\circ}$ need not be prime. For example, let $F$ be a field of
+characteristic $0$, and let $S$ be the ring of polynomials over $F$ in
+noncommuting indeterminates $x$ and $y$, modulo the relation
+$xy-yx=1$. Heinicke \cite[Heinicke, 1972]{Golan1986} showed that $R=F+Sx$ is a left
+noetherian domain in which $Sx$ is the only nonzero ideal, and $R/Sx$ and
+$S/R$ are two nonisomorphic simple left $R$-modules. Since
+$\chi(R/Sx)^{\circ}$ equals $\xi$, it cannot be prime.
+\end{example}
+
+\begin{proposition}[Golan 37.10]
+\label{prop:37.10}
+For a torsion theory $\tau$ on $R$-mod the following conditions are
+equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\tau$ is symmetric;
+  \item A left ideal $I$ of $R$ is $\tau$-dense in $R$ if and only if
+    $(I:R)$ is $\tau$-dense in $R$.
+\end{enumerate}
+\end{proposition}
+
+Here $(I:R)=\{r\in R\mid rR\subseteq I\}$ is the largest ideal of $R$
+contained in $I$.
+
+\begin{proof}
+Assume (1). If $I$ is a left ideal, then $(I:R)$ is the largest ideal of
+$R$ contained in $I$. If $(I:R)$ is $\tau$-dense, then $I$ is
+$\tau$-dense because $(I:R)\subseteq I$. Conversely, if $I$ is
+$\tau$-dense, then by symmetry $I$ contains a $\tau$-dense ideal $H$.
+Then $H\subseteq(I:R)$, so $(I:R)$ is $\tau$-dense.
+
+Conversely, assume (2). Then every $\tau$-dense left ideal $I$ contains
+the $\tau$-dense ideal $(I:R)$. Hence the dense ideals form a cofinal
+subset of $\mathcal{L}_{\tau}$, and $\tau$ is symmetric.
+\end{proof}
+
+\begin{proposition}[Golan 37.11]
+\label{prop:37.11}
+$R$-sym is closed under taking arbitrary meets.
+\end{proposition}
+
+\begin{proof}
+Let $\{\tau_i\mid i\in\Omega\}$ be a subset of $R$-sym and let
+\[
+  \tau=\bigwedge_{i\in\Omega}\tau_i.
+\]
+For a left ideal $I$ of $R$, Proposition \ref{prop:37.10} gives the chain
+of equivalences
+\[
+  \begin{aligned}
+    I \text{ is } \tau\text{-dense}
+    &\iff I \text{ is } \tau_i\text{-dense for every } i\\
+    &\iff (I:R) \text{ is } \tau_i\text{-dense for every } i\\
+    &\iff (I:R) \text{ is } \tau\text{-dense}.
+  \end{aligned}
+\]
+Hence $\tau$ is symmetric by Proposition \ref{prop:37.10}.
+\end{proof}
+
+\begin{corollary}[Golan 37.12]
+\label{cor:37.12}
+If $R$ is left noetherian, then $R$-sym is a complete sublattice of
+$R$-tors.
+\end{corollary}
+
+\begin{proof}
+Every symmetric torsion theory has the form $\zeta(\mathcal{A})$ by
+Proposition \ref{prop:37.2}. Arbitrary joins of such theories stay in
+this form by Proposition \ref{prop:37.4}, and arbitrary meets are
+symmetric by Proposition \ref{prop:37.11}. Hence $R$-sym is closed under
+arbitrary joins and meets in $R$-tors.
+\end{proof}
+
+\begin{proposition}[Golan 37.13]
+\label{prop:37.13}
+If $R$ is a left noetherian ring and $U$ is a nonempty set of torsion
+theories on $R$-mod, then
+\[
+  \Bigl(\bigwedge U\Bigr)^{\circ}
+    =\bigwedge\{\tau^{\circ}\mid \tau\in U\}.
+\]
+\end{proposition}
+
+\begin{proof}
+Put $\sigma=\bigwedge\{\tau^{\circ}\mid \tau\in U\}$. Let $I$ be a
+$(\bigwedge U)$-dense ideal of $R$. Then $I$ is $\tau$-dense for every
+$\tau\in U$, and hence $\tau^{\circ}$-dense for every such $\tau$.
+Since $I$ is dense for each member of the family defining $\sigma$, it is
+$\sigma$-dense. This shows
+\[
+  \Bigl(\bigwedge U\Bigr)^{\circ}\leq\sigma.
+\]
+Conversely, $\sigma$ is symmetric by Corollary \ref{cor:37.12}, and
+$\sigma\leq\tau^{\circ}\leq\tau$ for every $\tau\in U$. Thus
+$\sigma\leq\bigwedge U$. Since $R$ is left noetherian, this gives
+$\sigma\leq(\bigwedge U)^{\circ}$. Hence equality holds.
+\end{proof}
+
+\begin{proposition}[Golan 37.14]
+\label{prop:37.14}
+A left noetherian ring $R$ is a left Artin-Rees ring if and only if every
+symmetric torsion theory on $R$-mod is stable.
+\end{proposition}
+
+\begin{proof}
+Assume that every symmetric torsion theory on $R$-mod is stable. Every
+regular torsion theory on $R$-mod is symmetric because $R$ is left
+noetherian. Hence every regular torsion theory is stable, and Proposition
+30.19 of \cite{Golan1986} implies that $R$ is a left Artin-Rees ring.
+
+Conversely, assume that $R$ is a left Artin-Rees ring. By Proposition
+30.19 of \cite{Golan1986}, every regular torsion theory on $R$-mod is
+stable. Let $\mathcal{A}$ be a family of ideals of $R$. Then
+\[
+  \zeta(\mathcal{A})
+    =\bigvee\{\xi(R/I)\mid I\in\mathcal{A}\}
+\]
+by Proposition \ref{prop:37.4}. Each $\xi(R/I)$ is regular, and joins of
+stable torsion theories are stable by Propositions 5.20 and 5.21 of
+\cite{Golan1986}. Thus $\zeta(\mathcal{A})$ is stable. By Proposition
+\ref{prop:37.2}, every symmetric torsion theory on $R$-mod has this form,
+so every symmetric torsion theory is stable.
+\end{proof}
+
+The Lambek torsion theory $\chi(R)$ need not be symmetric, even for fairly
+nice rings. When it is symmetric, the maximal ring of quotients of $R$
+behaves well. We write $R_{\chi(R)}$ for the localization of $R$ at
+$\chi(R)$, that is, its maximal ring of quotients
+\cite[Chapter 26]{Golan1986}.
+
+\begin{proposition}[Golan 37.15]
+\label{prop:37.15}
+Let $R$ be a semiprime ring satisfying the condition that $\chi(R)$ is
+symmetric. Then:
+\begin{enumerate}[label=(\arabic*)]
+  \item The center $C$ of $R_{\chi(R)}$ is regular in the sense of von
+    Neumann;
+  \item $R$ is prime if and only if $C$ is a field;
+  \item If $RC$ is completely reducible, then $R_{\chi(R)}=RC$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Let $s\in C$ and put $K=(0:s)$. Then $K$ is an ideal of $R$ which,
+by Proposition 5.16 of \cite{Golan1986}, cannot be large as a left ideal
+of $R$. Thus there is a nonzero left ideal $H$ of $R$ disjoint from $K$.
+Let $I=(R:s)=\{r\in R\mid rs\in R\}$. This is a $\chi(R)$-dense left
+ideal of $R$ and hence is large in $R$. In particular $H\cap I\neq(0)$.
+Replacing $H$ by $[H\cap I]R$ if necessary, we may assume that $H$ is an
+ideal of $R$ contained in $I$. Replace $H$ by a maximal element of the
+set of all ideals $H'$ of $R$ contained in $I$ and disjoint from $K$. By
+Proposition 5.17 of \cite{Golan1986}, the left ideal $H+K$ is
+$\chi(R)$-dense in $R$.
+
+Note that $(H+K)s=Hs\subseteq Is\subseteq R$. Since $s\in C$, the left
+ideal $Hs$ is an ideal of $R$. As above, there is an ideal $L$ of $R$
+disjoint from $Hs$ such that $Hs+L$ is $\chi(R)$-dense in $R$. Define an
+$R$-homomorphism $\alpha\colon Hs+L\to R$ by
+\[
+  \alpha\colon hs+w\mapsto h.
+\]
+This map is well defined. Indeed, if $hs+w=0$ with $h\in H$ and $w\in L$,
+then $hs\in Hs\cap L=(0)$, so $h\in H\cap K=(0)$.
+
+By $\chi(R)$-injectivity, there is an $R$-homomorphism
+$\beta\colon R\to R_{\chi(R)}$ extending $\alpha$. Put $t=1\beta$. Then
+for all $h\in H$ and $k\in K$ we have
+\[
+  (h+k)sts=(hs)(ts)=[(hs)t]s=hs=(h+k)s,
+\]
+so $(H+K)(sts-s)=(0)$. Since $H+K$ is $\chi(R)$-dense in $R$, this
+implies $sts-s=0$, that is, $s=sts$.
+
+Finally, we show that $t\in C$. Let $h\in H$, $w\in L$, and $r\in R$.
+Because $Hs+L$ is an ideal in the computation of $\alpha$, we have
+\[
+  (hs+w)(tr-rt)
+    =(hs)tr-(hs)rt-wtr+wrt=0.
+\]
+Thus $(Hs+L)(tr-rt)=(0)$. Since $Hs+L$ is $\chi(R)$-dense in $R$, we
+get $tr-rt=0$ for all $r\in R$, so $t\in C$ by Proposition 26.36 of
+\cite{Golan1986}. Hence $C$ is regular in the sense of von Neumann.
+
+(2) Assume that $R$ is prime. By Proposition 26.29 of \cite{Golan1986},
+$R_{\chi(R)}$ is also prime, so its center $C$ is an integral domain.
+Since $C$ is also regular in the sense of von Neumann, it is a field.
+
+Conversely, assume that $R$ is not prime. Choose nonzero ideals $H$ and
+$I$ of $R$ with $HI=(0)$. Since $R$ is semiprime, $H\cap I=(0)$. Replace
+$H$, if necessary, by a maximal element of the set of all ideals of $R$
+disjoint from $I$. Then $H+I$ is $\chi(R)$-dense in $R$ by Proposition
+5.17 of \cite{Golan1986}. Let $\alpha$ and $\beta$ be the endomorphisms
+of $H+I$ that are the projections onto the first and second summands.
+Then $\alpha\beta$ is the zero map. By relative injectivity, these maps
+extend to $R$-endomorphisms $\alpha'$ and $\beta'$ of $R_{\chi(R)}$.
+Since $R/[H+I]$ and $R_{\chi(R)}/R$ are both $\chi(R)$-torsion left
+$R$-modules, the exactness of
+\[
+  (0)\to R/[H+I]\to R_{\chi(R)}/[H+I]\to R_{\chi(R)}/R\to(0)
+\]
+shows that $H+I$ is $\chi(R)$-dense in $R_{\chi(R)}$. Since
+$\alpha\beta=0$, the map $\alpha'\beta'$ induces an $R$-homomorphism
+from $R_{\chi(R)}/[H+I]$ to $R_{\chi(R)}$, which must be zero because
+$R_{\chi(R)}$ is $\chi(R)$-torsionfree. Therefore $\alpha'\beta'=0$. In
+particular, if $s=1\alpha'$ and $t=1\beta'$, then $st=0$.
+
+Since $\alpha$ and $\beta$ are nonzero, so are $s$ and $t$. Finally, if
+$r\in R$, $h\in H$, and $a\in I$, then
+\[
+  (h+a)(sr-rs)=h(sr-rs)=hsr-hrs=hr-hr=0,
+\]
+so $(H+I)(sr-rs)=(0)$. Since $H+I$ is $\chi(R)$-dense in $R$, this
+implies $sr=rs$, and hence $s\in C$ by Proposition 26.36 of
+\cite{Golan1986}. Similarly $t\in C$. Thus $C$ has nonzero zero divisors
+and is not a field.
+
+(3) Assume that $RC$ is completely reducible. Then we can write
+$1=\sum e_i$, where the $e_i$ are nonzero orthogonal primitive idempotent
+elements of $R$. If $I$ is a $\chi(R)$-dense left ideal of $R$, then
+Proposition 5.16 of \cite{Golan1986} gives a nonzero element
+$a_i\in I\cap e_iRe_i$ for each $i$. Put $a=\sum a_i\in I$. We claim that
+$a$ is a regular element of $R$. Indeed, if $r\in R$ satisfies $ra=0$,
+then $ra_i=0$ for all $i$. Also $e_ia_i=a_i$ for all $i$, so
+\[
+  (0)=e_iR_{\chi(R)}ra_i=e_iR_{\chi(R)}re_ia_i.
+\]
+But $e_iR_{\chi(R)}e_i$ is a division ring for each $i$, and $a_i\neq0$.
+Thus $e_iR_{\chi(R)}re_i=0$ for each $i$, and so
+$(re_i)R_{\chi(R)}(re_i)=(0)$. By Proposition 26.29 of
+\cite{Golan1986}, $R_{\chi(R)}$ is semiprime, so $re_i=0$ for each $i$.
+Hence $r=0$. A similar argument shows that $ar=0$ implies $r=0$.
+
+We also claim that $a$ is regular in $RC$. Let $s\in RC$ satisfy $sa=0$.
+Then $I'=(R:s)$ is a $\chi(R)$-dense left ideal of $R$. Write
+$s=\sum r_is_i$ with $r_i\in R$ and $s_i\in C$. Choose a
+$\chi(R)$-dense left ideal $I''$ such that $sI''\subseteq R$; one obtains
+it by intersecting finitely many dense ideals $J_i$ with $J_is_i\subseteq
+R$. Then $I=I'\cap I''$ is a $\chi(R)$-dense left ideal of $R$
+satisfying $Is\cup sI\subseteq R$. In particular $Isa=(0)$ implies
+$Is=(0)$, and so $s=0$. Similarly $asI=(0)$ gives $sI=(0)$, and then
+$a=0$.
+
+Since $RC$ is completely reducible, we therefore have $(RC)a=RC=a(RC)$.
+Hence there are $b,b'\in RC$ with $ba=1=ab'$. Then $b'=bab'=b$, so $a$
+is invertible in $RC$.
+
+Now let $s$ be an arbitrary element of $R_{\chi(R)}$. There is a
+$\chi(R)$-dense left ideal $I$ of $R$ with $Is\subseteq R$. By the
+previous paragraph, there is a nonzero regular element $a\in I$ that is
+invertible in $RC$. Then $as=b\in R$, so $s=a^{-1}b\in RC$. Therefore
+$R_{\chi(R)}=RC$.
+\end{proof}
+
+\section{Exercises}
+\label{sec:37.3}
+
+\begin{exercise}[Golan E37.1]
+\label{exr:37.1}
+Let $K$ be an ideal of a semiprime ring $R$ satisfying the condition that
+$\chi(R)$ is symmetric. Let $H$ be an ideal of $R$ maximal among those
+ideals of $R$ having intersection $(0)$ with $K$. Show that there exists a
+central idempotent element $e$ of $R_{\chi(R)}$ satisfying:
+\begin{enumerate}[label=(\arabic*)]
+  \item $(h+k)e=k$ for all $h\in H$ and $k\in K$;
+  \item $K\subseteq R\cap R_{\chi(R)}e$;
+  \item $H=R\cap R_{\chi(R)}(1-e)$;
+  \item If $f$ is a central idempotent of $R_{\chi(R)}$ satisfying
+    $K\subseteq R\cap R_{\chi(R)}f$, then $e=ef$ and
+    $H\supseteq R\cap R_{\chi(R)}(1-f)$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Golan E37.2]
+\label{exr:37.2}
+Let $R$ be a semiprime ring for which $\chi(R)$ is symmetric, and let $e$
+be a central idempotent of $R_{\chi(R)}$. Put
+$H=R\cap R_{\chi(R)}(1-e)$ and $K=R\cap R_{\chi(R)}e$. Show that:
+\begin{enumerate}[label=(\arabic*)]
+  \item $H\cap K=(0)$ and $H+K$ is $\chi(R)$-dense in $R$;
+  \item $H=(0:K)$ and $K=(0:H)$;
+  \item $K$ is a semiprime ideal of $R$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Golan E37.3]
+\label{exr:37.3}
+Let $K$ be an ideal of a semiprime ring $R$ for which $\chi(R)$ is
+symmetric. Show that there exists a central idempotent $e$ of
+$R_{\chi(R)}$ satisfying $K=R\cap R_{\chi(R)}e$ if and only if
+$K=(0:(0:K))$.
+\end{exercise}
+
+\begin{exercise}[Golan E37.4; Lee, 1977]
+\label{exr:37.4}
+If $R$ is a left noetherian ring and $\tau$ is a torsion theory on
+$R$-mod, show that the following conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item There exists a prime ideal $H$ of $R$ satisfying
+    $\tau=\chi(R/H)^{\circ}$;
+  \item There exists an object $M$ of $R$-mod-$R$ such that:
+    \begin{enumerate}[label=(\roman*)]
+      \item $M$ is $\tau$-torsionfree as a left $R$-module;
+      \item Any nonzero subbimodule of $M$ is $\tau$-dense in $M$;
+      \item $\tau=\chi(M)^{\circ}$.
+    \end{enumerate}
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Golan E37.5; Van Oystaeyen, 1975a]
+\label{exr:37.5}
+Let $R$ be an Azumaya algebra and let $\tau$ be a symmetric torsion theory
+on $R$-mod. Show that $R_{\tau}$ is an Azumaya algebra.
+\end{exercise}
+
+\begin{exercise}[Golan E37.6; Van Oystaeyen, 1978a]
+\label{exr:37.6}
+Let $R$ be a left noetherian ring. Let $\tau$ and $\sigma$ be torsion
+theories on $R$-mod satisfying:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\tau$ is symmetric;
+  \item $T_{\sigma}Q_{\tau}(\ )=Q_{\tau}T_{\sigma}(\ )$.
+\end{enumerate}
+Show that for any $\sigma$-dense left ideal $I$ of $R$ and any
+$\tau$-dense left ideal $H$ of $R$, there exist a $\sigma$-dense left
+ideal $I'$ of $R$ and a $\tau$-dense left ideal $H'$ of $R$ satisfying
+$H'I'\subseteq IH$.
+\end{exercise}
+
+\begin{exercise}[Golan E37.7; Van Oystaeyen \& Van Geel, 1976]
+\label{exr:37.7}
+If $R$ is a left noetherian ring, show that the following conditions on a
+left $R$-module $M$ are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $M=(0)$;
+  \item $Q_{\chi(R/H)^{\circ}}(M)=(0)$ for every prime ideal $H$ of $R$;
+  \item $Q_{\chi(R/H)^{\circ}}(M)=(0)$ for every maximal ideal $H$ of $R$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Golan E37.8; Nauwelaerts, 1978]
+\label{exr:37.8}
+Let $R$ be a prime noetherian maximal order with simple artinian quotient
+ring $S$, and let $\tau$ be a symmetric torsion theory on $R$-mod. Show
+that $R_{\tau}$ is isomorphic to
+\[
+  S'=\{s\in S\mid Is\subseteq R \text{ for some } \tau\text{-dense }
+  \text{left ideal } I \text{ of } R\}.
+\]
+Moreover, show that if $I$ is a $\tau$-dense left ideal of $R$, then
+$I^{-1}\subseteq S'$.
+\end{exercise}
+
+\section*{Selected answers}
+\addcontentsline{toc}{section}{Selected answers}
+
+\begin{description}[leftmargin=3em, style=nextline]
+  \item[Exercise \ref{exr:37.2}.]
+    Part (1) follows from the identities
+    $R_{\chi(R)}e\cap R_{\chi(R)}(1-e)=(0)$ and
+    $R_{\chi(R)}e+R_{\chi(R)}(1-e)=R_{\chi(R)}$, which imply that
+    $H\cap K=(0)$ and that $H+K$ is $\chi(R)$-dense. For (2), the
+    annihilator of $K$ is the intersection of $R$ with the annihilator of
+    $R_{\chi(R)}e$, which is $R_{\chi(R)}(1-e)$ because
+    $R_{\chi(R)}$ is regular. For (3), note that
+    $R_{\chi(R)}e$ is a direct summand of the semiprime ring
+    $R_{\chi(R)}$, so its intersection with $R$ is semiprime.
+  \item[Exercise \ref{exr:37.4}.]
+    For (1)$\Rightarrow$(2), take $M=R/H$ as an $R$-bimodule. Then
+    $R/H$ is torsionfree for $\chi(R/H)$ and the dense subbimodules are
+    the nonzero subbimodules because $R/H$ is a prime ring. The
+    equality $\tau=\chi(M)^{\circ}$ follows from Proposition
+    \ref{prop:37.8}. For the converse, take a simple submodule of $M$ and
+    use primeness of the annihilator; property (ii) then identifies the
+    symmetric core with $\chi(R/H)^{\circ}$.
+  \item[Exercise \ref{exr:37.7}.]
+    Condition (2) implies (3) because every maximal ideal is prime. The
+    implication (3)$\Rightarrow$(2) uses the fact that every prime ideal
+    in a left noetherian ring is an intersection of prime ideals that
+    are maximal among those containing it. For (1)$\Rightarrow$(2), note
+    that a localization of the zero module is zero. Finally,
+    (2)$\Rightarrow$(1) follows by taking a nonzero element $m\in M$ and
+    using the representation of $\chi(R/H)^{\circ}$ from Proposition
+    \ref{prop:37.8} to find a prime ideal at which the localization is
+    nonzero.
+\end{description}
+
+\lean{TorsionBook.Chapter37.zeta}
+\lean{TorsionBook.Chapter37.zeta_top}
+\lean{TorsionBook.Chapter37.subset_zeta}
+\lean{TorsionBook.Chapter37.upward_zeta}
+\lean{TorsionBook.Chapter37.mul_mem_zeta}
+\lean{TorsionBook.Chapter37.inf_mem_zeta}
+\lean{TorsionBook.Chapter37.split_list_union}
+\lean{TorsionBook.Chapter37.zeta_union_apply}
+\leancaption{Lean definitions and proofs: the filter $\zeta(\mathcal{A})$ and its join rule (Propositions~\ref{prop:37.2} and \ref{prop:37.4})}
+\begin{leancode}
+-- Lean definitions and proofs: the filter zeta(A) generated by finite products of ideals.
+import Mathlib.RingTheory.Ideal.Basic
+import Mathlib.RingTheory.Ideal.Operations
+import Mathlib.RingTheory.Ideal.Colon
+import Mathlib.Tactic
+
+noncomputable section
+
+namespace TorsionBook.Chapter37
+
+variable {R : Type*} [CommRing R]
+
+/-- The family of ideals containing a finite product of members of `𝒜`. -/
+def zeta (𝒜 : Set (Ideal R)) : Set (Ideal R) :=
+  { I | ∃ l : List (Ideal R), (∀ J ∈ l, J ∈ 𝒜) ∧ l.prod ≤ I }
+
+/-- The whole ring belongs to `zeta 𝒜`. -/
+lemma zeta_top (𝒜 : Set (Ideal R)) : (⊤ : Ideal R) ∈ zeta 𝒜 := by
+  refine ⟨[], ?_, ?_⟩
+  · simp
+  · simp
+
+/-- Every member of `𝒜` lies in `zeta 𝒜`. -/
+lemma subset_zeta (𝒜 : Set (Ideal R)) : 𝒜 ⊆ zeta 𝒜 := by
+  intro J hJ
+  refine ⟨[J], ?_, ?_⟩
+  · intro K hK
+    simp only [List.mem_singleton] at hK
+    exact hK ▸ hJ
+  · simp
+
+/-- `zeta 𝒜` is closed upward. -/
+lemma upward_zeta {𝒜 : Set (Ideal R)} {I J : Ideal R}
+    (hI : I ∈ zeta 𝒜) (hIJ : I ≤ J) : J ∈ zeta 𝒜 := by
+  rcases hI with ⟨l, hl, hle⟩
+  exact ⟨l, hl, le_trans hle hIJ⟩
+
+/-- `zeta 𝒜` is closed under multiplication of ideals. -/
+lemma mul_mem_zeta {𝒜 : Set (Ideal R)} {I J : Ideal R}
+    (hI : I ∈ zeta 𝒜) (hJ : J ∈ zeta 𝒜) : I * J ∈ zeta 𝒜 := by
+  rcases hI with ⟨l, hl, hleI⟩
+  rcases hJ with ⟨m, hm, hleJ⟩
+  refine ⟨l ++ m, ?_, ?_⟩
+  · intro K hK
+    rcases List.mem_append.mp hK with h | h
+    · exact hl K h
+    · exact hm K h
+  · rw [List.prod_append]
+    exact mul_le_mul' hleI hleJ
+
+/-- `zeta 𝒜` is closed under finite intersections. -/
+lemma inf_mem_zeta {𝒜 : Set (Ideal R)} {I J : Ideal R}
+    (hI : I ∈ zeta 𝒜) (hJ : J ∈ zeta 𝒜) : I ⊓ J ∈ zeta 𝒜 := by
+  refine upward_zeta (mul_mem_zeta hI hJ) ?_
+  exact le_inf Ideal.mul_le_left Ideal.mul_le_right
+
+/-- A list whose entries lie in `𝒜 ∪ ℬ` splits into a product from `𝒜`
+and a product from `ℬ`. -/
+lemma split_list_union {𝒜 ℬ : Set (Ideal R)} (l : List (Ideal R))
+    (hl : ∀ x ∈ l, x ∈ 𝒜 ∪ ℬ) :
+    ∃ l₁ l₂ : List (Ideal R),
+      (∀ x ∈ l₁, x ∈ 𝒜) ∧ (∀ x ∈ l₂, x ∈ ℬ) ∧
+      l₁.prod * l₂.prod = l.prod := by
+  induction l with
+  | nil => exact ⟨[], [], by simp, by simp, by simp⟩
+  | cons a t ih =>
+      rcases ih (fun x hx => hl x (List.mem_cons_of_mem a hx)) with
+        ⟨l₁, l₂, h₁, h₂, hprod⟩
+      rcases hl a (List.mem_cons_self ..) with ha | ha
+      · refine ⟨a :: l₁, l₂, ?_, h₂, ?_⟩
+        · intro x hx
+          rcases List.mem_cons.mp hx with rfl | hx
+          · exact ha
+          · exact h₁ x hx
+        · simp only [List.prod_cons]
+          rw [mul_assoc, hprod]
+      · refine ⟨l₁, a :: l₂, h₁, ?_, ?_⟩
+        · intro x hx
+          rcases List.mem_cons.mp hx with rfl | hx
+          · exact ha
+          · exact h₂ x hx
+        · simp only [List.prod_cons]
+          rw [← hprod]
+          ac_rfl
+
+/-- Ideals in `zeta (𝒜 ∪ ℬ)` are exactly the ideals containing a product
+of an ideal from `zeta 𝒜` and an ideal from `zeta ℬ`. -/
+lemma zeta_union_apply {𝒜 ℬ : Set (Ideal R)} {I : Ideal R} :
+    I ∈ zeta (𝒜 ∪ ℬ) ↔
+      ∃ J K, J ∈ zeta 𝒜 ∧ K ∈ zeta ℬ ∧ J * K ≤ I := by
+  constructor
+  · rintro ⟨l, hl, hle⟩
+    rcases split_list_union l hl with ⟨l₁, l₂, h₁, h₂, hprod⟩
+    exact ⟨l₁.prod, l₂.prod, ⟨l₁, h₁, le_refl _⟩,
+      ⟨l₂, h₂, le_refl _⟩, le_trans (le_of_eq hprod) hle⟩
+  · rintro ⟨J, K, ⟨l, hl, hleJ⟩, ⟨m, hm, hleK⟩, hJK⟩
+    refine ⟨l ++ m, ?_, ?_⟩
+    · intro H hH
+      rcases List.mem_append.mp hH with h | h
+      · exact Or.inl (hl H h)
+      · exact Or.inr (hm H h)
+    · rw [List.prod_append]
+      exact le_trans (mul_le_mul' hleJ hleK) hJK
+
+end TorsionBook.Chapter37
+
+end
+\end{leancode}

@@ -1,0 +1,814 @@
+\chapter{Semicocritical modules}\label{chap:16}
+
+\makeatletter
+\@ifundefined{definitionstar}{\theoremstyle{definition}\newtheorem*{definitionstar}{Definition}}{}
+\@ifundefined{examplestar}{\theoremstyle{definition}\newtheorem*{examplestar}{Example}}{}
+\@ifundefined{remarkstar}{\theoremstyle{remark}\newtheorem*{remarkstar}{Remark}}{}
+\makeatother
+
+In Chapter 14 we studied $\tau$-cocritical modules. These are $\tau$-torsionfree
+modules in which every nonzero submodule is $\tau$-dense. Such a module is
+uniform. We now build larger modules from finitely many $\tau$-cocritical
+modules. The resulting class, the class of $\tau$-semicocritical modules, plays
+in the theory of torsion theories the role that modules of finite length play
+in the theory of modules. The analogy is not exact, because a
+$\tau$-semicocritical module need not be a direct sum of $\tau$-cocritical
+submodules. It only contains a large direct sum of them.
+We follow Golan \cite[Chapter 16]{Golan1986}.
+
+Throughout this chapter, $R$ is an associative ring with $1$, all modules are
+unital left $R$-modules, and $\tau$ is a fixed torsion theory on
+$R$-$\mathbf{Mod}$. We write $T_\tau(M)$ for the $\tau$-torsion submodule of a
+module $M$ and $U_\tau(M)=M/T_\tau(M)$ for its $\tau$-torsionfree quotient.
+Recall from \cite[Chapters 1, 5, 6, 14, and 15]{Golan1986} the following terms.
+A submodule $N$ of $M$ is $\tau$-dense in $M$ when $M/N$ is $\tau$-torsion.
+It is $\tau$-pure in $M$ when $M/N$ is $\tau$-torsionfree. The
+$\tau$-purification of $N$ in $M$ is the smallest $\tau$-pure submodule of $M$
+that contains $N$. A submodule $N$ of $M$ is large in $M$ when $N\cap A\neq 0$
+for every nonzero submodule $A$ of $M$. A nonzero module is uniform when any
+two nonzero submodules have a nonzero intersection. A nonzero module $M$ is
+$\tau$-cocritical when $M$ is $\tau$-torsionfree and every nonzero submodule
+of $M$ is $\tau$-dense in $M$. A $\tau$-torsionfree module $M$ is $\tau$-full
+when its $\tau$-dense submodules are exactly its large submodules. By
+Proposition 5.7 of \cite{Golan1986}, every $\tau$-dense submodule of a
+$\tau$-torsionfree module is large.
+
+\lean{TorsionBook.Chapter16.IsLarge}
+\lean{TorsionBook.Chapter16.IsLargeIn}
+\leancaption{Lean definition: large submodule and large submodule of a submodule}
+\begin{leancode}
+-- Lean definition: large submodule and large submodule of a submodule.
+import Mathlib.Algebra.Module.Submodule.Lattice
+
+namespace TorsionBook.Chapter16
+
+variable {R X : Type*} [Ring R] [AddCommGroup X] [Module R X]
+
+/-- A submodule `N` is large in `X` when every nonzero submodule of `X` meets
+`N` nontrivially. -/
+def IsLarge (N : Submodule R X) : Prop :=
+  ∀ A : Submodule R X, A ≠ ⊥ → A ⊓ N ≠ ⊥
+
+/-- A submodule `N` is large in a submodule `T` when `N ≤ T` and every nonzero
+submodule of `T` meets `N` nontrivially. -/
+def IsLargeIn (N T : Submodule R X) : Prop :=
+  N ≤ T ∧ ∀ A : Submodule R X, A ≤ T → A ≠ ⊥ → A ⊓ N ≠ ⊥
+
+end TorsionBook.Chapter16
+\end{leancode}
+
+\lean{TorsionBook.Chapter16.IsUniform}
+\leancaption{Lean definition: uniform submodule}
+\begin{leancode}
+-- Lean definition: uniform submodule.
+import Mathlib.Algebra.Module.Submodule.Lattice
+
+namespace TorsionBook.Chapter16
+
+variable {R X : Type*} [Ring R] [AddCommGroup X] [Module R X]
+
+/-- A nonzero submodule `N` is uniform when any two nonzero submodules of `N`
+have a nonzero intersection. -/
+def IsUniform (N : Submodule R X) : Prop :=
+  N ≠ ⊥ ∧ ∀ A B : Submodule R X, A ≤ N → B ≤ N →
+    A ≠ ⊥ → B ≠ ⊥ → A ⊓ B ≠ ⊥
+
+end TorsionBook.Chapter16
+\end{leancode}
+
+\section{The class of semicocritical modules}\label{sec:16.1}
+
+We begin with the definition and with elementary closure properties.
+
+\begin{definitionstar}
+\label{def:16.1}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. A nonzero left
+$R$-module $M$ is \emph{$\tau$-semicocritical} when it is isomorphic to a
+submodule of a direct sum of finitely many $\tau$-cocritical left
+$R$-modules.
+\end{definitionstar}
+
+A $\tau$-semicocritical module is $\tau$-torsionfree, because each
+$\tau$-cocritical module is $\tau$-torsionfree and the class of
+$\tau$-torsionfree modules is closed under direct sums and submodules. Every
+$\tau$-cocritical module is $\tau$-semicocritical. The class of
+$\tau$-semicocritical modules is closed under taking nonzero submodules and
+finite direct sums. For submodules this follows from the definition. For a
+finite direct sum, embed each summand into a finite sum of $\tau$-cocritical
+modules and take the sum of these embeddings. We use these facts without
+further comment.
+
+\begin{proposition}\label{prop:16.1}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. Then every
+$\tau$-semicocritical left $R$-module is $\tau$-full.
+\end{proposition}
+
+\begin{proof}
+Let $M$ be a nonzero $\tau$-semicocritical left $R$-module. Choose an
+$R$-monomorphism
+\[
+  \alpha \colon M \longrightarrow N=\bigoplus_{i=1}^{k}N_i,
+\]
+where each $N_i$ is $\tau$-cocritical. The module $M$ is $\tau$-torsionfree.
+Hence every $\tau$-dense submodule of $M$ is large in $M$ by Proposition~5.7
+of \cite{Golan1986}. To prove that $M$ is $\tau$-full, it remains to show that
+every large submodule of $M$ is $\tau$-dense in $M$. We argue by induction on
+$k$.
+
+If $k=1$, then $M$ is a nonzero submodule of the $\tau$-cocritical module
+$N_1$. Every nonzero submodule $A$ of $M$ is a nonzero submodule of $N_1$.
+Thus $N_1/A$ is $\tau$-torsion, and so its submodule $M/A$ is also
+$\tau$-torsion. Hence every nonzero submodule of $M$ is $\tau$-dense in $M$.
+So $M$ is $\tau$-cocritical, and it is certainly $\tau$-full.
+
+Assume now that $k>1$ and that the result holds for modules that embed into a
+direct sum of fewer than $k$ $\tau$-cocritical modules. For each
+$1\le j\le k$, let
+\[
+  \theta_j\colon N\to N_j
+\]
+be the canonical projection onto the $j$-th summand, and set
+\[
+  M_j=\ker(\alpha\theta_j).
+\]
+The intersection of the kernels of all the projections $\theta_j$ is $0$.
+Since $\alpha$ is injective, we have
+\[
+  \bigcap_{j=1}^{k}M_j=0.
+\]
+For $1\le j\le k$, put
+\[
+  W_j=\bigcap_{i\ne j}M_i.
+\]
+If $W_j=0$ for some $j$, then the projections $\theta_i$ with $i\ne j$
+combine to a monomorphism from $M$ into $\bigoplus_{i\ne j}N_i$. The
+induction hypothesis then shows that $M$ is $\tau$-full. So we may assume
+that $W_j\neq 0$ for every $1\le j\le k$.
+
+Set $W=W_1+\cdots+W_k$. For each $j$ we have $W_j\cap M_j=0$. Thus the map
+$\alpha\theta_j$ is injective on $W_j$, and it carries $W_j$ onto a nonzero
+submodule of $N_j$. Since every nonzero submodule of the $\tau$-cocritical
+module $N_j$ is $\tau$-cocritical, the module $W_j$ is $\tau$-cocritical.
+
+We claim that $W$ is not $\tau$-dense in $M$. Let $L$ be a large submodule of
+$M$, and suppose that $L$ is not $\tau$-dense in $M$. Then $M/L$ is not
+$\tau$-torsion. The module $W_1\cap L$ is nonzero, because $W_1\neq 0$ and
+$L$ is large in $M$. Since $W_1$ is $\tau$-cocritical, the quotient
+\[
+  W_1/(W_1\cap L)\cong (W_1+L)/L
+\]
+is $\tau$-torsion. From the exact sequence
+\[
+  0\longrightarrow (W_1+L)/L\longrightarrow M/L\longrightarrow M/(W_1+L)
+  \longrightarrow 0
+\]
+we see that $M/(W_1+L)$ cannot be $\tau$-torsion. If it were
+$\tau$-torsion, then $M/L$ would be an extension of two $\tau$-torsion
+modules and hence $\tau$-torsion by Proposition~1.7 of \cite{Golan1986}.
+Thus $W_1+L$ is not $\tau$-dense in $M$. Repeating the same argument, with
+$W_1+\cdots+W_{i-1}+L$ in place of $L$, shows that
+$W_1+\cdots+W_i+L$ is not $\tau$-dense in $M$ for every $i\le k$. Therefore
+$W+L$ is not $\tau$-dense in $M$. If $W$ were $\tau$-dense in $M$, then its
+supermodule $W+L$ would also be $\tau$-dense in $M$. This contradiction shows
+that $W$ is not $\tau$-dense in $M$.
+
+Because $W_1=\bigcap_{i=2}^{k}M_i$, the map
+\[
+  \beta\colon M/W_1\longrightarrow N_2\oplus\cdots\oplus N_k,\qquad
+  m+W_1\longmapsto (m\alpha\theta_2,\ldots,m\alpha\theta_k),
+\]
+is well defined and injective. If $W_1=M$, then $M$ is already
+$\tau$-cocritical and there is nothing to prove. Otherwise the induction
+hypothesis shows that $M/W_1$ is $\tau$-full, because it embeds into a direct
+sum of $k-1$ $\tau$-cocritical modules.
+
+We claim that $W/W_1$ is large in $M/W_1$. Take a nonzero element $x+W_1$ of
+$M/W_1$. Choose an index $j_0\ge 2$ with $x\alpha\theta_{j_0}\neq 0$. We
+construct elements $r_j\in R$ for $2\le j\le k$ as follows. Process the
+indices in any order that puts $j_0$ last. Suppose that we have already
+multiplied $x$ by some element $y\in R$, and let $j$ be the next index. If
+$yx\alpha\theta_j=0$, set $r_j=1$. Otherwise, the two nonzero submodules
+$Ryx\alpha\theta_j$ and $W_j\alpha\theta_j$ of the uniform module $N_j$ have
+a nonzero intersection. Hence there is an element $r_j\in R$ satisfying
+\[
+  0\neq r_jyx\alpha\theta_j\in W_j\alpha\theta_j.
+\]
+After all the steps we obtain $r\in R$ such that
+\[
+  rx\alpha\theta_j\in W_j\alpha\theta_j
+  \qquad\text{for every }2\le j\le k,
+\]
+and the $j_0$-th coordinate is nonzero. Note that each $W_j$ with $j\ge 2$
+lies in $M_i=\ker(\alpha\theta_i)$ for every $i\ge 2$ with $i\ne j$.
+Therefore the vector $(rx\alpha\theta_2,\ldots,rx\alpha\theta_k)$ belongs to
+the image under $\beta$ of $W/W_1$. It is nonzero because its $j_0$-th
+coordinate is nonzero. Hence $rx+W_1$ is a nonzero element of $W/W_1$. This
+proves the claim.
+
+Since $M/W_1$ is $\tau$-full, the large submodule $W/W_1$ is $\tau$-dense in
+$M/W_1$. Therefore
+\[
+  (M/W_1)/(W/W_1)\cong M/W
+\]
+is $\tau$-torsion, so $W$ is $\tau$-dense in $M$. This contradicts the
+previous paragraph. Hence every large submodule of $M$ is $\tau$-dense in
+$M$, and $M$ is $\tau$-full.
+\end{proof}
+
+\begin{example}\label{ex:16.2}
+A nonzero left $R$-module $M$ is $\tau_G$-semicocritical if and only if it is
+nonsingular and has finite uniform dimension.
+\end{example}
+
+For the Goldie torsion theory $\tau_G$, a module is $\tau_G$-torsionfree
+exactly when it is nonsingular \cite[Example 1.14]{Golan1986}. The example
+then follows from Proposition~\ref{prop:16.6} below.
+
+\begin{example}\label{ex:16.3}
+If $R$ is $\tau$-semicocritical as a left $R$-module, then $\tau\ge\tau_G$.
+\end{example}
+
+\begin{proof}
+Let $M$ be a nonzero $\tau$-torsionfree left $R$-module. Suppose that $M$ is
+not $\tau_G$-torsionfree. Then there exists a nonzero element $m\in M$ such
+that $(0:m)$ is a large left ideal of $R$. Since $R$ is
+$\tau$-semicocritical, Proposition~\ref{prop:16.1} shows that $R$ is
+$\tau$-full. Thus $(0:m)$ is $\tau$-dense in $R$, and
+\[
+  Rm\cong R/(0:m)
+\]
+is $\tau$-torsion. On the other hand, $Rm$ is a submodule of the
+$\tau$-torsionfree module $M$, and so $Rm$ is $\tau$-torsionfree. The only
+module that is both $\tau$-torsion and $\tau$-torsionfree is $0$; see
+Proposition~1.11 and Proposition~5.5 of \cite{Golan1986}. This contradicts
+$m\neq 0$. Hence every $\tau$-torsionfree left $R$-module is
+$\tau_G$-torsionfree, and so $\tau\ge\tau_G$ by Proposition~2.1 of
+\cite{Golan1986}.
+\end{proof}
+
+\begin{proposition}\label{prop:16.4}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. A uniform submodule of
+a $\tau$-semicocritical left $R$-module is $\tau$-cocritical.
+\end{proposition}
+
+\begin{proof}
+Let $N$ be a uniform submodule of a $\tau$-semicocritical left $R$-module
+$M$. Then $N$ is a nonzero submodule of $M$, so $N$ is
+$\tau$-semicocritical. By Proposition~\ref{prop:16.1}, $N$ is $\tau$-full.
+Every nonzero submodule of the uniform module $N$ is large in $N$. Hence every
+nonzero submodule of $N$ is $\tau$-dense in $N$. Since $N$ is
+$\tau$-torsionfree, it is $\tau$-cocritical.
+\end{proof}
+
+\lean{TorsionBook.Chapter16.isUniform_of_le}
+\leancaption{Lean proof of the first claim in Proposition~\ref{prop:16.4} (a nonzero submodule of a uniform module is uniform)}
+\begin{leancode}
+-- Lean proof of the first claim in Proposition 16.4 (a nonzero submodule of
+-- a uniform module is uniform).
+import Mathlib.Algebra.Module.Submodule.Lattice
+
+namespace TorsionBook.Chapter16
+
+variable {R X : Type*} [Ring R] [AddCommGroup X] [Module R X]
+
+/-- A nonzero submodule `N` is uniform when any two nonzero submodules of `N`
+have a nonzero intersection. -/
+def IsUniform (N : Submodule R X) : Prop :=
+  N ≠ ⊥ ∧ ∀ A B : Submodule R X, A ≤ N → B ≤ N →
+    A ≠ ⊥ → B ≠ ⊥ → A ⊓ B ≠ ⊥
+
+theorem isUniform_of_le {N A : Submodule R X} (hN : IsUniform N)
+    (hA : A ≤ N) (hne : A ≠ ⊥) : IsUniform A := by
+  refine ⟨hne, ?_⟩
+  intro B C hB hC hBne hCne
+  exact hN.2 B C (le_trans hB hA) (le_trans hC hA) hBne hCne
+
+end TorsionBook.Chapter16
+\end{leancode}
+
+\begin{proposition}\label{prop:16.5}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. If $M$ is a
+$\tau$-semicocritical left $R$-module, then there exist $\tau$-cocritical
+submodules $N_1,\ldots,N_t$ of $M$ such that $N_1\oplus\cdots\oplus N_t$ is
+a large, and hence $\tau$-dense, submodule of $M$.
+\end{proposition}
+
+\begin{proof}
+Since $M$ is $\tau$-semicocritical, it embeds into a finite direct sum of
+$\tau$-cocritical modules. Each $\tau$-cocritical module is uniform, and a
+finite direct sum of uniform modules has finite uniform dimension. A submodule
+of a module of finite uniform dimension also has finite uniform dimension.
+Thus $M$ has finite uniform dimension. A standard fact about modules of finite
+uniform dimension says that such a module has a large submodule that is a
+finite direct sum of uniform submodules; see \cite[Chapter 8]{Golan1986}.
+Write this large submodule as $N_1\oplus\cdots\oplus N_t$ with each $N_i$
+uniform. By Proposition~\ref{prop:16.4}, each $N_i$ is $\tau$-cocritical.
+Since $M$ is $\tau$-torsionfree, the large submodule
+$N_1\oplus\cdots\oplus N_t$ is $\tau$-dense in $M$ by Proposition~5.7 of
+\cite{Golan1986}.
+\end{proof}
+
+\begin{proposition}\label{prop:16.6}
+For a torsion theory $\tau$ on $R$-$\mathbf{Mod}$ and a left $R$-module $M$,
+the following conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $M$ is $\tau$-full and has finite uniform dimension;
+  \item $M$ is $\tau$-semicocritical.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The implication $(2)\Rightarrow(1)$ follows from
+Proposition~\ref{prop:16.1} and Proposition~\ref{prop:16.5}. Assume now that
+$(1)$ holds. By Proposition~1.14 of Goldie [1972] (cited in \cite[Chapter 16]{Golan1986}), there exist nonzero
+complement submodules $N_1,\ldots,N_n$ of $M$ such that
+\[
+  \bigcap_{i=1}^{n}N_i=0.
+\]
+Each quotient $M/N_i$ has a large submodule isomorphic to a submodule of $M$.
+Since submodules of $M$ are $\tau$-torsionfree, this large submodule is
+$\tau$-torsionfree. A module with a large $\tau$-torsionfree submodule is
+itself $\tau$-torsionfree, because a nonzero $\tau$-torsion submodule would
+meet the large submodule. Thus each $M/N_i$ is $\tau$-torsionfree.
+
+We also have a canonical embedding
+\[
+  M\longrightarrow \bigoplus_{i=1}^{n}M/N_i,\qquad
+  m\longmapsto (m+N_1,\ldots,m+N_n).
+\]
+Its kernel is $\bigcap_i N_i=0$. Let $A/N_i$ be a nonzero submodule of
+$M/N_i$. Then $A$ is a submodule of $M$ that properly contains $N_i$. By the
+choice of the complement submodules $N_i$, the submodule $A$ is large in $M$.
+Since $M$ is $\tau$-full by $(1)$, $A$ is $\tau$-dense in $M$. Therefore
+$A/N_i$ is $\tau$-dense in $M/N_i$. Hence every nonzero submodule of $M/N_i$
+is $\tau$-dense in $M/N_i$, and $M/N_i$ is $\tau$-cocritical. The embedding
+above now shows that $M$ is $\tau$-semicocritical.
+\end{proof}
+
+\begin{remarkstar}
+The original text prints ``$R$-tors'' in the statement of
+Proposition~\ref{prop:16.6}. The intended category is $R$-$\mathbf{Mod}$.
+\end{remarkstar}
+
+\begin{proposition}\label{prop:16.7}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. If $N$ is a
+$\tau$-dense submodule of a $\tau$-torsionfree left $R$-module $M$ of finite
+uniform dimension, then $M$ is $\tau$-semicocritical whenever $N$ is.
+\end{proposition}
+
+\begin{proof}
+If $N$ is $\tau$-semicocritical, then $N$ is $\tau$-full by
+Proposition~\ref{prop:16.1}. By Proposition~15.4 of \cite{Golan1986}, the
+$\tau$-torsionfree module $M$ is then $\tau$-full as well. The module $M$ has
+finite uniform dimension by hypothesis. So $M$ is $\tau$-semicocritical by
+Proposition~\ref{prop:16.6}.
+\end{proof}
+
+\begin{proposition}\label{prop:16.8}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$, and let $M$ be a
+$\tau$-torsionfree left $R$-module. Then the sum of two
+$\tau$-semicocritical submodules of $M$ is again $\tau$-semicocritical.
+\end{proposition}
+
+\begin{proof}
+Let $M'$ and $M''$ be $\tau$-semicocritical submodules of $M$. First suppose
+that $M''$ is $\tau$-cocritical. If $M'\cap M''=0$, then
+$M'+M''=M'\oplus M''$. A direct sum of two $\tau$-semicocritical modules is
+$\tau$-semicocritical: embed each summand into a finite sum of
+$\tau$-cocritical modules, and take the direct sum of the two embeddings.
+
+Assume now that $M'\cap M''\neq 0$. Then
+\[
+  (M'+M'')/M'\cong M''/(M'\cap M'')
+\]
+is $\tau$-torsion, because $M''$ is $\tau$-cocritical and $M'\cap M''$ is a
+nonzero submodule of $M''$. Thus $M'$ is $\tau$-dense in $M'+M''$. The
+$\tau$-torsionfree module $M'+M''$ has finite uniform dimension. Indeed, it
+is a quotient of the direct sum $M'\oplus M''$, and a quotient of a module of
+finite uniform dimension has finite uniform dimension. By
+Proposition~\ref{prop:16.7}, $M'+M''$ is $\tau$-semicocritical.
+
+Repeated use of this argument shows that $M'+M''$ is $\tau$-semicocritical
+whenever $M''$ is a finite sum of $\tau$-cocritical left $R$-modules. Now let
+$M''$ be an arbitrary $\tau$-semicocritical left $R$-module. By
+Proposition~\ref{prop:16.5}, $M''$ has a large submodule
+\[
+  N=N_1\oplus\cdots\oplus N_t
+\]
+with each $N_i$ $\tau$-cocritical. Since $M''$ is $\tau$-torsionfree, the
+large submodule $N$ is $\tau$-dense in $M''$. Hence the image
+$(M'+N)/M'$ in $(M'+M'')/M'$ is isomorphic to $N/(N\cap M')$, which is
+$\tau$-torsion. Thus $M'+N$ is $\tau$-dense in $M'+M''$. By the preceding
+paragraph, $M'+N$ is $\tau$-semicocritical. The module $M'+M''$ is
+$\tau$-torsionfree and has finite uniform dimension, as a quotient of
+$M'\oplus M''$. Proposition~\ref{prop:16.7} now shows that $M'+M''$ is
+$\tau$-semicocritical.
+\end{proof}
+
+\begin{corollary}\label{cor:16.9}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. Then the following
+conditions on a $\tau$-torsionfree left $R$-module $M$ are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $M$ is $\tau$-semicocritical;
+  \item $M$ has finite uniform dimension and there exists a finite direct sum
+  of $\tau$-cocritical submodules of $M$ which is a $\tau$-dense submodule of
+  $M$;
+  \item $M$ has finite uniform dimension and there exists a finite sum of
+  $\tau$-cocritical submodules of $M$ which is a $\tau$-dense submodule of
+  $M$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+The implication $(1)\Rightarrow(2)$ is Proposition~\ref{prop:16.5}, and
+$(2)\Rightarrow(3)$ is clear. Assume $(3)$. A finite sum of
+$\tau$-cocritical submodules is $\tau$-semicocritical by repeated use of
+Proposition~\ref{prop:16.8}. Since this sum is $\tau$-dense in $M$ and $M$
+has finite uniform dimension, Proposition~\ref{prop:16.7} shows that $M$ is
+$\tau$-semicocritical.
+\end{proof}
+
+\begin{proposition}\label{prop:16.10}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$, then the class of all
+$\tau$-semicocritical left $R$-modules is closed under taking
+$\tau$-torsionfree homomorphic images.
+\end{proposition}
+
+\begin{proof}
+Let $M$ be a $\tau$-semicocritical left $R$-module, and let $N$ be a
+$\tau$-pure submodule of $M$. We may assume that $N\neq M$, so that $M/N$ is
+nonzero. By Corollary~\ref{cor:16.9}, there exist $\tau$-cocritical
+submodules $M_1,\ldots,M_n$ of $M$ such that
+\[
+  M'=M_1\oplus\cdots\oplus M_n
+\]
+is $\tau$-dense, and hence large, in $M$.
+
+For each $h$ we have $M_h\cap N\neq 0$ or $M_h\cap N=0$. If $M_h\cap N\neq 0$,
+then $M_h/(M_h\cap N)$ is $\tau$-torsion, because $M_h$ is
+$\tau$-cocritical. On the other hand,
+\[
+  M_h/(M_h\cap N)\cong (M_h+N)/N,
+\]
+and this is a submodule of the $\tau$-torsionfree module $M/N$. A module that
+is both $\tau$-torsion and $\tau$-torsionfree is $0$, so $M_h\subseteq N$.
+Thus each $M_h$ is either contained in $N$ or disjoint from $N$.
+
+After renumbering, there is an integer $k$ with $0\le k\le n$ such that
+$M_h\cap N=0$ for $1\le h\le k$ and $M_h\subseteq N$ for $k<h\le n$. Let
+$v\colon M\to M/N$ be the canonical surjection. Let $M''$ be the sum of the
+images $M_hv$ for $1\le h\le k$. Each $M_hv$ is isomorphic to $M_h$, because
+$M_h\cap N=0$, and so each $M_hv$ is $\tau$-cocritical. Moreover,
+\[
+  (M/N)/M''\cong M/(M''+N).
+\]
+Since $M'=M''+(M'\cap N)$ and $M'\subseteq M''+N$, we have
+$M'+N=M''+N$. The module $M/M'$ is $\tau$-torsion, so its quotient
+$M/(M''+N)$ is also $\tau$-torsion. Hence $M''$ is a finite sum of
+$\tau$-cocritical submodules of $M/N$ and is $\tau$-dense in $M/N$.
+
+The module $M/N$ is a quotient of the $\tau$-semicocritical module $M$, and
+therefore has finite uniform dimension. By Corollary~\ref{cor:16.9},
+condition (3) holds for $M/N$, so $M/N$ is $\tau$-semicocritical.
+\end{proof}
+
+\begin{remarkstar}
+In the proof of Proposition~\ref{prop:16.10}, Golan states that the map $v$
+induces a monomorphism from $M_1\oplus\cdots\oplus M_k$ into $M/N$. This need
+not hold: for the trivial torsion theory, a diagonal submodule of a direct sum
+of two simple modules gives a counterexample. The argument above uses only the
+finite sum of the images $M_hv$ and Corollary~\ref{cor:16.9}(3).
+\end{remarkstar}
+
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$ and $M$ is a left
+$R$-module, then the \emph{$\tau$-semisocle} of $M$, denoted by
+$\tau$-$\operatorname{ssoc}(M)$, is the sum of all $\tau$-semicocritical
+submodules of $M$. By convention, the sum of an empty family of submodules of
+$M$ is $0$.
+
+\begin{corollary}\label{cor:16.11}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $M'$ be a
+$\tau$-torsionfree left $R$-module. For any left $R$-module $M$ and any
+$R$-homomorphism $\alpha\colon M\to M'$, we have
+\[
+  [\tau\text{-}\operatorname{ssoc}(M)]\alpha
+  \subseteq \tau\text{-}\operatorname{ssoc}(M').
+\]
+\end{corollary}
+
+\begin{proof}
+Every $\tau$-semicocritical submodule $A$ of $M$ has image $A\alpha$ that is
+either $0$ or a $\tau$-torsionfree homomorphic image of $A$, because $M'$ is
+$\tau$-torsionfree. In the second case $A\alpha$ is $\tau$-semicocritical by
+Proposition~\ref{prop:16.10}. In either case $A\alpha$ is contained in
+$\tau$-$\operatorname{ssoc}(M')$. Now take the sum over all $A$.
+\end{proof}
+
+\begin{proposition}\label{prop:16.12}
+Let $M$ and $N$ be left $R$-modules and let $\alpha\colon M\to N$ be an
+$R$-homomorphism. If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$, then:
+\begin{enumerate}[label=(\arabic*)]
+  \item $[\tau\text{-}\operatorname{ssoc}(M)]\alpha\subseteq T_\tau(N)$
+  whenever $\ker(\alpha)$ is large in $M$;
+  \item $[\tau\text{-}\operatorname{ssoc}(M)]\alpha\subseteq
+  \tau\text{-}\operatorname{ssoc}(N)$ whenever $N$ is $\tau$-torsionfree.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Let $x\in\tau$-$\operatorname{ssoc}(M)$. Then $x=x_1+\cdots+x_n$, where
+each $Rx_i$ is a $\tau$-semicocritical submodule of $M$. For each $i$, the
+submodule $\ker(\alpha)\cap Rx_i$ is large in $Rx_i$. Since $Rx_i$ is
+$\tau$-semicocritical, it is $\tau$-full by Proposition~\ref{prop:16.1}.
+Thus $\ker(\alpha)\cap Rx_i$ is $\tau$-dense in $Rx_i$, and so
+\[
+  Rx_i\alpha\cong Rx_i/[\ker(\alpha)\cap Rx_i]
+\]
+is $\tau$-torsion. The sum $\sum_i Rx_i\alpha$ is a homomorphic image of a
+direct sum of $\tau$-torsion modules, hence is $\tau$-torsion. It contains
+$x\alpha$. Thus $x\alpha\in T_\tau(N)$.
+
+(2) Assume that $N$ is $\tau$-torsionfree. It suffices to show that $M\alpha$
+is $\tau$-semicocritical whenever $M$ is $\tau$-semicocritical, because
+$\tau$-$\operatorname{ssoc}(M)$ is a sum of such submodules and $M\alpha$ is
+$\tau$-torsionfree. So let $M$ be $\tau$-semicocritical. Then $M\alpha$ is
+$\tau$-torsionfree.
+
+First we show that $M\alpha$ is $\tau$-full. Let $N'$ be a large submodule of
+$M\alpha$. Then $N'\alpha^{-1}$ is a large submodule of $M$. Since $M$ is
+$\tau$-full by Proposition~\ref{prop:16.1}, $N'\alpha^{-1}$ is $\tau$-dense
+in $M$. Since $\ker(\alpha)\subseteq N'\alpha^{-1}$, we have
+\[
+  (M\alpha)/N'\cong M/(N'\alpha^{-1}),
+\]
+and this module is $\tau$-torsion. Hence $N'$ is $\tau$-dense in $M\alpha$,
+and $M\alpha$ is $\tau$-full.
+
+By Proposition~\ref{prop:16.6}, $M$ has a large submodule
+$M'=M_1\oplus\cdots\oplus M_k$ with each $M_i$ uniform. By
+Proposition~\ref{prop:16.4}, each $M_i$ is $\tau$-cocritical. The restriction
+of $\alpha$ to $M_i$ is either monic or the zero map. Indeed, if its kernel is
+nonzero, then the kernel is $\tau$-dense in the $\tau$-cocritical module
+$M_i$; hence $M_i\alpha$ is $\tau$-torsion. But $M_i\alpha\subseteq N$ is
+$\tau$-torsionfree, so $M_i\alpha=0$. Thus for each $i$ the image
+$M_i\alpha$ is either $0$ or isomorphic to $M_i$, and in the second case it
+is $\tau$-cocritical. By Proposition~\ref{prop:16.8}, the sum
+$M'\alpha=\sum_i M_i\alpha$ is $\tau$-semicocritical. Since $M'$ is
+$\tau$-dense in $M$ and $\alpha$ is onto $M\alpha$, the image $M'\alpha$ is
+$\tau$-dense in $M\alpha$, and hence large there because $M\alpha$ is
+$\tau$-torsionfree. Thus $M'\alpha$ has finite uniform dimension. A module
+with a large submodule of finite uniform dimension has finite uniform
+dimension. Hence $M\alpha$ has finite uniform dimension. By
+Proposition~\ref{prop:16.7}, $M\alpha$ is $\tau$-semicocritical.
+\end{proof}
+
+\lean{TorsionBook.Chapter16.isLargeIn_inf}
+\leancaption{Lean proof of the restriction step for large submodules (used in Proposition~\ref{prop:16.12})}
+\begin{leancode}
+-- Lean proof of the restriction step for large submodules (used in
+-- Proposition 16.12).
+import Mathlib.Algebra.Module.Submodule.Lattice
+
+namespace TorsionBook.Chapter16
+
+variable {R X : Type*} [Ring R] [AddCommGroup X] [Module R X]
+
+/-- A submodule `N` is large in a submodule `T` when `N ≤ T` and every nonzero
+submodule of `T` meets `N` nontrivially. -/
+def IsLargeIn (N T : Submodule R X) : Prop :=
+  N ≤ T ∧ ∀ A : Submodule R X, A ≤ T → A ≠ ⊥ → A ⊓ N ≠ ⊥
+
+theorem isLargeIn_inf {N T A : Submodule R X} (hN : IsLargeIn N T)
+    (hA : A ≤ T) : IsLargeIn (A ⊓ N) A := by
+  refine ⟨inf_le_left, ?_⟩
+  intro B hB hBne
+  have hBT : B ≤ T := le_trans hB hA
+  have hBN : B ⊓ N ≠ ⊥ := hN.2 B hBT hBne
+  have hEq : B ⊓ (A ⊓ N) = B ⊓ N := by
+    rw [← inf_assoc, inf_eq_left.mpr hB]
+  rw [hEq]
+  exact hBN
+
+end TorsionBook.Chapter16
+\end{leancode}
+
+\begin{proposition}\label{prop:16.13}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $M$ be a left
+$R$-module such that $\tau$-$\operatorname{ssoc}(M)$ is $\tau$-torsionfree.
+Then:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\tau$-$\operatorname{ssoc}(N)=N\cap
+  \tau$-$\operatorname{ssoc}(M)$ for any submodule $N$ of $M$;
+  \item every nonzero submodule of $\tau$-$\operatorname{ssoc}(M)$ contains a
+  $\tau$-cocritical submodule.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) The inclusion $\tau$-$\operatorname{ssoc}(N)\subseteq N\cap
+\tau$-$\operatorname{ssoc}(M)$ is clear. Conversely, take
+$x\in N\cap\tau$-$\operatorname{ssoc}(M)$. Then there exist
+$\tau$-semicocritical submodules $M_1,\ldots,M_t$ of $M$ such that
+$x\in M'=\sum_{j=1}^{t}M_j$. By hypothesis, $M'$ is
+$\tau$-torsionfree, because $M'\subseteq\tau$-$\operatorname{ssoc}(M)$. By
+Proposition~\ref{prop:16.8}, $M'$ is $\tau$-semicocritical. The submodule
+$N\cap M'$ is a nonzero submodule of $M'$ (it contains $x$ when $x\ne 0$), so
+it is $\tau$-semicocritical. Hence $x\in\tau$-$\operatorname{ssoc}(N)$. The
+case $x=0$ is trivial.
+
+(2) Let $N$ be a nonzero submodule of $\tau$-$\operatorname{ssoc}(M)$, and
+let $0\ne x\in N$. There exist $\tau$-semicocritical submodules
+$N_1,\ldots,N_t$ of $M$ with $Rx\subseteq\sum_j N_j$. By
+Proposition~\ref{prop:16.8}, the sum $\sum_j N_j$ is
+$\tau$-semicocritical, because it is contained in
+$\tau$-$\operatorname{ssoc}(M)$ and hence is $\tau$-torsionfree. Therefore
+$Rx$, being a nonzero submodule of a $\tau$-semicocritical module, is
+$\tau$-semicocritical. By Corollary~\ref{cor:16.9}, the module $Rx$ has a
+$\tau$-cocritical submodule.
+\end{proof}
+
+We can now extend the definition of the $\tau$-semisocle to all ordinals. Let
+$M$ be a left $R$-module and let $i$ be an ordinal. Define
+$\tau$-$\operatorname{ssoc}_i(M)$ as follows:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\tau$-$\operatorname{ssoc}_0(M)=\tau$-
+  $\operatorname{ssoc}(M)$;
+  \item if $i$ is not a limit ordinal, then
+  $\tau$-$\operatorname{ssoc}_i(M)/\tau$-
+  $\operatorname{ssoc}_{i-1}(M)$ is the $\tau$-purification of
+  $\tau$-$\operatorname{ssoc}\bigl(M/\tau$-
+  $\operatorname{ssoc}_{i-1}(M)\bigr)$ in
+  $M/\tau$-$\operatorname{ssoc}_{i-1}(M)$;
+  \item if $i$ is a limit ordinal, then
+  $\tau$-$\operatorname{ssoc}_i(M)$ is the $\tau$-purification of
+  $\bigcup_{j<i}\tau$-$\operatorname{ssoc}_j(M)$ in $M$.
+\end{enumerate}
+
+\begin{proposition}\label{prop:16.14}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $N$ be a
+submodule of a $\tau$-torsionfree left $R$-module $M$. Then:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\tau$-$\operatorname{ssoc}_i(N)=N\cap
+  \tau$-$\operatorname{ssoc}_i(M)$ for every ordinal $i$;
+  \item $\tau$-$\operatorname{ssoc}_{i+1}(N)/\tau$-
+  $\operatorname{ssoc}_i(N)$ is isomorphic to a submodule of
+  $\tau$-$\operatorname{ssoc}_{i+1}(M)/\tau$-
+  $\operatorname{ssoc}_i(M)$ for every ordinal $i$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) For $i=0$ this is Proposition~\ref{prop:16.13}(1), because
+$M$ is $\tau$-torsionfree and submodules of $M$ are $\tau$-torsionfree.
+Consider the case $i=1$. If
+$x\in N\cap\tau$-$\operatorname{ssoc}_1(M)$, then there exists a
+$\tau$-dense left ideal $I$ of $R$ such that
+$Ix\subseteq\tau$-$\operatorname{ssoc}(M)\cap N
+=\tau$-$\operatorname{ssoc}(N)$. Therefore $x$ belongs to the
+$\tau$-purification of $\tau$-$\operatorname{ssoc}(N)$ in $M$, that is, to
+$\tau$-$\operatorname{ssoc}_1(N)$. Thus
+$N\cap\tau$-$\operatorname{ssoc}_1(M)\subseteq
+\tau$-$\operatorname{ssoc}_1(N)$. The reverse inclusion is immediate, and we
+have equality.
+
+Now let $i>1$ and assume that the result holds for every ordinal $j<i$. There
+are two cases.
+
+Case I: $i$ is a limit ordinal. If
+$x\in\tau$-$\operatorname{ssoc}_i(N)$, then there exists a $\tau$-dense left
+ideal $I$ of $R$ such that
+\[
+  Ix\subseteq\bigcup_{j<i}\tau\text{-}\operatorname{ssoc}_j(N)
+  =\bigcup_{j<i}\bigl[\tau\text{-}\operatorname{ssoc}_j(M)\cap N\bigr]
+  =N\cap\Bigl(\bigcup_{j<i}\tau\text{-}\operatorname{ssoc}_j(M)\Bigr).
+\]
+Thus an element $x$ of $N$ belongs to
+$\tau$-$\operatorname{ssoc}_i(N)$ if and only if it belongs to
+$\tau$-$\operatorname{ssoc}_i(M)$. Hence
+$\tau$-$\operatorname{ssoc}_i(N)=N\cap
+\tau$-$\operatorname{ssoc}_i(M)$.
+
+Case II: $i$ is not a limit ordinal. Suppose that
+$x\in N\cap\tau$-$\operatorname{ssoc}_i(M)$. Then there exists a
+$\tau$-dense left ideal $I$ of $R$ such that
+\[
+  Ix+\tau\text{-}\operatorname{ssoc}_{i-1}(M)
+  =I\bigl(x+\tau\text{-}\operatorname{ssoc}_{i-1}(M)\bigr)
+\]
+belongs to
+\[
+  \tau\text{-}\operatorname{ssoc}\bigl(M/\tau\text{-}
+  \operatorname{ssoc}_{i-1}(M)\bigr)
+  \cap\bigl[(N+\tau\text{-}\operatorname{ssoc}_{i-1}(M))/
+  \tau\text{-}\operatorname{ssoc}_{i-1}(M)\bigr].
+\]
+By the induction hypothesis and Proposition~\ref{prop:16.13}, this image
+belongs to
+\[
+  \begin{gathered}
+  \tau\text{-}\operatorname{ssoc}\Bigl(
+  \bigl[N+\tau\text{-}\operatorname{ssoc}_{i-1}(M)\bigr]/
+  \tau\text{-}\operatorname{ssoc}_{i-1}(M)\Bigr)\\
+  \cong\tau\text{-}\operatorname{ssoc}\Bigl(
+  N/\bigl[N\cap\tau\text{-}\operatorname{ssoc}_{i-1}(M)\bigr]\Bigr)
+  =\tau\text{-}\operatorname{ssoc}\bigl(N/
+  \tau\text{-}\operatorname{ssoc}_{i-1}(N)\bigr).
+  \end{gathered}
+\]
+This shows that $x\in\tau$-$\operatorname{ssoc}_i(N)$.
+
+Conversely, if $y\in\tau$-$\operatorname{ssoc}_i(N)$, then there exists a
+$\tau$-dense left ideal $H$ of $R$ such that
+\[
+  Hy+\tau\text{-}\operatorname{ssoc}_{i-1}(N)
+  =H\bigl(y+\tau\text{-}\operatorname{ssoc}_{i-1}(N)\bigr)
+  \subseteq\tau\text{-}\operatorname{ssoc}\bigl(
+  N/\tau\text{-}\operatorname{ssoc}_{i-1}(N)\bigr).
+\]
+Using the induction hypothesis and Proposition~\ref{prop:16.13}, we obtain
+\begin{align*}
+  \tau\text{-}\operatorname{ssoc}\bigl(
+  N/\tau\text{-}\operatorname{ssoc}_{i-1}(N)\bigr)
+  &\cong\tau\text{-}\operatorname{ssoc}\Bigl(
+  N/\bigl[N\cap\tau\text{-}\operatorname{ssoc}_{i-1}(M)\bigr]\Bigr)\\
+  &\cong\tau\text{-}\operatorname{ssoc}\Bigl(
+  \bigl[N+\tau\text{-}\operatorname{ssoc}_{i-1}(M)\bigr]/
+  \tau\text{-}\operatorname{ssoc}_{i-1}(M)\Bigr)\\
+  &\subseteq\tau\text{-}\operatorname{ssoc}\bigl(
+  M/\tau\text{-}\operatorname{ssoc}_{i-1}(M)\bigr).
+\end{align*}
+Therefore $y+\tau$-$\operatorname{ssoc}_{i-1}(M)$ belongs to
+$\tau$-$\operatorname{ssoc}_i(M)\cap N$.
+
+(2) By (1),
+\begin{align*}
+  \tau\text{-}\operatorname{ssoc}_{i+1}(N)/\tau\text{-}
+  \operatorname{ssoc}_i(N)
+  &=\bigl[\tau\text{-}\operatorname{ssoc}_{i+1}(M)\cap N\bigr]/
+  \bigl[\tau\text{-}\operatorname{ssoc}_i(M)\cap N\bigr]\\
+  &\cong\bigl[\tau\text{-}\operatorname{ssoc}_i(M)+
+  (\tau\text{-}\operatorname{ssoc}_{i+1}(M)\cap N)\bigr]/
+  \tau\text{-}\operatorname{ssoc}_i(M)\\
+  &\subseteq\tau\text{-}\operatorname{ssoc}_{i+1}(M)/\tau\text{-}
+  \operatorname{ssoc}_i(M).
+\end{align*}
+\end{proof}
+
+\begin{remarkstar}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $M$ be a
+$\tau$-torsionfree left $R$-module. Then there exists a least ordinal $h$ such
+that
+\[
+  \tau\text{-}\operatorname{ssoc}_h(M)
+  =\tau\text{-}\operatorname{ssoc}_i(M)
+  \qquad\text{for all }i\ge h.
+\]
+Moreover, if every nonzero $\tau$-torsionfree homomorphic image of $M$ has a
+semicocritical submodule, then it is easy to see that
+$\tau$-$\operatorname{ssoc}_h(M)=M$.
+\end{remarkstar}
+
+\subsection*{Exercises}
+
+Golan's Chapter 16 contains no exercises. The following review problems use
+only the results of this chapter.
+
+\begin{exercise}\label{ex:16.101}
+Show that every $\tau$-cocritical left $R$-module is
+$\tau$-semicocritical and $\tau$-full.
+\end{exercise}
+
+\begin{exercise}\label{ex:16.102}
+Show that the class of $\tau$-semicocritical left $R$-modules is closed under
+nonzero submodules and finite direct sums.
+\end{exercise}
+
+\begin{exercise}\label{ex:16.103}
+Let $M$ be a nonzero $\tau$-semicocritical left $R$-module. Show that $M$
+contains a nonzero $\tau$-cocritical submodule.
+\end{exercise}
+
+\begin{exercise}\label{ex:16.104}
+Let $M$ be a left $R$-module and let $N$ be a submodule of $M$. Show that
+$\tau$-$\operatorname{ssoc}(N)\subseteq
+\tau$-$\operatorname{ssoc}(M)\cap N$.
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\begin{itemize}
+  \item \ref{ex:16.101}: Take $M$ itself as the single summand in the
+  definition of $\tau$-semicocritical. For $\tau$-full, use
+  Proposition~\ref{prop:16.1}.
+  \item \ref{ex:16.102}: A submodule of a module that embeds in a finite sum
+  of $\tau$-cocritical modules embeds in the same sum. For a direct sum
+  $M\oplus N$, embed $M$ and $N$ separately and add the two embeddings.
+  \item \ref{ex:16.103}: Apply Proposition~\ref{prop:16.5} or
+  Corollary~\ref{cor:16.9}. The large submodule in
+  Proposition~\ref{prop:16.5} is a direct sum of nonzero
+  $\tau$-cocritical submodules.
+  \item \ref{ex:16.104}: The inclusion follows because a
+  $\tau$-semicocritical submodule of $N$ is a submodule of $M$, and the sum
+  of all such submodules of $N$ is contained in $N$ and in
+  $\tau$-$\operatorname{ssoc}(M)$.
+\end{itemize}

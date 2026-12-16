@@ -1,0 +1,705 @@
+\chapter{Relatively divisible modules}
+\label{chap:12}
+
+In this chapter we fix a torsion theory $\tau$ on the category
+$R$-$\mathbf{Mod}$ of left $R$-modules. We follow Golan
+\cite[Chapter 12]{Golan1986}. We continue to write composition in the
+usual order.
+
+Recall that a submodule $N$ of a left $R$-module $M$ is
+\emph{$\tau$-pure} when $M/N$ is $\tau$-torsionfree. A torsion theory
+$\tau$ is \emph{pure-inductive} when the union of an ascending chain
+of $\tau$-pure submodules is again $\tau$-pure. By Proposition 6.18
+of \cite[Chapter 6]{Golan1986}, every torsion theory over a left
+noetherian ring is pure-inductive. A sufficient condition is that the
+filter of $\tau$-dense left ideals of $R$ has a cofinal subset of
+finitely generated left ideals. A submodule $N$ of $M$ is \emph{$\tau$-purely large} in $M$ if $N$ is
+$\tau$-pure and no nonzero submodule $N'$ disjoint from $N$ has
+$N\oplus N'$ again $\tau$-pure in $M$.
+
+\lean{TorsionBook.Chapter12.IsTauTorsion}
+\leancaption{Lean definition: $\tau$-torsion module}
+\begin{leancode}
+-- Lean definition of a tau-torsion module
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 12 of the torsion-theories rewrite: relatively divisible
+modules. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter12
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+end TorsionBook.Chapter12
+\end{leancode}
+\lean{TorsionBook.Chapter12.IsTauTorsionFree}
+\leancaption{Lean definition: $\tau$-torsionfree module}
+\begin{leancode}
+-- Lean definition of a tau-torsionfree module
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 12 of the torsion-theories rewrite: relatively divisible
+modules. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter12
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A module `M` is τ-torsionfree when nonzero elements of `M` are
+separated by maps to `E`. -/
+def IsTauTorsionFree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ∃ f : M →ₗ[R] E, f m ≠ 0
+
+end TorsionBook.Chapter12
+\end{leancode}
+
+\section{Divisible modules and extension properties}
+\label{sec:12.1}
+
+The next definition is dual to that of a relatively projective module.
+Instead of lifting maps along epimorphisms with torsion kernel, we
+extend maps along monomorphisms with torsionfree cokernel.
+
+\begin{definition}[$\tau$-divisible module]
+\label{def:12.1}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. A left
+$R$-module $M$ is \emph{$\tau$-divisible} if, for every $R$-monomorphism
+$\iota\colon N'\to N$ whose cokernel $N/N'$ is $\tau$-torsionfree and
+every $R$-homomorphism $\varphi\colon N'\to M$, there exists an
+$R$-homomorphism $\psi\colon N\to M$ with $\psi\circ\iota=\varphi$.
+\end{definition}
+
+\begin{proposition}[Golan 12.1]
+\label{prop:12.1}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. The following
+conditions on a left $R$-module $M$ are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $M$ is $\tau$-divisible;
+  \item If
+  \[
+    (0)\to N'\to N\to N''\to (0)
+  \]
+  is an exact sequence of left $R$-modules for which
+  \[
+    (0)\to T_\tau(N')\to T_\tau(N)\to T_\tau(N'')\to (0)
+  \]
+  is split exact, then every $R$-homomorphism $N'\to M$ extends to an
+  $R$-homomorphism $N\to M$;
+  \item $\operatorname{Ext}^1(N,M)=0$ for every $\tau$-torsionfree
+  left $R$-module $N$;
+  \item If $M$ is a $\tau$-pure submodule of a left $R$-module $N$,
+  then $M$ is a direct summand of $N$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Leftrightarrow$(2). Assume (1) and let
+\[
+  (0)\to N'\xrightarrow{\ \alpha\ }N\xrightarrow{\ \beta\ }N''
+  \to (0)
+\]
+be an exact sequence for which
+$(0)\to T_\tau(N')\to T_\tau(N)\to T_\tau(N'')\to(0)$ is split exact.
+Choose an $R$-homomorphism $\theta\colon T_\tau(N'')\to T_\tau(N)$ with
+$\beta\circ\theta=\mathrm{id}$ on $T_\tau(N'')$, so that
+\[
+  T_\tau(N)=\alpha(T_\tau(N'))\oplus\theta(T_\tau(N'')).
+\]
+The intersection $\alpha(N')\cap\theta(T_\tau(N''))$ is contained in
+$\alpha(T_\tau(N'))$ because $T_\tau(N)\cap\alpha(N')=\alpha(T_\tau(N'))$.
+It is therefore zero. Moreover,
+\[
+  \alpha(N')\oplus\theta(T_\tau(N''))=\beta^{-1}(T_\tau(N'')).
+\]
+Indeed, if $x\in N$ and $\beta(x)\in T_\tau(N'')$, then
+$x-\theta(\beta(x))\in\ker\beta=\alpha(N')$. The quotient
+\[
+  N/[\alpha(N')\oplus\theta(T_\tau(N''))]\cong
+  N''/T_\tau(N'')
+\]
+is $\tau$-torsionfree. Thus $\alpha(N')\oplus\theta(T_\tau(N''))$ is
+$\tau$-pure in $N$. If $\varphi\colon N'\to M$ is an
+$R$-homomorphism, we can define an $R$-homomorphism $\psi$ on
+$\alpha(N')\oplus\theta(T_\tau(N''))$ by
+$\psi(\alpha(x)+\theta(z))=\varphi(x)$, and it is well defined because
+the intersection is zero. By (1) it extends to an
+$R$-homomorphism $\psi'\colon N\to M$. The restriction of $\psi'$ to
+$N'$ is $\varphi$.
+
+Conversely, assume (2). If $N'$ is a $\tau$-pure submodule of a left
+$R$-module $N$, then $T_\tau(N/N')=0$. Hence the sequence
+\[
+  (0)\to T_\tau(N')\to T_\tau(N)\to T_\tau(N/N')\to (0)
+\]
+is split exact, and (2) yields (1).
+
+(1)$\Leftrightarrow$(3). If $M$ is $\tau$-divisible and $N$ is a
+$\tau$-torsionfree left $R$-module, take a free presentation
+\[
+  (0)\longrightarrow K\longrightarrow F\longrightarrow N\longrightarrow (0).
+\]
+The resulting exact sequence
+\[
+  \operatorname{Hom}_R(F,M)\longrightarrow\operatorname{Hom}_R(K,M)
+  \longrightarrow\operatorname{Ext}^1(N,M)\longrightarrow (0)
+\]
+has epic left-hand map by (1), since $N$ is $\tau$-torsionfree. Hence
+$\operatorname{Ext}^1(N,M)=0$. Conversely, assume
+$\operatorname{Ext}^1(N,M)=0$ for every $\tau$-torsionfree $N$ and
+let $N'$ be a $\tau$-pure submodule of a left $R$-module $N$. Then
+$N/N'$ is $\tau$-torsionfree, and the exact sequence
+\[
+  \operatorname{Hom}_R(N,M)\longrightarrow\operatorname{Hom}_R(N',M)
+  \longrightarrow\operatorname{Ext}^1(N/N',M)=0
+\]
+shows that every map $N'\to M$ extends to $N$.
+
+(3)$\Leftrightarrow$(4). If $M$ is a $\tau$-pure submodule of $N$,
+then $N/M$ is $\tau$-torsionfree. By (3), the identity map of $M$
+extends to an $R$-homomorphism $r\colon N\to M$. Then $M$ is a direct
+summand of $N$, with projection $r$. Conversely, assume (4) and let $N$ be a
+$\tau$-torsionfree left $R$-module with a free presentation
+\[
+  (0)\longrightarrow K\longrightarrow F\longrightarrow N\longrightarrow (0).
+\]
+Because $F/K\cong N$ is $\tau$-torsionfree, $K$ is $\tau$-pure in $F$.
+By (4), $K$ is a direct summand of $F$, so $N$ is projective. Hence
+$\operatorname{Ext}^1(N,M)=0$.
+\end{proof}
+
+\lean{TorsionBook.Chapter12.IsTauDivisible}
+\leancaption{Lean definition: $\tau$-divisible module}
+\begin{leancode}
+-- Lean definition of a tau-divisible module
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 12 of the torsion-theories rewrite: relatively divisible
+modules. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter12
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A module `M` is τ-torsionfree when nonzero elements of `M` are
+separated by maps to `E`. -/
+def IsTauTorsionFree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ∃ f : M →ₗ[R] E, f m ≠ 0
+
+/-- `M` is τ-divisible when it has the extension property for every
+monomorphism whose cokernel is τ-torsionfree. -/
+def IsTauDivisible (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ {N N' : Type u} [AddCommGroup N] [Module R N] [AddCommGroup N'] [Module R N']
+    (ι : N' →ₗ[R] N), Function.Injective ι →
+    IsTauTorsionFree R E (N ⧸ LinearMap.range ι) →
+    ∀ (φ : N' →ₗ[R] M), ∃ ψ : N →ₗ[R] M, ψ.comp ι = φ
+
+end TorsionBook.Chapter12
+\end{leancode}
+\lean{TorsionBook.Chapter12.exists_retraction_of_isTauPure}
+\leancaption{Lean proof of Proposition~\ref{prop:12.1}, (1) implies (4)}
+\begin{leancode}
+-- Lean proof of Proposition 12.1, (1) implies (4)
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 12 of the torsion-theories rewrite: relatively divisible
+modules. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter12
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A module `M` is τ-torsionfree when nonzero elements of `M` are
+separated by maps to `E`. -/
+def IsTauTorsionFree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ∃ f : M →ₗ[R] E, f m ≠ 0
+
+/-- `M` is τ-divisible when it has the extension property for every
+monomorphism whose cokernel is τ-torsionfree. -/
+def IsTauDivisible (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ {N N' : Type u} [AddCommGroup N] [Module R N] [AddCommGroup N'] [Module R N']
+    (ι : N' →ₗ[R] N), Function.Injective ι →
+    IsTauTorsionFree R E (N ⧸ LinearMap.range ι) →
+    ∀ (φ : N' →ₗ[R] M), ∃ ψ : N →ₗ[R] M, ψ.comp ι = φ
+
+/-- Proposition 12.1, (1) implies (4): if `M` is τ-divisible and
+τ-pure in `N`, then `M` is a direct summand of `N`. -/
+theorem exists_retraction_of_isTauPure {E N : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup N] [Module R N]
+    (M : Submodule R N) (hM : IsTauDivisible R E M)
+    (hpure : IsTauTorsionFree R E (N ⧸ M)) :
+    ∃ r : N →ₗ[R] M, r.comp M.subtype = LinearMap.id := by
+  have hpure' : IsTauTorsionFree R E (N ⧸ LinearMap.range M.subtype) := by
+    rw [Submodule.range_subtype]
+    exact hpure
+  obtain ⟨r, hr⟩ := hM M.subtype M.subtype_injective hpure' LinearMap.id
+  exact ⟨r, hr⟩
+
+end TorsionBook.Chapter12
+\end{leancode}
+
+\begin{proposition}[Golan 12.2]
+\label{prop:12.2}
+If $\tau$ is a pure-inductive torsion theory on $R$-$\mathbf{Mod}$,
+then for a left $R$-module $M$ the following conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $M$ is $\tau$-divisible;
+  \item Every $R$-homomorphism from a $\tau$-pure left ideal of $R$ to
+  $M$ can be extended to an $R$-homomorphism from $R$ to $M$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Condition (1) implies (2) because a $\tau$-pure left ideal $I$ of $R$
+gives a monomorphism $I\to R$ whose cokernel $R/I$ is
+$\tau$-torsionfree. The converse is proved in the same way as the
+implication (2)$\Rightarrow$(1) of Proposition 8.2 of
+\cite[Chapter 8]{Golan1986}. We start with a map defined on a
+$\tau$-pure submodule and extend it, using Zorn's Lemma, to a maximal
+domain. The union of a chain of $\tau$-pure submodules is again
+$\tau$-pure because $\tau$ is pure-inductive, so the maximal domain is
+all of the ambient module.
+\end{proof}
+
+By Proposition 6.18 of \cite[Chapter 6]{Golan1986}, the hypothesis of
+Proposition \ref{prop:12.2} holds whenever the filter of $\tau$-dense
+left ideals of $R$ has a cofinal subset of finitely generated left
+ideals.
+
+\begin{proposition}[Golan 12.3]
+\label{prop:12.3}
+If $R$ is a left noetherian ring and $\tau$ is a torsion theory on
+$R$-$\mathbf{Mod}$, then:
+\begin{enumerate}[label=(\arabic*)]
+  \item If $\{N_i\mid i\in\Omega\}$ is a directed set of
+  $\tau$-divisible submodules of a left $R$-module $M$, then
+  $\sum_{i\in\Omega}N_i$ is $\tau$-divisible;
+  \item If $\{M_i\mid i\in\Omega\}$ is a set of $\tau$-divisible left
+  $R$-modules, then $\bigoplus_{i\in\Omega}M_i$ is $\tau$-divisible.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Let $\{N_i\mid i\in\Omega\}$ be a directed set of
+$\tau$-divisible submodules of a left $R$-module $M$ and let
+$N=\sum_{i\in\Omega}N_i$. Let $I$ be a $\tau$-pure left ideal of $R$
+and let $\alpha\colon I\to N$ be an $R$-homomorphism. Since $R$ is
+left noetherian, $I$ is finitely generated. Hence there is an element
+$h\in\Omega$ with $\alpha(I)\subseteq N_h$. Since $N_h$ is
+$\tau$-divisible, $\alpha$ extends to an $R$-homomorphism $R\to N_h$,
+and hence to an $R$-homomorphism $R\to N$. The torsion theory $\tau$
+is pure-inductive by Proposition 6.18 of
+\cite[Chapter 6]{Golan1986}; Proposition \ref{prop:12.2} now shows
+that $N$ is $\tau$-divisible.
+
+(2) The direct sum $\bigoplus_{i\in\Omega}M_i$ is the directed union
+of the finite direct sums of the modules $M_i$. A finite direct sum of
+$\tau$-divisible modules is $\tau$-divisible: this follows from
+Proposition \ref{prop:12.1}(3), since $\operatorname{Ext}^1$ turns
+finite direct sums in the second variable into finite direct sums.
+Then (1) gives (2).
+\end{proof}
+
+\lean{TorsionBook.Chapter12.isTauDivisible_prod}
+\leancaption{Lean proof that a finite product of $\tau$-divisible modules is $\tau$-divisible}
+\begin{leancode}
+-- Lean proof that a finite product of tau-divisible modules is tau-divisible
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 12 of the torsion-theories rewrite: relatively divisible
+modules. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter12
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A module `M` is τ-torsionfree when nonzero elements of `M` are
+separated by maps to `E`. -/
+def IsTauTorsionFree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ∃ f : M →ₗ[R] E, f m ≠ 0
+
+/-- `M` is τ-divisible when it has the extension property for every
+monomorphism whose cokernel is τ-torsionfree. -/
+def IsTauDivisible (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ {N N' : Type u} [AddCommGroup N] [Module R N] [AddCommGroup N'] [Module R N']
+    (ι : N' →ₗ[R] N), Function.Injective ι →
+    IsTauTorsionFree R E (N ⧸ LinearMap.range ι) →
+    ∀ (φ : N' →ₗ[R] M), ∃ ψ : N →ₗ[R] M, ψ.comp ι = φ
+
+/-- Proposition 12.1, (1) implies (4): if `M` is τ-divisible and
+τ-pure in `N`, then `M` is a direct summand of `N`. -/
+theorem exists_retraction_of_isTauPure {E N : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup N] [Module R N]
+    (M : Submodule R N) (hM : IsTauDivisible R E M)
+    (hpure : IsTauTorsionFree R E (N ⧸ M)) :
+    ∃ r : N →ₗ[R] M, r.comp M.subtype = LinearMap.id := by
+  have hpure' : IsTauTorsionFree R E (N ⧸ LinearMap.range M.subtype) := by
+    rw [Submodule.range_subtype]
+    exact hpure
+  obtain ⟨r, hr⟩ := hM M.subtype M.subtype_injective hpure' LinearMap.id
+  exact ⟨r, hr⟩
+
+/-- Exercise 12.1: a direct summand of a τ-divisible module is
+τ-divisible. -/
+theorem isTauDivisible_of_retract {E P M : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup P] [Module R P]
+    [AddCommGroup M] [Module R M]
+    (hP : IsTauDivisible R E P) (s : M →ₗ[R] P) (r : P →ₗ[R] M)
+    (hrs : r.comp s = LinearMap.id) : IsTauDivisible R E M := by
+  intro N N' _ _ _ _ ι hι hpure φ
+  obtain ⟨ψ, hψ⟩ := hP ι hι hpure (s.comp φ)
+  refine ⟨r.comp ψ, ?_⟩
+  apply LinearMap.ext
+  intro x
+  have h := LinearMap.congr_fun hψ x
+  rw [LinearMap.comp_apply] at h
+  change r (ψ (ι x)) = φ x
+  rw [h]
+  change (r.comp s) (φ x) = φ x
+  rw [hrs]
+  rfl
+
+/-- A finite product of τ-divisible modules is τ-divisible. -/
+theorem isTauDivisible_prod {E M₁ M₂ : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup M₁] [Module R M₁]
+    [AddCommGroup M₂] [Module R M₂]
+    (h1 : IsTauDivisible R E M₁) (h2 : IsTauDivisible R E M₂) :
+    IsTauDivisible R E (M₁ × M₂) := by
+  intro N N' _ _ _ _ ι hι hpure φ
+  obtain ⟨ψ1, hψ1⟩ := h1 ι hι hpure
+    ((LinearMap.fst R M₁ M₂).comp φ)
+  obtain ⟨ψ2, hψ2⟩ := h2 ι hι hpure
+    ((LinearMap.snd R M₁ M₂).comp φ)
+  refine ⟨ψ1.prod ψ2, ?_⟩
+  apply LinearMap.ext
+  intro x
+  apply Prod.ext
+  · change (LinearMap.prod ψ1 ψ2 (ι x)).1 = (φ x).1
+    rw [LinearMap.prod_apply]
+    exact LinearMap.congr_fun hψ1 x
+  · change (LinearMap.prod ψ1 ψ2 (ι x)).2 = (φ x).2
+    rw [LinearMap.prod_apply]
+    exact LinearMap.congr_fun hψ2 x
+
+end TorsionBook.Chapter12
+\end{leancode}
+\lean{TorsionBook.Chapter12.isTauDivisible_of_retract}
+\leancaption{Lean proof that direct summands of $\tau$-divisible modules are $\tau$-divisible}
+\begin{leancode}
+-- Lean proof that direct summands of tau-divisible modules are tau-divisible
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 12 of the torsion-theories rewrite: relatively divisible
+modules. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter12
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A module `M` is τ-torsionfree when nonzero elements of `M` are
+separated by maps to `E`. -/
+def IsTauTorsionFree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ∃ f : M →ₗ[R] E, f m ≠ 0
+
+/-- `M` is τ-divisible when it has the extension property for every
+monomorphism whose cokernel is τ-torsionfree. -/
+def IsTauDivisible (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ {N N' : Type u} [AddCommGroup N] [Module R N] [AddCommGroup N'] [Module R N']
+    (ι : N' →ₗ[R] N), Function.Injective ι →
+    IsTauTorsionFree R E (N ⧸ LinearMap.range ι) →
+    ∀ (φ : N' →ₗ[R] M), ∃ ψ : N →ₗ[R] M, ψ.comp ι = φ
+
+/-- Proposition 12.1, (1) implies (4): if `M` is τ-divisible and
+τ-pure in `N`, then `M` is a direct summand of `N`. -/
+theorem exists_retraction_of_isTauPure {E N : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup N] [Module R N]
+    (M : Submodule R N) (hM : IsTauDivisible R E M)
+    (hpure : IsTauTorsionFree R E (N ⧸ M)) :
+    ∃ r : N →ₗ[R] M, r.comp M.subtype = LinearMap.id := by
+  have hpure' : IsTauTorsionFree R E (N ⧸ LinearMap.range M.subtype) := by
+    rw [Submodule.range_subtype]
+    exact hpure
+  obtain ⟨r, hr⟩ := hM M.subtype M.subtype_injective hpure' LinearMap.id
+  exact ⟨r, hr⟩
+
+/-- Exercise 12.1: a direct summand of a τ-divisible module is
+τ-divisible. -/
+theorem isTauDivisible_of_retract {E P M : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup P] [Module R P]
+    [AddCommGroup M] [Module R M]
+    (hP : IsTauDivisible R E P) (s : M →ₗ[R] P) (r : P →ₗ[R] M)
+    (hrs : r.comp s = LinearMap.id) : IsTauDivisible R E M := by
+  intro N N' _ _ _ _ ι hι hpure φ
+  obtain ⟨ψ, hψ⟩ := hP ι hι hpure (s.comp φ)
+  refine ⟨r.comp ψ, ?_⟩
+  apply LinearMap.ext
+  intro x
+  have h := LinearMap.congr_fun hψ x
+  rw [LinearMap.comp_apply] at h
+  change r (ψ (ι x)) = φ x
+  rw [h]
+  change (r.comp s) (φ x) = φ x
+  rw [hrs]
+  rfl
+
+end TorsionBook.Chapter12
+\end{leancode}
+
+\begin{proposition}[Golan 12.4]
+\label{prop:12.4}
+If $\tau$ is a pure-inductive torsion theory on $R$-$\mathbf{Mod}$,
+then for a left $R$-module $M$ the following conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $M$ is $\tau$-divisible;
+  \item There exists a $\tau$-purely large submodule $N$ of $M$ which
+  is not $\tau$-purely large in any left $R$-module properly
+  containing $M$ as a $\tau$-pure submodule.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2). Take $N=M$ itself. If $M'$ is a left $R$-module
+properly containing $M$ as a $\tau$-pure submodule, then Proposition
+\ref{prop:12.1} shows that $M$ is a direct summand of $M'$. Hence $M$
+cannot be $\tau$-purely large in $M'$.
+
+(2)$\Rightarrow$(1). Let $M'$ be a left $R$-module properly containing
+$M$ as a $\tau$-pure submodule. Then
+\[
+  (0)\longrightarrow M/N\longrightarrow M'/N\longrightarrow M'/M
+  \longrightarrow (0)
+\]
+is exact, and $N$ is $\tau$-pure in $M'$. By (2), $N$ is not
+$\tau$-purely large in $M'$. Hence there exists a nonzero submodule
+$N'$ of $M'$ disjoint from $N$ such that $N\oplus N'$ is $\tau$-pure
+in $M'$. Since
+\[
+  M/[N\oplus(N'\cap M)]=M/[(N\oplus N')\cap M]
+\]
+is contained in $M'/[(N\oplus N')\cap M]$, and the latter module embeds
+in the $\tau$-torsionfree module $[M'/(N\oplus N')]\oplus M'/M$, the
+submodule $N\oplus(N'\cap M)$ is $\tau$-pure in $M$. By the choice of
+$N$, we must have $N'\cap M=0$.
+
+Take a chain of submodules $N'$ of $M'$ disjoint from $N$. Suppose
+each $N'$ has $N\oplus N'$ $\tau$-pure in $M'$. Then the union again
+has this property, by purity of $\tau$. By Zorn's Lemma there is a
+submodule $N_0$ of $M'$, maximal among such submodules. Then
+$M\cap N_0=0$ as before, and $(N\oplus N_0)/N_0$ is $\tau$-purely
+large in $M'/N_0$. Moreover,
+\[
+  M\cong M\oplus N_0/N_0\subseteq M'/N_0,
+\]
+and $M$ is a $\tau$-pure submodule of $M'/N_0$. By (2), $M\oplus N_0
+=M'$. Therefore $M$ is a direct summand of any left $R$-module
+containing it as a $\tau$-pure submodule. Proposition
+\ref{prop:12.1} now gives that $M$ is $\tau$-divisible.
+\end{proof}
+
+\section{\texorpdfstring{$\tau$}{tau}-divisible hulls}
+\label{sec:12.2}
+
+\begin{definition}[$\tau$-divisible hull]
+\label{def:12.2}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $N$ be a
+submodule of a left $R$-module $M$. We call $M$ a \emph{$\tau$-divisible
+hull} of $N$ if:
+\begin{enumerate}[label=(\arabic*)]
+  \item $N$ is $\tau$-purely large in $M$ and is not $\tau$-purely
+  large in any left $R$-module properly containing $M$ as a
+  $\tau$-pure submodule; and
+  \item $M$ is $\tau$-divisible, and no proper submodule of $M$
+  containing $N$ is $\tau$-divisible.
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[Golan 12.5]
+\label{prop:12.5}
+Let $\tau$ be a pure-inductive torsion theory on $R$-$\mathbf{Mod}$ and
+let $N$ be a $\tau$-pure submodule of a $\tau$-divisible left
+$R$-module $M$. Then $N$ has a $\tau$-divisible hull contained in $M$.
+\end{proposition}
+
+\begin{proof}
+Let $\mathcal{A}$ be the set of all submodules of $M$ containing $N$
+as a $\tau$-purely large submodule. This set is nonempty because it
+contains $N$, and it is inductive by Proposition 6.17 of
+\cite[Chapter 6]{Golan1986}. By Zorn's Lemma, $\mathcal{A}$ has a
+maximal element $N_0$.
+
+Now let $M'$ be a left $R$-module containing $N_0$ as a $\tau$-pure
+submodule, and assume that $N$ is $\tau$-purely large in $M'$. Since
+$M$ is $\tau$-divisible, there exists an $R$-homomorphism
+$\alpha\colon M'\to M$ extending the identity map on $N_0$. In
+particular, $\ker\alpha\cap N=0$. Moreover,
+\[
+  M'/[\ker\alpha\oplus N]\cong M'\alpha/N\cong M\alpha/N,
+\]
+and this is $\tau$-torsionfree. Therefore $\ker\alpha\oplus N$ is
+$\tau$-pure in $M'$. Since $N$ is $\tau$-purely large in $M'$, this
+implies $\ker\alpha=0$, so $\alpha$ is a monomorphism. Since $\alpha$
+extends the identity map on $N_0$, we have $N_0\subseteq M'\alpha$,
+and $N$ is $\tau$-purely large in $M'\alpha$. By maximality of $N_0$,
+this gives $M'\alpha=N_0$, contradicting the assumption that $N_0$ is
+proper in $M'$. Thus $N_0$ satisfies condition (1) of Definition
+\ref{def:12.2}. Condition (2) follows from (1) and Proposition
+\ref{prop:12.4}.
+\end{proof}
+
+\begin{proposition}[Golan 12.6]
+\label{prop:12.6}
+Let $\tau$ be a pure-inductive torsion theory on $R$-$\mathbf{Mod}$.
+Then the $\tau$-divisible hull of a left $R$-module, if it exists, is
+unique up to isomorphism.
+\end{proposition}
+
+\begin{proof}
+Let $N$ be a left $R$-module having $\tau$-divisible hulls $M$ and
+$M'$. Since $M$ is $\tau$-divisible and $N$ is a $\tau$-pure
+submodule of $M'$, there exists an $R$-homomorphism
+$\alpha\colon M'\to M$ extending the identity map on $N$. As in the
+proof of Proposition \ref{prop:12.5}, $\alpha$ must be a
+monomorphism. Hence $M'\alpha$ is a $\tau$-divisible submodule of $M$
+containing $N$. By condition (2) of Definition \ref{def:12.2},
+$M'\alpha=M$. Therefore $\alpha$ is an isomorphism.
+\end{proof}
+
+\section{Exercises}
+\label{sec:12.3}
+
+\begin{exercise}[Golan E12.1, Fuchs 1977]
+\label{exr:12.1}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. Show that the
+class of all $\tau$-divisible left $R$-modules is closed under taking
+extensions and direct summands.
+\end{exercise}
+
+\begin{exercise}[Golan E12.2]
+\label{exr:12.2}
+Let $\tau$ be a faithful torsion theory on $R$-$\mathbf{Mod}$ and let
+$N$ be a $\tau$-divisible submodule of a $\tau$-divisible left
+$R$-module $M$. Show that $M/N$ is $\tau$-divisible.
+\end{exercise}
+
+\begin{exercise}[Golan E12.3, Fuchs 1977]
+\label{exr:12.3}
+Let $R$ be left hereditary and let $\tau$ be a torsion theory on
+$R$-$\mathbf{Mod}$. Show that the class of $\tau$-divisible left
+$R$-modules is closed under homomorphic images.
+\end{exercise}
+
+\begin{exercise}[Golan E12.4, Mishina \& Skornjakov 1969]
+\label{exr:12.4}
+If $\tau$ is a faithful torsion theory on $R$-$\mathbf{Mod}$ and $M$
+is a $\tau$-divisible left $R$-module, show that
+$\operatorname{Ext}^2(M,N)=0$ for any left $R$-module $N$.
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\textbf{Answer to Exercise \ref{exr:12.1}.}
+Let
+\[
+  (0)\to M'\to M\to M''\to (0)
+\]
+be exact with $M'$ and $M''$ $\tau$-divisible, and let $N$ be
+$\tau$-torsionfree. By Proposition \ref{prop:12.1}(3), we have
+$\operatorname{Ext}^1(N,M')=0$ and
+$\operatorname{Ext}^1(N,M'')=0$. The long exact sequence for
+$\operatorname{Ext}$ gives
+\[
+  0=\operatorname{Ext}^1(N,M')\to\operatorname{Ext}^1(N,M)
+  \to\operatorname{Ext}^1(N,M'')=0.
+\]
+Hence $\operatorname{Ext}^1(N,M)=0$, and Proposition
+\ref{prop:12.1}(3) shows that $M$ is $\tau$-divisible. The same
+characterization shows that a direct summand of a $\tau$-divisible
+module is $\tau$-divisible, since $\operatorname{Ext}^1(N,-)$
+preserves direct sums in the second variable.
+
+\textbf{Answer to Exercise \ref{exr:12.3}.}
+Let $R$ be left hereditary and let $M\to M''$ be an epimorphism with
+$M$ $\tau$-divisible. For a $\tau$-torsionfree left $R$-module $N$,
+put $K=\ker(M\to M'')$. Since $R$ is left hereditary, every left
+$R$-module has projective dimension at most one, so
+$\operatorname{Ext}^2(N,K)=0$. Proposition \ref{prop:12.1}(3) gives
+$\operatorname{Ext}^1(N,M)=0$. The exact sequence
+\[
+  0=\operatorname{Ext}^1(N,M)\to\operatorname{Ext}^1(N,M'')
+  \to\operatorname{Ext}^2(N,K)=0
+\]
+gives $\operatorname{Ext}^1(N,M'')=0$. Hence $M''$ is
+$\tau$-divisible.
+
+\textbf{Hint for Exercise \ref{exr:12.2}.}
+Use the long exact sequence for $\operatorname{Ext}(K,-)$ applied to
+$(0)\to N\to M\to M/N\to(0)$. The hypothesis that $\tau$ is faithful
+identifies the relevant extensions. They vanish by the divisibility
+of $N$ and $M$.
+
+\textbf{Hint for Exercise \ref{exr:12.4}.}
+Use a projective presentation of $M$ and the fact that faithfulness of
+$\tau$ makes the needed lower-degree extension groups vanish; then
+apply the long exact sequence for $\operatorname{Ext}$.

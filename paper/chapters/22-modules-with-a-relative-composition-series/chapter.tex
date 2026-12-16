@@ -1,0 +1,808 @@
+\chapter{Modules with a relative composition series}
+\label{chap:22}
+
+This chapter develops the Jordan--Hölder theory for $\tau$-pure submodules.
+The main result says that a module has a $\tau$-composition series exactly
+when it is both $\tau$-noetherian and $\tau$-artinian.  We follow Golan
+\cite[Chapter 22]{Golan1986}.
+
+\section{Critical and composition series}
+\label{sec:22.1}
+
+Let $\tau$ be a torsion theory on $R$-mod and let $M$ be a left $R$-module.
+A chain of submodules
+\[
+  T_{\tau}(M)=M_0\subset M_1\subset\cdots\subset M_n=M
+\]
+is a \emph{$\tau$-critical series} for $M$ when each factor
+$M_{i+1}/M_i$ is $\tau$-cocritical.  If the factors are only requested to
+be $\tau$-critical (cocritical with respect to their own torsion theory),
+then the series is nondescending when
+\[
+  \chi(M_{i+1}/M_i)\geq\chi(M_{j+1}/M_j)
+  \quad\text{whenever }i>j.
+\]
+When every factor is $\tau$-cocritical, the chain is a
+\emph{$\tau$-composition series} for $M$.
+
+\begin{definition}[Series and invariants]\label{def:22.1}
+Let $\tau$ be a torsion theory on $R$-mod and let $M$ be a left $R$-module.
+A \emph{$\tau$-critical series} for $M$ is a chain
+\[
+  T_{\tau}(M)=M_0\subset M_1\subset\cdots\subset M_n=M
+\]
+of submodules of $M$ such that $M_{i+1}/M_i$ is $\tau$-cocritical for all
+$0\leq i<n$.  Such a series is \emph{nondescending} when
+$\chi(M_{i+1}/M_i)\geq\chi(M_{j+1}/M_j)$ whenever $i>j$.  If each factor
+module is $\tau$-cocritical, the series is a \emph{$\tau$-composition
+series} for $M$.  The set
+\[
+  \{\chi(M_{i+1}/M_i)\mid 0\leq i<n\}
+\]
+is the \emph{set of invariants} of the series, and the number $n$ is its
+\emph{length}.
+\end{definition}
+
+Before we prove uniqueness of the length, we record an example due to
+Beachy.  It explains the name ``reduced rank'' in the classical case.
+
+\begin{example}[Golan 22.1, Beachy 1982b]\label{ex:22.1}
+Let $R$ be a ring with prime radical $N$.  A left $R$-module $M$ has
+\emph{finite reduced rank} when it has a $\chi(R/N)$-composition series.
+The length of such a series is the \emph{reduced rank} of $M$.  This
+generalizes the notion of reduced rank of a module introduced by Goldie.
+\end{example}
+
+\begin{proposition}[Golan 22.2]\label{prop:22.2}
+Let $\tau$ be a torsion theory on $R$-mod and let $M$ be a left $R$-module.
+If there exists one $\tau$-composition series for $M$, then all such series
+have the same length and the same set of invariants.
+\end{proposition}
+
+\begin{proof}
+If $M$ has a $\tau$-composition series of length $0$ or length $1$, then
+$M$ is $\tau$-torsion or $\tau$-simple.  In either case the series is
+unique and the claim is trivial.  We proceed by induction on the length of
+a minimal $\tau$-composition series for $M$.
+
+Let
+\[
+  T_{\tau}(M)=L_0\subset\cdots\subset L_n=M
+\]
+be a $\tau$-composition series of minimal length.  Then
+\[
+  T_{\tau}(M)=L_0\subset\cdots\subset L_{n-1}=L
+\]
+is a $\tau$-composition series of minimal length for $L=L_{n-1}$.
+
+Now let
+\[
+  T_{\tau}(M)=M_0\subset\cdots\subset M_k=M
+\]
+be another $\tau$-composition series for $M$.  For each $0\leq j\leq k$,
+put $N_j=L\cap M_j$.  This gives a chain
+\[
+  T_{\tau}(M)=N_0\subseteq\cdots\subseteq N_k=L.
+\]
+Moreover,
+\[
+  N_{j+1}/N_j
+    =[L\cap M_{j+1}]/[L\cap M_j]
+    \cong [L\cap M_{j+1}]/[(L\cap M_{j+1})\cap M_j]
+    \subseteq M_{j+1}/M_j.
+\]
+Since $M_{j+1}/M_j$ is $\tau$-cocritical, there are two cases.
+
+\emph{Case I:} $N_{j+1}/N_j\neq(0)$.  Then $N_{j+1}/N_j$ is
+$\tau$-cocritical and
+$\chi(N_{j+1}/N_j)=\chi(M_{j+1}/M_j)$.
+
+\emph{Case II:} $N_{j+1}/N_j=(0)$.  Then $L\cap M_{j+1}=L\cap M_j$;
+call this common value $D$.  Then
+$[M_{j+1}/D]/[M_j/D]\cong M_{j+1}/M_j$, a nonzero $\tau$-cocritical
+module.  Also $M_{j+1}/D\cong[M_{j+1}+L]/L\subseteq M/L$ is nonzero,
+and $M_j/D\subseteq M_{j+1}/D\subseteq M/L$.  Since $M/L$ is
+$\tau$-cocritical, we must have $M_{j+1}/D\neq(0)$ and $M_j/D=(0)$.
+Thus $M_j\subseteq L$, while $M_{j+1}\not\subseteq L$, and
+$M_{j+1}/M_j$ is isomorphic to a nonzero submodule of $M/L$.  Hence
+$\chi(M_{j+1}/M_j)=\chi(M/L)$.  This case can occur for precisely one
+index, namely the largest $j$ with $M_j\subseteq L$; call it $h$.
+
+We therefore obtain the $\tau$-composition series
+\[
+  T_{\tau}(M)=N_0\subset\cdots\subset N_{h-1}
+    \subset N_{h+1}\subset\cdots\subset N_k=L
+\]
+for $L$.  By the induction hypothesis, this series has length $n-1$ and
+set of invariants $\{\chi(L_{i+1}/L_i)\mid 0\leq i\leq n-2\}$.  Also
+$\chi(M/L)=\chi(M_{h+1}/M_h)$.  Hence $k=n$, and the invariants of
+$T_{\tau}(M)=M_0\subset\cdots\subset M_k=M$ are exactly
+$\{\chi(L_{i+1}/L_i)\mid 0\leq i\leq n-1\}$.  This proves the result.
+\end{proof}
+
+\lean{TorsionBook.Chapter22.HasCompositionSeries}
+\leancaption{Lean definition: a module has a composition series}
+\begin{leancode}
+-- Lean definition: a module has a composition series.
+import Mathlib.Order.JordanHolder
+import Mathlib.RingTheory.FiniteLength
+
+noncomputable section
+
+namespace TorsionBook.Chapter22
+
+universe u v
+
+variable {R : Type u} [Ring R] {M : Type v} [AddCommGroup M] [Module R M]
+
+/-- A module has a composition series when a finite chain of submodules runs
+from `⊥` to `⊤` and every step is a maximal inclusion. -/
+def HasCompositionSeries (R : Type u) [Ring R] (M : Type v)
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∃ s : CompositionSeries (Submodule R M), s.head = ⊥ ∧ s.last = ⊤
+
+end TorsionBook.Chapter22
+\end{leancode}
+
+Because the length and invariants are independent of the chosen series, we
+may define the \emph{$\tau$-length} $\operatorname{len}_{\tau}(M)$ to be
+the length of a $\tau$-composition series when it exists, and $\infty$
+otherwise.  The set of invariants of any series is denoted
+$\operatorname{inv}_{\tau}(M)$.  One checks immediately that
+\[
+  \operatorname{inv}_{\tau}(M)
+    =\operatorname{inv}_{\tau}(U_{\tau}(M))
+\]
+for every left $R$-module $M$.
+
+\lean{TorsionBook.Chapter22.compositionSeries_length_eq}
+\leancaption{Lean proof of Proposition~\ref{prop:22.2} (Jordan--Hölder form for the ordinary composition series)}
+\begin{leancode}
+-- Lean proof of Proposition 22.2 (Jordan-Hölder form, ordinary case).
+import Mathlib.Order.JordanHolder
+import Mathlib.RingTheory.FiniteLength
+
+noncomputable section
+
+namespace TorsionBook.Chapter22
+
+universe u v
+
+variable {R : Type u} [Ring R] {M : Type v} [AddCommGroup M] [Module R M]
+
+/-- Proposition 22.2 (Jordan--Hölder form): two composition series of the
+same module have the same length. -/
+theorem compositionSeries_length_eq
+    (s₁ s₂ : CompositionSeries (Submodule R M))
+    (h₁ : s₁.head = ⊥) (h₂ : s₂.head = ⊥)
+    (t₁ : s₁.last = ⊤) (t₂ : s₂.last = ⊤) :
+    s₁.length = s₂.length := by
+  have hb : s₁.head = s₂.head := h₁.trans h₂.symm
+  have ht : s₁.last = s₂.last := t₁.trans t₂.symm
+  exact CompositionSeries.Equivalent.length_eq
+    (CompositionSeries.jordan_holder s₁ s₂ hb ht)
+
+end TorsionBook.Chapter22
+\end{leancode}
+
+\begin{proposition}[Golan 22.3]\label{prop:22.3}
+Let $\tau$ be a torsion theory on $R$-mod and let $M$ be a left $R$-module
+having a $\tau$-composition series
+\[
+  T_{\tau}(M)=M_0\subset M_1\subset\cdots\subset M_n=M.
+\]
+Then each $M_i$ is $\tau$-pure in $M$.
+\end{proposition}
+
+\begin{proof}
+If $n=0$, the result is trivial.  Assume $n>0$ and that the result holds
+for all modules with $\tau$-length smaller than $n$.  In particular,
+\[
+  T_{\tau}(M)=M_0\subset\cdots\subset M_{n-1}
+\]
+is a $\tau$-composition series for $M_{n-1}$ of length $n-1$.  Hence each
+$M_i$ is $\tau$-pure in $M_{n-1}$ for $0\leq i\leq n-1$.  Since
+$M_n/M_{n-1}$ is $\tau$-cocritical, $M_{n-1}$ is $\tau$-pure in $M_n$.
+By the exact sequence
+\[
+  0\to M_{n-1}/M_i\to M_n/M_i\to M_n/M_{n-1}\to 0,
+\]
+a quotient by a submodule with $\tau$-torsionfree quotient on both sides
+is again $\tau$-torsionfree.  Hence each $M_i$ is $\tau$-pure in $M_n=M$.
+\end{proof}
+
+\begin{proposition}[Golan 22.4]\label{prop:22.4}
+Let $\tau$ be a torsion theory on $R$-mod.  Then a left $R$-module $M$ has
+a $\tau$-composition series if and only if it is both $\tau$-noetherian
+and $\tau$-artinian.
+\end{proposition}
+
+\begin{proof}
+First assume that $M$ has a $\tau$-composition series of length $n$.  If
+$n=0$, then $M$ is $\tau$-torsion, so it is both $\tau$-noetherian and
+$\tau$-artinian.  If $n=1$, then $U_{\tau}(M)$ is $\tau$-cocritical, and
+the claim is again immediate.  Assume $n>1$ and that the result holds for
+modules with shorter series.  Write
+\[
+  T_{\tau}(M)=M_0\subset M_1\subset\cdots\subset M_n=M
+\]
+and let $\mathcal{A}$ be a nonempty set of $\tau$-pure submodules of $M$.
+If $N\in\mathcal{A}$, then $M_1\cap N$ is $\tau$-pure in $M_1$, since
+\[
+  M_1/[M_1\cap N]\cong[M_1+N]/N.
+\]
+Because $M_1$ is $\tau$-cocritical, either $M_1\subseteq N$ or
+$M_1\cap N=(0)$.  Let $\mathcal{A}'$ be the set of those $N\in\mathcal{A}$
+with $M_1\subseteq N$.
+
+\emph{Case I:} $\mathcal{A}'\neq\varnothing$.  Then
+$\{N/M_1\mid N\in\mathcal{A}'\}$ is a set of $\tau$-pure submodules of
+$M/M_1$.  Moreover,
+\[
+  (0)=M_1/M_1\subset M_2/M_1\subset\cdots\subset M_n/M_1=M/M_1
+\]
+is a $\tau$-composition series for $M/M_1$ of length $n-1$.  By induction,
+the set has a maximal element $N^*/M_1$.  Then $N^*$ is a maximal element
+of $\mathcal{A}$.
+
+\emph{Case II:} $\mathcal{A}'=\varnothing$.  For each $N\in\mathcal{A}$,
+let $N'$ be the $\tau$-purification of $M_1+N$ in $M$.  Then $N'$ is
+$\tau$-pure in $M$ and contains $M_1$.  By Case I applied to
+$\{N'\mid N\in\mathcal{A}\}$, there is $N^*\in\mathcal{A}$ such that
+$N^{*'}$ is maximal among the $N'$.  We claim that $N^*$ is maximal in
+$\mathcal{A}$.  If $N^*\subset N\in\mathcal{A}$, then
+$N^{*'}\subset N'$, so $N^{*'}=N'$.  Hence
+$N=N\cap N'=N\cap N^{*'}$.  If $x\in N$, then there is a $\tau$-dense
+left ideal $I$ of $R$ with
+\[
+  Ix\subseteq(M_1+N^*)\cap N=(M_1\cap N)+N^*=N^*,
+\]
+because $M_1\cap N=(0)$.  Thus $x+N^*\in T_{\tau}(N/N^*)=(0)$, so
+$x\in N^*$ and $N=N^*$.
+
+We have shown that $M$ is $\tau$-noetherian.  For the $\tau$-artinian
+condition, if $\mathcal{A}'\neq\varnothing$, the set
+$\{N/M_1\mid N\in\mathcal{A}'\}$ has a minimal element $N^*/M_1$.  If
+$N^*$ is minimal in $\mathcal{A}$, we are done.  Otherwise there is
+$N\in\mathcal{A}$ contained in $N^*$ with $M_1\cap N=(0)$.  Looking only
+at submodules of $N$ reduces to the case $\mathcal{A}'=\varnothing$.  As
+before, $\{N'/M_1\mid N\in\mathcal{A}\}$ has a minimal element
+$N^*/M_1$, and the same argument shows that $N^*$ is minimal in
+$\mathcal{A}$.
+
+Conversely, assume that $M$ is both $\tau$-noetherian and
+$\tau$-artinian.  Replace $M$ by $U_{\tau}(M)$ if necessary, so we may
+assume $M$ is $\tau$-torsionfree.  Let $M_1$ be a minimal nonzero
+$\tau$-pure submodule of $M$.  Then $M_1$ is $\tau$-torsionfree.  If $N$
+is a nonzero proper submodule of $M_1$, then $N$ is not $\tau$-pure in
+$M$.  Let $N'$ be the $\tau$-purification of $N$ in $M$.  Then
+$N\subseteq N'$ and $M_1$ is $\tau$-dense in $N'+M_1$.  Since $M/M_1$ is
+$\tau$-torsionfree, $N'+M_1=M_1$, so $N\subseteq N'\subseteq M_1$.
+By minimality of $M_1$, $N'=M_1$.  Thus $N$ is $\tau$-dense in $M_1$,
+and $M_1$ is $\tau$-cocritical.
+
+If $M=M_1$, we are done.  Otherwise construct a chain
+$M_1\subset M_2\subset\cdots$ by choosing $M_{i+1}$ minimal among the
+$\tau$-pure submodules of $M$ properly containing $M_i$.  As above,
+$M_{i+1}/M_i$ is $\tau$-cocritical for every $i$.  Since $M$ is
+$\tau$-noetherian, there is a positive integer $n$ with $M_n=M$.
+\end{proof}
+
+\lean{TorsionBook.Chapter22.hasCompositionSeries_iff}
+\leancaption{Lean proof of Proposition~\ref{prop:22.4} (ordinary composition series case)}
+\begin{leancode}
+-- Lean proof of Proposition 22.4 (ordinary composition series case).
+import Mathlib.Order.JordanHolder
+import Mathlib.RingTheory.FiniteLength
+
+noncomputable section
+
+namespace TorsionBook.Chapter22
+
+universe u v
+
+variable {R : Type u} [Ring R] {M : Type v} [AddCommGroup M] [Module R M]
+
+/-- A module has a composition series when a finite chain of submodules runs
+from `⊥` to `⊤` and every step is a maximal inclusion. -/
+def HasCompositionSeries (R : Type u) [Ring R] (M : Type v)
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∃ s : CompositionSeries (Submodule R M), s.head = ⊥ ∧ s.last = ⊤
+
+/-- Proposition 22.4, ordinary case: a module has a composition series if
+and only if it is both noetherian and artinian. -/
+theorem hasCompositionSeries_iff
+    : HasCompositionSeries R M ↔ IsNoetherian R M ∧ IsArtinian R M := by
+  constructor
+  · intro h
+    exact (isFiniteLength_iff_isNoetherian_isArtinian).mp
+      (isFiniteLength_of_exists_compositionSeries h)
+  · intro h
+    haveI : IsNoetherian R M := h.1
+    haveI : IsArtinian R M := h.2
+    exact exists_compositionSeries_of_isNoetherian_isArtinian R M
+
+end TorsionBook.Chapter22
+\end{leancode}
+
+\begin{corollary}[Golan 22.5]\label{cor:22.5}
+If $\tau$ is a torsion theory on $R$-mod such that $R$ is
+$\tau$-artinian, then every $\tau$-artinian left $R$-module has a
+$\tau$-composition series.
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{prop:22.4}, it suffices to show that a
+$\tau$-artinian module is $\tau$-noetherian.  This follows from
+Proposition 21.13 of \cite[Chapter 21]{Golan1986}, because $R$ is
+$\tau$-artinian.
+\end{proof}
+
+\begin{proposition}[Golan 22.6]\label{prop:22.6}
+Let $\tau$ be a torsion theory on $R$-mod and let $M$ be a
+$\tau$-torsionfree left $R$-module having a $\tau$-composition series.
+Then $M$ has a $\tau$-composition series in which all
+$\tau$-$\operatorname{ssoc}_i(M)$ appear.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:22.4}, $M$ is both $\tau$-noetherian and
+$\tau$-artinian.  Hence each quotient
+\[
+  \tau\text{-}\operatorname{ssoc}_{i+1}(M)/
+  \tau\text{-}\operatorname{ssoc}_{i}(M)
+\]
+is also both $\tau$-noetherian and $\tau$-artinian.  Since
+$\tau\text{-}\operatorname{ssoc}_i(M)$ is $\tau$-pure in $M$ for every
+$i$, the family $\{\tau\text{-}\operatorname{ssoc}_i(M)\}$ takes only
+finitely many distinct values.  Also there is $n$ with
+$\tau\text{-}\operatorname{ssoc}_n(M)=M$.  Each quotient of the
+displayed form $(i<n)$ has a $\tau$-composition series.  Concatenating these series gives a
+$\tau$-composition series for $M$ containing all
+$\tau$-$\operatorname{ssoc}_i(M)$.
+\end{proof}
+
+\begin{proposition}[Golan 22.7]\label{prop:22.7}
+Let $\tau$ be a torsion theory on $R$-mod.  Then the following conditions
+on a left $R$-module $M$ are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $M$ has a $\tau$-composition series;
+  \item if $E$ is a member of $\tau$ with endomorphism ring $S$, then
+        $\operatorname{Hom}_R(M,E)$ has a composition series as a right
+        $S$-module.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+This is a direct consequence of Proposition 20.1 of
+\cite[Chapter 20]{Golan1986}, Proposition 21.1 of
+\cite[Chapter 21]{Golan1986}, and Proposition~\ref{prop:22.4}.  Namely, the descending chain condition
+on finitely generated right $S$-submodules of $\operatorname{Hom}_R(M,E)$
+corresponds to the ascending chain condition on $\tau$-pure submodules of
+$M$, while the ascending chain condition on finitely generated right
+$S$-submodules corresponds to the descending chain condition on
+$\tau$-pure submodules.
+\end{proof}
+
+\begin{proposition}[Golan 22.8]\label{prop:22.8}
+If $\tau$ is a torsion theory on $R$-mod and $M$ is a $\tau$-torsionfree
+left $R$-module having a $\tau$-composition series, then the endomorphism
+ring of $M$ can be embedded in a semiprimary ring.
+\end{proposition}
+
+\begin{proof}
+Let $E$ be a member of $\tau$ with endomorphism ring $S$.  By
+Proposition 3.14 of \cite[Chapter 3]{Golan1986}, there is an
+$R$-monomorphism $\delta_M\colon M\to B_E(M)$.  Hence
+$\operatorname{End}_R(M)$ embeds in
+$\operatorname{Hom}_R(M,B_E(M))$.  But
+$\operatorname{Hom}_R(M,B_E(M))$ is canonically isomorphic to the
+endomorphism ring of the right $S$-module $\operatorname{Hom}_R(M,E)$.
+By Proposition~\ref{prop:22.7}, this right $S$-module has a composition
+series.  By Fitting's Lemma, its endomorphism ring is semiprimary.
+\end{proof}
+
+\begin{proposition}[Golan 22.9]\label{prop:22.9}
+Let $\tau$ be a torsion theory on $R$-mod and let $M$ be a left $R$-module
+having a $\tau$-composition series of length $n$.  Put
+\[
+  H=\{\alpha\in\operatorname{End}_R(M)\mid \ker(\alpha)
+      \text{ is large in }M\}.
+\]
+Then $M H^n\subseteq T_{\tau}(M)$.
+\end{proposition}
+
+\begin{proof}
+Let
+\[
+  T_{\tau}(M)=M_0\subset M_1\subset\cdots\subset M_n=M
+\]
+be a $\tau$-composition series for $M$.  For $0\leq i\leq n$, put
+$W_i=M_i/M_0$.  Note that $U_{\tau}(M)=M/M_0$.  If $\alpha\in H$, then
+$\alpha$ induces an endomorphism $\alpha'$ of $U_{\tau}(M)$ whose kernel
+is large in $U_{\tau}(M)$.  In particular, $\ker(\alpha')\cap W_1\neq0$.
+But
+\[
+  W_1/[\ker(\alpha')\cap W_1]\cong W_1\alpha'
+  \subseteq U_{\tau}(M),
+\]
+so $W_1\alpha'$ is $\tau$-torsionfree.  Since $W_1$ is
+$\tau$-cocritical, this forces $W_1\alpha'=(0)$, so
+$W_1\subseteq\ker(\alpha')$.  Thus $W_1H'=(0)$, where
+$H'=\{\alpha'\mid\alpha\in H\}$.
+
+Similarly, $\ker(\alpha')\cap W_2\supseteq W_1$.  If this containment is
+proper, then the same argument gives $W_2\alpha'=(0)$.  Otherwise,
+$W_2\alpha'\cong W_2/W_1$, and $W_2(H')^2=(0)$.  Hence in either case
+$W_2(H')^2=(0)$.  Continuing in this way, we obtain
+$U_{\tau}(M)(H')^n=(0)$, and therefore $MH^n\subseteq T_{\tau}(M)$.
+\end{proof}
+
+\begin{proposition}[Golan 22.10]\label{prop:22.10}
+Let $\tau$ be a torsion theory on $R$-mod and let $M$ be a left $R$-module
+having a $\tau$-composition series.  If $N$ is a $\tau$-pure submodule of
+$M$, then $N$ appears in some $\tau$-composition series for $M$.
+\end{proposition}
+
+\begin{proof}
+By Propositions~\ref{prop:22.4}, 20.4, and 21.3 of the previous chapters,
+both $M$ and $M/N$ have $\tau$-composition series.  Write them as
+\[
+  T_{\tau}(N)=N_0\subset N_1\subset\cdots\subset N_t=N,
+\]
+\[
+  (0)=M_0/N\subset M_1/N\subset\cdots\subset M_k/N=M/N.
+\]
+Since $N$ is $\tau$-pure in $M$, we have $T_{\tau}(M)\subseteq N$ and
+$T_{\tau}(N)=T_{\tau}(M)$.  Therefore
+\[
+  T_{\tau}(M)=N_0\subset N_1\subset\cdots\subset N_t
+  \subset M_1\subset\cdots\subset M_k=M
+\]
+is a $\tau$-composition series for $M$ in which $N=N_t$ appears.
+\end{proof}
+
+\begin{proposition}[Golan 22.11]\label{prop:22.11}
+Let $\tau$ be a torsion theory on $R$-mod.  If
+\[
+  0\to M'\to M\to M''\to 0
+\]
+is an exact sequence of left $R$-modules, then $M$ has a
+$\tau$-composition series if and only if both $M'$ and $M''$ have
+$\tau$-composition series.  Moreover, in this case
+\[
+  \operatorname{len}_{\tau}(M)
+    =\operatorname{len}_{\tau}(M')+\operatorname{len}_{\tau}(M'').
+\]
+\end{proposition}
+
+\begin{proof}
+The first part follows from Propositions~\ref{prop:22.4}, 20.4, and 21.3.
+For the length formula, concatenate a $\tau$-composition series for the
+submodule $M'$ with the preimage of a $\tau$-composition series for
+$M/M''$.  The resulting series has length
+$\operatorname{len}_{\tau}(M')+\operatorname{len}_{\tau}(M'')$, and by
+Proposition~\ref{prop:22.2} this number is
+$\operatorname{len}_{\tau}(M)$.
+\end{proof}
+
+\begin{proposition}[Golan 22.12]\label{prop:22.12}
+Let $\tau$ be a torsion theory on $R$-mod and let $M$ be a left $R$-module.
+If $\{N_i\mid i\in\Omega\}$ is the set of all submodules of $M$ having
+$\tau$-composition series, then any finitely generated submodule of
+$\sum_i N_i$ has a $\tau$-composition series.
+\end{proposition}
+
+\begin{proof}
+Let $N=\bigoplus\{N_i\mid i\in\Omega\}$, and let
+$\alpha\colon N\to\sum_i N_i$ be the canonical $R$-epimorphism.  If $N'$
+is a finitely generated submodule of $\sum_i N_i$, then there is a finite
+subset $\Lambda$ of $\Omega$ such that $N'$ is the image of
+$N''=\bigoplus\{N_i\mid i\in\Lambda\}$ under $\alpha$.  By
+Proposition~\ref{prop:22.11}, $N''$ has a $\tau$-composition series, and
+hence so does its homomorphic image $N'$.
+\end{proof}
+
+\begin{proposition}[Golan 22.13]\label{prop:22.13}
+Let $\tau$ and $\sigma$ be torsion theories on $R$-mod.  Then:
+\begin{enumerate}[label=(\arabic*)]
+  \item if $\tau\leq\sigma$, then a left $R$-module having a
+        $\tau$-composition series also has a $\sigma$-composition series;
+  \item a left $R$-module has a $(\sigma\wedge\tau)$-composition series
+        if and only if it has both a $\sigma$-composition series and a
+        $\tau$-composition series.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+This follows directly from Propositions 20.10 and 21.7 and
+Proposition~\ref{prop:22.4}.
+\end{proof}
+
+\begin{proposition}[Golan 22.14]\label{prop:22.14}
+Let $\tau$ be a torsion theory on $R$-mod.  If $M$ is a
+$\tau$-semicocritical left $R$-module, then $M$ has a
+$\tau$-composition series.  Moreover, for such modules,
+$\operatorname{len}_{\tau}(M)$ equals the uniform dimension of $M$.
+\end{proposition}
+
+\begin{proof}
+Let $M$ be $\tau$-semicocritical.  Then $M$ is $\tau$-torsionfree and is
+a submodule of a finite direct sum of $\tau$-cocritical modules.  Hence
+$M$ is both $\tau$-noetherian and $\tau$-artinian, so it has a
+$\tau$-composition series by Proposition~\ref{prop:22.4}.  Every nonzero
+submodule of $M$ is also $\tau$-torsionfree and has a $\tau$-composition
+series, so it has a $\tau$-cocritical submodule.  Thus $M$ has a large
+submodule
+\[
+  N=\bigoplus_{i=1}^k N_i
+\]
+with each $N_i$ $\tau$-cocritical.  Because $N$ is large in $M$, the
+uniform dimension of $M$ is $k$, and
+$\operatorname{len}_{\tau}(N)=k$.
+
+It remains to show $\operatorname{len}_{\tau}(M)=k$.  By
+Proposition~\ref{prop:22.11}, $\operatorname{len}_{\tau}(M)\geq k$.
+Since $M$ is $\tau$-semicocritical, there are $\tau$-cocritical left
+$R$-modules $M_1,\dots,M_t$ and an $R$-monomorphism
+$\alpha\colon M\to\bigoplus_{j=1}^t M_j$.  By
+Proposition~\ref{prop:22.11},
+\[
+  \operatorname{len}_{\tau}(M)
+    \leq\operatorname{len}_{\tau}\Bigl(\bigoplus_{j=1}^t M_j\Bigr)=t.
+\]
+For each $1\leq h\leq t$, let $v_h$ be the projection of
+$\bigoplus_{j=1}^t M_j$ onto $M_h$, and let $W_h=\ker(\alpha v_h)$.
+Then $\bigcap_h W_h=(0)$; eliminating summands if necessary, we may
+assume this intersection is irredundant.  For $1\leq h\leq t$, put
+\[
+  Y_h=N\cap W_1\cap\cdots\cap W_h.
+\]
+Then
+\[
+  N\supseteq Y_1\supseteq\cdots\supseteq Y_t=(0).
+\]
+If $Y_h\neq Y_{h+1}$, then
+\[
+  Y_h/Y_{h+1}\cong[Y_h+W_{h+1}]/W_{h+1}
+    \subseteq M/W_{h+1}\cong M_{h+1},
+\]
+which is $\tau$-cocritical.  Thus this chain gives a
+$\tau$-composition series for $N$ when all inclusions are proper.  If
+$Y_h=Y_{h+1}$ for some $h$, then
+\[
+  N\cap\Bigl[\bigcap_{j\neq h+1}W_j\Bigr]\subseteq
+  \bigcap_{j=1}^t W_j=(0),
+\]
+and since $N$ is large in $M$, we get
+$\bigcap_{j\neq h+1}W_j=(0)$.  This contradicts irredundancy.  Hence
+$k=t$, and $\operatorname{len}_{\tau}(M)=k$.
+\end{proof}
+
+\section{The endomorphism ring and finiteness conditions}
+\label{sec:22.2}
+
+\begin{proposition}[Golan 22.15]\label{prop:22.15}
+For a torsion theory $\tau$ on $R$-mod the following conditions are
+equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item every finitely generated left $R$-module has a
+        $\tau$-composition series;
+  \item $R$ is $\tau$-artinian;
+  \item if $E$ is a member of $\tau$ with endomorphism ring $S$, then $E$
+        has a composition series when considered as a right $S$-module.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The equivalence $(1)\Leftrightarrow(2)$ is a direct consequence of
+Proposition~\ref{prop:22.4} and Proposition 21.13 of
+\cite[Chapter 21]{Golan1986}.
+
+$(2)\Rightarrow(3)$:  Assume (2), and let
+\[
+  T_{\tau}(R)=I_0\subset I_1\subset\cdots\subset I_n=R
+\]
+be a $\tau$-composition series for $R$.  For each $0\leq j\leq n$, put
+\[
+  N_j=\{x\in E\mid I_jx=(0)\}.
+\]
+This is an $S$-submodule of $E$.  We claim that
+\[
+  (0)=N_n\subset N_{n-1}\subset\cdots\subset N_0=E
+\]
+is a composition series for $E$ in mod-$S$, and that each
+$N_j/N_{j+1}$ is a simple right $S$-module.
+
+Since $I_{j+1}/I_j$ is $\tau$-cocritical, there exists a nonzero
+$R$-homomorphism $\alpha''\colon I_{j+1}/I_j\to E$.  By injectivity of
+$E$, it extends to an $R$-homomorphism $\alpha\colon R/I_j\to E$.  Put
+$x=(1+I_j)\alpha$.  Then $I_jx=(0)$ and $I_{j+1}x\neq(0)$, so
+$x\in N_j\setminus N_{j+1}$.  Hence $N_{j+1}$ is properly contained in
+$N_j$.
+
+Now take $x,y\in N_j\setminus N_{j+1}$.  Then $I_jx=I_jy=(0)$, so we
+have canonical $R$-homomorphisms
+\[
+  \alpha\colon I_{j+1}/I_j\to I_{j+1}x,\qquad
+  \beta\colon I_{j+1}/I_j\to I_{j+1}y
+\]
+given by $a+I_j\mapsto ax$ and $a+I_j\mapsto ay$.  Since
+$I_{j+1}/I_j$ is $\tau$-cocritical and $I_{j+1}x$, $I_{j+1}y$ are
+$\tau$-torsionfree, both maps are isomorphisms.  Thus
+$\theta=\alpha^{-1}\beta$ is an isomorphism from $I_{j+1}x$ to
+$I_{j+1}y$.  By injectivity of $E$, $\theta$ extends to an endomorphism
+$\psi$ of $E$.  If $a\in I_{j+1}$, then $a(x\psi-y)=0$, so
+$x\psi-y\in N_{j+1}$.  Therefore
+\[
+  x\psi+N_{j+1}=y+N_{j+1},
+\]
+which shows that $N_j/N_{j+1}$ is simple as a right $S$-module.  Thus
+(2) implies (3).
+
+$(3)\Rightarrow(2)$:  Assume (3).  By Proposition~\ref{prop:22.11}, it
+suffices to show that $R$ has a $\tau$-composition series as a left module
+over itself.  Let $E$ be a member of $\tau$ with endomorphism ring $S$.
+The right $S$-modules $E$ and $\operatorname{Hom}_R(R,E)$ are isomorphic,
+so this follows directly from Proposition~\ref{prop:22.7}.
+\end{proof}
+
+\begin{proposition}[Golan 22.16]\label{prop:22.16}
+Let $\tau$ be a torsion theory on $R$-mod such that $R$ is
+$\tau$-artinian.  Then the bicommutator of any member of $\tau$ is
+semiprimary.
+\end{proposition}
+
+\begin{proof}
+Let $E$ be a member of $\tau$ with endomorphism ring $S$ and bicommutator
+$B$.  By Proposition~\ref{prop:22.15}, $E$ has a composition series in
+mod-$S$; suppose its length is $p$.
+
+\emph{Step 1: $J(B)$ is nil.}  Let $\beta\in J(B)$ and suppose that
+$\beta$ is not nilpotent.  By Fitting's Lemma, for some positive integer
+$n$ we have
+\[
+  E=\beta^nE\oplus\ker(\beta^n),
+\]
+with both summands nonzero.  Since $\beta^nE=\beta^{2n}E$, we also have
+$E=\beta^{2n}E\oplus\ker(\beta^n)$.  Define $\beta'\in B$ by
+\[
+  \beta'\colon\beta^{2n}x+y\longmapsto\beta^n x
+  \qquad (x\in E,\ y\in\ker(\beta^n)).
+\]
+Then for each $x\in E$,
+\[
+  (1_B-\beta'\beta^n)(\beta^n x)=\beta^n x-\beta'\beta^{2n}x=0,
+\]
+so $\ker(1_B-\beta'\beta^n)\neq(0)$.  Since $\beta\in J(B)$, there is
+$\beta''\in B$ with $\beta''(1_B-\beta'\beta^n)=1_B$, a contradiction.
+Thus every element of $J(B)$ is nilpotent.
+
+\emph{Step 2: $J(B)$ is nilpotent.}  Let $h\geq p$ and suppose that
+$\beta_1\cdots\beta_h\neq0$ for some $\beta_i\in J(B)$.  Define a
+descending chain of $S$-submodules of $E$ by $E_0=E$ and
+\[
+  E_i=\sum\{\beta_jE_{i-1}\mid 1\leq j\leq h\}\qquad (i>0).
+\]
+Then
+\[
+  E=E_0\supseteq E_1\supseteq\cdots\supseteq E_h
+    \supseteq\beta_1\cdots\beta_hE\neq(0).
+\]
+By the Jordan--Hölder Theorem, for some $n<h$ we have
+\[
+  E_n=E_{n+1}=\sum\{\beta_jE_n\mid 1\leq j\leq h\}\neq(0).
+\]
+If $E_n\neq\beta_jE_n$ for every $j$, then we can construct an infinite
+sequence $\gamma_1,\gamma_2,\dots$ from the $\beta_j$ recursively.  Take
+$\gamma_1=\beta_j$ for some $j$ with $\beta_jE_n\neq(0)$.  If
+$\gamma_1,\dots,\gamma_i$ have been chosen with
+$\gamma_1\cdots\gamma_iE_n\neq(0)$, then
+\[
+  \gamma_1\cdots\gamma_iE_n
+    =\sum_j\gamma_1\cdots\gamma_i\beta_jE_n,
+\]
+so there is $j$ with $\gamma_1\cdots\gamma_i\beta_jE_n\neq(0)$; set
+$\gamma_{i+1}=\beta_j$.  Then every finite product of consecutive terms
+of the sequence is nonzero on $E_n$.  Since the sequence is infinite,
+some $\beta_m$ occurs at least $h$ times.  Choose consecutive terms
+ending in $\beta_m$ and containing $\beta_m$ exactly $h$ times.  Split
+them into $h$ blocks, each ending in $\beta_m$, and let $\beta_j(1)$ be
+the product of the $j$th block.  Then
+$\beta_1(1)\cdots\beta_h(1)E_n\neq(0)$.  Applying the same argument to
+$E_n$ and the $\beta_j(1)$ yields a submodule $E(1)$ of $E_n$ with
+\[
+  E(1)=\sum\{\beta_j(1)E(1)\mid 1\leq j\leq h\}\neq(0),
+  \qquad E(1)\subseteq\beta_mE_n\subset E_n.
+\]
+Repeating this procedure gives either $\beta_j(t)E(t)=E(t)$ for some $j$,
+or elements $\beta_1(t+1),\dots,\beta_h(t+1)$ and a nonzero submodule
+$E(t+1)\subsetneq E(t)$ with the same property.  Since $E$ has finite
+length over $S$, the process stops after finitely many steps.  It
+produces an element $\beta_{j^t}$ of $B$ and a nonzero submodule $E(t)$
+with $\beta_{j^t}E(t)=E(t)$.  Thus $\beta_{j^t}$ is not nilpotent.  But
+it is a product of elements of $J(B)$, hence belongs to $J(B)$, which
+contradicts Step 1.  Therefore $\beta_1\cdots\beta_h=0$ and
+$J(B)^h=(0)$; so $J(B)$ is nilpotent.
+
+\emph{Step 3: $B'=B/J(B)$ is completely reducible.}  Since $E$ has a
+composition series in mod-$S$, we can write
+$E=E_1+\cdots+E_n$, where each $E_j$ is an indecomposable right
+$S$-module.  For $1\leq j\leq n$, let
+$\theta_j\colon E\to E_j\to E$ be the composition of the canonical
+projection and inclusion.  Then $\sum_j\theta_j=1_E$.  Let $\beta'$ be
+the image of $\beta\in B$ in $B'$.  Then $\sum_j\theta_j'=1_{B'}$.
+It suffices to show that $B'\theta_j'$ is a simple left ideal of $B'$.
+
+First, $B'(1_{B'}-\theta_j')$ is a proper left ideal of $B'$.  Indeed,
+if $1_{B'}=\beta'(1_{B'}-\theta_j')$, then
+$0'=\beta'(1_{B'}-\theta_j')=\theta_j'$, so $\theta_j\in J(B)$.
+This happens only if $1_B-\theta_j$ is a unit, in which case
+$\theta_j=0$.  Now choose a maximal $B$-submodule $L'$ of $B'$
+containing $B'(1_{B'}-\theta_j')$.  Suppose that
+$B'\theta_j'\cap L'\neq(0')$.  Since $J(B')=(0)$, the ring $B'$ is
+semiprime, so $(B'\theta_j'\cap L')^2\neq(0')$.  Thus there exist
+$\beta_1'\theta_j',\beta_2'\theta_j'\in L'$ with
+$\beta_2\theta_j\beta_1\theta_j\notin J(B)$.  Hence
+$\theta_j\beta_1\theta_j\notin J(B)$.  Now $\theta_j\beta_1\theta_j$ is
+an endomorphism of the indecomposable module $E_j$.  Moreover, $E_j$
+also has a composition series over $S$, so by Fitting's Lemma, if
+$\theta_j\beta_1\theta_j$ is nilpotent, then every left multiple of it
+in $\theta_jB\theta_j$ is nilpotent.  Thus the left ideal
+$(\theta_jB\theta_j)\theta_j\beta_1\theta_j$ is nil; using an argument
+similar to Step 2, it is nilpotent.  Hence it lies in the nilpotent
+radical of $\theta_jB\theta_j$, and so in
+$J(\theta_jB\theta_j)=J(B)\cap\theta_jB\theta_j$.  This contradicts
+$\theta_j\beta_1\theta_j\notin J(B)$.  Hence
+$\theta_j\beta_1\theta_j$ is not nilpotent, so it is an automorphism of
+$E_j$.
+
+Because $E_j$ is a direct summand of $E$, the map
+$(\theta_j\beta_1\alpha_j)^{-1}$ can be extended to a map
+$\gamma\in B$ with $\gamma E_i=(0)$ for all $i\neq j$ and
+$\gamma\theta_j\beta_1\theta_j=\theta_j$.  This gives
+$\gamma'\theta_j'\beta_1'\theta_j'=\theta_j'\in L'$.  But
+$1_{B'}-\theta_j'\in L'$ as well, so $1_{B'}\in L'$, contradicting the
+properness of $L'$.  Hence $B'\theta_j'\cap L'=(0')$.  Since $L'$ is
+maximal, $B'\theta_j'$ is simple.  Therefore $B'$ is completely
+reducible, and $B$ is semiprimary.
+\end{proof}
+
+\section{Exercises}
+\label{sec:22.3}
+
+\begin{exercise}[Golan E22.1, N\u{a}st\u{a}sescu 1980]\label{exr:22.1}
+Let $\tau$ be a torsion theory on $R$-mod such that $R$ is left
+$\tau$-artinian.  If $N$ is a finitely generated $\tau$-torsionfree
+quasi-injective left $R$-module, show that the endomorphism ring of $N$ is
+right noetherian.
+\end{exercise}
+
+\begin{exercise}[Golan E22.2, Beachy 1978]\label{exr:22.2}
+Show that the following conditions are equivalent for a torsion theory
+$\tau$ defined on $R$-mod:
+\begin{enumerate}[label=(\arabic*)]
+  \item $R$ has a $\tau$-composition series;
+  \item (i) $R$ is $\tau$-noetherian; and (ii) every submodule of a member
+        of $\tau$ is finitely cogenerating.
+\end{enumerate}
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\textbf{Answer to Exercise~\ref{exr:22.1}.}
+A finitely generated left $R$-module is $\tau$-finitely generated, so by
+Proposition 21.4 of \cite[Chapter 21]{Golan1986} it is $\tau$-artinian
+because $R$ is.  The module $N$ is also $\tau$-torsionfree by hypothesis.
+Proposition 21.12 of \cite[Chapter 21]{Golan1986} now applies to the
+quasi-injective module $N$, and gives that its endomorphism ring is right
+noetherian.
+
+\textbf{Hint for Exercise~\ref{exr:22.2}.}
+For (1)$\Rightarrow$(2), use Proposition~\ref{prop:22.4} to get
+$\tau$-noetherianness, and use the existence of a $\tau$-composition
+series to write any submodule of a member of $\tau$ as a finitely
+cogenerated module.  For the converse, a $\tau$-noetherian ring has a
+finitely generated $\tau$-dense left ideal, and the cogeneration condition
+allows one to build a finite $\tau$-composition series by the method of
+Proposition~\ref{prop:22.4}.

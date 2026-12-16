@@ -1,0 +1,696 @@
+\chapter{The torsion radical functor}
+\label{chap:23}
+
+In Chapter 3 we saw that a torsion theory $\tau$ on $R$-mod assigns to each
+left $R$-module $M$ its unique maximal $\tau$-torsion submodule
+$T_{\tau}(M)$.  The assignment $T_{\tau}(-)$ is a subfunctor of the
+identity functor on $R$-mod.  This chapter studies such functors in
+detail.  We follow Golan \cite[Chapter 23]{Golan1986}.
+
+\section{Left exact radical functors}
+\label{sec:23.1}
+
+Let $F(-)$ be a subfunctor of the identity endofunctor on $R$-mod.  We say
+that $F$ is \emph{left exact} when
+\[
+  F(N)=N\cap F(M)
+\]
+for every submodule $N$ of a left $R$-module $M$.  We say that $F$ is a
+\emph{radical functor} when
+\[
+  F(M/F(M))=(0)
+\]
+for every left $R$-module $M$.  The torsion radical $T_{\tau}(-)$ is the
+main example.  The next result shows that every left exact radical functor
+arises this way.
+
+\begin{proposition}[Golan 23.1]\label{prop:23.1}
+If $\tau$ is a torsion theory on $R$-mod, then $T_{\tau}(-)$ is a left
+exact radical functor.  Conversely, if $F(-)$ is a left exact radical
+functor on $R$-mod, then there exists a torsion theory $\tau$ on $R$-mod
+satisfying $F(-)=T_{\tau}(-)$.
+\end{proposition}
+
+\begin{proof}
+The functor $T_{\tau}(-)$ is left exact and radical by Proposition 3.12
+of \cite[Chapter 3]{Golan1986} and the remarks preceding it.
+
+Conversely, let $F(-)$ be a left exact radical functor, and let
+$\mathcal{A}$ be the class of all left $R$-modules $M$ with $F(M)=M$.
+Then $\mathcal{A}$ is closed under submodules, direct sums, and
+isomorphic copies.  If $M\in\mathcal{A}$ and $N$ is a submodule of $M$,
+then the canonical epimorphism $M\to M/N$ induces an
+$R$-homomorphism $F(M)\to F(M/N)$ with kernel $N\cap F(M)=N$.  Thus there
+is an $R$-monomorphism $F(M)/N\to F(M/N)$.  Since $M/N=F(M)/N$, this
+shows that $M/N\in\mathcal{A}$.  Hence $\mathcal{A}$ is closed under
+homomorphic images.
+
+Finally, suppose that $N$ is a submodule of $M$ such that both $N$ and
+$M/N$ belong to $\mathcal{A}$.  Then
+\[
+  F(M)\cap N=F(N)=N,
+\]
+so $N\subseteq F(M)$.  Therefore $M/F(M)$ is a homomorphic image of
+$M/N$, and so belongs to $\mathcal{A}$.  Hence
+\[
+  M/F(M)=F(M/F(M))=(0),
+\]
+which gives $M=F(M)$, so $M\in\mathcal{A}$.  Thus $\mathcal{A}$ is closed
+under extensions.  By Proposition 1.7 of \cite[Chapter 1]{Golan1986},
+there exists a torsion theory $\tau$ on $R$-mod satisfying
+$\mathcal{T}_{\tau}=\mathcal{A}$ and $T_{\tau}(-)=F(-)$.
+\end{proof}
+
+\lean{TorsionBook.Chapter23.IsTorsion}
+\leancaption{Lean definition: torsion for the torsion theory of an injective module}
+\begin{leancode}
+-- Lean definition: torsion for the torsion theory of an injective module.
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+
+noncomputable section
+
+namespace TorsionBook.Chapter23
+
+universe u
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map from `M` to `E` is
+zero. -/
+def IsTorsion (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    (M : Type u) [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A homomorphic image of a τ-torsion module is τ-torsion. -/
+theorem isTorsion_quotient
+    {E M : Type u} [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] (h : IsTorsion R E M) (N : Submodule R M) :
+    IsTorsion R E (M ⧸ N) := by
+  intro f
+  have hcomp : f.comp N.mkQ = 0 := h (f.comp N.mkQ)
+  apply LinearMap.ext
+  intro x
+  obtain ⟨m, rfl⟩ := N.mkQ_surjective x
+  have hm : (f.comp N.mkQ) m = 0 := LinearMap.congr_fun hcomp m
+  rw [LinearMap.comp_apply] at hm
+  exact hm
+
+end TorsionBook.Chapter23
+\end{leancode}
+
+\begin{example}[Golan 23.2, Rayar 1971]\label{ex:23.2}
+Let $F(-)$ be the left exact subfunctor of the identity endofunctor on
+$R$-mod defined on objects by
+\[
+  F(M)=\{m\in M\mid Rm\text{ is small in its injective hull}\}.
+\]
+If $R$ is left hereditary and left perfect, then $F(-)$ is a radical
+functor.  Hence $F(-)=T_{\tau}(-)$ for some torsion theory $\tau$ on
+$R$-mod.  In this case $\tau=\chi$ if and only if $J(E)=E$ for every
+injective left $R$-module $E$, and $\tau=\xi$ if and only if $R$ is a
+left V-ring.
+\end{example}
+
+\begin{example}[Golan 23.3]\label{ex:23.3}
+The subfunctor $J(-)$ of the identity endofunctor on $R$-mod which
+assigns to each left $R$-module its Jacobson radical is never left exact
+unless $J(M)=(0)$ for every left $R$-module $M$, that is, unless $R$ is a
+left V-ring (Manocha 1973).  Thus $J(-)$ is a torsion radical functor
+only in the case $T_{\xi}(-)$.  The smallest left exact radical functor
+$F(-)$ on $R$-mod containing $J(-)$ was studied by Ramamurthi (1982).  It
+is defined on objects by
+\[
+  \begin{gathered}
+    F(M)=\sum\Bigl\{M'\subseteq M\mid
+      \text{every nonzero factor module of }M'\\
+      \text{has a submodule small in its injective hull}\Bigr\}.
+  \end{gathered}
+\]
+\end{example}
+
+\begin{example}[Golan 23.4, Kuzmanovich 1972]\label{ex:23.4}
+Let $R$ be a hereditary noetherian prime ring and let $F(-)$ be the
+subfunctor of the identity endofunctor on $R$-mod defined by
+\[
+  F(M)=\{m\in M\mid (0:m)\text{ contains an invertible ideal of }R\}
+\]
+for any left $R$-module $M$.  Then $F(-)$ is a left exact radical functor
+on $R$-mod, so $F(-)=T_{\tau}(-)$ for some torsion theory $\tau$ on
+$R$-mod.  Moreover, a left ideal $I$ of $R$ is $\tau$-dense in $R$ if and
+only if it is large in $R$ and contains an invertible ideal of $R$.
+\end{example}
+
+\begin{proposition}[Golan 23.5]\label{prop:23.5}
+If $\tau$ and $\tau'$ are distinct torsion theories on $R$-mod, then
+$T_{\tau}(-)\neq T_{\tau'}(-)$.
+\end{proposition}
+
+\begin{proof}
+Suppose that $T_{\tau}(-)=T_{\tau'}(-)$.  For any left $R$-module $M$,
+\[
+  M\text{ is }\tau\text{-torsion}
+  \iff T_{\tau}(M)=M
+  \iff T_{\tau'}(M)=M
+  \iff M\text{ is }\tau'\text{-torsion}.
+\]
+Hence $\mathcal{T}_{\tau}=\mathcal{T}_{\tau'}$.  By Proposition 1.6 of
+\cite[Chapter 1]{Golan1986}, this forces $\tau=\tau'$.
+\end{proof}
+
+\lean{TorsionBook.Chapter23.torsionPart}
+\lean{TorsionBook.Chapter23.le_torsionPart}
+\leancaption{Lean definition and property: the torsion radical of a module}
+\begin{leancode}
+-- Lean definition and property: the torsion radical of a module.
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+
+noncomputable section
+
+namespace TorsionBook.Chapter23
+
+universe u
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map from `M` to `E` is
+zero. -/
+def IsTorsion (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    (M : Type u) [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- The τ-torsion radical `T_τ(M)`, defined as the sum of all τ-torsion
+submodules of `M`. -/
+def torsionPart (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    (M : Type u) [AddCommGroup M] [Module R M] : Submodule R M :=
+  sSup {N : Submodule R M | IsTorsion R E N}
+
+/-- Every τ-torsion submodule is contained in `T_τ(M)`. -/
+theorem le_torsionPart
+    {E M : Type u} [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] {N : Submodule R M}
+    (hN : IsTorsion R E N) : N ≤ torsionPart R E M := by
+  unfold torsionPart
+  exact le_sSup hN
+
+end TorsionBook.Chapter23
+\end{leancode}
+
+\lean{TorsionBook.Chapter23.isTorsion_torsionPart}
+\leancaption{Lean proof that the torsion radical is itself torsion}
+\begin{leancode}
+-- Lean proof that the torsion radical is itself torsion.
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+
+noncomputable section
+
+namespace TorsionBook.Chapter23
+
+universe u
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map from `M` to `E` is
+zero. -/
+def IsTorsion (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    (M : Type u) [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- The supremum of a family of τ-torsion submodules is τ-torsion. -/
+theorem isTorsion_sSup
+    {E M : Type u} [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] (hE : Module.Injective R E)
+    {ι : Type u} (N : ι → Submodule R M)
+    (hN : ∀ i, IsTorsion R E (N i)) :
+    IsTorsion R E ↥(sSup (Set.range N : Set (Submodule R M))) := by
+  let S : Submodule R M := sSup (Set.range N : Set (Submodule R M))
+  change IsTorsion R E S
+  intro f
+  obtain ⟨g, hg⟩ := hE.out S.subtype S.subtype_injective f
+  have hker : S ≤ LinearMap.ker g := by
+    apply sSup_le
+    rintro _ ⟨i, rfl⟩
+    intro x hx
+    have hzero : (g.comp (N i).subtype) = 0 :=
+      hN i (g.comp (N i).subtype)
+    have hx' : (g.comp (N i).subtype) ⟨x, hx⟩ = 0 :=
+      LinearMap.congr_fun hzero ⟨x, hx⟩
+    simpa [LinearMap.comp_apply] using hx'
+  apply LinearMap.ext
+  intro x
+  have hxsub : (x : M) ∈ S := x.property
+  have hxker : (x : M) ∈ LinearMap.ker g := hker hxsub
+  have hgx : g x = 0 := hxker
+  rw [← hg x]
+  exact hgx
+
+/-- The τ-torsion radical `T_τ(M)`, defined as the sum of all τ-torsion
+submodules of `M`. -/
+def torsionPart (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    (M : Type u) [AddCommGroup M] [Module R M] : Submodule R M :=
+  sSup {N : Submodule R M | IsTorsion R E N}
+
+/-- The sum of all τ-torsion submodules of `M` is itself τ-torsion. -/
+theorem isTorsion_torsionPart
+    {E M : Type u} [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] (hE : Module.Injective R E) :
+    IsTorsion R E ↥(torsionPart R E M) := by
+  let ι := {N : Submodule R M // IsTorsion R E N}
+  let F : ι → Submodule R M := fun i => i.1
+  have hrange : Set.range F = {N : Submodule R M | IsTorsion R E N} := by
+    ext N
+    constructor
+    · rintro ⟨i, rfl⟩
+      exact i.2
+    · intro hN
+      exact ⟨⟨N, hN⟩, rfl⟩
+  have hsup : (sSup (Set.range F : Set (Submodule R M))) = torsionPart R E M := by
+    unfold torsionPart
+    rw [hrange]
+  rw [← hsup]
+  exact isTorsion_sSup hE F (fun i => i.2)
+
+end TorsionBook.Chapter23
+\end{leancode}
+
+Thus a torsion theory on $R$-mod is completely determined by the left
+exact radical functor it defines.
+
+If $F(-)$ is a left exact subfunctor of the identity endofunctor on
+$R$-mod, then the class of all left $R$-modules $M$ satisfying $F(M)=(0)$
+is closed under taking submodules, injective hulls, direct products, and
+isomorphic copies.  Therefore, by Proposition 1.10 of
+\cite[Chapter 1]{Golan1986}, there exists a unique torsion theory
+$\xi^*(F)$ on $R$-mod defined by the condition that a left $R$-module $M$
+is $\xi^*(F)$-torsionfree if and only if $F(M)=(0)$.  We now characterize
+this theory.
+
+\begin{proposition}[Golan 23.6]\label{prop:23.6}
+Let $F(-)$ be a left exact subfunctor of the identity endofunctor on
+$R$-mod.  Then:
+\begin{enumerate}[label=(\arabic*)]
+  \item $T_{\xi^*(F)}(M)=\bigcap\{RN\subseteq M\mid F(M/N)=(0)\}$ for any
+        left $R$-module $M$;
+  \item if $\mathcal{A}$ is the class of all left $R$-modules $M$
+        satisfying $F(M)=M$, then $\xi^*(F)=\xi(\mathcal{A})$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $\tau=\xi^*(F)$ be the unique torsion theory with torsionfree class
+$\{M\mid F(M)=(0)\}$, given by Proposition 1.10 of
+\cite[Chapter 1]{Golan1986}.  For any torsion theory $\tau'$ on
+$R$-mod, the submodule $T_{\tau'}(M)$ is the intersection of all
+$\tau'$-pure submodules of $M$.  Indeed, $M/T_{\tau'}(M)$ is
+$\tau'$-torsionfree, so $T_{\tau'}(M)$ is $\tau'$-pure in $M$, and
+every $\tau'$-pure submodule contains $T_{\tau'}(M)$.  Therefore
+\[
+  T_{\xi^*(F)}(M)
+    =\bigcap\{N\subseteq M\mid F(M/N)=(0)\},
+\]
+which proves (1).
+
+For (2), let $\mathcal{A}=\{M\mid F(M)=M\}$ and let
+$\tau'=\xi(\mathcal{A})$.  We show that $\tau'$ and $\xi^*(F)$ have the
+same torsionfree class.  Suppose first that $F(M)=(0)$.  If $N\subseteq M$
+then $F(N)=N\cap F(M)=(0)$, so $M$ has no nonzero submodule in
+$\mathcal{A}$.  Let $f\colon N\to M$ be a nonzero $R$-homomorphism with
+$N\in\mathcal{A}$.  Then $I=Nf$ is nonzero.  By naturality of $F$,
+\[
+  I=f(N)=f(F(N))\subseteq F(I)\subseteq I,
+\]
+so $I\in\mathcal{A}$, a contradiction.  Thus
+$\operatorname{Hom}_R(N,M)=(0)$ for every $N\in\mathcal{A}$, and $M$ is
+$\tau'$-torsionfree.
+
+Conversely, suppose that $M$ is $\tau'$-torsionfree and $F(M)\neq(0)$.
+Then $F(M)$ is a nonzero submodule of $M$, and by left exactness of $F$,
+\[
+  F(F(M))=F(M)\cap F(M)=F(M).
+\]
+Thus $F(M)\in\mathcal{A}$, contradicting the fact that $M$ is
+$\tau'$-torsionfree.  Hence $F(M)=(0)$.  The two torsionfree classes
+coincide, so $\tau'=\xi^*(F)$ by the uniqueness in Proposition 1.10.
+\end{proof}
+
+\begin{example}[Golan 23.7]\label{ex:23.7}
+If $F(-)$ is a proper left exact subfunctor of the identity endofunctor on
+$R$-mod, it does not follow that $\xi^*(F)$ is a proper torsion theory on
+$R$-mod.  Handelman (1975) showed that $\xi^*(F)\neq\chi$ for every proper
+left exact subfunctor of the identity endofunctor on $R$-mod if and only
+if $R$ is a finite subdirect product of left strongly prime rings.  Such
+rings are called \emph{left strongly semiprime}.  See Kutami and Oshiro
+(1980) for another characterization.
+\end{example}
+
+\section{The Amitsur construction and global length}
+\label{sec:23.2}
+
+Given a left exact subfunctor $F(-)$ of the identity endofunctor on
+$R$-mod, we can also define the endofunctor $T_{\xi^*(F)}(-)$ on $R$-mod
+using an Amitsur transfinite construction.  For each ordinal $i$, define a
+subfunctor $F_i(-)$ of the identity functor on $R$-mod as follows:
+\begin{enumerate}[label=(\arabic*)]
+  \item $F_0(M)=(0)$ for every left $R$-module $M$;
+  \item if $i$ is not a limit ordinal, then
+        $F_i(M)/F_{i-1}(M)=F(M/F_{i-1}(M))$ for every left $R$-module $M$;
+  \item if $i$ is a limit ordinal, then
+        $F_i(M)=\sum\{F_j(M)\mid j<i\}$ for every left $R$-module $M$.
+\end{enumerate}
+For each left $R$-module $M$ there exists a least ordinal $k(M)$, which
+cannot be a limit ordinal, satisfying
+\[
+  F_{k(M)}(M)=F_i(M)\qquad\text{for all }i\geq k(M).
+\]
+We call $k(M)$ the \emph{$F$-length} of the module $M$.  The
+\emph{global length} of $F(-)$ is the least ordinal $k$ such that
+$k(M)\leq k$ for every left $R$-module $M$.
+
+\begin{example}[Golan 23.8, Goldie 1964]\label{ex:23.8}
+Let $G(-)$ be the left exact subfunctor of the identity endofunctor
+defined by
+\[
+  G(M)=\{m\in M\mid (0:m)\text{ is a large left ideal of }R\}.
+\]
+Then the global length of $G(-)$ is $2$.
+\end{example}
+
+Left exact subfunctors of the identity endofunctor on $R$-mod of finite
+global length have also been studied by Fenrick (1979).
+
+\begin{example}[Golan 23.9]\label{ex:23.9}
+The global length of $\operatorname{soc}(-)$ has been studied by Fuchs
+(1969b).  If $R$ is a left artinian ring and $h$ is the index of
+nilpotency of its Jacobson radical, then any left exact subfunctor of the
+identity endofunctor on $R$-mod has global length at most $h$.  The global
+length of $\operatorname{soc}(-)$ in this case is exactly $h$.
+
+Let $F$ be a field and let $R$ be the polynomial ring over $F$ in a set
+$\{X_i\mid i\in\Omega\}$ of noncommuting indeterminates, where
+$|\Omega|$ is at least the cardinality of $F$.  If $h$ is the first
+infinite ordinal whose cardinality is greater than $|\Omega|$, then the
+global length of $\operatorname{soc}(-)$ on $R$-mod is exactly $h$.
+Finally, for any ordinal $h$, there exists a commutative ring for which
+the global length of $\operatorname{soc}(-)$ on $R$-mod equals $h$.
+\end{example}
+
+\begin{proposition}[Golan 23.10]\label{prop:23.10}
+Let $F(-)$ be a left exact subfunctor of the identity functor on
+$R$-mod and let $\langle F_i(-)\rangle$ be the endofunctors on $R$-mod
+defined above.  Then
+\[
+  T_{\xi^*(F)}(M)=F_{k(M)}(M)
+\]
+for every left $R$-module $M$.
+\end{proposition}
+
+\begin{proof}
+Let $\mathcal{A}$ be the class of all left $R$-modules $M$ satisfying
+$F(M)=M$, and let $\tau=\xi(\mathcal{A})$.  By
+Proposition~\ref{prop:23.6}, it suffices to show that a left $R$-module
+$M$ is $\tau$-torsion if and only if $M=F_{k(M)}(M)$.
+
+First assume that $M$ is $\tau$-torsion and $M\neq F_{k(M)}(M)$.  Then
+$M/F_{k(M)}(M)$ is a nonzero $\tau$-torsion left $R$-module.  Hence
+\[
+  F_{k(M)+1}(M)/F_{k(M)}(M)
+    =F(M/F_{k(M)}(M))\neq(0),
+\]
+so $F_{k(M)+1}(M)\neq F_{k(M)}(M)$, contradicting the definition of
+$k(M)$.  Thus $M=F_{k(M)}(M)$.
+
+Conversely, assume that $M=F_{k(M)}(M)$ but $M$ is not $\tau$-torsion.
+There exists an ordinal $i$ minimal such that $F_i(M)$ is not
+$\tau$-torsion.  This $i$ is not a limit ordinal, so $F_{i-1}(M)$ is
+$\tau$-torsion.  Hence there exists a nonzero $R$-homomorphism
+\[
+  \alpha\colon F_i(M)/F_{i-1}(M)\to U_{\tau}(M).
+\]
+But
+\[
+  F_i(M)/F_{i-1}(M)=F(M/F_{i-1}(M))\in\mathcal{A},
+\]
+so its image under $\alpha$ belongs to $\mathcal{A}$ and is therefore
+$\tau$-torsion.  This is a contradiction.  Hence $M$ is $\tau$-torsion.
+\end{proof}
+
+\begin{example}[Golan 23.11, Fuchs 1969b]\label{ex:23.11}
+Let $\mathcal{A}$ be a nonempty class of simple left $R$-modules.  Define
+the subfunctor $F(-)$ of the identity functor on $R$-mod on objects by
+\[
+  F(M)=\bigoplus\{N\subseteq M\mid
+    N\text{ is isomorphic to a member of }\mathcal{A}\}.
+\]
+Then $F(-)$ is left exact.  As above, we obtain a transfinite sequence
+$\langle F_i(-)\rangle$ of subfunctors of the identity functor on
+$R$-mod, called the \emph{$\mathcal{A}$-Loewy sequence} on $R$-mod.  The
+$F$-length of a left $R$-module $M$ is called the
+\emph{$\mathcal{A}$-Loewy length} of $M$.  When
+$\mathcal{A}=R\text{-simp}$, we speak simply of the \emph{Loewy sequence}
+and the \emph{Loewy length} of $M$.
+\end{example}
+
+For any torsion theory $\tau$ on $R$-mod the functor $T_{\tau}(-)$ is
+left exact.  In general it is not exact.  The following result tells us
+when exactness occurs.
+
+\begin{proposition}[Golan 23.12]\label{prop:23.12}
+For torsion theories $\tau\leq\sigma$ on $R$-mod, the following
+conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item if $0\to M'\to M\to M''\to 0$ is an exact sequence of
+        $\sigma$-torsion left $R$-modules, then
+        $0\to T_{\tau}(M')\to T_{\tau}(M)\to T_{\tau}(M'')\to 0$ is also
+        exact;
+  \item there exists a specialization $\tau'$ of $\sigma$ defined by the
+        condition that a left $R$-module $M$ is $\tau'$-torsion if and
+        only if it is $\sigma$-torsion and $\tau$-torsionfree;
+  \item if $M'$ is a $\tau$-dense submodule of a $\sigma$-torsion left
+        $R$-module $M$, then $M'+T_{\tau}(M)=M$;
+  \item $\operatorname{Ext}^1(M'',M')=(0)$ for all $\sigma$-torsion left
+        $R$-modules $M'$ and $M''$ such that $M'$ is $\tau$-torsionfree
+        and $M''$ is $\tau$-torsion.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$(1)\Rightarrow(2)$:  By (1), it suffices to show that the class of all
+$\sigma$-torsion $\tau$-torsionfree left $R$-modules is
+$\mathcal{T}_{\tau'}$ for some torsion theory $\tau'$ on $R$-mod.  This
+class is clearly closed under submodules, direct sums, and extensions.
+By (1), it is also closed under homomorphic images.  The result therefore
+follows from Proposition 1.7 of \cite[Chapter 1]{Golan1986}.
+
+$(2)\Rightarrow(3)$:  If $M'$ is a $\tau$-dense submodule of a
+$\sigma$-torsion left $R$-module $M$, then
+\[
+  M/[M'+T_{\tau}(M)]
+\]
+is a homomorphic image of $M/M'$, hence is $\tau$-torsion.  On the other
+hand, it is a homomorphic image of $U_{\tau}(M)$, so by (2) it is
+$\tau$-torsionfree.  Thus $M=M'+T_{\tau}(M)$.
+
+$(3)\Rightarrow(4)$:  Let
+\[
+  0\to M'\to M\to M''\to 0
+\]
+be an exact sequence of left $R$-modules in which $M'$ and $M''$ are
+$\sigma$-torsion, $M'$ is $\tau$-torsionfree, and $M''$ is
+$\tau$-torsion.  Without loss of generality, assume $M'\subseteq M$.
+Then $M'\cap T_{\tau}(M)=(0)$ because $M'$ is $\tau$-torsionfree.  Also
+$M'$ is $\tau$-dense in $M$ since $M''$ is $\tau$-torsion.  By (3),
+$M=M'\oplus T_{\tau}(M)$, so the exact sequence splits.  This proves
+(4).
+
+$(4)\Rightarrow(1)$:  It suffices to show that if
+$\beta\colon M\to M''$ is an $R$-epimorphism between $\sigma$-torsion
+left $R$-modules, then the restriction $\beta'$ of $\beta$ to
+$T_{\tau}(M)$ is an $R$-epimorphism onto $T_{\tau}(M'')$.  Let
+$N=T_{\tau}(M'')\beta^{-1}$, a submodule of $M$, and consider the induced
+$R$-homomorphism
+\[
+  \beta''\colon N/T_{\tau}(M)\to
+    T_{\tau}(M'')/T_{\tau}(M)\beta.
+\]
+Let $K=\ker(\beta'')\subseteq U_{\tau}(M)$.  Then $K$ and $N/T_{\tau}(M)$
+are both $\tau$-torsionfree, while
+$T_{\tau}(M'')/T_{\tau}(M)\beta$ is $\tau$-torsion.  By (4), the exact
+sequence
+\[
+  0\to K\to N/T_{\tau}(M)\to
+    T_{\tau}(M'')/T_{\tau}(M)\beta\to 0
+\]
+splits.  Thus $T_{\tau}(M'')/T_{\tau}(M)\beta$ is $\tau$-torsionfree,
+which forces $T_{\tau}(M'')=T_{\tau}(M)\beta$.  Hence $\beta'$ is an
+$R$-epimorphism.
+\end{proof}
+
+\begin{proposition}[Golan 23.13]\label{prop:23.13}
+For a torsion theory $\tau$ on $R$-mod, the following conditions are
+equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item the functor $T_{\tau}(-)$ is exact;
+  \item every $\tau$-torsionfree left $R$-module is absolutely
+        $\tau$-pure;
+  \item $\tau$ is cohereditary;
+  \item $M'+T_{\tau}(M)=M$ for any $\tau$-dense submodule $M'$ of a left
+        $R$-module $M$;
+  \item $I+T_{\tau}(R)=R$ for any $\tau$-dense left ideal $I$ of $R$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Applying Proposition~\ref{prop:23.12} to $\sigma=\chi$ gives
+$(1)\Leftrightarrow(3)\Leftrightarrow(4)\Rightarrow(5)$.  Moreover,
+$(1)\Leftrightarrow(2)$ by Proposition~\ref{prop:23.12} and
+Proposition 8.2 of \cite[Chapter 8]{Golan1986}.  It remains to show that
+(5) implies (1).
+
+Assume (5).  Let $N$ be a submodule of a left $R$-module $M$ and let
+$x+N\in T_{\tau}(M/N)$.  Then the left ideal $(N:x)$ is $\tau$-dense in
+$R$.  By (5), $(N:x)+T_{\tau}(R)=R$, so there exist $a\in(N:x)$ and
+$b\in T_{\tau}(R)$ with $a+b=1$.  Then
+\[
+  x=1x=ax+bx\in N+T_{\tau}(M).
+\]
+Therefore $T_{\tau}(M/N)\subseteq[N+T_{\tau}(M)]/N$.  Conversely,
+$[N+T_{\tau}(M)]/N$ is a homomorphic image of $T_{\tau}(M)$, hence is
+$\tau$-torsion.  Thus
+\[
+  T_{\tau}(M/N)=[N+T_{\tau}(M)]/N
+    \cong T_{\tau}(M)/[N\cap T_{\tau}(M)]
+    =T_{\tau}(M)/T_{\tau}(N),
+\]
+which proves (1).
+\end{proof}
+
+\begin{proposition}[Golan 23.14]\label{prop:23.14}
+If $\tau$ is a jansian torsion theory on $R$-mod, then $T_{\tau}(-)$
+commutes with direct products.
+\end{proposition}
+
+\begin{proof}
+Let $\{M_i\mid i\in\Omega\}$ be a set of left $R$-modules.  Since $\tau$
+is jansian, the class of $\tau$-torsion modules is closed under direct
+products.  Hence $\prod_{i\in\Omega}T_{\tau}(M_i)$ is $\tau$-torsion and
+is a submodule of $T_{\tau}(\prod_{i\in\Omega}M_i)$.
+
+Conversely, let $x=\langle x_i\rangle\in
+T_{\tau}(\prod_{i\in\Omega}M_i)$.  For each $h\in\Omega$, the element
+$x_h$ belongs to the homomorphic image of
+$T_{\tau}(\prod_{i\in\Omega}M_i)$ under the canonical projection onto
+$M_h$.  Since homomorphic images of torsion modules are torsion, we get
+\[
+  x_h\in T_{\tau}(M_h).
+\]
+Thus $x\in\prod_{i\in\Omega}T_{\tau}(M_i)$, proving equality.
+\end{proof}
+
+\begin{proposition}[Golan 23.15]\label{prop:23.15}
+Let $R$ be a left noetherian ring.  If $U$ is a chain in R-tors and
+$\tau=\bigvee U$, then
+\[
+  T_{\tau}(M)=\bigcup_{\sigma\in U}T_{\sigma}(M)
+\]
+for any left $R$-module $M$.
+\end{proposition}
+
+\begin{proof}
+Let $F(-)$ be the subfunctor of the identity endofunctor on $R$-mod
+defined by
+\[
+  F(M)=\bigcup_{\sigma\in U}T_{\sigma}(M)
+\]
+for any left $R$-module $M$.  First note that $F(-)$ is left exact.  Let
+$M$ be a left $R$-module and put $N=M/F(M)$.  If
+$m+F(M)\in F(N)$, then $m+F(M)\in T_{\sigma}(N)$ for some $\sigma\in U$.
+Hence $H=(F(M):m)$ is $\sigma$-dense.  Since $R$ is left noetherian, $H$
+is finitely generated, say $H=Rb_1+\cdots+Rb_n$.  Then $b_i m\in F(M)$
+for each $i$, so there exists $\sigma_i\in U$ such that
+$Rb_i m\subseteq T_{\sigma_i}(M)$.  Since $U$ is a chain, there exists
+$\sigma'\in U$ such that $b_i m\in T_{\sigma'}(M)$ for all $i$.
+Therefore $Hm\subseteq T_{\sigma'}(M)$.  Without loss of generality,
+assume $\sigma'\geq\sigma$.  Then the quotient $Rm/Hm$ is a homomorphic
+image of $R/H$, which is $\sigma$-torsion and hence $\sigma'$-torsion.
+Thus $Rm$ is $\sigma'$-torsion, so $m\in T_{\sigma'}(M)\subseteq F(M)$.
+Therefore $F(N)=(0)$.
+
+By Proposition~\ref{prop:23.1}, there exists a torsion theory $\tau'$ on
+$R$-mod with $F(-)=T_{\tau'}(-)$.  Clearly $\tau'\geq\sigma$ for every
+$\sigma\in U$.  On the other hand, if $M$ is $\tau$-torsionfree, then it
+is $\sigma$-torsionfree for every $\sigma\in U$, and so
+\[
+  T_{\tau'}(M)=\bigcup_{\sigma\in U}T_{\sigma}(M)=(0).
+\]
+Thus $M$ is $\tau'$-torsionfree, which gives $\tau\geq\tau'$.  Hence
+$\tau=\tau'$.
+\end{proof}
+
+\section{Exercises}
+\label{sec:23.3}
+
+\begin{exercise}[Golan E23.1, Manocha 1982]\label{exr:23.1}
+Show that any torsion theory $\tau$ on $R$-mod defines a left exact
+subfunctor $Z_{\tau}(-)$ of the identity endofunctor on $R$-mod by
+\[
+  Z_{\tau}(M)=\{m\in M\mid (0:m)\cap Rd\neq(0)
+    \text{ for every nonzero }d\in T_{\tau}(R)\}.
+\]
+Show that $Z_{\tau}(-)=T_{\sigma}(-)$ for some torsion theory $\sigma$ on
+$R$-mod if and only if $T_{\tau}(R)\cap Z_{\tau}(R)=(0)$.  Is $\sigma$
+necessarily stable?
+\end{exercise}
+
+\begin{exercise}[Golan E23.2, Manocha 1982]\label{exr:23.2}
+Show that the ring $R$ is left nonsingular if and only if for every
+torsion theory $\tau$ on $R$-mod there exists a torsion theory $\sigma$ on
+$R$-mod satisfying $T_{\sigma}(-)=Z_{\tau}(-)$.
+\end{exercise}
+
+\begin{exercise}[Golan E23.3, Varadarajan 1976]\label{exr:23.3}
+If $F(-)$ is any subfunctor of the identity endofunctor on $R$-mod, define
+a torsion theory $\chi_F$ on $R$-mod by
+\[
+  \chi_F=\bigvee\{\tau\in\text{R-tors}\mid
+    T_{\tau}(-)\text{ is a subfunctor of }F(-)\}.
+\]
+In particular, if $J(-)$ is the Jacobson radical subfunctor of the identity
+endofunctor on $R$-mod, show that the following conditions on a left
+$R$-module $M$ are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $M$ is $\chi_J$-torsion;
+  \item no proper homomorphic image of $M$ is cyclic;
+  \item no proper homomorphic image of $M$ is finitely generated;
+  \item no proper homomorphic image of $M$ is noetherian;
+  \item no proper homomorphic image of $M$ is completely reducible.
+\end{enumerate}
+Show that a left $R$-module $M$ is $\chi_J$-torsionfree if and only if
+every nonzero submodule of $M$ has a maximal submodule.
+\end{exercise}
+
+\begin{exercise}[Golan E23.4, Handelman 1975]\label{exr:23.4}
+Let $F(-)$ be a left exact subfunctor of the identity endofunctor on
+$R$-mod.  Show that the torsion theory $\xi^*(F)$ is uniquely
+characterized by the condition that $F(M)$ is a large submodule of
+$T_{\xi^*(F)}(M)$ for every left $R$-module $M$.
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\textbf{Answer to Exercise~\ref{exr:23.2}.}
+If $R$ is left nonsingular, then $T_{\tau}(R)\cap Z_{\tau}(R)=(0)$ for
+every $\tau$: an element of the intersection belongs to $T_{\tau}(R)$ and
+to $Z_{\tau}(R)$, and the defining condition of $Z_{\tau}(R)$ then gives
+a nonzero annihilator intersection with $Rd$ for every nonzero $d\in
+T_{\tau}(R)$.  The left nonsingularity of $R$ forces the element to be
+zero.  By Exercise~\ref{exr:23.1}, $Z_{\tau}(-)$ is a torsion radical.
+Conversely, a nonzero singular element gives a left ideal that is large
+and hence produces a failure of the condition for a suitable $\tau$.
+
+\textbf{Hint for Exercise~\ref{exr:23.4}.}
+One direction uses Proposition~\ref{prop:23.6} and the fact that a
+torsionfree quotient of $M$ kills $F(M)$.  For the converse, compare
+$T_{\xi^*(F)}(M)$ with the submodule generated by $F(M)$ and apply the
+left exactness of $F$ to quotients.

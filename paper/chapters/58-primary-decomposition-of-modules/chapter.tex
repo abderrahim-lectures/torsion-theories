@@ -1,0 +1,629 @@
+\chapter{Primary decomposition of modules}
+\label{chap:58}
+
+A module is coprimary when its assassin has exactly one element.  This
+notion replaces the prime powers of commutative algebra.  Every definite
+module has a primary decomposition, and over a noetherian ring the
+decomposition is finite.  We follow Golan \cite[Chapter 58]{Golan1986}
+and use the notation of Chapters \ref{chap:56} and \ref{chap:57}.
+
+\section{Coprimary modules}
+\label{sec:58.1}
+
+\begin{definition}[Coprimary and primary modules]
+\label{def:58.1}
+A left $R$-module $M$ is \emph{coprimary} if
+$\operatorname{ass}(M)$ is a singleton.  If $\pi$ is a prime torsion
+theory with $\operatorname{ass}(M)=\{\pi\}$, then $M$ is
+\emph{$\pi$-coprimary}.  A submodule $N$ of a left $R$-module $M$ is
+\emph{primary} if $M/N$ is coprimary.  If
+$\operatorname{ass}(M/N)=\{\pi\}$, then $N$ is a
+\emph{$\pi$-primary} submodule of $M$.
+\end{definition}
+
+A nonzero uniform left $R$-module with a nonempty assassin is
+coprimary.  Every nonzero submodule is large, and a cocritical
+submodule has the same prime torsion theory as the module.  In particular, every cocritical left $R$-module is coprimary.
+
+\begin{proposition}\label{prop:58.1}
+Let $R$ be a left stable left definite ring and let $\pi$ be a prime
+torsion theory on $R\text{-mod}$ such that $E(\pi)$ is not
+$\pi$-cocritical.  Then $C(\pi)$ is a $\pi$-primary submodule of
+$E(\pi)$.
+\end{proposition}
+
+\begin{proof}
+Put $M=E(\pi)/C(\pi)$.  Since $E(\pi)$ is not $\pi$-cocritical, $M$
+is nonzero.  Because $R$ is left definite, $M$ has a nonempty
+assassin.  Let $\pi'\in\operatorname{ass}(M)$ and choose a
+$\pi'$-cocritical submodule $N/C(\pi)$ of $M$.  The module $C(\pi)$ is
+$\pi$-injective, so it is $\pi$-pure in $E(\pi)$.  Therefore
+\[
+  \pi'=\chi(N/C(\pi))\ge\pi.
+\]
+On the other hand, $N$ is a submodule of the uniform module $E(\pi)$,
+so $N$ is uniform.  Thus $N$ cannot be $\pi'$-torsion: it is
+$\pi'$-cocritical, hence $\pi'$-torsionfree.  Since $R$ is left
+stable, $\pi'$ is stable.  Now $N$ is not $\pi'$-torsion and hence
+$\pi'$-torsionfree.  Therefore
+\[
+  \pi=\chi(E(\pi))=\chi(N)\ge\pi'.
+\]
+Thus $\pi\ge\pi'$ and $\pi'\ge\pi$, so $\pi'=\pi$.  Hence
+$\operatorname{ass}(M)=\{\pi\}$, which says that $C(\pi)$ is
+$\pi$-primary in $E(\pi)$.
+\end{proof}
+
+\begin{proposition}\label{prop:58.2}
+If $R$ is a left definite ring, then the following conditions on a
+left $R$-module $M$ are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $M$ is coprimary;
+  \item $\chi(M)$ is prime and $\chi(M)=\chi(N)$ for every nonzero
+  submodule $N$ of $M$;
+  \item $E(M)$ has a large submodule isomorphic to $E^{(\Omega)}$ for
+  some indecomposable injective left $R$-module $E$ and some index set
+  $\Omega$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{(1) $\Rightarrow$ (2).}  By (1) there is a prime torsion theory
+$\pi$ with $\operatorname{ass}(M)=\{\pi\}$.  Let $M'$ be a
+$\pi$-cocritical module and let $N$ be any nonzero submodule of $M$.
+By hypothesis $\operatorname{ass}(N)\ne\varnothing$; since $M$ is
+coprimary and $N\le M$, we have
+$\operatorname{ass}(N)=\{\pi\}$.  Thus $N$ has a $\pi$-cocritical
+submodule, and so $\pi\ge\chi(N)$.  On the other hand, $N$ is not
+$\pi$-torsion, so there is a nonzero homomorphism from $N$ to
+$E(M')$.  Consequently $M$ is $\pi$-torsionfree: for every nonzero
+$m\in M$, the submodule $Rm$ admits a nonzero homomorphism to
+$E(M')$.  Hence $\chi(N)\ge\pi$.  So $\chi(N)=\pi$.  Since $M$ is $\pi$-torsionfree, $\pi\le\chi(M)$; since $N\le M$, $\chi(M)\le\chi(N)=\pi$.  Hence $\chi(M)=\pi$, and $\chi(M)$ is prime.
+
+\emph{(2) $\Rightarrow$ (3).}  By \cite[Proposition 55.9]{Golan1986},
+$E(M)$ has a large submodule of the form
+$\bigoplus_j E(M_j)$, where the $M_j$ are cocritical.  By (2),
+$\chi(M_i)=\chi(M_j)$ for any two indices $i,j$.  By \cite[Proposition
+56.4]{Golan1986}, the injective hulls of cocritical modules with the
+same prime torsion theory are isomorphic.  Hence
+$E(M_i)\cong E(M_j)$ for all $i,j$, and (3) holds.
+
+\emph{(3) $\Rightarrow$ (1).}  By (3), $E(M)$ has a nonzero
+indecomposable injective submodule $E$.  By \cite[Proposition
+55.2]{Golan1986}, $\pi=\chi(E)\in R\text{-sp}$.  If $N$ is a
+$\pi$-cocritical submodule of $E$, then $N$ is large in $E$; hence
+$(0)\ne M\cap N$ is also $\pi$-cocritical, and so
+$\pi\in\operatorname{ass}(M)$.  Let $N'$ be any cocritical submodule
+of $M$.  By (3) there is a submodule $M'$ of $E(M)$ isomorphic to
+$E^{(\Omega)}$ for some index set $\Omega$ such that $M'$ is large in
+$E(M)$.  Then $N'\cap M'\ne(0)$, so
+\[
+  \chi(N')\in\operatorname{ass}(M')
+  =\operatorname{ass}(E^{(\Omega)})
+  =\operatorname{ass}(E)=\{\pi\}.
+\]
+Hence $\operatorname{ass}(M)=\{\pi\}$, and $M$ is coprimary.
+\end{proof}
+
+\begin{corollary}\label{cor:58.3}
+If $R$ is a left noetherian ring, then a nonzero left $R$-module $M$
+is coprimary if and only if $E(M)$ is isomorphic to a direct sum of
+copies of a fixed indecomposable injective left $R$-module.
+\end{corollary}
+
+\begin{proof}
+A left noetherian ring is left definite \cite[Example
+14.36]{Golan1986}.  Over a left noetherian ring direct sums of
+injective modules are injective.  Thus, if $E(M)\cong E^{(\Omega)}$,
+then $E(M)$ is injective and the condition in Proposition
+\ref{prop:58.2}(3) is automatic.  The corollary follows from
+Proposition \ref{prop:58.2}.
+\end{proof}
+
+\begin{proposition}\label{prop:58.4}
+If $R$ is a left semiartinian ring, then a nonzero left $R$-module
+$M$ is coprimary if and only if any two simple submodules of $M$ are
+isomorphic.
+\end{proposition}
+
+\begin{proof}
+Assume first that $M$ is coprimary, and let $N,N'$ be simple
+submodules of $M$.  Simple modules are cocritical, so $\chi(N)$ and
+$\chi(N')$ belong to $\operatorname{ass}(M)$.  Since
+$\operatorname{ass}(M)$ is a singleton, $\chi(N)=\chi(N')$.  By
+\cite[Proposition 2.11]{Golan1986}, this implies $N\cong N'$.
+
+Conversely, assume that any two simple submodules of $M$ are
+isomorphic.  Since $R$ is left semiartinian, $M$ has a simple
+submodule $N$.  Then $\chi(N)\in\operatorname{ass}(M)$, so
+$\operatorname{ass}(M)\ne\varnothing$.  If $\pi\in
+\operatorname{ass}(M)$, then $M$ has a $\pi$-cocritical submodule
+$M'$, and $M'$ has a simple submodule $M''$.  Then
+\[
+  \pi=\chi(M')=\chi(M'')
+\]
+and this equals $\chi(N)$, because $N$ and $M''$ are isomorphic.  Thus
+$\operatorname{ass}(M)=\{\chi(N)\}$, and $M$ is coprimary.
+\end{proof}
+
+\begin{proposition}\label{prop:58.5}
+Let $R$ be a left stable left noetherian ring and let $M$ be a
+finitely-generated left $R$-module with a submodule $M'$ such that:
+\begin{enumerate}[label=(\arabic*)]
+  \item $M'$ and $M/M'$ are both cocritical; and
+  \item $\chi(M)\not\ge\chi(M')$.
+\end{enumerate}
+Then there exists a $\chi(M/M')$-cocritical submodule $N'$ of $M$ such
+that $M/N'$ is $\chi(M')$-primary.
+\end{proposition}
+
+\begin{proof}
+By \cite[Proposition 2.13]{Golan1986}, condition (2) implies
+$\chi(M/M')\not\ge\chi(M')$.  Hence Proposition \ref{prop:56.22} shows
+that $M$ has a $\chi(M/M')$-cocritical submodule.  Since $M$ is
+noetherian, there is a maximal such submodule; denote it by $N'$.  Let
+$\nu\colon M\to M/N'$ be the canonical surjection.
+
+We claim that $N'\cap M'=(0)$.  Indeed, if $N'\cap M'$ were nonzero,
+it would be a cocritical submodule both of $M'$ and of $N'$.  Hence
+$\chi(M')=\chi(M/M')$, a contradiction.  Thus $M'\nu\cong M'$.  We
+claim that $M'\nu$ is large in $M/N'$.  Suppose not.  Then there is a
+submodule $N$ of $M$ properly containing $N'$ with
+$N\nu\cap M'\nu=(0)$.  Then
+\[
+  N\cap M'\subseteq N'\cap M'=(0),
+\]
+so $N$ is isomorphic to a submodule of $M/M'$.  Since $M/M'$ is
+cocritical, $N$ is cocritical with $\chi(N)=\chi(M/M')$, and $N>N'$
+contradicts the maximality of $N'$.  Thus $M'\nu$ is large in $M/N'$.
+By \cite[Proposition 55.2]{Golan1986},
+\[
+  \operatorname{ass}(M/N')
+  =\operatorname{ass}(M'\nu)
+  =\operatorname{ass}(M')
+  =\{\chi(M')\}.
+\]
+Hence $M/N'$ is $\chi(M')$-primary.
+\end{proof}
+
+\begin{proposition}\label{prop:58.6}
+If $R$ is a left noetherian ring and $\pi$ is a stable prime torsion
+theory on $R\text{-mod}$, then every finitely-generated
+$\pi$-coprimary left $R$-module has a $\pi$-composition series.
+\end{proposition}
+
+\begin{proof}
+Let $M$ be a finitely-generated $\pi$-coprimary left $R$-module.  If
+$N$ is a nonzero submodule of $M$, then $\operatorname{ass}(N)
+=\operatorname{ass}(M)=\{\pi\}$.  If $M$ is $\pi$-cocritical, then
+$M\supset(0)$ is a $\pi$-composition series.  Suppose that $M$ is not
+$\pi$-cocritical.  Then $M$ has a maximal $\pi$-pure submodule $M_1$,
+and $M/M_1$ is $\pi$-cocritical.  If $M_1$ is also $\pi$-cocritical,
+then $M\supset M_1\supset(0)$ is a $\pi$-composition series.  If not,
+$M_1$ has a maximal $\pi$-pure submodule $M_2$.  Continue in this way
+to obtain a chain
+\[
+  M=M_0\supset M_1\supset M_2\supset\cdots
+\]
+for which each $M_i/M_{i+1}$ is $\pi$-cocritical.  By Example 33.7 of
+\cite{Golan1986}, all these factors have the same Krull dimension.
+Since $M$ is noetherian, this is impossible unless the chain
+terminates after finitely many steps.  The chain can terminate only
+when some $M_k$ is $\pi$-cocritical.  Then
+\[
+  M=M_0\supset M_1\supset\cdots\supset M_k\supset(0)
+\]
+is a $\pi$-composition series for $M$.
+\end{proof}
+
+\begin{proposition}\label{prop:58.7}
+Let $R$ be a left definite ring and let $M$ be a left $R$-module of
+finite uniform dimension which is $\pi$-coprimary for some prime
+torsion theory $\pi$ on $R\text{-mod}$.  Let $\{N_i\mid i\in\Omega\}$
+be a family of submodules of $M$ satisfying:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\bigcap_{i\in\Omega}N_i=(0)$; and
+  \item each $M/N_i$ is uniform and $\pi$-coprimary.
+\end{enumerate}
+Then there is a finite subset $\Lambda$ of $\Omega$ such that
+$\bigcap_{i\in\Lambda}N_i=(0)$.
+\end{proposition}
+
+\begin{proof}
+Since $M$ has finite uniform dimension, there exist $\pi$-cocritical
+submodules $M_1,\dots,M_t$ of $M$ such that
+$M'=\bigoplus_{k=1}^t M_k$ is large in $M$.  We claim that if
+$i\in\Omega$, $1\le k\le t$, and $N_i\cap M_k\ne(0)$, then
+$M_k\subseteq N_i$.  Suppose not.  Then there is a canonical
+monomorphism
+\[
+  \alpha\colon M_k/[N_i\cap M_k]
+  \longrightarrow [M_k+N_i]/N_i
+  \longrightarrow M/N_i.
+\]
+The module $M/N_i$ is uniform and $\pi$-coprimary, so it has a large
+$\pi$-cocritical submodule $M''/N_i$.  Since $\operatorname{im}\alpha$
+is nonzero, it meets $M''/N_i$ nontrivially.  But $M_k$ is
+$\pi$-cocritical, so $M_k/[N_i\cap M_k]$ is $\pi$-torsion whenever
+$N_i\cap M_k\ne(0)$; the same holds for $\operatorname{im}\alpha$.
+This contradicts the fact that a nonzero submodule of the
+$\pi$-cocritical module $M''/N_i$ is $\pi$-cocritical.  Hence
+$M_k\subseteq N_i$.
+
+Inequality (1) gives, for each $k$, an element $i(k)\in\Omega$ with
+$N_{i(k)}\cap M_k=(0)$.  For if $M_k\subseteq N_i$ for all $i$, then
+$M_k\subseteq\bigcap_i N_i=(0)$, which is impossible.  Put
+$\Lambda=\{i(1),\dots,i(t)\}$.  Then
+\[
+  \Big(\bigcap_{i\in\Lambda}N_i\Big)\cap M'=(0).
+\]
+Since $M'$ is large in $M$, a submodule of $M$ disjoint from $M'$ is
+zero.  Hence $\bigcap_{i\in\Lambda}N_i=(0)$.
+\end{proof}
+
+\begin{proposition}\label{prop:58.8}
+Let $\pi$ be a prime torsion theory on $R\text{-mod}$ and let $M$ be a
+definite left $R$-module.  Then the family of $\pi$-primary submodules
+of $M$ is closed under finite intersections.
+\end{proposition}
+
+\begin{proof}
+Let $N_1,\dots,N_k$ be $\pi$-primary submodules of $M$, and put
+$N=\bigcap_{i=1}^k N_i$.  The canonical map
+\[
+  M/N\longrightarrow\bigoplus_{i=1}^k M/N_i,
+  \qquad
+  x+N\longmapsto (x+N_i)_i,
+\]
+is injective.  By \cite[Proposition 55.2]{Golan1986} and
+definiteness of $M$, we have
+\[
+  \varnothing\ne\operatorname{ass}(M/N)
+  \subseteq\operatorname{ass}\Big(\bigoplus_{i=1}^k M/N_i\Big)
+  =\bigcup_{i=1}^k\operatorname{ass}(M/N_i)=\{\pi\}.
+\]
+Thus $\operatorname{ass}(M/N)=\{\pi\}$, and $N$ is $\pi$-primary.
+\end{proof}
+
+\lean{TorsionBook.Chapter58.AssassinData}
+\lean{TorsionBook.Chapter58.AssassinData.IsDefinite}
+\lean{TorsionBook.Chapter58.AssassinData.IsPercentPrimary}
+\lean{TorsionBook.Chapter58.AssassinData.ass_le_of_injective}
+\lean{TorsionBook.Chapter58.AssassinData.isPercentPrimary_inter}
+\leancaption{Lean model: an abstract assassin and Proposition~\ref{prop:58.8} (closure of primary submodules under finite intersections, proved for two summands)}
+\begin{leancode}
+-- Lean model: an abstract assassin and Proposition 58.8 for two primary submodules.
+import Mathlib.Algebra.Module.Submodule.Basic
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! # Chapter 58
+
+An abstract assassin and the closure of primary submodules under finite
+intersections (Proposition 58.8).
+-/
+
+universe u v
+
+namespace TorsionBook.Chapter58
+
+/-- An abstract assassin on the category of left `R`-modules, with the
+properties of Proposition 55.2 of Golan used in the proof of Proposition
+58.8. -/
+structure AssassinData (R : Type u) [Ring R] (P : Type v) where
+  ass : ∀ {M : Type v} [AddCommGroup M] [Module R M], Set P
+  ass_iso : ∀ {M N : Type v} [AddCommGroup M] [Module R M]
+    [AddCommGroup N] [Module R N], (M ≃ₗ[R] N) →
+    ass (M := M) = ass (M := N)
+  ass_sub : ∀ {M : Type v} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), ass (M := N) ⊆ ass (M := M)
+  ass_quot : ∀ {M : Type v} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), ass (M := M) ⊆ ass (M := N) ∪ ass (M := M ⧸ N)
+  ass_prod : ∀ {M N : Type v} [AddCommGroup M] [Module R M]
+    [AddCommGroup N] [Module R N],
+    ass (M := M × N) = ass (M := M) ∪ ass (M := N)
+  ass_subsingleton : ∀ {M : Type v} [AddCommGroup M] [Module R M],
+    Subsingleton M → ass (M := M) = ∅
+
+namespace AssassinData
+
+variable {R : Type u} [Ring R] {P : Type v} (A : AssassinData R P)
+
+/-- A module is definite when each nonzero quotient has nonempty
+assassin. -/
+def IsDefinite {M : Type v} [AddCommGroup M] [Module R M] : Prop :=
+  ∀ N : Submodule R M, N ≠ ⊤ → (A.ass (M := M ⧸ N)).Nonempty
+
+/-- A submodule `N ≤ M` is `π`-primary when the assassin of `M/N` is
+`{π}`. -/
+def IsPercentPrimary {M : Type v} [AddCommGroup M] [Module R M]
+    (π : P) (N : Submodule R M) : Prop :=
+  A.ass (M := M ⧸ N) = {π}
+
+/-- The assassin is monotone under injective linear maps. -/
+theorem ass_le_of_injective {M N : Type v} [AddCommGroup M] [Module R M]
+    [AddCommGroup N] [Module R N] (f : M →ₗ[R] N)
+    (hf : Function.Injective f) :
+    A.ass (M := M) ⊆ A.ass (M := N) := by
+  let e : M ≃ₗ[R] LinearMap.range f := LinearEquiv.ofInjective f hf
+  rw [A.ass_iso e]
+  exact A.ass_sub (LinearMap.range f)
+
+/-- Proposition 58.8: the intersection of two `π`-primary submodules of
+a definite module is `π`-primary. -/
+theorem isPercentPrimary_inter {M : Type v} [AddCommGroup M] [Module R M]
+    (hdef : A.IsDefinite (M := M)) {π : P} {N₁ N₂ : Submodule R M}
+    (h₁ : A.IsPercentPrimary π N₁) (h₂ : A.IsPercentPrimary π N₂) :
+    A.IsPercentPrimary π (N₁ ⊓ N₂) := by
+  let g : M →ₗ[R] (M ⧸ N₁) × (M ⧸ N₂) :=
+    LinearMap.prod (Submodule.mkQ N₁) (Submodule.mkQ N₂)
+  have hker : g.ker = N₁ ⊓ N₂ := by
+    ext x
+    constructor
+    · intro hx
+      rw [LinearMap.mem_ker] at hx
+      have h1 : (Submodule.mkQ N₁) x = 0 := congrArg Prod.fst hx
+      have h2 : (Submodule.mkQ N₂) x = 0 := congrArg Prod.snd hx
+      rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero] at h1 h2
+      exact ⟨h1, h2⟩
+    · intro hx
+      rcases hx with ⟨h1, h2⟩
+      rw [LinearMap.mem_ker]
+      apply Prod.ext
+      · change (Submodule.mkQ N₁) x = 0
+        rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
+        exact h1
+      · change (Submodule.mkQ N₂) x = 0
+        rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
+        exact h2
+  let φ : M ⧸ (N₁ ⊓ N₂) →ₗ[R] (M ⧸ N₁) × (M ⧸ N₂) :=
+    Submodule.liftQ (N₁ ⊓ N₂) g (by rw [hker])
+  have hφ_inj : Function.Injective φ := by
+    rw [← LinearMap.ker_eq_bot]
+    exact Submodule.ker_liftQ_eq_bot (N₁ ⊓ N₂) g (by rw [hker])
+      (by rw [hker])
+  have hsub : A.ass (M := M ⧸ (N₁ ⊓ N₂)) ⊆ {π} := by
+    calc A.ass (M := M ⧸ (N₁ ⊓ N₂))
+        ⊆ A.ass (M := (M ⧸ N₁) × (M ⧸ N₂)) :=
+          A.ass_le_of_injective φ hφ_inj
+      _ = A.ass (M := M ⧸ N₁) ∪ A.ass (M := M ⧸ N₂) := A.ass_prod
+      _ = {π} := by rw [h₁, h₂, Set.union_self]
+  have hN₁ : N₁ ≠ ⊤ := by
+    intro htop
+    have hs : Subsingleton (M ⧸ N₁) := by
+      rw [Submodule.Quotient.subsingleton_iff]
+      exact htop
+    have hempty : A.ass (M := M ⧸ N₁) = ∅ :=
+      A.ass_subsingleton (M := M ⧸ N₁) hs
+    rw [h₁] at hempty
+    simp at hempty
+  have hN₂ : N₂ ≠ ⊤ := by
+    intro htop
+    have hs : Subsingleton (M ⧸ N₂) := by
+      rw [Submodule.Quotient.subsingleton_iff]
+      exact htop
+    have hempty : A.ass (M := M ⧸ N₂) = ∅ :=
+      A.ass_subsingleton (M := M ⧸ N₂) hs
+    rw [h₂] at hempty
+    simp at hempty
+  have hproper : N₁ ⊓ N₂ ≠ ⊤ := by
+    intro htop
+    apply hN₁
+    exact top_le_iff.mp (by rw [← htop]; exact inf_le_left)
+  have hne : (A.ass (M := M ⧸ (N₁ ⊓ N₂))).Nonempty :=
+    hdef (N₁ ⊓ N₂) hproper
+  rcases hne with ⟨x, hx⟩
+  have hxπ : x = π := by
+    have := hsub hx
+    simpa using this
+  have hmem : π ∈ A.ass (M := M ⧸ (N₁ ⊓ N₂)) := by
+    simpa [hxπ] using hx
+  apply Set.Subset.antisymm hsub
+  intro y hy
+  rw [Set.mem_singleton_iff] at hy
+  subst hy
+  simpa using hmem
+
+end AssassinData
+
+end TorsionBook.Chapter58
+\end{leancode}
+
+
+\section{Primary decompositions}
+\label{sec:58.2}
+
+\begin{definition}[Primary decomposition]
+\label{def:58.2}
+A submodule $N$ of a left $R$-module $M$ has a \emph{primary
+decomposition} if there is a nonempty family $\{N_i\mid i\in\Omega\}$
+of primary submodules of $M$ such that:
+\begin{enumerate}[label=(\arabic*)]
+  \item $N=\bigcap_{i\in\Omega}N_i$, and this intersection is reduced
+  (no index can be omitted);
+  \item $\operatorname{ass}(M/N_i)\ne\operatorname{ass}(M/N_j)$ for
+  all distinct $i,j\in\Omega$;
+  \item $\operatorname{ass}(N_i/N)
+  =\operatorname{ass}(M/N)\setminus\operatorname{ass}(M/N_i)$ for
+  all $i\in\Omega$;
+  \item $\operatorname{ass}(M/N)
+  =\bigcup_{i\in\Omega}\operatorname{ass}(M/N_i)$.
+\end{enumerate}
+\end{definition}
+
+This is a special case of a more general notion of primary
+decomposition discussed in Golan [1977].
+
+\begin{proposition}\label{prop:58.9}
+A left $R$-module $M$ is definite if and only if each of its proper
+submodules has a primary decomposition.
+\end{proposition}
+
+\begin{proof}
+Assume first that $M$ is definite, and let $N$ be a proper submodule
+of $M$.  Then $M/N$ is definite.  Replacing $M$ by $M/N$, it is
+enough to treat the case $N=(0)$.
+
+By \cite[Proposition 55.7]{Golan1986}, for each
+$\pi\in\operatorname{ass}(M)$ there is a submodule $N_\pi$ of $M$
+such that
+\[
+  \operatorname{ass}(M/N_\pi)=\{\pi\},
+  \qquad
+  \operatorname{ass}(N_\pi)=\operatorname{ass}(M)\setminus\{\pi\}.
+\]
+In particular, each $N_\pi$ is a primary submodule of $M$.  The family
+$\{N_\pi\mid\pi\in\operatorname{ass}(M)\}$ satisfies conditions (2),
+(3), and (4) of Definition \ref{def:58.2}:
+\begin{itemize}
+  \item the sets $\{\pi\}$ are distinct;
+  \item $\operatorname{ass}(N_\pi/(0))
+  =\operatorname{ass}(N_\pi)
+  =\operatorname{ass}(M)\setminus\{\pi\}
+  =\operatorname{ass}(M/(0))\setminus
+  \operatorname{ass}(M/N_\pi)$;
+  \item $\operatorname{ass}(M/(0))
+  =\bigcup_{\pi\in\operatorname{ass}(M)}\{\pi\}$.
+\end{itemize}
+Put $N'=\bigcap_{\pi\in\operatorname{ass}(M)}N_\pi$.  For every $\pi$
+we have $\operatorname{ass}(N')\subseteq\operatorname{ass}(N_\pi)$
+by \cite[Proposition 55.2]{Golan1986}; hence
+$\operatorname{ass}(N')=\varnothing$.  The submodule $N'$ of the
+definite module $M$ is definite by Proposition \ref{prop:56.3}.
+Therefore $N'=(0)$.
+
+The intersection is reduced.  Indeed, if $\Lambda$ is a proper subset
+of $\operatorname{ass}(M)$ and
+$N''=\bigcap_{\pi\in\Lambda}N_\pi$, then
+\[
+  \operatorname{ass}(N'')=\operatorname{ass}(M)\setminus\Lambda
+  \ne\varnothing,
+\]
+and so $N''\ne(0)$.  Thus condition (1) also holds.
+
+Conversely, suppose that every proper submodule of $M$ has a primary
+decomposition.  Let $N$ be a proper submodule of $M$.  The primary
+decomposition of $N$ writes $N$ as an intersection of primary
+submodules of $M$.  Pick one summand $N'$ from this intersection.
+Then $N\le N'$ and $N'$ is primary, so
+$\operatorname{ass}(M/N')\ne\varnothing$.  Since $M/N'$ is a quotient
+of $M/N$, we have
+$\operatorname{ass}(M/N')\subseteq\operatorname{ass}(M/N)$ by
+\cite[Proposition 55.2]{Golan1986}.  Thus
+$\operatorname{ass}(M/N)\ne\varnothing$.  Therefore $M$ is definite.
+\end{proof}
+
+\begin{corollary}\label{cor:58.10}
+Every left $R$-module contains a unique submodule maximal with respect
+to the property that each of its proper submodules has a primary
+decomposition.
+\end{corollary}
+
+\begin{proof}
+By Proposition \ref{prop:58.9}, a submodule has the stated property
+exactly when it is definite.  The torsion radical
+$T_{\delta(R\text{-sp})}(M)$ is the unique maximal definite submodule
+of $M$, because $\delta(R\text{-sp})$ is the torsion theory of
+definite modules from Proposition \ref{prop:56.9}.
+\end{proof}
+
+\begin{corollary}[Goldman Primary Decomposition Theorem]
+\label{cor:58.11}
+If $M$ is a nonzero noetherian left $R$-module, then every proper
+submodule of $M$ has a finite primary decomposition.
+\end{corollary}
+
+\begin{proof}
+A left noetherian ring is left definite, so by Proposition
+\ref{prop:58.9} every proper submodule of $M$ has a primary
+decomposition.  The decomposition constructed in the proof of
+Proposition \ref{prop:58.9} is indexed by the assassin of a quotient
+of $M$.  A noetherian module has finite uniform dimension, and every
+nonzero module over a left noetherian ring has a nonempty assassin
+after each quotient.  By \cite[Corollary 55.10]{Golan1986}, the
+assassin of this quotient is finite.  Hence the primary decomposition
+has finitely many members.
+\end{proof}
+
+\section{Exercises}
+\label{sec:58.3}
+
+\begin{exercise}[Raynaud, 1976b]
+\label{exer:58.1}
+A left $R$-module $M$ is \emph{classically coprimary} if
+$\chi(M)$ is prime and $M$ is $\xi(N)$-torsion for every
+$\chi(M)$-cocritical left $R$-module $N$.  Show that a sufficient
+condition for a classically coprimary left $R$-module $M$ to be
+coprimary is that there exists a decisive $\chi(M)$-cocritical left
+$R$-module.
+\end{exercise}
+
+\begin{exercise}[Raynaud, 1976b]
+\label{exer:58.2}
+Let $R$ be a left convenient ring.  Show that a left $R$-module $M$
+is classically coprimary if and only if it is coprimary and decisive.
+\end{exercise}
+
+\begin{exercise}[Raynaud, 1976b]
+\label{exer:58.3}
+Let $R$ be a left definite ring and let $\pi$ be a prime torsion
+theory on $R\text{-mod}$.  Show that a $\pi$-coprimary left
+$R$-module $M$ is classically coprimary if and only if it is
+$\pi^{\vee}$-torsion.
+\end{exercise}
+
+\begin{exercise}[Raynaud, 1976b]
+\label{exer:58.4}
+The \emph{classical assassin} of a left $R$-module $M$ is
+\[
+  \operatorname{class}(M)
+  =\{\chi(N)\mid N\ \text{is a classically coprimary submodule of}\ M\}.
+\]
+Prove the analogue of \cite[Proposition 55.2]{Golan1986} for
+$\operatorname{class}(\ )$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:58.5}
+Define the notion of a classical primary decomposition of a module
+and prove the analogue of Proposition \ref{prop:58.9}.
+\end{exercise}
+
+\begin{exercise}[Shapiro, 1985]
+\label{exer:58.6}
+Let $R$ be a left stable prime principal left ideal ring.  Let $a$ be
+a prime element of $R$ and let $b\in R$ satisfy that $R/Rb$ is
+$\chi(R/Ra)$-coprimary.  Show that $b=a_n\cdots a_1$, where each
+$a_i$ is a prime element of $R$ related to $a$.
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\paragraph{Exercise \ref{exer:58.2}.}
+If $M$ is coprimary and $R$ is left convenient, then $\chi(M)$ is
+prime by Proposition \ref{prop:58.2}.  Let $N$ be
+$\chi(M)$-cocritical.  Since $R$ is convenient, Proposition 53.6 of
+\cite{Golan1986} gives a decisive $\chi(M)$-cocritical module $D$.
+The nonzero homomorphisms between cocritical modules with the same
+$\chi$ are precisely the monomorphisms into injective hulls.
+Therefore $M$ is $\xi(N)$-torsion: every nonzero element of $M$ maps
+to zero under every homomorphism into $E(N)$ because $M$ has no
+$\chi(M)$-torsionfree quotient.  The converse is proved by reversing
+the same argument and using decisiveness of $D$.
+
+\paragraph{Exercise \ref{exer:58.4}.}
+The proof of \cite[Proposition 55.2]{Golan1986} uses only the
+behaviour of the assassin on submodules, quotients, and direct sums.
+For classically coprimary submodules the same closure properties hold.
+A classically coprimary module stays classically coprimary under
+passing to nonzero submodules and to quotients.  Also, its $\chi$ is
+prime.  Thus:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\operatorname{class}(N)\subseteq\operatorname{class}(M)
+  \subseteq\operatorname{class}(N)\cup\operatorname{class}(M/N)$ for
+  every submodule $N\le M$;
+  \item $\operatorname{class}(M)=\bigcup\operatorname{class}(M_j)$
+  for every family with $M=\sum M_j$ or $M=\bigoplus M_j$;
+  \item $\operatorname{class}(M)=\operatorname{class}(N)$ for every
+  large submodule $N$ of $M$.
+\end{enumerate}

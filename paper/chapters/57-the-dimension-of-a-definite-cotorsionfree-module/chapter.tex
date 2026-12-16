@@ -1,0 +1,1010 @@
+\chapter{The dimension of a definite cotorsionfree module}
+\label{chap:57}
+
+The support of a module measures which prime torsion theories do not make
+it torsion.  The sets $\mathbb{P}_i(\tau)$ form an increasing filtration
+of the prime spectrum by height.  The $\tau$-dimension of a definite
+module is the first stage at which its support appears.  This ordinal
+dimension controls cocritical modules and fundamental submodules.  We
+follow Golan \cite[Chapter 57]{Golan1986}.
+
+\section{The dimension and its first properties}
+\label{sec:57.1}
+
+We use the notation recalled at the start of Chapter \ref{chap:56}.  Let
+$\tau$ be a torsion theory on $R\text{-mod}$.  Recall from
+\cite[Chapter 33]{Golan1986} that $\mathbb{P}(\tau)=\{\pi\in
+R\text{-sp}\mid \pi\ge\tau\}$.  Define an increasing chain
+\[
+  \mathbb{P}_0(\tau)\subseteq\mathbb{P}_1(\tau)\subseteq\cdots
+\]
+of subsets of $\mathbb{P}(\tau)$ as follows.  Let $\mathbb{P}_0(\tau)$
+be the set of minimal elements of $\mathbb{P}(\tau)$.  If $i$ is not a
+limit ordinal, put
+\[
+  \mathbb{P}_i(\tau)=\mathbb{P}_{i-1}(\tau)\cup
+  \{\pi\in\mathbb{P}(\tau)\mid \pi>\pi'\in\mathbb{P}(\tau)
+  \text{ implies }\pi'\in\mathbb{P}_{i-1}(\tau)\}.
+\]
+If $i$ is a limit ordinal, put
+$\mathbb{P}_i(\tau)=\bigcup_{j<i}\mathbb{P}_j(\tau)$.  Each
+$\mathbb{P}_i(\tau)$ is downward closed in $\mathbb{P}(\tau)$: if
+$\pi\in\mathbb{P}_i(\tau)$ and $\pi'\in\mathbb{P}(\tau)$ satisfies
+$\pi'\le\pi$, then $\pi'\in\mathbb{P}_i(\tau)$.
+
+\begin{definition}[$\tau$-dimension]
+\label{def:57.1}
+Let $\tau$ be a proper torsion theory on $R\text{-mod}$ and let $M$ be a
+nonzero definite left $R$-module.  Suppose that there is an ordinal $i$
+with $\operatorname{supp}(M)\subseteq\mathbb{P}_i(\tau)$.  The
+\emph{$\tau$-dimension} of $M$, denoted $\tau\text{-}\mathrm{dim}(M)$,
+is the least ordinal $i$ with this property.  If no such ordinal
+exists, then $\tau\text{-}\mathrm{dim}(M)$ is not defined.  By
+convention, $\tau\text{-}\mathrm{dim}((0))=-1$.
+\end{definition}
+
+By Proposition \ref{prop:56.9}, $\tau\text{-}\mathrm{dim}(M)=h$ if and
+only if $h$ is the least ordinal $i$ such that $M$ is
+$\delta(\mathbb{P}_i(\tau))$-torsion.  By Proposition
+\ref{prop:56.7}, a definite module having $\tau$-dimension is
+$\tau$-cotorsionfree, and each of its homomorphic images is
+$\tau$-torsionfree.  If $R$ is left stable left definite and $M$ has
+$\tau$-dimension, then Proposition \ref{prop:56.21} shows that
+$\tau\text{-}\mathrm{dim}(M)$ is also the least ordinal $i$ with
+$\operatorname{ass}(M)\subseteq\mathbb{P}_i(\tau)$.
+
+\begin{example}[Torsion-theoretic Krull dimension]
+\label{ex:57.1}
+Let $\xi$ be the bottom torsion theory on $R\text{-mod}$.  The
+$\xi$-dimension of a left $R$-module is the torsion-theoretic Krull
+dimension (TTK-dimension) defined by Golan [1974b, 1977] and by Golan
+and Raynaud [1974].
+\end{example}
+
+\begin{proposition}\label{prop:57.2}
+Let $R$ be a left stable left noetherian ring and let $\tau$ be a
+torsion theory on $R\text{-mod}$ with Gabriel filtration
+$\tau=\tau_0\le\tau_1\le\cdots$.  Let $M$ be a left $R$-module and let
+$n$ be a nonnegative integer.  Then the following conditions are
+equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\xi(M)\le\tau_{n+1}$ and $\xi(M)\not\le\tau_n$;
+  \item $\tau\text{-}\mathrm{dim}(M)=n$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Recall from Chapter 51 of \cite{Golan1986} that the Gabriel filtration
+is defined by
+\[
+  \tau_i=\tau_{i-1}\vee
+  \Big(\bigvee\{\xi(N)\mid N\ \text{is $\tau_{i-1}$-cocritical}\}\Big)
+\]
+at successor stages, and by taking joins at limit stages.
+
+\emph{(1) $\Rightarrow$ (2).}  By (1), $M$ is not $\tau_n$-torsion.
+Hence there is a cocritical submodule $N$ of $M$ that is not
+$\tau_n$-torsion.  Since $U_{\tau_n}(M)$ is a nonzero
+$\tau_n$-torsionfree module and $R$ is left noetherian, $R$ is left
+definite.  We may take $N$ to be a cocritical submodule of
+$U_{\tau_n}(M)$.  Then $N$ is $\tau_n$-torsionfree.  On the other hand,
+$M$ is $\tau_{n+1}$-torsion, and so is its submodule $N$.  By
+\cite[Proposition 51.11]{Golan1986}, $\chi(N)\in\operatorname{supp}(M)$
+and there is a chain
+\[
+  \pi_n<\cdots<\pi_0=\chi(N)
+\]
+in $\mathbb{P}(\tau)$.  Hence
+$\operatorname{supp}(M)\not\subseteq\mathbb{P}_{n-1}(\tau)$, and
+$\tau\text{-}\mathrm{dim}(M)\ge n$.
+
+Suppose now that there is $\pi\in\operatorname{supp}(M)$ and a chain
+$\pi_h<\cdots<\pi_0=\pi$ in $\mathbb{P}(\tau)$ with $h>n$.  Since $M$
+is not $\pi$-torsion, there is a cocritical submodule $N'$ of $M$
+which is not $\pi$-torsion.  Then $N'$ is $\pi$-torsionfree, and so
+$\chi(N')\ge\pi$.  By \cite[Proposition 51.11]{Golan1986}, $N'$ is not
+$\tau_{n+1}$-torsion.  But $N'\le M$ and $M$ is
+$\tau_{n+1}$-torsion, a contradiction.  Hence
+$\operatorname{supp}(M)\subseteq\mathbb{P}_n(\tau)$, and
+$\tau\text{-}\mathrm{dim}(M)\le n$.
+
+\emph{(2) $\Rightarrow$ (1).}  Assume that
+$\tau\text{-}\mathrm{dim}(M)=n$.  Let $N$ be a cocritical submodule of
+$M$.  If $N$ is not $\tau$-torsion, then every chain
+$\pi_h<\cdots<\pi_0=\chi(N)$ in $\mathbb{P}(\tau)$ has length $h<n+1$;
+otherwise $\chi(N)\notin\mathbb{P}_n(\tau)$ and
+$\operatorname{supp}(M)\not\subseteq\mathbb{P}_n(\tau)$.  By
+\cite[Proposition 51.11]{Golan1986}, every such $N$ is
+$\tau_{n+1}$-torsion.  Since $M$ is definite and $R$ is left stable,
+\cite[Proposition 55.9]{Golan1986} and stability give that $M$ is
+$\tau_{n+1}$-torsion.  Hence $\xi(M)\le\tau_{n+1}$.
+
+On the other hand, because
+$\operatorname{supp}(M)\not\subseteq\mathbb{P}_{n-1}(\tau)$, there is
+$\pi\in\operatorname{supp}(M)$ and a chain
+$\pi_n<\cdots<\pi_0=\pi$ in $\mathbb{P}(\tau)$.  Since $M$ is not
+$\pi$-torsion, there is a cocritical submodule $N'$ of $M$ which is not
+$\pi$-torsion and hence is $\pi$-torsionfree.  Therefore
+$\chi(N')\ge\pi$.  By the length condition on chains we have
+$\chi(N')=\pi$.  By \cite[Proposition 51.11]{Golan1986} this gives
+$\xi(N')\not\le\tau_n$, and hence $\xi(M)\not\le\tau_n$.
+\end{proof}
+
+\begin{proposition}\label{prop:57.3}
+Let $\tau$ be a torsion theory on $R\text{-mod}$ and let $M$ be a
+$\tau$-cotorsionfree left $R$-module with $\tau$-dimension.  Then
+\[
+  \tau\text{-}\mathrm{dim}(M)
+  =\inf\Big\{j\mid
+  \xi(M)\le\bigwedge\big[\mathbb{P}(\tau)\setminus\mathbb{P}_j(\tau)\big]\Big\}.
+\]
+\end{proposition}
+
+\begin{proof}
+Write $i=\tau\text{-}\mathrm{dim}(M)$ and
+\[
+  h=\inf\Big\{j\mid
+  \xi(M)\le\bigwedge\big[\mathbb{P}(\tau)\setminus\mathbb{P}_j(\tau)\big]\Big\}.
+\]
+For a set $S$ of torsion theories, the meet $\bigwedge S$ has torsion
+class equal to the intersection of the torsion classes of the members
+of $S$.  Hence $M$ is $\bigwedge S$-torsion exactly when $M$ is
+$\pi$-torsion for every $\pi\in S$.
+
+First suppose that $N$ is a proper submodule of $M$.  Since $M$ is
+$\bigwedge[\mathbb{P}(\tau)\setminus\mathbb{P}_h(\tau)]$-torsion, so
+is the quotient $M/N$.  Thus $M/N$ is $\pi$-torsion for every
+$\pi\in\mathbb{P}(\tau)\setminus\mathbb{P}_h(\tau)$.  Also $M$ is
+definite with $\operatorname{supp}(M)\subseteq\mathbb{P}_i(\tau)
+\subseteq\mathbb{P}(\tau)$, so Proposition \ref{prop:56.7} shows that
+every homomorphic image of $M$ is $\tau$-torsionfree.  If
+$\pi\in\operatorname{ass}(M/N)$, then a $\pi$-cocritical submodule of
+$M/N$ is $\tau$-torsionfree, so $\pi\in\mathbb{P}(\tau)$.  It cannot
+belong to $\mathbb{P}(\tau)\setminus\mathbb{P}_h(\tau)$, because a
+$\pi$-cocritical module is $\pi$-torsionfree while $M/N$ is
+$\pi$-torsion.  Hence
+$\operatorname{ass}(M/N)\subseteq\mathbb{P}_h(\tau)$.  By
+\cite[Proposition 55.8]{Golan1986},
+$\operatorname{supp}(M)=\bigcup_N\operatorname{ass}(M/N)\subseteq
+\mathbb{P}_h(\tau)$, and so $i\le h$.
+
+Conversely, let $\pi\in\mathbb{P}(\tau)\setminus\mathbb{P}_i(\tau)$
+and suppose that $M$ is not $\pi$-torsion.  Then $U_\pi(M)$ is
+nonzero and $\pi$-torsionfree.  Since $M$ is definite, $U_\pi(M)$ is
+definite, and so it has a cocritical submodule $N$ with
+$\chi(N)\ge\pi$.  Since $U_\pi(M)$ is a quotient of $M$, we have
+$\operatorname{ass}(U_\pi(M))\subseteq\operatorname{supp}(M)\subseteq
+\mathbb{P}_i(\tau)$.  Hence $\chi(N)\in\mathbb{P}_i(\tau)$.  Because
+$\mathbb{P}_i(\tau)$ is downward closed in $\mathbb{P}(\tau)$ and
+$\pi\in\mathbb{P}(\tau)$ satisfies $\pi\le\chi(N)$, this gives
+$\pi\in\mathbb{P}_i(\tau)$, a contradiction.  Therefore $M$ is
+$\pi$-torsion for every $\pi\in\mathbb{P}(\tau)\setminus
+\mathbb{P}_i(\tau)$, and so $h\le i$.  Thus $i=h$.
+\end{proof}
+
+\begin{proposition}\label{prop:57.4}
+Let $\tau$ be a proper torsion theory on $R\text{-mod}$ and let $M$ be
+a nonzero definite $\tau$-cotorsionfree left $R$-module having
+$\tau$-Gabriel dimension.  Then:
+\begin{enumerate}[label=(\arabic*)]
+  \item $M$ has $\tau$-dimension;
+  \item $\tau\text{-}\mathrm{dim}(M)\le
+  \tau\text{-}\mathrm{Gdim}(M)$; and
+  \item if $\tau\text{-}\mathrm{Gdim}(M)$ is finite, then the
+  inequality is strict.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $\langle\tau_i\rangle$ be the Gabriel filtration of $\tau$.  By
+\cite[Proposition 33.22]{Golan1986},
+\[
+  \mathbb{P}(\tau_i)\setminus\mathbb{P}(\tau_{i+1})
+  =\{\chi(M)\mid M\ \text{is $\tau_i$-cocritical}\}
+\]
+for each ordinal $i$.  For $i\ge1$ set
+\[
+  E_i=\bigcup_{j<i}\big[\mathbb{P}(\tau_j)
+  \setminus\mathbb{P}(\tau_{j+1})\big].
+\]
+We claim that $E_i\subseteq\mathbb{P}_i(\tau)$ for all $i\ge1$, and
+that $E_i\subseteq\mathbb{P}_{i-1}(\tau)$ when $i$ is finite.  We
+prove the claim by transfinite induction on $i$.
+
+For $i=1$, we have
+\[
+  E_1=\mathbb{P}(\tau)\setminus\mathbb{P}(\tau_1)
+  =\{\chi(M)\mid M\ \text{is $\tau$-cocritical}\}.
+\]
+By \cite[Proposition 33.21]{Golan1986}, $E_1\subseteq\mathbb{P}_0(\tau)
+\subseteq\mathbb{P}_1(\tau)$.
+
+Let $i>1$ and assume the claim for all $j<i$.  If $i$ is a limit
+ordinal, then
+\[
+  E_i=\bigcup_{j<i}E_j
+  \subseteq\bigcup_{j<i}\mathbb{P}_j(\tau)
+  =\mathbb{P}_i(\tau).
+\]
+Now suppose that $i$ is not a limit ordinal.  Let
+$\pi\in\mathbb{P}(\tau_{i-1})\setminus\mathbb{P}(\tau_i)$.  Then
+$\pi=\chi(N)$ for some $\tau_{i-1}$-cocritical module $N$.  If
+$\pi'<\pi$ in $R\text{-sp}$, then \cite[Proposition 33.13]{Golan1986}
+gives a nonzero submodule of $N$ with a $\pi'$-cocritical proper
+homomorphic image $N'$.  Since $N$ is $\tau_{i-1}$-cocritical, $N'$ is
+$\tau_{i-1}$-torsion, and so $\pi'\not\ge\tau_{i-1}$.  This shows that
+$\pi'\in E_{i-1}\subseteq\mathbb{P}_{i-1}(\tau)$, and hence
+$\pi\in\mathbb{P}_i(\tau)$.  If $i$ is finite, the same argument
+places $\pi'$ in $\mathbb{P}_{i-2}(\tau)$, so
+$\pi\in\mathbb{P}_{i-1}(\tau)$.  This proves the claim.
+
+Let $h=\tau\text{-}\mathrm{Gdim}(M)$.  Then $M$ is
+$\tau_h$-torsion, so $M$ is $\pi$-torsion for every
+$\pi\in\mathbb{P}(\tau_h)=\mathbb{P}(\tau)\setminus E_h$.  Hence
+$\operatorname{supp}(M)\subseteq E_h\subseteq\mathbb{P}_h(\tau)$, and
+$\tau\text{-}\mathrm{dim}(M)\le h$.  If $h$ is finite, then
+$E_h\subseteq\mathbb{P}_{h-1}(\tau)$, so
+$\tau\text{-}\mathrm{dim}(M)\le h-1<h$.
+\end{proof}
+
+\begin{proposition}\label{prop:57.5}
+Let $R$ be a left convenient ring, let $\tau$ be a proper torsion
+theory on $R\text{-mod}$, and let $M$ be a nonzero definite
+$\tau$-cotorsionfree left $R$-module having $\tau$-Gabriel dimension.
+Then:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\tau\text{-}\mathrm{Gdim}(M)=\tau\text{-}\mathrm{dim}(M)+1$
+  whenever these dimensions are finite; and
+  \item $\tau\text{-}\mathrm{Gdim}(M)=\tau\text{-}\mathrm{dim}(M)$
+  otherwise.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $\langle\tau_i\rangle$ be the Gabriel filtration of $\tau$.  We
+proceed by transfinite induction on $h=\tau\text{-}\mathrm{dim}(M)$.
+
+\emph{Case I: $h=0$.}  Suppose that $M$ is not $\tau_1$-torsion.  Then
+$M$ has a nonzero $\tau_1$-torsionfree homomorphic image $M'$, and
+$M'$ has a cocritical submodule $N'$.  Then
+$\chi(N')\in\operatorname{supp}(M)\subseteq\mathbb{P}_0(\tau)$.  By
+\cite[Proposition 53.6]{Golan1986}, $\tau$ is clear, so there is a
+$\tau$-cocritical module $N$ with $\chi(N)=\chi(N')$.  In particular,
+$N$ is $\tau_1$-torsion.  Also there is a nonzero homomorphism from $N$
+to $E(N')$, so $N'$ cannot be $\tau_1$-torsionfree.  This is a
+contradiction, and we conclude that $M$ is $\tau_1$-torsion.  Since $M$
+has $\tau$-dimension, it is not $\tau$-torsion.  Thus
+$\tau\text{-}\mathrm{Gdim}(M)=1=\tau\text{-}\mathrm{dim}(M)+1$.
+
+Now assume inductively that $h>0$ and that the result holds for every
+module having $\tau$-dimension less than $h$.
+
+\emph{Case II: $h$ is a limit ordinal.}  By Proposition \ref{prop:57.4}
+we have $h\le\tau\text{-}\mathrm{Gdim}(M)$.  It remains to show that
+$M$ is $\tau_h$-torsion.  Suppose not.  Then $M$ has a nonzero
+$\tau_h$-torsionfree homomorphic image $M'$.  Then
+$\operatorname{ass}(M')\subseteq\mathbb{P}_h(\tau)
+=\bigcup_{j<h}\mathbb{P}_j(\tau)$.  By \cite[Proposition
+53.6]{Golan1986}, $M'$ has a decisive cocritical submodule $N'$, and
+$\chi(N')\in\mathbb{P}_j(\tau)$ for some $j<h$.  If $N''$ is a
+cocritical submodule of a homomorphic image of $N'$, then
+$\chi(N'')\in\operatorname{supp}(N')$; by decisiveness,
+$\chi(N'')\le\chi(N')$, and hence
+$\chi(N'')\in\mathbb{P}_j(\tau)$.  Therefore
+$\tau\text{-}\mathrm{dim}(N'')=j<h$, and the induction hypothesis
+gives $\tau\text{-}\mathrm{Gdim}(N')<h$.  Hence $N'$ is
+$\tau_h$-torsion, contradicting that $M'$ is $\tau_h$-torsionfree.
+Thus $M$ is $\tau_h$-torsion.
+
+\emph{Case III: $h$ is not a limit ordinal.}  Set $k=h+1$ when $h$ is
+finite, and $k=h$ otherwise.  As before, it suffices to show that $M$
+is $\tau_k$-torsion.  Suppose not, and let $M'$ be a nonzero
+$\tau_k$-torsionfree homomorphic image of $M$.  If
+$\tau\text{-}\mathrm{dim}(M')<h$, then the induction hypothesis gives
+$\tau\text{-}\mathrm{Gdim}(M')<k$, so $M'$ is $\tau_k$-torsion, a
+contradiction.  Therefore $\tau\text{-}\mathrm{dim}(M')=h$.
+
+Since $R$ is left convenient, \cite[Proposition 53.6]{Golan1986} shows
+that $M'$ has a decisive cocritical submodule $N'$.  Then
+$\pi=\chi(N')\ge\tau_k$.  Moreover, $N'$ is not
+$\tau_{k-1}$-cocritical, so it has a proper
+$\tau_{k-1}$-pure submodule $N''$.  Then $N'/N''$ is a nonzero module
+that is $\pi$-torsion and $\tau_{k-1}$-torsionfree.  Let $N_1$ be a
+proper submodule of $N'$ containing $N''$.  Pick
+$\pi'\in\operatorname{ass}(N'/N_1)$ and let $N_2/N_1$ be a
+$\pi'$-cocritical submodule of $N'/N_1$.  Then
+$\pi'\in\operatorname{supp}(N')$, so $\pi\ge\pi'$ by decisiveness.
+Since $N_2/N_1$ is $\pi$-torsion and $\pi'$-torsionfree, we have in
+fact $\pi>\pi'$.  Thus $\pi'\in\mathbb{P}_{k-1}(\tau)$ and
+$\tau\text{-}\mathrm{dim}(N'/N'')\le h-1$.  By the induction hypothesis,
+$\tau\text{-}\mathrm{Gdim}(N'/N'')=k-1$, which says that $N'/N''$ is
+$\tau_{k-1}$-torsion.  This contradicts the choice of $N'/N''$.
+Therefore $M$ is $\tau_k$-torsion.
+\end{proof}
+
+\section{Fundamental modules}
+\label{sec:57.2}
+
+\begin{proposition}\label{prop:57.6}
+Let $\tau$ be a torsion theory on $R\text{-mod}$ and let $N$ be a
+submodule of a definite $\tau$-cotorsionfree left $R$-module $M$
+having $\tau$-dimension.  Then
+\[
+  \tau\text{-}\mathrm{dim}(M)
+  =\sup\big\{\tau\text{-}\mathrm{dim}(N),
+  \tau\text{-}\mathrm{dim}(M/N)\big\}.
+\]
+\end{proposition}
+
+\begin{proof}
+By \cite[Proposition 54.1]{Golan1986},
+$\operatorname{supp}(M)=\operatorname{supp}(N)\cup
+\operatorname{supp}(M/N)$.  Hence
+$\operatorname{supp}(M)\subseteq\mathbb{P}_i(\tau)$ if and only if
+both $\operatorname{supp}(N)\subseteq\mathbb{P}_i(\tau)$ and
+$\operatorname{supp}(M/N)\subseteq\mathbb{P}_i(\tau)$.  Taking the
+least such ordinal gives the stated equality.
+\end{proof}
+
+\begin{proposition}\label{prop:57.7}
+If $R$ is a left stable left definite ring and $\tau$ is a torsion
+theory on $R\text{-mod}$, then
+\[
+  \tau\text{-}\mathrm{dim}(M)
+  =\sup\big\{\tau\text{-}\mathrm{dim}(N)\mid
+  N\ \text{a cocritical submodule of}\ M\big\}
+\]
+for any $\tau$-cotorsionfree left $R$-module $M$ having
+$\tau$-dimension.
+\end{proposition}
+
+\begin{proof}
+Let
+\[
+  k=\sup\big\{\tau\text{-}\mathrm{dim}(N)\mid
+  N\ \text{a cocritical submodule of}\ M\big\}.
+\]
+Proposition \ref{prop:57.6} gives
+$\tau\text{-}\mathrm{dim}(M)\ge k$.  By \cite[Proposition
+55.9]{Golan1986}, $M$ has a large submodule of the form
+$\bigoplus_i N_i$ with each $N_i$ cocritical.  By \cite[Proposition
+54.1]{Golan1986},
+\[
+  \operatorname{supp}(M)
+  =\operatorname{supp}\Big(\bigoplus_i N_i\Big)
+  =\bigcup_i\operatorname{supp}(N_i).
+\]
+For each $i$ we have
+$\operatorname{supp}(N_i)\subseteq\mathbb{P}_{\tau\text{-}\mathrm{dim}
+(N_i)}(\tau)\subseteq\mathbb{P}_k(\tau)$.  Hence
+$\operatorname{supp}(M)\subseteq\mathbb{P}_k(\tau)$, and so
+$\tau\text{-}\mathrm{dim}(M)\le k$.
+\end{proof}
+
+\begin{proposition}\label{prop:57.8}
+Let $R$ be a left stable left definite ring and let $\tau$ be a
+torsion theory on $R\text{-mod}$.  If $M$ is a cocritical definite
+$\tau$-cotorsionfree left $R$-module having $\tau$-dimension $k$ and
+$M'$ is a cocritical left $R$-module with $\chi(M')=\chi(M)$, then
+$\tau\text{-}\mathrm{dim}(M')=k$.
+\end{proposition}
+
+\begin{proof}
+We already noted that for a left stable left definite ring, a module
+$N$ has $\tau$-dimension $k$ if and only if $k$ is the least ordinal
+$i$ with $\operatorname{ass}(N)\subseteq\mathbb{P}_i(\tau)$.  Since
+$M$ and $M'$ are cocritical with the same $\chi$, we have
+$\operatorname{ass}(M)=\{\chi(M)\}=\{\chi(M')\}
+=\operatorname{ass}(M')$.  The stated equality follows.
+\end{proof}
+
+\begin{definition}[$\tau$-fundamental module]
+\label{def:57.2}
+Let $\tau$ be a torsion theory on $R\text{-mod}$.  A definite
+$\tau$-cotorsionfree left $R$-module $M$ is \emph{$\tau$-fundamental}
+if $M$ has $\tau$-dimension and
+\[
+  \tau\text{-}\mathrm{dim}(M/N)<\tau\text{-}\mathrm{dim}(M)
+\]
+for every nonzero submodule $N$ of $M$.
+\end{definition}
+
+\begin{proposition}\label{prop:57.9}
+If $\tau$ is a torsion theory on $R\text{-mod}$, then the class of
+$\tau$-fundamental modules is closed under taking nonzero submodules.
+Moreover, every $\tau$-fundamental left $R$-module is cocritical.
+\end{proposition}
+
+\begin{proof}
+Let $M$ be $\tau$-fundamental with
+$\tau\text{-}\mathrm{dim}(M)=i$.  Let $N$ be a nonzero submodule of
+$M$ and let $N'$ be a nonzero submodule of $N$.  Since $N/N'$ is a
+submodule of $M/N'$, Proposition \ref{prop:57.6} gives
+\[
+  \tau\text{-}\mathrm{dim}(N/N')
+  \le\tau\text{-}\mathrm{dim}(M/N')<i.
+\]
+Also $\tau\text{-}\mathrm{dim}(M/N)<i$.  By Proposition
+\ref{prop:57.6},
+\[
+  i=\tau\text{-}\mathrm{dim}(M)
+  =\sup\{\tau\text{-}\mathrm{dim}(M/N),\tau\text{-}\mathrm{dim}(N)\}
+  =\tau\text{-}\mathrm{dim}(N).
+\]
+Thus $\tau\text{-}\mathrm{dim}(N)=i$ and
+$\tau\text{-}\mathrm{dim}(N/N')<i=\tau\text{-}\mathrm{dim}(N)$.
+Hence $N$ is $\tau$-fundamental.
+
+Now let $\alpha\colon N\to M$ be a nonzero $R$-homomorphism from a
+submodule $N$ of $M$.  Because $M$ is $\tau$-fundamental, every
+nonzero submodule of $M$ has $\tau$-dimension $i$.  In particular,
+$\tau\text{-}\mathrm{dim}(\operatorname{im}\alpha)=i$.  Also
+$N/\ker\alpha\cong\operatorname{im}\alpha$.  If $\ker\alpha\ne(0)$,
+then $N$ is $\tau$-fundamental by the first part, so
+\[
+  \tau\text{-}\mathrm{dim}(N/\ker\alpha)
+  <\tau\text{-}\mathrm{dim}(N)=i.
+\]
+This contradicts
+$\tau\text{-}\mathrm{dim}(N/\ker\alpha)
+=\tau\text{-}\mathrm{dim}(\operatorname{im}\alpha)=i$.  Hence
+$\ker\alpha=(0)$, and $\alpha$ is monic.  By \cite[Proposition
+14.25]{Golan1986}, $M$ is cocritical.
+\end{proof}
+
+\lean{TorsionBook.Chapter57.SupportFiltration}
+\lean{TorsionBook.Chapter57.SupportFiltration.dim}
+\lean{TorsionBook.Chapter57.SupportFiltration.dim_le_iff}
+\lean{TorsionBook.Chapter57.SupportFiltration.dim_iso}
+\lean{TorsionBook.Chapter57.SupportFiltration.dim_quotient_sup}
+\lean{TorsionBook.Chapter57.SupportFiltration.dim_sub_le}
+\lean{TorsionBook.Chapter57.SupportFiltration.dim_le_of_injective}
+\lean{TorsionBook.Chapter57.SupportFiltration.IsCocritical}
+\lean{TorsionBook.Chapter57.SupportFiltration.IsFundamental}
+\lean{TorsionBook.Chapter57.SupportFiltration.dim_submodule_eq_of_isFundamental}
+\lean{TorsionBook.Chapter57.SupportFiltration.isFundamental_submodule}
+\lean{TorsionBook.Chapter57.SupportFiltration.isCocritical_of_isFundamental}
+\leancaption{Lean model: support filtration, $\tau$-dimension (Proposition~\ref{prop:57.6}), fundamental modules and cocriticality (Proposition~\ref{prop:57.9})}
+\begin{leancode}
+-- Lean model: support filtration, tau-dimension (Proposition 57.6), fundamental modules and cocriticality (Proposition 57.9).
+import Mathlib.Algebra.Module.Submodule.Basic
+import Mathlib.Algebra.Module.Submodule.Map
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+import Mathlib.SetTheory.Ordinal.Basic
+import Mathlib.Order.ConditionallyCompleteLattice.Basic
+
+/-! # Chapter 57
+
+An abstract model of the support filtration defining the `τ`-dimension
+of Proposition 57.6 and of the `τ`-fundamental modules of Proposition
+57.9.  The concrete prime torsion theories are replaced by an abstract
+support filtration `SupportFiltration`.
+-/
+
+universe u v
+
+noncomputable section
+
+namespace TorsionBook.Chapter57
+
+/-- Data for a support filtration: a monotone family of subsets `P i`
+of a set `X`, a support `supp M` for each module `M`, compatible with
+isomorphisms and short exact sequences, and each support is contained
+in some `P i`. -/
+structure SupportFiltration (R : Type u) [Ring R] where
+  X : Type v
+  P : Ordinal.{v} → Set X
+  P_mono : Monotone P
+  supp : ∀ {M : Type v} [AddCommGroup M] [Module R M], Set X
+  supp_iso : ∀ {M N : Type v} [AddCommGroup M] [Module R M]
+    [AddCommGroup N] [Module R N],
+    (M ≃ₗ[R] N) → supp (M := M) = supp (M := N)
+  supp_quot : ∀ {M : Type v} [AddCommGroup M] [Module R M]
+    (N : Submodule R M),
+    supp (M := M) = supp (M := N) ∪ supp (M := M ⧸ N)
+  dim_exists : ∀ {M : Type v} [AddCommGroup M] [Module R M],
+    ∃ i : Ordinal.{v}, supp (M := M) ⊆ P i
+
+namespace SupportFiltration
+
+variable {R : Type u} [Ring R] (D : SupportFiltration R)
+
+/-- The dimension of a module: the least ordinal `i` with
+`supp M ⊆ P i`. -/
+def dim {M : Type v} [AddCommGroup M] [Module R M] : Ordinal.{v} :=
+  sInf {i | D.supp (M := M) ⊆ D.P i}
+
+/-- The defining property of the dimension. -/
+theorem dim_le_iff {M : Type v} [AddCommGroup M] [Module R M]
+    (i : Ordinal.{v}) :
+    D.dim (M := M) ≤ i ↔ D.supp (M := M) ⊆ D.P i := by
+  constructor
+  · intro hle x hx
+    have hxP : x ∈ D.P (D.dim (M := M)) := by
+      have hne : {j | D.supp (M := M) ⊆ D.P j}.Nonempty := D.dim_exists
+      exact csInf_mem hne hx
+    exact D.P_mono hle hxP
+  · intro hsub
+    exact csInf_le (OrderBot.bddBelow _) hsub
+
+/-- The dimension is invariant under linear isomorphism. -/
+theorem dim_iso {M N : Type v} [AddCommGroup M] [Module R M]
+    [AddCommGroup N] [Module R N] (e : M ≃ₗ[R] N) :
+    D.dim (M := M) = D.dim (M := N) := by
+  apply le_antisymm
+  · rw [D.dim_le_iff (M := M)]
+    intro x hx
+    have hx' : x ∈ D.supp (M := N) := by
+      rw [← D.supp_iso e]
+      exact hx
+    exact (D.dim_le_iff (M := N) (D.dim (M := N))).1 le_rfl hx'
+  · rw [D.dim_le_iff (M := N)]
+    intro x hx
+    have hx' : x ∈ D.supp (M := M) := by
+      rw [D.supp_iso e]
+      exact hx
+    exact (D.dim_le_iff (M := M) (D.dim (M := M))).1 le_rfl hx'
+
+/-- Proposition 57.6: the dimension of a module is the supremum of the
+dimension of a submodule and the dimension of its quotient. -/
+theorem dim_quotient_sup {M : Type v} [AddCommGroup M] [Module R M]
+    (N : Submodule R M) :
+    D.dim (M := M) = max (D.dim (M := N)) (D.dim (M := M ⧸ N)) := by
+  apply le_antisymm
+  · rw [D.dim_le_iff (M := M)]
+    intro x hx
+    have hx' : x ∈ D.supp (M := N) ∪ D.supp (M := M ⧸ N) := by
+      rw [← D.supp_quot N]
+      exact hx
+    rcases hx' with hxN | hxQ
+    · exact D.P_mono (le_max_left _ _)
+        ((D.dim_le_iff (M := N) _).1 le_rfl hxN)
+    · exact D.P_mono (le_max_right _ _)
+        ((D.dim_le_iff (M := M ⧸ N) _).1 le_rfl hxQ)
+  · apply max_le
+    · rw [D.dim_le_iff (M := N)]
+      intro x hx
+      have hxM : x ∈ D.supp (M := M) := by
+        rw [D.supp_quot N]
+        exact Or.inl hx
+      exact (D.dim_le_iff (M := M) _).1 le_rfl hxM
+    · rw [D.dim_le_iff (M := M ⧸ N)]
+      intro x hx
+      have hxM : x ∈ D.supp (M := M) := by
+        rw [D.supp_quot N]
+        exact Or.inr hx
+      exact (D.dim_le_iff (M := M) _).1 le_rfl hxM
+
+/-- A submodule never has larger dimension than its ambient module. -/
+theorem dim_sub_le {M : Type v} [AddCommGroup M] [Module R M]
+    (N : Submodule R M) : D.dim (M := N) ≤ D.dim (M := M) := by
+  have h := D.dim_quotient_sup N
+  rw [h]
+  exact le_max_left _ _
+
+/-- If a module injects into another, its dimension is at most the
+dimension of the target. -/
+theorem dim_le_of_injective {A M : Type v} [AddCommGroup A] [Module R A]
+    [AddCommGroup M] [Module R M] (f : A →ₗ[R] M)
+    (hf : Function.Injective f) : D.dim (M := A) ≤ D.dim (M := M) := by
+  let e : A ≃ₗ[R] LinearMap.range f := LinearEquiv.ofInjective f hf
+  calc D.dim (M := A) = D.dim (M := LinearMap.range f) := D.dim_iso e
+    _ ≤ D.dim (M := M) := D.dim_sub_le (LinearMap.range f)
+
+/-- A module is cocritical when every nonzero map from a submodule to
+the module is injective (Proposition 14.25(3) of Golan). -/
+def IsCocritical (M : Type v) [AddCommGroup M] [Module R M] : Prop :=
+  ∀ (N : Submodule R M) (f : N →ₗ[R] M), f ≠ 0 → Function.Injective f
+
+/-- The dimension condition of a `τ`-fundamental module:
+`dim(M/N) < dim M` for every nonzero submodule `N`. -/
+def IsFundamental {M : Type v} [AddCommGroup M] [Module R M] : Prop :=
+  ∀ N : Submodule R M, N ≠ ⊥ → D.dim (M := M ⧸ N) < D.dim (M := M)
+
+/-- Every nonzero submodule of a fundamental module has the same
+dimension as the ambient module. -/
+theorem dim_submodule_eq_of_isFundamental {M : Type v} [AddCommGroup M]
+    [Module R M] (hM : D.IsFundamental (M := M)) (N : Submodule R M)
+    (hN : N ≠ ⊥) : D.dim (M := N) = D.dim (M := M) := by
+  have hsup : D.dim (M := M) =
+      max (D.dim (M := N)) (D.dim (M := M ⧸ N)) := D.dim_quotient_sup N
+  have hquot : D.dim (M := M ⧸ N) < D.dim (M := M) := hM N hN
+  have hle : D.dim (M := N) ≤ D.dim (M := M) := by
+    rw [hsup]
+    exact le_max_left _ _
+  refine le_antisymm hle ?_
+  by_contra hnot
+  have hlt : D.dim (M := N) < D.dim (M := M) := lt_of_not_ge hnot
+  have hmax_lt : max (D.dim (M := N)) (D.dim (M := M ⧸ N)) <
+      D.dim (M := M) := max_lt hlt hquot
+  rw [hsup] at hmax_lt
+  exact lt_irrefl _ hmax_lt
+
+/-- Proposition 57.9 (closure under submodules): a nonzero submodule of
+a fundamental module is fundamental. -/
+theorem isFundamental_submodule {M : Type v} [AddCommGroup M] [Module R M]
+    (hM : D.IsFundamental (M := M)) {N : Submodule R M} (hN : N ≠ ⊥) :
+    D.IsFundamental (M := N) := by
+  intro L hL
+  let Lm : Submodule R M := L.map N.subtype
+  have hLm_ne : Lm ≠ ⊥ := by
+    intro hbot
+    apply hL
+    rw [eq_bot_iff]
+    intro x hx
+    have hxLm : (x : M) ∈ Lm := Submodule.mem_map_of_mem hx
+    rw [hbot] at hxLm
+    exact Subtype.ext (by simpa using hxLm)
+  have hdim_Lm : D.dim (M := M ⧸ Lm) < D.dim (M := M) := hM Lm hLm_ne
+  have hdimN : D.dim (M := N) = D.dim (M := M) :=
+    D.dim_submodule_eq_of_isFundamental hM N hN
+  let f : N →ₗ[R] M ⧸ Lm := (Submodule.mkQ Lm).comp N.subtype
+  have hker : f.ker = L := by
+    ext x
+    constructor
+    · intro hx
+      rw [LinearMap.mem_ker] at hx
+      have hx' : (Submodule.mkQ Lm) (x : M) = 0 := hx
+      rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero] at hx'
+      rcases hx' with ⟨l, hl, hlx⟩
+      have : l = x := Subtype.ext hlx
+      exact this ▸ hl
+    · intro hx
+      rw [LinearMap.mem_ker]
+      change (Submodule.mkQ Lm) (x : M) = 0
+      rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
+      exact ⟨x, hx, rfl⟩
+  let g : N ⧸ L →ₗ[R] M ⧸ Lm := Submodule.liftQ L f (by rw [hker])
+  have hg_inj : Function.Injective g := by
+    rw [← LinearMap.ker_eq_bot]
+    exact Submodule.ker_liftQ_eq_bot L f (by rw [hker]) (by rw [hker])
+  have hdim_le : D.dim (M := N ⧸ L) ≤ D.dim (M := M ⧸ Lm) :=
+    D.dim_le_of_injective g hg_inj
+  calc D.dim (M := N ⧸ L) ≤ D.dim (M := M ⧸ Lm) := hdim_le
+    _ < D.dim (M := M) := hdim_Lm
+    _ = D.dim (M := N) := hdimN.symm
+
+/-- Proposition 57.9 (cocriticality): every fundamental module is
+cocritical. -/
+theorem isCocritical_of_isFundamental {M : Type v} [AddCommGroup M]
+    [Module R M] (hM : D.IsFundamental (M := M)) :
+    IsCocritical (R := R) (M := M) := by
+  intro N f hf
+  by_contra hnot
+  have hker_ne : f.ker ≠ ⊥ := by
+    intro hbot
+    exact hnot (LinearMap.ker_eq_bot.mp hbot)
+  have hrange_ne : LinearMap.range f ≠ ⊥ := by
+    intro hbot
+    apply hf
+    ext x
+    have hx : f x ∈ LinearMap.range f := ⟨x, rfl⟩
+    rw [hbot] at hx
+    simpa using hx
+  have hN : N ≠ ⊥ := by
+    intro hbot
+    apply hf
+    ext x
+    have hx0 : (x : M) = 0 := by
+      have hxN : (x : M) ∈ (⊥ : Submodule R M) := by
+        rw [← hbot]
+        exact x.2
+      simpa using hxN
+    have hx : x = 0 := Subtype.ext hx0
+    simp [hx]
+  have hNfund : D.IsFundamental (M := N) := D.isFundamental_submodule hM hN
+  have hlt : D.dim (M := N ⧸ f.ker) < D.dim (M := N) :=
+    hNfund f.ker hker_ne
+  have hiso : D.dim (M := N ⧸ f.ker) =
+      D.dim (M := LinearMap.range f) :=
+    D.dim_iso (LinearMap.quotKerEquivRange f)
+  have hrange : D.dim (M := LinearMap.range f) = D.dim (M := M) :=
+    D.dim_submodule_eq_of_isFundamental hM (LinearMap.range f) hrange_ne
+  have hNeq : D.dim (M := N) = D.dim (M := M) :=
+    D.dim_submodule_eq_of_isFundamental hM N hN
+  rw [hiso, hrange, hNeq] at hlt
+  exact lt_irrefl _ hlt
+
+end SupportFiltration
+
+end TorsionBook.Chapter57
+
+end
+\end{leancode}
+
+
+\begin{proposition}\label{prop:57.10}
+Let $\tau$ be a torsion theory on $R\text{-mod}$ and let $M$ be a
+definite $\tau$-cotorsionfree left $R$-module having $\tau$-dimension.
+If $N$ is a large $\tau$-fundamental submodule of $M$ such that
+$\tau\text{-}\mathrm{dim}(M/N)<\tau\text{-}\mathrm{dim}(N)$, then $M$
+is $\tau$-fundamental and
+$\tau\text{-}\mathrm{dim}(M)=\tau\text{-}\mathrm{dim}(N)$.
+\end{proposition}
+
+\begin{proof}
+By Proposition \ref{prop:57.6},
+\[
+  \tau\text{-}\mathrm{dim}(M)
+  =\sup\{\tau\text{-}\mathrm{dim}(M/N),
+  \tau\text{-}\mathrm{dim}(N)\}
+  =\tau\text{-}\mathrm{dim}(N).
+\]
+Let $M'$ be a nonzero submodule of $M$.  Then
+\[
+  [N+M']/M'\cong N/[N\cap M'].
+\]
+Since $N$ is large in $M$, we have $N\cap M'\ne(0)$, and since $N$ is
+$\tau$-fundamental,
+\[
+  \tau\text{-}\mathrm{dim}([N+M']/M')
+  <\tau\text{-}\mathrm{dim}(N)=\tau\text{-}\mathrm{dim}(M).
+\]
+Also $M/(N+M')$ is a quotient of $M/N$, so its
+$\tau$-dimension is at most $\tau\text{-}\mathrm{dim}(M/N)$, which is
+less than $\tau\text{-}\mathrm{dim}(N)$.  By Proposition
+\ref{prop:57.6},
+\[
+  \tau\text{-}\mathrm{dim}(M/M')
+  =\sup\{\tau\text{-}\mathrm{dim}([N+M']/M'),
+  \tau\text{-}\mathrm{dim}(M/[N+M'])\}
+  <\tau\text{-}\mathrm{dim}(M).
+\]
+Hence $M$ is $\tau$-fundamental.
+\end{proof}
+
+\begin{proposition}\label{prop:57.11}
+Let $\tau$ be a torsion theory on $R\text{-mod}$ and let $M$ be a
+$\tau$-fundamental left $R$-module having a nonzero decisive
+submodule.  If $i=\tau\text{-}\mathrm{dim}(M)$, then:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\chi(M)\in\mathbb{P}_i(\tau)$; and
+  \item $\chi(M)\notin\mathbb{P}_j(\tau)$ for all $j<i$.
+\end{enumerate}
+In particular, $i$ cannot be a limit ordinal.
+\end{proposition}
+
+\begin{proof}
+By Proposition \ref{prop:57.9}, $M$ is cocritical, hence uniform.  For
+any nonzero submodule $N$ of $M$ we have $\chi(M)=\chi(N)$, so without
+loss of generality we may assume that $M$ itself is decisive.
+
+Since $M$ is cocritical, $\chi(M)\in\mathbb{P}(\tau)$.  By Proposition
+\ref{prop:57.3}, $M$ is $\pi$-torsion for every
+$\pi\in\mathbb{P}(\tau)\setminus\mathbb{P}_i(\tau)$.  If
+$\chi(M)\notin\mathbb{P}_i(\tau)$, then $M$ would be
+$\chi(M)$-torsion, contradicting that $M$ is
+$\chi(M)$-torsionfree.  This proves (1).
+
+Let $j<i$.  By Proposition \ref{prop:57.3}, there exists
+$\pi\in\mathbb{P}(\tau)\setminus\mathbb{P}_j(\tau)$ such that $M$ is
+not $\pi$-torsion.  Since $M$ is decisive, $M$ is
+$\pi$-torsionfree, and so $\chi(M)\ge\pi$.  If
+$\chi(M)\in\mathbb{P}_j(\tau)$, then downward closure of
+$\mathbb{P}_j(\tau)$ would give $\pi\in\mathbb{P}_j(\tau)$, a
+contradiction.  Hence $\chi(M)\notin\mathbb{P}_j(\tau)$, proving (2).
+
+If $i$ were a limit ordinal, then
+$\mathbb{P}_i(\tau)=\bigcup_{j<i}\mathbb{P}_j(\tau)$.  By (1),
+$\chi(M)\in\mathbb{P}_j(\tau)$ for some $j<i$, contradicting (2).
+Hence $i$ is not a limit ordinal.
+\end{proof}
+
+\begin{proposition}\label{prop:57.12}
+Let $\tau$ be a torsion theory on $R\text{-mod}$ and let $i$ be an
+ordinal which is not a limit ordinal.  If
+$\pi\in\mathbb{P}_i(\tau)\setminus\mathbb{P}_{i-1}(\tau)$, then any
+decisive $\pi$-cocritical $\tau$-cotorsionfree left $R$-module $M$
+having $\tau$-dimension is $\tau$-fundamental and
+$\tau\text{-}\mathrm{dim}(M)=i$.
+\end{proposition}
+
+\begin{proof}
+If $j<i$, then $\pi\in\mathbb{P}(\tau)\setminus\mathbb{P}_j(\tau)$,
+and $M$ is not $\pi$-torsion because $M$ is $\pi$-cocritical.  By
+Proposition \ref{prop:57.3}, $\tau\text{-}\mathrm{dim}(M)\ge i$.
+
+Let $\pi'\in\mathbb{P}(\tau)\setminus\mathbb{P}_i(\tau)$ and suppose
+that $M$ is not $\pi'$-torsion.  Since $M$ is decisive, $M$ is
+$\pi'$-torsionfree, and hence $\pi=\chi(M)\ge\pi'$.  Since
+$\pi\in\mathbb{P}_i(\tau)\setminus\mathbb{P}_{i-1}(\tau)$ and
+$\pi\ne\pi'$, the definition of $\mathbb{P}_i(\tau)$ forces
+$\pi'\in\mathbb{P}_{i-1}(\tau)$, a contradiction.  Thus $M$ is
+$\pi'$-torsion for every
+$\pi'\in\mathbb{P}(\tau)\setminus\mathbb{P}_i(\tau)$.  By Proposition
+\ref{prop:57.3}, $\tau\text{-}\mathrm{dim}(M)\le i$, and hence
+$\tau\text{-}\mathrm{dim}(M)=i$.
+
+Now let $N$ be a nonzero submodule of $M$.  Since $M$ is
+$\pi$-cocritical, $M/N$ is $\pi$-torsion.  If
+$\pi'\ne\pi$ belongs to
+$\mathbb{P}_i(\tau)\setminus\mathbb{P}_{i-1}(\tau)$, then $M$ is not
+$\pi'$-torsionfree; otherwise $\pi=\chi(M)\ge\pi'$, which would force
+$\pi'\in\mathbb{P}_{i-1}(\tau)$.  By decisiveness, $M$ is
+$\pi'$-torsion for every such $\pi'$.  Let $N''/N'$ be a cocritical
+submodule of a homomorphic image of $M/N$.  Then $N''/N'$ is
+$\pi$-torsion, so $\chi(N''/N')\ne\pi$.  It is also
+$\pi'$-torsion for every
+$\pi'\ne\pi$ in
+$\mathbb{P}_i(\tau)\setminus\mathbb{P}_{i-1}(\tau)$, so
+$\chi(N''/N')\notin
+\mathbb{P}_i(\tau)\setminus\mathbb{P}_{i-1}(\tau)$.  Since
+$N''/N'$ is a subquotient of $M$ and $M$ is $\tau$-torsionfree in each
+homomorphic image, we have
+$\chi(N''/N')\in\mathbb{P}(\tau)$.  As $\operatorname{supp}(M/N)
+\subseteq\mathbb{P}_i(\tau)$, it follows that
+$\chi(N''/N')\in\mathbb{P}_{i-1}(\tau)$.  Thus
+$\tau\text{-}\mathrm{dim}(M/N)\le i-1<i$.  Therefore $M$ is
+$\tau$-fundamental.
+\end{proof}
+
+\begin{proposition}\label{prop:57.13}
+Let $R$ be a left definite ring and let $\tau$ be a torsion theory on
+$R\text{-mod}$.  Then a decisive $\tau$-cotorsionfree left $R$-module
+having $\tau$-dimension is $\tau$-fundamental if and only if it is
+cocritical.
+\end{proposition}
+
+\begin{proof}
+Let $M$ have $\tau$-dimension $k$.  If $M$ is $\tau$-fundamental, then
+$M$ is cocritical by Proposition \ref{prop:57.9}.  Conversely, assume
+that $M$ is cocritical.  Let $h\le k$ be the least ordinal with
+$\chi(M)\in\mathbb{P}_h(\tau)$.  Then $h$ is not a limit ordinal, by
+the definition of $\mathbb{P}_h(\tau)$ at limit stages.
+
+Let $N$ be a nonzero submodule of $M$.  Then $M/N$ is
+$\chi(M)$-torsion.  Hence
+\[
+  \operatorname{ass}(M/N)\subseteq\operatorname{supp}(M/N)
+  \subseteq\operatorname{supp}(M)
+  =\{\pi\in R\text{-sp}\mid \pi<\chi(M)\}.
+\]
+If $h=0$, then $\chi(M)$ is minimal in $\mathbb{P}(\tau)$, so no such
+$\pi$ lies in $\mathbb{P}(\tau)$; then $\operatorname{supp}(M/N)$ is
+empty, which forces $M/N=0$ and $N=M$.  If $h>0$, then every
+$\pi<\chi(M)$ in $\mathbb{P}(\tau)$ belongs to
+$\mathbb{P}_{h-1}(\tau)$, because $\chi(M)\in\mathbb{P}_h(\tau)
+\setminus\mathbb{P}_{h-1}(\tau)$.  Thus
+$\operatorname{supp}(M/N)\subseteq\mathbb{P}_{h-1}(\tau)$, so
+$\tau\text{-}\mathrm{dim}(M/N)\le h-1<h\le k
+=\tau\text{-}\mathrm{dim}(M)$.  Hence $M$ is $\tau$-fundamental.
+\end{proof}
+
+In the situation of Proposition \ref{prop:57.13}, a decisive
+$\tau$-cotorsionfree module $M$ with $\tau\text{-}\mathrm{dim}(M)=i$
+is $\tau$-fundamental exactly when it is
+$\delta(\mathbb{P}_{i-1}(\tau))$-cocritical.  Applying
+\cite[Proposition 14.12]{Golan1986}, we see that if $R$ is left
+convenient, then any module having a $\tau$-fundamental submodule has a
+unique maximal such submodule.
+
+\begin{proposition}\label{prop:57.14}
+Let $\tau$ be a torsion theory on $R\text{-mod}$ and let $M$ be a
+decisive $\tau$-cotorsionfree left $R$-module having $\tau$-dimension.
+Suppose that $N$ and $N'$ are two maximal $\tau$-fundamental
+submodules of $M$ with $N\cap N'=(0)$ and
+$\tau\text{-}\mathrm{dim}(N)=\tau\text{-}\mathrm{dim}(N')=k$.  Let
+$W$ be a submodule of $M$ maximal with respect to the properties:
+\begin{enumerate}[label=(\arabic*)]
+  \item $N\oplus N'$ is large in $W$; and
+  \item $\tau\text{-}\mathrm{dim}(W/[N\oplus N'])<k$.
+\end{enumerate}
+Then $W/N$ and $W/N'$ are maximal $\tau$-fundamental submodules of
+$M/N$ and $M/N'$ respectively.  Moreover,
+$\chi(W/N)=\chi(N')$ and $\chi(W/N')=\chi(N)$.
+\end{proposition}
+
+\begin{proof}
+Let $Y$ be a submodule of $W$ with $Y\cap[N\oplus N']=N$ and $Y\ne N$.
+Then $Y/N$ is isomorphic to a submodule of $W/[N\oplus N']$, so
+$\tau\text{-}\mathrm{dim}(Y/N)<k$.  We claim that $N$ is large in
+$Y$.  If $L\le Y$ is nonzero and $L\cap N=(0)$, then
+$L\cap[N\oplus N']=0$, because $L\cap[N\oplus N']\subseteq
+Y\cap[N\oplus N']=N$.  This contradicts that $N\oplus N'$ is large
+in $W$.  Hence $N$ is large in $Y$.  By Proposition \ref{prop:57.10},
+$Y$ is $\tau$-fundamental with $\tau\text{-}\mathrm{dim}(Y)=k$.
+This contradicts the maximality of $N$ unless $Y=N$.  Therefore
+$[N\oplus N']/N$ is large in $W/N$.  Since $N'$ is isomorphic to
+$[N\oplus N']/N$, Proposition \ref{prop:57.10} shows that $W/N$ is
+$\tau$-fundamental and $\chi(W/N)=\chi(N')$.
+Since $N'$ is isomorphic to $[N\oplus N']/N$, Proposition
+\ref{prop:57.10} shows that $W/N$ is $\tau$-fundamental and
+$\chi(W/N)=\chi(N')$.
+
+Let $Y/N$ be a $\tau$-fundamental submodule of $M/N$ strictly
+containing $W/N$.  If $Y'\le Y$ satisfies $Y'\cap[N\oplus N']=(0)$,
+then $[Y'+N]\cap[N\oplus N']=N$.  The module $Y/N$ is cocritical by
+Proposition \ref{prop:57.9}, so it is uniform.  Hence the nonzero
+submodule $[N\oplus N']/N$ is large in $Y/N$.  It follows that
+$[Y'+N]/N=(0)$, hence $Y'\le N$ and $Y'=(0)$.  Therefore $N\oplus N'$
+is large in $Y$.  Since $[N\oplus N']/N\cong N'$ is a nonzero
+submodule of the fundamental module $Y/N$, Proposition \ref{prop:57.9}
+gives $\tau\text{-}\mathrm{dim}(Y/N)=k$.  By the definition of a
+fundamental module,
+$\tau\text{-}\mathrm{dim}(Y/[N\oplus N'])<k$.  As $W$ is strictly
+contained in $Y$, this contradicts the maximality of $W$ with respect
+to properties (1) and (2).  Hence $W/N$ is a maximal
+$\tau$-fundamental submodule of $M/N$.  A similar argument works for
+$W/N'$.
+\end{proof}
+
+\section{Exercises}
+\label{sec:57.3}
+
+\begin{exercise}[Raynaud, 1985]
+\label{exer:57.1}
+Let $\tau$ be a torsion theory on $R\text{-mod}$ and let $M$ be a
+nonzero left $R$-module.  A $\tau$-composition series
+\[
+  M=M_n\supset\cdots\supset M_1\supset M_0=T_\tau(M)
+\]
+is a \emph{$\tau$-fundamental series} if each $N_i=M_i/M_{i-1}$ is a
+$\tau$-fundamental submodule of $M/M_{i-1}$ satisfying:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\tau\text{-}\mathrm{dim}(N_i)\le
+  \tau\text{-}\mathrm{dim}(N')$ for every $\tau$-fundamental submodule
+  $N'$ of $M/M_{i-1}$;
+  \item $N_i$ is not properly contained in any $\tau$-fundamental
+  submodule of $M/M_{i-1}$.
+\end{enumerate}
+If $R$ is left convenient and $M$ is noetherian with
+$U_\tau(M)$ having $\tau$-dimension, show that $M$ has a
+$\tau$-fundamental series.
+\end{exercise}
+
+\begin{exercise}[Raynaud, 1985]
+\label{exer:57.2}
+Let $\tau$ be a proper torsion theory on $R\text{-mod}$ and let $M$ be
+a left $R$-module having a $\tau$-fundamental series
+$M=M_n\supset\cdots\supset M_1\supset M_0=T_\tau(M)$.  Show that
+\[
+  \operatorname{ass}(M)
+  \subseteq\{\chi(M_i/M_{i-1})\mid 1\le i\le n\}.
+\]
+\end{exercise}
+
+\begin{exercise}[Raynaud, 1985]
+\label{exer:57.3}
+Let $\tau$ be a torsion theory on $R\text{-mod}$ and let $M$ have
+$\tau$-fundamental series
+\[
+  M=M_n\supset\cdots\supset M_1\supset M_0=T_\tau(M),
+  \qquad
+  M=N_k\supset\cdots\supset N_1\supset N_0=T_\tau(M).
+\]
+These series are \emph{equivalent} if and only if $n=k$ and there is a
+permutation $\theta$ of $\{1,\dots,n\}$ such that
+$\chi(M_i/M_{i-1})=\chi(N_{\theta(i)}/N_{\theta(i)-1})$ for all
+$1\le i\le n$.  If $R$ is left convenient, show that any two
+$\tau$-fundamental series of a left $R$-module $M$ are equivalent.
+\end{exercise}
+
+\begin{exercise}[Golan, 1983a]
+\label{exer:57.4}
+Let $R$ be a left stable left noetherian ring and let $M$ be a
+finitely-generated left $R$-module.  If $I$ is an $M$-regular ideal of
+$R$, show that
+\[
+  \xi\text{-}\mathrm{dim}(M)\ge\xi\text{-}\mathrm{dim}(M/IM).
+\]
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\paragraph{Exercise \ref{exer:57.2}.}
+Each quotient $M_i/M_{i-1}$ is $\tau$-fundamental hence cocritical.
+Let $N'\le M$ be a $\pi$-cocritical submodule.  Consider the image of
+$N'$ in $M_n/M_{n-1}$; if it is nonzero, then
+$\pi=\chi(M_n/M_{n-1})$.  Otherwise $N'\le M_{n-1}$ and we repeat with
+$M_{n-1}$.  This terminates at some $M_i$, giving
+$\pi=\chi(M_i/M_{i-1})$.
+
+\paragraph{Exercise \ref{exer:57.4}.}
+The quotient map $M\to M/IM$ shows that
+$\operatorname{supp}(M/IM)\subseteq\operatorname{supp}(M)$.  The
+assumption that $I$ is $M$-regular gives
+$\tau\text{-}\mathrm{Gdim}(M/IM)\le\tau\text{-}\mathrm{Gdim}(M)$.
+Apply Proposition \ref{prop:57.5} to both sides, noting that the
+dimensions are finite because $M$ is finitely generated over a left
+noetherian ring.

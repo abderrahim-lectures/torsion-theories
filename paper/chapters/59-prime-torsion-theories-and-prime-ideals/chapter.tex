@@ -1,0 +1,1200 @@
+\chapter{Prime torsion theories and prime ideals}
+\label{chap:59}
+
+Prime ideals of a ring and prime modules are classical notions.  Every
+prime ideal gives a torsion theory of the form $\chi(R/H)$.  Over a left
+definite ring this assignment relates the prime spectrum of the ring to
+the left spectrum of prime torsion theories.  Fully left bounded rings
+give a strong link between the two spectra.  We follow Golan
+\cite[Chapter 59]{Golan1986}.
+
+\section{Prime ideals and prime modules}
+\label{sec:59.1}
+
+An ideal $I$ of a ring $R$ is \emph{prime} if whenever ideals $H,K$ of
+$R$ satisfy $HK\subseteq I$, then $H\subseteq I$ or $K\subseteq I$.
+The set of all prime ideals of $R$ is denoted by $\operatorname{spec}(R)$.
+A nonzero left $R$-module $M$ is \emph{prime} if
+\[
+  (0:N)=(0:M)
+\]
+for every nonzero submodule $N$ of $M$.  Here $(0:X)=\{r\in R\mid
+rX=0\}$.
+
+If $M$ is prime, then $(0:M)$ is easily seen to be a prime ideal of $R$:
+if ideals $H,K$ satisfy $HK\subseteq(0:M)$ and $KM\ne(0)$, then the
+submodule $KM$ is nonzero.  Since $(0:KM)=(0:M)$, the inclusion
+$H(KM)=0$ gives $H\subseteq(0:KM)=(0:M)$.  If $KM=0$, then
+$K\subseteq(0:M)$.  Also, an ideal $I$ of $R$ is prime if and only if
+$R/I$ is a prime left $R$-module.
+
+\begin{proposition}\label{prop:59.1}
+If $R$ satisfies the ascending chain condition on annihilator ideals,
+then every nonzero left $R$-module has a nonzero prime submodule.
+\end{proposition}
+
+\begin{proof}
+Let $M$ be a nonzero left $R$-module.  The family of annihilators
+$(0:N)$ with $N$ a nonzero submodule of $M$ is nonempty, because it
+contains $(0:M)$.  By the ascending chain condition it has a maximal
+element $(0:N)$.  If $N'$ is a nonzero submodule of $N$, then
+$(0:N)\subseteq(0:N')$.  By maximality, $(0:N)=(0:N')$.  Therefore $N$
+is a prime submodule of $M$.
+\end{proof}
+
+\lean{TorsionBook.Chapter59.IsPrimeIdeal}
+\lean{TorsionBook.Chapter59.IsPrimeModule}
+\lean{TorsionBook.Chapter59.isPrimeIdeal_annihilator}
+\lean{TorsionBook.Chapter59.exists_prime_submodule_of_wf}
+\leancaption{Lean definitions and proofs: prime modules, the prime annihilator of a prime module, and Proposition~\ref{prop:59.1} (proved under the ascending chain condition on ideals)}
+\begin{leancode}
+-- Lean definitions and proofs: prime modules, the prime annihilator of a prime module, and Proposition 59.1.
+import Mathlib.Algebra.Module.Submodule.Basic
+import Mathlib.RingTheory.Ideal.Maps
+import Mathlib.RingTheory.Ideal.Operations
+import Mathlib.Algebra.Algebra.Operations
+import Mathlib.Order.WellFounded
+
+/-! # Chapter 59
+
+Prime modules, prime ideals in the sense of Golan, the annihilator of a
+prime module, and Proposition 59.1 on the existence of prime submodules
+under the ascending chain condition on ideals.
+-/
+
+universe u v
+
+namespace TorsionBook.Chapter59
+
+/-- An ideal `I` is prime in the ideal-product sense of Golan: if
+`H K ⊆ I` for ideals `H, K`, then `H ⊆ I` or `K ⊆ I`. -/
+def IsPrimeIdeal {R : Type u} [Ring R] (I : Ideal R) : Prop :=
+  I ≠ ⊤ ∧ ∀ H K : Ideal R, H * K ≤ I → H ≤ I ∨ K ≤ I
+
+/-- A left `R`-module `M` is prime when every nonzero submodule has the
+same annihilator as `M`. -/
+def IsPrimeModule (R : Type u) [Ring R] (M : Type v) [AddCommGroup M]
+    [Module R M] : Prop :=
+  ∀ N : Submodule R M, N ≠ ⊥ → N.annihilator = Module.annihilator R M
+
+variable {R : Type u} [Ring R]
+
+/-- If `M` is a nonzero prime left `R`-module, then `(0:M)` is a prime
+ideal. -/
+theorem isPrimeIdeal_annihilator {M : Type v} [AddCommGroup M] [Module R M]
+    [Nontrivial M] (hM : IsPrimeModule R M) :
+    IsPrimeIdeal (Module.annihilator R M) := by
+  constructor
+  · intro htop
+    have hs : Subsingleton M := Module.annihilator_eq_top_iff.mp htop
+    obtain ⟨x, y, hxy⟩ := ‹Nontrivial M›
+    exact hxy (Subsingleton.elim x y)
+  · intro H K hHK
+    by_contra hnot
+    push Not at hnot
+    rcases hnot with ⟨hH, hK⟩
+    -- `K ⊄ I` gives a nonzero submodule `K • ⊤`.
+    have hNne : (K • (⊤ : Submodule R M)) ≠ ⊥ := by
+      by_contra hbot
+      apply hK
+      intro k hk
+      rw [Module.mem_annihilator]
+      intro m
+      have hkm : k • m ∈ K • (⊤ : Submodule R M) :=
+        Submodule.smul_mem_smul hk Submodule.mem_top
+      rw [hbot] at hkm
+      simpa using hkm
+    have hann : (K • (⊤ : Submodule R M)).annihilator =
+        Module.annihilator R M := hM _ hNne
+    apply hH
+    intro h hh
+    rw [← hann]
+    rw [Submodule.mem_annihilator]
+    intro n hn
+    refine Submodule.smul_induction_on hn ?_ ?_
+    · intro k hk m _
+      have hkI : h * k ∈ Module.annihilator R M := by
+        exact hHK (Submodule.smul_mem_smul hh hk)
+      rw [Module.mem_annihilator] at hkI
+      rw [← mul_smul]
+      exact hkI m
+    · intro x y hx hy
+      rw [smul_add, hx, hy, add_zero]
+
+/-- Proposition 59.1: under the ascending chain condition on ideals,
+every nonzero left `R`-module has a nonzero prime submodule. -/
+theorem exists_prime_submodule_of_wf
+    (hR : WellFounded ((· > ·) : Ideal R → Ideal R → Prop))
+    {M : Type v} [AddCommGroup M] [Module R M] [Nontrivial M] :
+    ∃ N : Submodule R M, N ≠ ⊥ ∧
+      ∀ N' : Submodule R M, N' ≤ N → N' ≠ ⊥ → N'.annihilator = N.annihilator := by
+  let S : Set (Ideal R) :=
+    {I | ∃ N : Submodule R M, N ≠ ⊥ ∧ N.annihilator = I}
+  have htopne : (⊤ : Submodule R M) ≠ ⊥ := by
+    intro hbot
+    obtain ⟨x, y, hxy⟩ := ‹Nontrivial M›
+    have hmem : x - y ∈ (⊤ : Submodule R M) := Submodule.mem_top
+    rw [hbot] at hmem
+    have hzero : x - y = 0 := by simpa using hmem
+    exact hxy (sub_eq_zero.mp hzero)
+  have hSne : S.Nonempty := by
+    refine ⟨Module.annihilator R M, ⊤, htopne, ?_⟩
+    exact Submodule.annihilator_top
+  obtain ⟨I, hIS, hImax⟩ := hR.has_min S hSne
+  rcases hIS with ⟨N, hNne, hNann⟩
+  refine ⟨N, hNne, ?_⟩
+  intro N' hN'N hN'ne
+  have hN'S : N'.annihilator ∈ S := ⟨N', hN'ne, rfl⟩
+  have hge : I ≤ N'.annihilator := by
+    rw [← hNann]
+    exact Submodule.annihilator_mono hN'N
+  have hle : N'.annihilator ≤ I := by
+    by_contra hnot
+    have hne : I ≠ N'.annihilator := by
+      intro heq
+      apply hnot
+      rw [heq]
+    have hlt : I < N'.annihilator := lt_of_le_of_ne hge hne
+    exact hImax N'.annihilator hN'S hlt
+  rw [← hNann] at hle
+  rw [← hNann] at hge
+  exact le_antisymm hle hge
+
+end TorsionBook.Chapter59
+\end{leancode}
+
+
+\begin{proposition}\label{prop:59.2}
+The following conditions on an ideal $I$ of $R$ are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $I$ is prime;
+  \item $\chi(R/I)$ is irreducible, and $I$ contains all ideals of $R$
+  that are not $\chi(R/I)$-dense in $R$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Assume that $I$ is prime and put $\tau=\chi(R/I)$.  The module $R/I$
+is $\tau$-torsionfree, so $I$ is not $\tau$-dense in $R$.  By
+\cite[Proposition 32.5]{Golan1986}, $\tau$ is irreducible.  If an
+ideal $H$ is not $\tau$-dense, then there is a nonzero homomorphism
+\[
+  \alpha\colon R/H\longrightarrow E(R/I).
+\]
+The intersection $\operatorname{im}\alpha\cap(R/I)$ is a nonzero prime
+$R$-module.  Its annihilator is $(0:R/I)=I$.  Since
+$\operatorname{im}\alpha$ is annihilated by $H$, we get
+\[
+  H\subseteq(0:\operatorname{im}\alpha\cap R/I)=I.
+\]
+
+Conversely, assume (2).  Let $H,K$ be ideals of $R$ not contained in
+$I$ and satisfying $HK\subseteq I$.  By the maximality property in (2),
+$H+I$ and $K+I$ are $\chi(R/I)$-dense in $R$.  By \cite[Proposition
+4.2]{Golan1986}, the product $(H+I)(K+I)$ is $\chi(R/I)$-dense in $R$.
+But $(H+I)(K+I)$ is contained in $I$, so $I$ is
+$\chi(R/I)$-dense in $R$, a contradiction.  Therefore $I$ is prime.
+By \cite[Proposition 32.5]{Golan1986}, $\chi(R/I)$ is irreducible.
+\end{proof}
+
+\begin{corollary}\label{cor:59.3}
+If $H$ is a prime ideal of $R$, then an ideal $I$ of $R$ is
+$\chi(R/H)$-dense in $R$ if and only if $I$ is not contained in $H$.
+\end{corollary}
+
+\begin{proof}
+If $I\not\subseteq H$, then $I$ contains an element not in $H$, so
+$I\not\subseteq H$ and Proposition \ref{prop:59.2} shows that $I$ is
+$\chi(R/H)$-dense.  Conversely, if $I\subseteq H$, then $I$ cannot be
+$\chi(R/H)$-dense because $H$ itself is not $\chi(R/H)$-dense and
+$R/I\to R/H$ is a nonzero quotient.
+\end{proof}
+
+\begin{proposition}\label{prop:59.4}
+The following conditions on a ring $R$ are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item every proper torsion theory on $R\text{-mod}$ is a
+  specialization of a coatom of $R\text{-tors}$, and the coatoms of
+  $R\text{-tors}$ are precisely the torsion theories of the form
+  $\chi(R/H)$ with $H$ a minimal prime ideal of $R$;
+  \item every nonzero injective left $R$-module has a nonzero
+  submodule whose annihilator is a minimal prime ideal;
+  \item if $\tau$ is a proper torsion theory on $R\text{-mod}$ and
+  $\sigma=\chi(U_\tau(R))$, then there exists a minimal prime ideal
+  $H$ of $R$ with $\sigma\le\chi(R/H)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{(1) $\Rightarrow$ (2).}  Let $M$ be a nonzero injective left
+$R$-module.  By (1) there is a minimal prime ideal $H$ of $R$ with
+$\chi(R/H)\ge\chi(M)$.  Hence $R/H$ is $\chi(M)$-torsionfree.  Put
+\[
+  N=\{m\in M\mid Hm=0\}.
+\]
+Then $N$ is a nonzero submodule of $M$, and $H=(0:N)$.
+
+\emph{(2) $\Rightarrow$ (3).}  The module $E(U_\tau(R))$ is nonzero.
+By (2) it contains a submodule $N$ such that $H=(0:N)$ is a minimal
+prime ideal of $R$.  Then $R/H$ is $\sigma$-torsionfree, and so
+$\sigma\le\chi(R/H)$.
+
+\emph{(3) $\Rightarrow$ (1).}  Let $H$ be a minimal prime ideal of $R$
+and suppose that $\chi(R/H)\le\tau<\chi$.  Then $T_\tau(R)\ne R$.
+By (3), applied to $\tau$, there exists a minimal prime ideal $H'$ of
+$R$ with $\chi(R/H)\le\tau\le\sigma\le\chi(R/H')$, where
+$\sigma=\chi(U_\tau(R))$.  Hence $H'$ is not $\chi(R/H)$-dense in $R$.
+By Proposition \ref{prop:59.2} this implies $H'\subseteq H$.  By
+minimality of $H$, we have $H=H'$.  Therefore $\tau=\chi(R/H)$, and
+$\chi(R/H)$ is a coatom of $R\text{-tors}$.  Condition (1) follows.
+\end{proof}
+
+In particular, if $R$ is a prime ring, then the conditions of
+Proposition \ref{prop:59.4} hold if and only if every nonzero
+injective left $R$-module is faithful.  This holds if and only if
+every proper torsion theory on $R\text{-mod}$ is faithful.
+
+\begin{proposition}\label{prop:59.5}
+If $H$ and $H'$ are prime ideals of $R$, then
+$\xi(R/H)\le\chi(R/H')$ if and only if $H\not\subseteq H'$.
+\end{proposition}
+
+\begin{proof}
+Assume that $\xi(R/H)\le\chi(R/H')$.  Then $R/H$ is
+$\xi(R/H)$-torsion, hence $\chi(R/H')$-torsion.  If $H\subseteq H'$,
+then the canonical surjection $R/H\to R/H'$ would give a nonzero
+homomorphism from a $\chi(R/H')$-torsion module to the
+$\chi(R/H')$-torsionfree module $R/H'$, which is impossible.  Hence
+$H\not\subseteq H'$.
+
+Conversely, assume that $\xi(R/H)\not\le\chi(R/H')$.  Then there is a
+nonzero $R$-homomorphism $\alpha\colon R/H\to E(R/H')$.  Choose
+$a\in R\setminus H$ and $b\in R\setminus H'$ with
+\[
+  (a+H)\alpha=b+H'.
+\]
+If $h\in H$, then $h(a+H)=0+H$, and so
+\[
+  hb+H'=h(a+H)\alpha=0+H'.
+\]
+Thus $HRb\subseteq H'$, and hence $H(RbR)\subseteq H'$.  Since
+$RbR\not\subseteq H'$ and $H'$ is prime, this implies $H\subseteq H'$.
+\end{proof}
+
+\begin{example}[Sim, 1973]
+\label{ex:59.6}
+If $H$ is a prime ideal of $R$, then $\chi(R/H)$ is an irreducible
+torsion theory on $R\text{-mod}$, but it need not be prime.  For
+example, let $R$ be a noncommutative integral domain that is not an
+Ore domain.  Then $(0)$ is a prime ideal of $R$.  However,
+$\chi(R)=\chi(R/(0))$ is not a prime torsion theory on $R\text{-mod}$.
+\end{example}
+
+\section{The multiplicative set \texorpdfstring{$C(H)$}{C(H)}}
+\label{sec:59.2}
+
+Let $H$ be a prime ideal of $R$ and put
+\[
+  C(H)=\{a\in R\mid a+H\ \text{is regular in}\ R/H\}.
+\]
+Then $C(H)$ is a multiplicative subset of $R$ disjoint from $H$ and
+containing $1$.  If $R/H$ is a left Goldie ring, then
+\[
+  C(H)=\{a\in R\mid ba\in H\Rightarrow b\in H\}.
+\]
+Moreover, if $H\subseteq H'$ are prime ideals of $R$, then
+$C(H)\supseteq C(H')$.
+
+\begin{proposition}\label{prop:59.7}
+Let $R$ be a left definite ring.  If $H$ is a prime ideal of $R$ such
+that $R/H$ has finite uniform dimension, then
+\[
+  \chi(R/H)=\mu(C(H)).
+\]
+\end{proposition}
+
+\begin{proof}
+Example 2.4 of \cite{Golan1986} shows that
+$\chi(R/H)\ge\mu(C(H))$.  Conversely, let $I$ be a
+$\chi(R/H)$-dense left ideal of $R$.  Then $(I:r)$ is
+$\chi(R/H)$-dense for every $r\in R$, so it is enough to prove that
+$I\cap C(H)\ne\varnothing$.
+
+Suppose that $I\cap C(H)=\varnothing$.  By Zorn's Lemma there is a
+left ideal $I'$ of $R$ containing $I$ and maximal with respect to
+$I'\cap C(H)=\varnothing$.  Then $I'$ is also $\chi(R/H)$-dense in
+$R$.  We claim that $H\subseteq I'$.  Otherwise $H+I'>I'$, so there
+exist $h\in H$ and $a\in I'$ with $h+a\in C(H)$.  If $r\in R$ and
+$ar\in H$, then $(h+a)r\in H$, and primeness of $H$ gives $r\in H$.
+Therefore $a\in C(H)$, contradicting $I'\cap C(H)=\varnothing$.
+Hence $H\subseteq I'$.
+
+We claim that $I'/H$ is not a large left ideal of $R/H$.  If it were
+large, Proposition \ref{prop:56.23}(2) would give a regular element
+$a+H$ of $R/H$ in $I'/H$.  If $ar\in H$, then
+$(a+H)(r+H)=0+H$, and hence $r+H=0$.  Thus $a\in I'\cap C(H)$, a
+contradiction.  By Proposition \ref{prop:56.23}(1), the left ideal
+$I'/H$ is not $\chi(R/H)$-dense in $R/H$.  Therefore $I'$ is not
+$\chi(R/H)$-dense in $R$, a contradiction.  Hence $I\cap C(H)$ is
+nonempty.
+\end{proof}
+
+\begin{proposition}\label{prop:59.8}
+If $R$ is a left definite ring, then the map $H\mapsto\chi(R/H)$ is an
+injection from $\operatorname{spec}(R)$ into $R\text{-sp}$.
+\end{proposition}
+
+\begin{proof}
+Let $H$ be a prime ideal of $R$.  By \cite[Proposition
+55.9]{Golan1986}, $R/H$ has a large submodule of the form
+$\bigoplus_i N_i$, where the $N_i$ are cocritical left $R$-modules.
+Moreover, $\chi(R/H)=\bigwedge_i\chi(N_i)$.  To show that
+$\chi(R/H)$ is prime, it suffices to show $\chi(N_i)=\chi(N_j)$ for
+all $i,j$.
+
+Pick nonzero $x_i\in N_i$ and $x_j\in N_j$.  Since $H$ is prime, the
+product $x_iRx_j$ is nonzero in $R/H$.  Therefore
+$\operatorname{Hom}_R(Rx_i,E(N_j))\ne(0)$.  This implies that $N_i$
+is $\chi(N_j)$-torsionfree, and so $\chi(N_i)\ge\chi(N_j)$.
+Reversing the roles gives the opposite inequality, hence equality.
+
+Now let $H,K$ be prime ideals of $R$ with $\chi(R/H)=\chi(R/K)$.
+Then $R/H$ is $\chi(R/K)$-torsionfree, and so there is a nonzero
+homomorphism $\alpha\colon R/H\to E(R/K)$.  Then
+$\operatorname{im}\alpha\cap R/K\ne(0)$, so there exists $r\in R\setminus K$
+with $r+K\in\operatorname{im}\alpha$.  Every element of
+$\operatorname{im}\alpha$ is annihilated by $H$, and so $Hr\subseteq K$.
+Since $H$ is prime and $Rr\not\subseteq K$, we get $H\subseteq K$.
+A similar argument gives $K\subseteq H$.  Hence $H=K$, and the map is
+injective.
+\end{proof}
+
+\begin{proposition}\label{prop:59.9}
+If $H$ is a prime ideal of a left definite ring $R$ such that $R/H$
+has finite left uniform dimension, then $R/H$ is a decisive left
+$R$-module.
+\end{proposition}
+
+\begin{proof}
+Assume that $R/H$ is not $\tau$-torsion for some torsion theory $\tau$
+on $R\text{-mod}$.  Then $T_\tau(R/H)=I/H$, where $I$ is a proper
+ideal of $R$ containing $H$.  By Proposition \ref{prop:56.23}, $R/H$
+is a prime Goldie ring, and hence it satisfies the descending chain
+condition on left annihilators.  Since $(H:I)=H$, there exist
+$a_1,\dots,a_n\in I\setminus H$ with
+\[
+  H=\bigcap_{i=1}^n(H:a_i).
+\]
+Hence the canonical map
+\[
+  R/H\longrightarrow\bigoplus_{i=1}^n[Ra_i+H]/H
+\]
+is injective.  Every summand $[Ra_i+H]/H$ is isomorphic to a quotient
+of $R/I$ and hence is $\tau$-torsion.  Therefore $R/H$ is
+$\tau$-torsion.
+\end{proof}
+
+\begin{proposition}\label{prop:59.10}
+If $R$ is a left definite ring and the left $R$-module $R/H$ has
+finite uniform dimension for every prime ideal $H$ of $R$, then the
+injection of $\operatorname{spec}(R)$ into $R\text{-sp}$ given by
+$H\mapsto\chi(R/H)$ is order-reversing.
+\end{proposition}
+
+\begin{proof}
+If $H\subseteq K$ in $\operatorname{spec}(R)$, then $R/H$ is not
+$\chi(R/K)$-torsion, because $R/H$ has the quotient $R/K$, which is
+$\chi(R/K)$-torsionfree.  By Proposition \ref{prop:59.9}, $R/H$ is
+$\chi(R/K)$-torsionfree.  Therefore $\chi(R/K)\le\chi(R/H)$.
+\end{proof}
+
+\begin{corollary}\label{cor:59.11}
+If $R$ is a left noetherian ring, then the following conditions on a
+nonempty subset $U$ of $\operatorname{spec}(R)$ are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item there exists a torsion theory $\tau$ on $R\text{-mod}$ such
+  that $U=\{H\in\operatorname{spec}(R)\mid\chi(R/H)\ge\tau\}$;
+  \item a prime ideal $H$ of $R$ belongs to $U$ whenever there exists
+  $K\in U$ with $H\subseteq K$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+\emph{(1) $\Rightarrow$ (2).}  Let $H\in\operatorname{spec}(R)$ and
+suppose $K\in U$ satisfies $H\subseteq K$.  By Proposition
+\ref{prop:59.10}, $\chi(R/K)\le\chi(R/H)$.  Since $\tau\le\chi(R/K)$,
+we get $\tau\le\chi(R/H)$, and hence $H\in U$.
+
+\emph{(2) $\Rightarrow$ (1).}  Put
+\[
+  \tau=\bigwedge\{\chi(R/H)\mid H\in U\}.
+\]
+Clearly $\tau\le\chi(R/H)$ for every $H\in U$.  Now let
+$H\in\operatorname{spec}(R)$ satisfy $\tau\le\chi(R/H)$.  The torsion
+theory $\chi(R/H)$ is strongly irreducible by \cite[Proposition
+32.7]{Golan1986} and \cite[Proposition 59.9]{Golan1986}.  Hence there
+is $K\in U$ with $\chi(R/K)\le\chi(R/H)$.  By Proposition
+\ref{prop:59.10} this implies $H\subseteq K$.  Condition (2) now gives
+$H\in U$.
+\end{proof}
+
+\begin{proposition}\label{prop:59.12}
+If $H$ is a semiprime ideal of a ring $R$ such that $R/H$ is a left
+definite integral domain with finite left uniform dimension, then
+$R/H$ is a cocritical left $R$-module.
+\end{proposition}
+
+\begin{proof}
+By Proposition \ref{prop:56.23}, $R/H$ is a left Goldie ring and so
+satisfies the left Ore condition.  The result follows from
+\cite[Proposition 14.31]{Golan1986}.
+\end{proof}
+
+\begin{proposition}\label{prop:59.13}
+Let $H$ be a prime ideal of a left noetherian ring $R$ with the
+following property: if $N$ and $N'$ are prime uniform left
+$R$-modules with $(0:N)=H=(0:N')$, then $\chi(N)=\chi(N')$.  If $M$
+is a finitely-generated left $R$-module and $N$ is a submodule of $M$
+with $(0:N)=H$, then $(0:N')=H$ for some prime submodule $N'$ of $M$.
+\end{proposition}
+
+\begin{proof}
+Write $H=(0:N)$.  Since $M$ is finitely generated, so is $N$; say
+$N=Rx_1+\cdots+Rx_t$.  Then $H=\bigcap_i(0:Rx_i)$, so $H=(0:Rx_k)$
+for some $k$.  Put $I=(0:x_k)$.  Then $Rx_k\cong R/I$, and $H$ is the
+largest ideal of $R$ contained in $I$.  Let $L$ be a left ideal of $R$
+containing $I$ and maximal with respect to the property that $H$ is
+the largest ideal of $R$ contained in $L$.
+
+If $L'/L$ is a prime submodule of $R/L$, then by the choice of $L$
+there is an ideal $K$ of $R$ contained in $L'$ and properly containing
+$H$.  Then $(L:L')K\subseteq L$ and so $(L:L')K\subseteq H$.  Since $H$
+is prime, $(L:L')\subseteq H$.  On the other hand, $HL'\subseteq H\subseteq L$,
+so $H\subseteq(L:L')$.  Hence $(L:L')=H$.  Thus every prime submodule
+of $R/L$ has annihilator $H$.
+
+We claim that $R/L$ is uniform.  Suppose that
+$L_1/L\oplus L_2/L\subseteq R/L$ with both summands nonzero.  By the
+choice of $L$, there are ideals $K_i$ of $R$ with
+$H\subsetneq K_i\subseteq L_i$ for $i=1,2$.  Then
+$K_1K_2\subseteq L_1\cap L_2=L$ and so $K_1K_2\subseteq H$,
+contradicting that $H$ is prime.  Hence $R/L$ is uniform.
+
+Since $R/H$ is uniform as well, every prime submodule $L'/L$ of $R/L$
+satisfies
+\[
+  \chi(L'/L)=\chi(R/L)=\chi(R/H).
+\]
+Therefore there is an embedding $\theta\colon R/L\to E(R/H)$.  Because
+$H\subseteq L$, the image $\operatorname{im}\theta$ is annihilated by
+$H$, and so it is a left $R/H$-module contained in the injective hull
+$E'$ of $R/H$ in $(R/H)\text{-mod}$.  We claim that $L/H$ is not large
+in $R/H$.  If it were large, then $x=(1+L)\theta\in E'$ would be
+annihilated by the large left ideal $L/H$ of $R/H$.  But $R/H$ is left
+noetherian and prime, so $E'$ is nonsingular [Lambek, 1966].  Hence
+$x=0$, a contradiction.  Thus $L/H$ is not large in $R/H$.
+
+Consequently $I/H$ is not large in $R/H$ either, and there is a
+nonzero $R$-submodule $I'/H$ of $R/H$ with
+$(I/H)\cap(I'/H)=(0)$.  Then we have a monomorphism
+\[
+  I'/H\longrightarrow [R/H]/[I/H]\cong R/I\cong Rx_k,
+\]
+and $(0:I'/H)=(0:R/H)=H$.  The image $N'$ of $I'/H$ under this
+monomorphism is a submodule of $Rx_k\le M$ isomorphic to $I'/H$.  Since
+R/H is prime, every nonzero submodule of $I'/H$ has annihilator $H$.
+Hence $N'$ is a prime submodule of $M$ with $(0:N')=H$.
+\end{proof}
+
+\begin{proposition}\label{prop:59.14}
+Let $R$ be a left noetherian ring and let $M$ be a finitely-generated
+left $R$-module every submodule of which is finitely cogenerating.  Let
+$\tau$ be a torsion theory on $R\text{-mod}$ satisfying:
+\begin{enumerate}[label=($*$)]
+  \item if $H$ and $K$ are prime ideals of $R$ with
+  $\chi(R/H)\ge\tau\ge\xi(R/K)$, then there is a $\tau$-dense ideal
+  $I$ of $R$ satisfying $HI\subseteq KH$.
+\end{enumerate}
+Then $T_\tau(M)$ has no proper essential extensions in $M$.
+\end{proposition}
+
+\begin{proof}
+Suppose that $N$ is a proper essential extension of $T_\tau(M)$ in
+$M$.  Then $N$ is not $\tau$-torsion, so $(0:N)$ is not
+$\tau$-dense in $R$.  Choose an ideal
+$I=(0:N')$ maximal among the ideals $(0:N'')$ with $N''$ a submodule
+of $N$ and $(0:N'')$ not $\tau$-dense.  We show that $I$ is prime.
+Otherwise, since $R$ is left noetherian, the family of ideals
+$\{r\in R\mid Kr\subseteq I\}$, where $K$ is an ideal properly
+containing $I$, has a maximal element $H$.  By maximality, $H$ is
+prime.  We have $IHN'=0$ and $HN'\ne0$ because $H>I$.  Put
+$K_0=(0:HN')$.  By the choice of $I$, $K_0$ is $\tau$-dense, and so
+$HN'$ is $\tau$-torsion.  If $H$ were $\tau$-dense, then $K_0H$
+would be $\tau$-dense and hence $I$, which contains $K_0H$, would be
+$\tau$-dense, a contradiction.  Therefore $H$ is not $\tau$-dense,
+and by Proposition \ref{prop:59.9}, $H$ is $\tau$-pure in $R$.
+
+Let $L_1$ be maximal among ideals $(0:M')$ with $M'$ a submodule of
+$HN'$; write $L_1=(0:M_1)$.  Let $L_2$ be maximal among ideals
+$(0:M'')$ with $M''$ a submodule of $HN'/M_1$; write $L_2=(0:M_2/M_1)$.
+Continuing in this way gives prime ideals $L_1,\dots,L_n$ of $R$ with
+\[
+  L_1L_2\cdots L_nHN'=(0),
+\]
+because the ascending chain $M_1\subset M_2\subset\cdots$ must end
+with $M_n=HN'$ for some $n$.  Since $HN'$ is $\tau$-torsion, each
+$L_i$ is a $\tau$-dense prime ideal of $R$, and so
+\[
+  \chi(R/H)\ge\tau\ge\xi(R/L_i)
+\]
+for $1\le i\le n$.  By ($*$), there are $\tau$-dense ideals $H_i$ of
+$R$ with $HH_i\subseteq L_iH$ for all $i$.  Let
+$H'=H_1\cdots H_n$.  Then $H'$ is $\tau$-dense and
+\[
+  HH'\subseteq L_1H(H_2\cdots H_n)\subseteq
+  \cdots\subseteq L_1\cdots L_nH\subseteq I.
+\]
+Indeed, $L_1\cdots L_n\subseteq(0:HN')=K_0$, so $HH'\subseteq K_0H$.
+If $H'N'=0$, then $H'\subseteq I$, contradicting that $I$ is not
+$\tau$-dense.  Therefore $(0:H'N')$ is a proper ideal of $R$
+containing $H$ and properly containing $I$, because
+$HH'N'\subseteq K_0HN'=0$.  By the choice of $I$, the ideal
+$(0:H'N')$ is $\tau$-dense.  Then $(0:H'N')H'$ is $\tau$-dense and is
+contained in $I$, a contradiction.  Thus $I$ must be prime.
+
+Since every submodule of $M$ is finitely cogenerating, there is an
+$R$-monomorphism $\alpha\colon R/I\to(N')^k$ for some positive integer
+$k$.  Since $T_\tau(M)$ is large in $N$, the module
+$T_\tau(N')=T_\tau(M)\cap N'$ is large in $N'$, and hence
+$T_\tau((N')^k)$ is large in $(N')^k$.  Therefore
+$\operatorname{im}\alpha$ has a nonzero $\tau$-torsion submodule.  This
+implies that $I$ is not $\tau$-pure in $R$, contradicting the primeness
+of $I$ and Proposition \ref{prop:59.9}.
+\end{proof}
+
+Assume that $R$ is a left definite ring.  By \cite[Proposition
+54.1]{Golan1986} there is a torsion theory $\tau_B$ on
+$R\text{-mod}$.  A left $R$-module $M$ is $\tau_B$-torsion if and only
+if every element of $\operatorname{supp}(M)$ has the form $\chi(R/H)$
+for some prime ideal $H$ of $R$.
+
+\begin{proposition}\label{prop:59.15}
+The following conditions on a left definite ring $R$ are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item the map from $\operatorname{spec}(R)$ to $R\text{-sp}$ given
+  by $H\mapsto\chi(R/H)$ is bijective;
+  \item a left $R$-module is coprimary if and only if it has a large
+  prime submodule;
+  \item $\tau_B=\chi$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{(1) $\Rightarrow$ (2).}  Let $M$ be coprimary.  By Proposition
+\ref{prop:58.2}, $\chi(M)$ is prime, so by (1) there is a prime ideal
+$H$ with $\chi(M)=\chi(R/H)$.  Thus there is a monomorphism
+$\alpha\colon M\to E(R/H)^{(\Omega)}$ for some index set $\Omega$.
+Then
+\[
+  N=[(R/H)^{(\Omega)}\cap\operatorname{im}\alpha]\alpha^{-1}
+\]
+is a large prime submodule of $M$ with $(0:N)=H$.  Hence every
+coprimary module has a large prime submodule.
+
+Conversely, let $M$ have a large prime submodule $N$.  Then
+$\operatorname{ass}(M)=\operatorname{ass}(N)\ne\varnothing$.  We show
+that $\operatorname{ass}(N)$ is a singleton.  Let $N_1,N_2$ be
+cocritical submodules of $N$.  By (1), there are prime ideals
+$H_1,H_2$ with $\chi(N_i)=\chi(R/H_i)$ for $i=1,2$.  Each $N_i$
+embeds in a direct product of copies of $E(R/H_i)$ and therefore has a
+submodule $W_i$ with $(0:W_i)=H_i$.  Since $N$ is prime,
+$(0:W_1)=(0:N)=(0:W_2)$.  Thus $H_1=H_2$, and
+$\operatorname{ass}(N)$ is a singleton.  Hence $M$ is coprimary.
+
+\emph{(2) $\Rightarrow$ (1).}  By Proposition \ref{prop:59.8}, the
+map from $\operatorname{spec}(R)$ to $R\text{-sp}$ is injective.  Let
+$\pi\in R\text{-sp}$ and let $M$ be a $\pi$-cocritical left
+$R$-module.  Then $M$ is coprimary, so it has a large prime submodule
+$N$.  Put $H=(0:N)$.  Then $N\oplus R/H$ is also prime, so by (2),
+$E(N)\oplus E(R/H)$ is coprimary.  Hence
+$\chi(R/H)=\chi(N)=\pi$.
+
+\emph{(1) $\Leftrightarrow$ (3).}  This follows directly from the
+definitions.
+\end{proof}
+
+If the conditions of Proposition \ref{prop:59.15} hold, then the
+inverse of $H\mapsto\chi(R/H)$ is $\pi\mapsto(0:M)$, where $M$ is any
+prime $\pi$-cocritical left $R$-module.  A ring satisfying these
+conditions is said to have \emph{enough primes}.  Krause [1970] calls
+such rings \emph{left Matlis rings}.
+
+\begin{proposition}\label{prop:59.16}
+Left semiartinian rings have enough primes.
+\end{proposition}
+
+\begin{proof}
+If $R$ is left semiartinian, then it is left definite.  If
+$\pi\in R\text{-sp}$ and $M$ is a $\pi$-cocritical left $R$-module,
+then $M$ has a simple submodule $N$, which is also $\pi$-cocritical
+and clearly prime.  The result follows from Proposition
+\ref{prop:59.15}.
+\end{proof}
+
+\begin{example}[Sim, 1975b]
+\label{ex:59.17}
+Let $V$ be a vector space over a field $F$ with countably infinite
+dimension and basis $\{v_1,v_2,\dots\}$.  For each positive integer
+$i$, let $V_i$ be the subspace of $V$ generated by
+$\{v_i,v_{i+1},\dots\}$.  Let $\mathcal{H}$ be the set of all linear
+transformations $\alpha\colon V\to V$ satisfying:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\alpha(V_i)\subseteq V_i$ for all $i\ge1$; and
+  \item $\alpha(V_k)=(0)$ for some $k\ge0$.
+\end{enumerate}
+For each integer $n$, let $\lambda_n$ be the linear transformation on
+$V$ defined by $\lambda_n(v_i)=nv_i$ for all $i\ge1$.  Let $\beta$ be
+the linear transformation on $V$ defined by $\beta(v_i)=v_{i+1}$ if
+$i$ is odd and $\beta(v_i)=0$ if $i$ is even.  Then the set $R$ of all
+linear transformations on $V$ of the form
+$\alpha+\lambda_n\beta+\lambda_m$ with $\alpha\in\mathcal{H}$ and
+$m,n$ integers is a subring of the endomorphism ring of $V$.  The
+nonzero $R$-submodules of $V$ are precisely the subspaces $V_i$.
+Also, $\chi(V)$ is a prime torsion theory on $R\text{-mod}$.  It is not
+of the form $\chi(R/I)$ for any prime ideal $I$ of $R$.
+\end{example}
+
+\begin{proposition}\label{prop:59.18}
+If $R$ is a left semidefinite ring having enough primes, then for any
+prime ideal $H$ of $R$ we have
+\[
+  \xi(R/H)=\bigwedge\{\chi(R/K)\mid K\in\operatorname{spec}(R),
+  \ H\subsetneq K\}.
+\]
+\end{proposition}
+
+\begin{proof}
+This follows directly from Proposition \ref{prop:59.5}.
+\end{proof}
+
+\section{Fully left bounded rings}
+\label{sec:59.3}
+
+An ideal $I$ of a ring $R$ is \emph{left bounded} if every large left
+ideal of $R/I$ contains a nonzero ideal.  A sufficient condition for
+$R$ to be left bounded is that $\tau_G$ be symmetric.  A ring $R$ is
+\emph{fully left bounded} if every prime ideal of $R$ is left bounded.
+
+\begin{example}
+\label{ex:59.19}
+Commutative noetherian rings are fully left bounded.  More generally,
+left noetherian PI rings are fully left bounded by Theorem 9 of
+[Amitsur, 1967].
+\end{example}
+
+\begin{example}[Damiano and Shapiro, 1983]
+\label{ex:59.20}
+Let $R$ be a simple artinian ring finitely generated over its center,
+and let $\theta$ be an automorphism of $R$ of finite order.  Then the
+twisted polynomial ring $R[X;\theta]$ is a fully left bounded left
+stable left noetherian ring.
+\end{example}
+
+\begin{example}[Jategaonkar, 1968]
+\label{ex:59.21}
+Let $D$ be a commutative principal ideal domain with field of
+quotients $K$ such that there exists a monomorphism $\rho\colon K\to D$.
+Let $R$ be the skew power series ring consisting of all formal power
+series $\sum d_iX^i$ with coefficients in $D$ and multiplication
+satisfying $Xd=\rho(d)X$ for every $d\in D$.  Then $R$ is fully left
+bounded and left noetherian, but not left stable.
+\end{example}
+
+\begin{example}[Hudry, 1974a]
+\label{ex:59.22}
+Let $R$ be a fully left bounded left noetherian ring.  Let $A$ be a
+left Ore set of elements of $R$ not containing $0$.  Then $R/\mu(A)$
+is a fully left bounded left noetherian ring.
+\end{example}
+
+\begin{example}[Mueller, 1976]
+\label{ex:59.23}
+An enveloping algebra of a noncommutative solvable Lie algebra is
+never fully bounded.
+\end{example}
+
+\begin{proposition}\label{prop:59.24}
+A prime ideal $H$ of a fully left bounded left noetherian ring $R$ is
+maximal if and only if there exist a simple left $R$-module $N$ and a
+natural number $k$ such that
+\[
+  E(R/H)\cong E(N)^k.
+\]
+\end{proposition}
+
+\begin{proof}
+Assume that $H$ is a maximal ideal of $R$.  Then $R/H$ is a simple
+ring.  Since $R$ is fully left bounded and $R/H$ has no nonzero
+ideals, $R/H$ can have no large left ideals; hence it is completely
+reducible.  Thus it suffices to prove that $E(R/H)\cong E(N)^k$ for
+some simple left $R$-module $N$ and some natural number $k$.
+
+Conversely, assume that $E(R/H)\cong E(N)^k$ for some simple module
+$N$ and natural number $k$.  Then $R/H$ has an essential socle
+isomorphic to $N^k$, so we may assume that $N^k\le R/H$.  If
+$x\in N\le R/H$, then $x=a+H$ for some $a\in R\setminus H$.  Put
+$I=(0:N)$.  Then $IN=0$ and so $IRa=Ia\subseteq H$.  Since
+$Ra\not\subseteq H$, this implies $I\subseteq H$.  On the other hand,
+$HN=0$ and so $H\subseteq I$.  Thus $H=I$, and $N$ is a faithful
+$(R/H)$-module.  As a simple left ideal of $R/H$, the module $N$ must
+be idempotent.  Hence it is a direct summand of $R/H$.  Therefore
+$R/H=N^k$, so $R/H$ is an artinian left $R$-module.  Since $R/H$ is a
+primitive ring, it is simple, and $H$ is a maximal ideal of $R$.
+\end{proof}
+
+\begin{proposition}\label{prop:59.25}
+Let $R$ be a left stable fully left bounded ring.  Let $N$ be a simple
+left $R$-module and let $H=(0:N)$.  Then:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\chi(N)=\chi(R/H)$;
+  \item a left $R$-module $M$ is $\chi(N)$-torsion if and only if each
+  element of $M$ is annihilated by an element of $C(H)$;
+  \item $C(H)$ is a left Ore set.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{(1)}  Clearly $\operatorname{Hom}_R(R/H,E(N))\ne(0)$, so $R/H$
+is not $\chi(N)$-torsion.  Indeed, if $a\in R\setminus H$, then there
+exists $x\in N$ with $ax\ne0$, and the map
+\[
+  \sigma\colon[Ra+H]/H\longrightarrow N,
+  \qquad
+  ra+H\longmapsto rax,
+\]
+is a nonzero $R$-homomorphism.  Hence $R/H$ is
+$\chi(N)$-torsionfree, and so $\chi(R/H)\ge\chi(N)$.
+
+Suppose that this inequality is strict.  Then $N$ is not
+$\chi(R/H)$-torsionfree and so, by simplicity, $N$ is
+$\chi(R/H)$-torsion.  Therefore there is a nonzero $R$-monomorphism
+$\beta\colon N\to E(R/H)$.  Moreover,
+$\operatorname{im}\beta\cap(R/H)\ne(0)$ and so
+$\operatorname{im}\beta\subseteq R/H$, contradicting that $N$ is
+$\chi(R/H)$-torsion.  Thus $\chi(R/H)=\chi(N)$.
+
+\emph{(2)}  Let $M$ be a left $R$-module in which each element is
+annihilated by an element of $C(H)$, and assume that
+$0\ne\beta\in\operatorname{Hom}_R(M,E(R/H))$.  Then there is $m\in M$
+with $m\beta\ne0$, so $m\beta=b+H$ for some $b\in R\setminus H$.
+Pick $a\in C(H)$ with $am=0$.  Then $a\notin H$ and
+\[
+  0=(am)\beta=ab+H,
+\]
+so $ab\in H$.  By primeness of $H$, this gives $b\in H$, a
+contradiction.  Thus $\operatorname{Hom}_R(M,E(R/H))=0$ and $M$ is
+$\chi(N)$-torsion.
+
+Conversely, assume that $M$ is a nonzero $\chi(N)$-torsion left
+$R$-module and let $m\in M$ be nonzero.  Put $I=(0:m)$.  We must show
+that $I\cap C(H)\ne\varnothing$.  If not, let $K$ be a left ideal of
+$R$ containing $I$ and maximal with respect to $K\cap C(H)=\varnothing$.
+Since $I$ is a $\chi(N)$-dense left ideal of $R$, so is $K$.  We
+claim that $H\subseteq K$.  Otherwise $H+K>K$, and there exist $h\in H$
+and $k\in K$ with $h+k\in C(H)$.  If $r\in R$ and $kr\in H$, then
+$(h+k)r=hr+kr\in H$, and so $r\in H$ by primeness.  Therefore
+$k\in C(H)$, contradicting $K\cap C(H)=\varnothing$.  Thus
+$H\subseteq K$.  By (1) and Proposition \ref{prop:59.24}, $H$ is a
+maximal ideal of $R$, and $R/H$ is a simple artinian ring.  Hence
+$R/H\cong K/H\oplus R/K$ as left $R$-modules, where $K/H\ne R/H$
+because $1\notin K$.  But $R/K$ is $\chi(R/H)$-torsion, a
+contradiction.  Thus $I\cap C(H)$ is nonempty.
+
+\emph{(3)}  By Proposition \ref{prop:59.24}, $H$ is a maximal ideal
+of $R$, so $R/H$ is a simple artinian ring.  In particular,
+$Ra+H=R$ for every $a\in C(H)$.  If $a\in C(H)$, we claim that $Ra$
+is a $\chi(N)$-dense left ideal of $R$.  Otherwise there is a nonzero
+homomorphism $\alpha\colon R/Ra\to E(N)$.  Let $\ker\alpha=I/Ra$ and
+let $K$ be a maximal left ideal of $R$ containing $I$.  Then $\alpha$
+induces a monomorphism $\alpha'\colon R/I\to E(N)$.  If
+$\nu\colon R/I\to R/K$ is the canonical surjection, injectivity of
+$E(N)$ gives a homomorphism $\beta\colon E(N)\to E(R/K)$ with
+$\alpha'\beta$ extending $\nu$.  Hence $E(N)$ is not
+$\chi(R/K)$-torsion and, by stability, $N$ is not
+$\chi(R/K)$-torsion.  Thus there is a nonzero monomorphism
+$\beta'\colon N\to E(R/K)$, which implies $N\cong R/K$.  Since
+$HN=0$, we have $H(R/K)=0$ and so $H\subseteq K$.  But then
+$R=Ra+H\subseteq K$, a contradiction.  This proves the claim.
+
+Now let $a\in C(H)$ and $r\in R$.  Since $R/Ra$ is
+$\chi(N)$-torsion, (2) gives $a'\in C(H)$ with $a'(1+Ra)=0$.  Thus
+there is $r'\in R$ with $a'r=r'a$.  This is the left Ore condition.
+\end{proof}
+
+\begin{proposition}\label{prop:59.26}
+The following conditions on a left noetherian ring $R$ are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $R$ is fully left bounded;
+  \item $R$ has enough primes;
+  \item if $M$ is a finitely-generated left $R$-module, then $R$
+  satisfies the descending chain condition on annihilators of subsets
+  of $M$;
+  \item every finitely-generated left $R$-module is finitely
+  cogenerating;
+  \item every torsion theory on $R\text{-mod}$ is symmetric;
+  \item every prime torsion theory on $R\text{-mod}$ is symmetric.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\emph{(1) $\Rightarrow$ (2).}  Let $\pi$ be a prime torsion theory on
+$R\text{-mod}$ and let $M$ be a $\pi$-cocritical left $R$-module.  By
+Proposition \ref{prop:59.1}, $M$ has a prime submodule, which we may
+take to be $Rx$ for some nonzero $x\in M$.  Then $H=(0:Rx)$ is prime
+and is the largest ideal of $R$ contained in $I=(0:x)$.  By (1), $I/H$
+is not large in $R/H$, so there is a nonzero submodule $K/H$ of $R/H$
+with $(I/H)\cap(K/H)=(0)$.  By Proposition \ref{prop:59.8},
+$\operatorname{ass}(K/H)=\{\chi(R/H)\}$, and so $K/H$ has a
+$\chi(R/H)$-cocritical submodule $K'/H$.  Since
+$(K'/H)\cap(I/H)=(0)$, the module $K'/H$ is isomorphic to a submodule
+of $Rx$, hence is also $\pi$-cocritical.  Therefore
+$\pi=\chi(K'/H)=\chi(R/H)$.  Proposition \ref{prop:59.15} gives (2).
+
+\emph{(2) $\Rightarrow$ (3).}  Let $M$ be finitely generated.  Then
+$E(M)=E_1\oplus\cdots\oplus E_n$ with each $E_i$ indecomposable
+injective.  Let $\psi_i\colon E(M)\to E_i$ be the canonical
+projection and put $M_i=M\psi_i$.  For $X\subseteq M$ we have
+\[
+  (0:X)=\bigcap_{i=1}^n(0:X\psi_i).
+\]
+Thus it suffices to prove the descending chain condition for $M$
+finitely generated and uniform.  Then $E(M)$ is indecomposable, so by
+(2) and Proposition \ref{prop:59.15},
+$\operatorname{ass}(M)=\{\chi(R/H)\}$ for some prime ideal $H$, and
+$M$ has a large prime submodule with annihilator $H$.  Put
+$\pi=\chi(R/H)$.
+
+We claim that for every nonempty subset $X\subseteq M$, there are
+$x_1,\dots,x_n\in X$ with
+\[
+  (0:X)=\bigcap_{i=1}^n(0:x_i).
+\]
+Without loss of generality $0\notin X$.  Put $I=(0:X)$.  By
+Proposition \ref{prop:59.1}, $R/I$ has a prime submodule $I'/I$.  Put
+$H'=(I:I')=((0:X):I')=(0:I'X)$.  Then $H'$ is prime and is the
+annihilator of a submodule of $M$; by (2) and Proposition
+\ref{prop:59.13}, it is the annihilator of a prime submodule $N'$ of
+$M$.  Hence $H'$ is the annihilator of $N'\cap? $; in fact $H'=H$.
+Thus $H$ is the annihilator of every prime submodule of $R/I$, so
+$\operatorname{ass}(R/I)=\{\pi\}$.  Since $R$ is left noetherian,
+$R/I$ has finite uniform dimension.  For each $x\in X$,
+\[
+  [R/I]/[(0:x)/I]\cong R/(0:x)\cong Rx\subseteq M.
+\]
+Thus $Rx$ is uniform with $\operatorname{ass}(Rx)=\{\pi\}$.  Also
+$\bigcap_{x\in X}[(0:x)/I]=(0)$.  By Proposition \ref{prop:58.7},
+there is a finite subset $\{x_1,\dots,x_n\}\subseteq X$ with
+$(0:X)=\bigcap_{i=1}^n(0:x_i)$.  The claim follows.
+
+Now let $\{X_i\mid i\in\Omega\}$ be a family of nonempty subsets of
+$M$ whose union is $X$.  Then $(0:X)=\bigcap_i(0:X_i)$.  By the claim
+there are $x_1,\dots,x_n\in X$ with $(0:X)=\bigcap_{j=1}^n(0:x_j)$.
+Choose a finite subset $\Lambda\subseteq\Omega$ with
+$\{x_1,\dots,x_n\}\subseteq\bigcup_{i\in\Lambda}X_i$.  Then
+$(0:X)=\bigcap_{i\in\Lambda}(0:X_i)$.  This gives the descending
+chain condition on annihilators of subsets of $M$.
+
+\emph{(3) $\Rightarrow$ (4).}  Let $M$ be a finitely-generated left
+$R$-module and put $I=(0:M)$.  Pick a nonzero $m_1\in M$.  If
+$(0:m_1)=(0:M)$, then $M$ is finitely cogenerating.  Otherwise there
+is $m_2\in M$ with
+\[
+  (0:m_1)\supsetneq(0:m_1)\cap(0:m_2).
+\]
+Continue in this way.  By (3), the procedure stops after finitely many
+steps, so $M$ is finitely cogenerating.
+
+\emph{(4) $\Rightarrow$ (5).}  Let $\tau$ be a torsion theory on
+$R\text{-mod}$ and let $I$ be a $\tau$-dense left ideal of $R$.  By
+(4), there are $u_1,\dots,u_n\in R/I$ with
+\[
+  \bigcap_{i=1}^n(0:u_i)=(0:R/I)=(I:R).
+\]
+Each $(0:u_i)$ is $\tau$-dense in $R$, so $(I:R)$ is $\tau$-dense in
+$R$.  Therefore $\tau$ is symmetric.
+
+\emph{(5) $\Rightarrow$ (6).}  This implication is immediate.
+
+\emph{(6) $\Rightarrow$ (1).}  Let $H$ be a prime ideal of $R$.  Then
+$\chi(R/H)$ is prime by Proposition \ref{prop:59.8}.  If $I$ is a
+left ideal of $R$ such that $I/H$ is large in $R/H$, we claim that
+$R/I$ is $\chi(R/H)$-torsion.  Otherwise there is a nonzero
+homomorphism $\alpha\colon R/I\to E(R/H)$.  Since
+$H\subseteq I\subseteq(0:\operatorname{im}\alpha)$, the image of
+$\alpha$ lies in $E'$, the injective hull of $R/H$ as a left
+$(R/H)$-module.  But $R/H$ is a left noetherian prime ring, so $E'$
+is nonsingular.  This contradicts that $(1+I)\alpha$ is annihilated
+by the large left ideal $I/H$.  Hence the claim holds.  By (6),
+$\chi(R/H)$ is symmetric, so $(I:R)$ is a $\chi(R/H)$-dense left
+ideal of $R$.  Since $H\subseteq(I:R)$ and $H\ne(I:R)$ because $H$ is
+$\chi(R/H)$-pure in $R$, we get that $(I:R)/H$ is a nonzero ideal of
+$R/H$ contained in $I/H$.  Hence $R$ is fully left bounded.
+\end{proof}
+
+\begin{proposition}\label{prop:59.27}
+If $R$ is a fully left bounded left noetherian ring, then for a
+torsion theory $\tau$ on $R\text{-mod}$ the following conditions are
+equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\tau$ is stable;
+  \item for any finitely-generated left $R$-module $M$, any submodule
+  $N$ of $M$, and any $\tau$-dense ideal $I$ of $R$, there exists a
+  $\tau$-dense ideal $H$ of $R$ with $HM\cap N\subseteq IN$;
+  \item for any ideal $K$ of $R$ and any $\tau$-dense ideal $I$ of
+  $R$, there exists a $\tau$-dense ideal $H$ of $R$ with
+  $KH\subseteq IK$;
+  \item for any $\tau$-pure prime ideal $H$ of $R$ and any
+  $\tau$-dense prime ideal $K$ of $R$, there exists a $\tau$-dense
+  ideal $L$ of $R$ with $HL\subseteq KH$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Clearly (2) $\Rightarrow$ (3) $\Rightarrow$ (4).  Also (4) implies
+(1) by Proposition \ref{prop:59.14}.  We prove that (1) implies (2).
+
+Let $N'$ be a submodule of $M$ maximal with respect to $N'\cap N=IN$.
+Then $[N'+N]/N'$ is $\tau$-torsion, since it is isomorphic to
+$N/[N'\cap N]=N/IN$ and $I$ is $\tau$-dense.  Since
+$[N'+N]/N'$ is large in $M/N'$, stability of $\tau$ gives that
+$M/N'$ is $\tau$-torsion.  Put $H=(0:M/N')$.  Since $M/N'$ is
+finitely cogenerating by Proposition \ref{prop:59.26}, $H$ is a
+$\tau$-dense ideal of $R$.  Moreover,
+\[
+  HM\cap N\subseteq N'\cap N=IN.
+\]
+\end{proof}
+
+\begin{proposition}\label{prop:59.28}
+For a prime ideal $H$ of a fully left bounded left noetherian ring $R$
+the following conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\chi(R/H)$ is stable;
+  \item if $H'$ is a prime ideal of $R$ contained in $H$, and $K$ is a
+  prime ideal of $R$ not contained in $H$, then there exists an element
+  $r\in R\setminus H$ satisfying $H'r\subseteq KH'$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+This follows from Proposition \ref{prop:59.27}: by Proposition
+\ref{prop:59.2}, an ideal $I$ of $R$ is $\chi(R/H)$-dense in $R$ if
+and only if it is not contained in $H$.
+\end{proof}
+
+\begin{example}[Beachy, 1982a]
+\label{ex:59.29}
+Let $R$ be the additive abelian group $\mathbb{Z}\times\mathbb{Q}
+\times\mathbb{Q}$, with the ring structure defined by
+\[
+  (a,b,c)\cdot(a',b',c')=(aa',ba'+cb',cc').
+\]
+Let $p$ be a prime integer and consider the prime ideals
+\[
+  H=\{(a,b,c)\mid a\ \text{is a multiple of}\ p\},
+\]
+\[
+  H'=\{(a,b,c)\mid a=0\},
+  \qquad
+  K=\{(a,b,c)\mid c=0\}.
+\]
+Then $H(1,0,0)\subseteq KH$, but
+$H'(a,b,c)\not\subseteq KH'$ whenever $a$ is an integer not divisible
+by $p$.  Thus $\chi(R/H)$ and $\chi(R/H')$ are not stable.  On the
+other hand, $K(0,0,1)\subseteq H'K\subseteq HK$, and so $\chi(R/K)$
+is stable.
+\end{example}
+
+\begin{proposition}\label{prop:59.30}
+A fully left bounded left noetherian ring is left stable if and only
+if it is left classical.
+\end{proposition}
+
+\begin{proof}
+This follows from Propositions \ref{prop:59.26}, 30.28, and 30.19 of
+\cite{Golan1986}.
+\end{proof}
+
+\begin{example}
+\label{ex:59.31}
+Left noetherian Azumaya algebras are fully left bounded and left
+classical.
+\end{example}
+
+\begin{proposition}\label{prop:59.32}
+If $R$ is a left stable fully left bounded left noetherian ring, then
+$\chi(N)$ is perfect for every simple left $R$-module $N$.
+\end{proposition}
+
+\begin{proof}
+Let $H=(0:N)$.  By Proposition \ref{prop:59.25},
+\[
+  \chi(N)=\chi(R/H)=\mu(C(H)),
+\]
+and $C(H)$ satisfies the left Ore condition.  Moreover, if
+$ab\in C(H)$, then $b\in C(H)$.  By \cite[Corollary 43.4]{Golan1986},
+$\chi(N)$ is principal.  If $a\in C(H)$ and $r''\in(0:a)$, we claim
+that there is $a'\in C(H)$ with $a'r''=0$.  Since $R$ is left
+noetherian, the chain
+\[
+  (0:a)\subseteq(0:a^2)\subseteq(0:a^3)\subseteq\cdots
+\]
+terminates after finitely many steps; choose $k$ with
+$(0:a^k)=(0:a^{k+1})$.  Since $C(H)$ satisfies the left Ore
+condition, there are $a'\in C(H)$ and $r'\in R$ with
+$a'r''=r'a^k$.  Then
+\[
+  r'a^{k+1}=a'r''a=0,
+\]
+so $r'\in(0:a^{k+1})=(0:a^k)$ and hence $a'r''=r'a^k=0$.  This
+proves the claim.  The result now follows from \cite[Proposition
+45.12]{Golan1986}.
+\end{proof}
+
+In particular, if $R$ is fully left bounded left stable left
+noetherian, then $\chi(R/H)$ is perfect for every maximal ideal $H$ of
+$R$.
+
+\section{Exercises}
+\label{sec:59.4}
+
+\begin{exercise}[Chatters and Hajarnavis, 1980]
+\label{exer:59.1}
+Let $R$ be a fully left bounded left and right noetherian ring such
+that $R/J(R)$ is artinian.  Show that $\xi(R/J(R))$ is stable.
+\end{exercise}
+
+\begin{exercise}[Chatters and Hajarnavis, 1980]
+\label{exer:59.2}
+Let $R$ be a prime fully left bounded left noetherian ring.  Show that
+any finitely-generated uniform faithful left $R$-module is
+$\tau_G$-torsionfree.
+\end{exercise}
+
+\begin{exercise}[Lee, 1977]
+\label{exer:59.3}
+If $R$ is a left noetherian ring and $\pi$ is a prime torsion theory
+on $R\text{-mod}$, show that there exists a prime ideal $H$ of $R$
+satisfying $\pi^\circ=\chi(R/H)^\circ$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:59.4}
+Let $R$ be a fully left bounded left noetherian ring and let $M$ be a
+left $R$-module such that $\chi(M)$ is nontrivial.  Show that $R$
+contains an $M$-regular ideal.
+\end{exercise}
+
+\begin{exercise}[Gabriel, 1962]
+\label{exer:59.5}
+Let $R$ be a left noetherian ring.  Show that $R$ is fully left
+bounded if and only if the following holds.  For every nontrivial
+torsion theory $\tau$ on $R\text{-mod}$ and every nonzero
+$\tau$-dense left ideal $I$ of $R$, there exist prime ideals
+$H_1,\dots,H_k$ of $R$.  Each $H_i$ is $\tau$-dense as a left ideal,
+and $H_1\cdots H_k\subseteq I$.
+\end{exercise}
+
+\begin{exercise}[Jategaonkar, 1973a]
+\label{exer:59.6}
+Let $I$ be a semiprime ideal of a ring $R$ such that $R/I$ is a left
+Goldie ring, and let $H_1,\dots,H_n$ be the prime ideals of $R$
+associated with $I$.  Show that
+$\chi(R/I)=\bigwedge_{i=1}^n\chi(R/H_i)$.
+\end{exercise}
+
+\begin{exercise}[Silver, 1967]
+\label{exer:59.7}
+Let $H$ be a prime ideal of a fully left bounded left noetherian ring
+$R$ and let $\tau$ be a perfect torsion theory on $R\text{-mod}$.
+Show that $R/H$ is either $\tau$-torsion or $\tau$-torsionfree.
+\end{exercise}
+
+\begin{exercise}[Lambek and Michler, 1973]
+\label{exer:59.8}
+Show that an irreducible left ideal $I$ of a left noetherian ring $R$
+is prime if and only if $aRa\not\subseteq I$ for all $a\in R\setminus I$.
+\end{exercise}
+
+\begin{exercise}[Lambek and Michler, 1973]
+\label{exer:59.9}
+If $R$ is a prime left noetherian ring, show that every maximal left
+complement in $R$ is a prime left ideal.
+\end{exercise}
+
+\begin{exercise}[Raynaud, 1970b]
+\label{exer:59.10}
+Let $R$ be a fully left bounded left noetherian ring and let $\tau$ be
+a perfect torsion theory on $R\text{-mod}$.  Show that there is a
+bijective correspondence between the set of $\tau$-pure prime ideals of
+$R$ and the set of pure ideals of $R_\tau$.
+\end{exercise}
+
+\begin{exercise}[Krause, 1970]
+\label{exer:59.11}
+Show that the following conditions on a left noetherian ring $R$ are
+equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $R$ is fully left bounded;
+  \item every homomorphic image of $R$ is fully left bounded;
+  \item $R/N$ is fully left bounded, where $N$ is the lower nil
+  radical of $R$;
+  \item $R/H$ is fully left bounded for every prime ideal $H$ of $R$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Van Oystaeyen, 1978a]
+\label{exer:59.12}
+Let $R$ be a fully left bounded left noetherian ring and let $\tau$ be
+a perfect torsion theory on $R\text{-mod}$.  Show that $R_\tau$ is
+fully left bounded and left noetherian.
+\end{exercise}
+
+\begin{exercise}[Krause, 1970]
+\label{exer:59.13}
+Show that a ring $R$ is fully left bounded and completely reducible
+if and only if it is isomorphic to a direct product of finitely many
+division rings.
+\end{exercise}
+
+\begin{exercise}[Sim, 1975b]
+\label{exer:59.14}
+Let $\pi$ be a prime torsion theory on $R\text{-mod}$ and let $I$ be
+the sum of all ideals of $R$ that are $\pi$-pure as left ideals.
+Show that $I$ is $\pi$-pure in $R$ if and only if every
+$\pi$-cocritical left $R$-module has a prime submodule.
+\end{exercise}
+
+\begin{exercise}[Simmons, 1984]
+\label{exer:59.15}
+Let $R$ be a ring (not necessarily left noetherian) such that every
+torsion theory on $R\text{-mod}$ is symmetric.  Show that every prime
+left $R$-module is decisive.
+\end{exercise}
+
+\begin{exercise}[Van Oystaeyen and Van Geel, 1976]
+\label{exer:59.16}
+Let $R$ be a left noetherian fully left bounded left classical ring.
+Show that $R$ is regular in the sense of von Neumann if and only if
+$R_\tau$ is simple for every prime torsion theory $\pi$ on
+$R\text{-mod}$.
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\paragraph{Exercise \ref{exer:59.4}.}
+Let $I$ be a large left ideal of $R$ contained in the annihilator of a
+nonzero element of $M$.  Such an ideal exists because $\chi(M)$ is
+nontrivial, so the torsion theory of $M$ is proper.  Since $R$ is
+fully left bounded, $I$ contains a nonzero ideal $K$ of $R$.  Then
+$KM\ne0$ by minimality of $I$, and $K$ is $M$-regular.

@@ -1,0 +1,1106 @@
+\chapter{Left convenient rings}
+\label{chap:53}
+
+For a ring \(R\) the function \(\tau\mapsto\mathbb{V}(\tau)\) sends a
+torsion theory to a subset of the left spectrum. Proposition 33.16 of
+\cite[Chapter 33]{Golan1986} shows that this function commutes with
+arbitrary joins and with finite meets. It need not commute with arbitrary
+meets. A ring for which it does is called left convenient. These rings
+include the left stable left noetherian rings. The main results of this
+chapter give several characterizations of left convenient rings, relate
+compact torsion theories to basic ones, and prove that the lattice R-tors
+is algebraic. We follow Golan \cite[Chapter 53]{Golan1986}.
+
+We use the notation of the previous chapters. Recall that
+\(\mathrm{R\text{-}sp}\) is the set of prime torsion theories on
+\(R\)-mod,
+\[
+  \mathbb{P}(\tau)=\{\pi\in\mathrm{R\text{-}sp}\mid\pi\geq\tau\},
+  \qquad
+  \mathbb{V}(\tau)=\mathrm{R\text{-}sp}\setminus\mathbb{P}(\tau),
+\]
+and
+\[
+  \pi^{\nabla}
+  =\bigwedge\{\sigma\in\mathrm{R\text{-}tors}\mid \sigma\nleq\pi\}
+\]
+for \(\pi\in\mathrm{R\text{-}sp}\). A torsion theory \(\tau\) on
+\(R\)-mod is \emph{semiprime} if it is the meet of a nonempty set of
+prime torsion theories. A ring \(R\) is \emph{left semidefinite} when
+every proper torsion theory on \(R\)-mod is semiprime. A nonzero left
+\(R\)-module \(M\) is \emph{decisive} when for every torsion theory
+\(\tau\) on \(R\)-mod, \(M\) is either \(\tau\)-torsion or
+\(\tau\)-torsionfree. A torsion theory is \emph{basic} when it has the form
+\(\xi(R/I)\) for some left ideal \(I\) of \(R\). These definitions are from
+\cite[Chapters 2, 31, and 34]{Golan1986}. We recall that a proper torsion
+theory \(\tau\) is \emph{clear} when every element of
+\(\mathbb{P}_0(\tau)\) is of the form \(\chi(M)\) for some
+\(\tau\)-cocritical left \(R\)-module \(M\)
+
+A torsion theory \(\tau\) is \emph{stable} when its torsion class is closed
+under injective hulls. A ring \(R\) is \emph{left stable} when every
+torsion theory on \(R\)-mod is stable. A torsion theory is
+\emph{semistable} when every indecomposable injective left \(R\)-module is
+either torsion or torsionfree; a ring \(R\) is \emph{left semistable}
+when every torsion theory on \(R\)-mod is semistable. A ring \(R\) is
+\emph{left definite} when every nonzero left \(R\)-module has a nonempty
+assassin. These notions are from \cite[Chapters 5 and 56]{Golan1986}.
+
+A torsion theory \(\tau\) on \(R\)-mod is \emph{compact} when
+\(\tau\leq\bigvee U\) for a nonempty subset \(U\) of R-tors implies that
+there is a finite subset \(U'\subseteq U\) with
+\(\tau\leq\bigvee U'\). A complete lattice is \emph{algebraic} when every
+nontrivial element is the join of compact elements. A \emph{final subset}
+of a subset \(S\) of R-tors is a subset \(F\subseteq S\) such that every
+element of \(S\) is at most some element of \(F\). We say that
+\((R\text{-}\mathrm{tors})^{\mathrm{op}}\) is a \emph{frame} when
+R-tors is a complete lattice in which finite joins distribute over
+arbitrary meets.
+
+We use Proposition 33.17 of \cite[Chapter 33]{Golan1986} repeatedly: for a
+ring \(R\), the following are equivalent:
+\begin{enumerate}[label=(\alph*)]
+  \item \(\mathbb{V}\) commutes with arbitrary meets;
+  \item \(\pi\in\mathbb{V}(\pi^{\nabla})\) for every
+        \(\pi\in\mathrm{R\text{-}sp}\);
+  \item for every \(\pi\in\mathrm{R\text{-}sp}\) there is a decisive
+        \(\pi\)-cocritical left \(R\)-module;
+  \item every cocritical left \(R\)-module has a nonzero decisive
+        submodule.
+\end{enumerate}
+We also use Proposition 31.9, Proposition 33.18, and Corollary 33.21 of
+\cite[Chapters 31 and 33]{Golan1986} without repeating their statements.
+
+\section{Definition and first properties}
+\label{sec:53.1}
+
+\begin{definition}[Left convenient ring]
+\label{def:53.1}
+A ring \(R\) is \emph{left convenient} if \(R\) is left semidefinite and
+the function
+\[
+  \mathbb{V}\colon\mathrm{R\text{-}tors}\longrightarrow
+  \mathcal{P}(\mathrm{R\text{-}sp})
+\]
+commutes with arbitrary meets.
+\end{definition}
+
+\begin{proposition}[Golan 53.1]
+\label{prop:53.1}
+Every left semidefinite left semistable ring is left convenient.
+\end{proposition}
+
+\begin{proof}
+Let \(R\) be a left semidefinite left semistable ring. Let \(M\) be a
+cocritical left \(R\)-module. Then \(\chi(M)\) is a torsion theory on
+\(R\)-mod, hence it is semistable because \(R\) is left semistable. By
+Proposition 31.11 of \cite[Chapter 31]{Golan1986}, if \(\chi(M)\) is
+semistable for some cocritical left \(R\)-module \(M\), then every
+cocritical left \(R\)-module is decisive. In particular, every cocritical
+left \(R\)-module has a nonzero decisive submodule, namely itself.
+Proposition 33.17 of \cite[Chapter 33]{Golan1986} now shows that
+\(\mathbb{V}\) commutes with arbitrary meets. Together with the left
+semidefiniteness of \(R\), this says that \(R\) is left convenient.
+\end{proof}
+
+Thus left stable left noetherian rings are left convenient. Indeed, a
+left noetherian ring is left semidefinite: every proper torsion theory is
+strongly semiprime, hence semiprime, by \cite[Chapter 34]{Golan1986}.
+Also, for a left noetherian ring, stability of every torsion theory is
+equivalent to semistability of every torsion theory (Proposition 50.5 of
+\cite[Chapter 50]{Golan1986}). In particular, commutative noetherian
+rings are convenient.
+
+\begin{proposition}[Golan 53.2]
+\label{prop:53.2}
+Let \(\gamma\colon R\to S\) be a perfect ring epimorphism. If \(R\) is
+left convenient, then \(S\) is left convenient.
+\end{proposition}
+
+\begin{proof}
+Let \(\sigma\in S\text{-}\mathrm{sp}\). By Proposition 48.16 of
+\cite[Chapter 48]{Golan1986}, \(\gamma^{\#}(\sigma)\in
+R\text{-}\mathrm{sp}\). Since \(R\) is left convenient, Proposition
+33.17 of \cite[Chapter 33]{Golan1986} gives a decisive
+\(\gamma^{\#}(\sigma)\)-cocritical left \(R\)-module \(M\). By Corollary
+47.18 of \cite[Chapter 47]{Golan1986}, \(S\otimes_R M\) is a
+\(\sigma\)-cocritical left \(S\)-module.
+
+We show that \(S\otimes_R M\) is decisive. Let \(\sigma'\in
+S\text{-}\mathrm{tors}\) and assume that \(S\otimes_R M\) is not
+\(\sigma'\)-torsion. Then \(M\) is not \(\gamma^{\#}(\sigma')\)-torsion
+(by the definition of \(\gamma^{\#}\), or by Proposition 48.17 of
+\cite[Chapter 48]{Golan1986}). Since \(M\) is decisive, \(M\) is
+\(\gamma^{\#}(\sigma')\)-torsionfree. By Proposition 48.17 of
+\cite[Chapter 48]{Golan1986}, \(S\otimes_R M\) is then
+\(\sigma'\)-torsionfree. Thus \(S\otimes_R M\) is either
+\(\sigma'\)-torsion or \(\sigma'\)-torsionfree for every
+\(\sigma'\in S\text{-}\mathrm{tors}\), so it is a decisive left
+\(S\)-module.
+
+We have shown that every \(\sigma\in S\text{-}\mathrm{sp}\) possesses a
+decisive \(\sigma\)-cocritical left \(S\)-module. By Proposition 33.17 of
+\cite[Chapter 33]{Golan1986}, \(\mathbb{V}\) commutes with arbitrary
+meets for \(S\). Also \(S\) is left semidefinite because it is a quotient
+ring of \(R\) and every proper torsion theory on \(S\)-mod is the image of
+a proper torsion theory on \(R\)-mod (Proposition 48.16). Hence \(S\) is
+left convenient.
+\end{proof}
+
+\section{A characterization of left semiartinian rings}
+\label{sec:53.2}
+
+\begin{proposition}[Golan 53.3]
+\label{prop:53.3}
+A ring \(R\) is left semiartinian if and only if the following conditions
+hold:
+\begin{enumerate}[label=(\arabic*)]
+  \item \(R\) is left seminoetherian;
+  \item \(R\) is left convenient;
+  \item for each prime torsion theory \(\pi\) on \(R\)-mod there exists a
+        simple \(\pi\)-cocritical left \(R\)-module.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Assume first that \(R\) is left semiartinian.
+
+Condition (1) holds: let \(\tau\) be a proper torsion theory on \(R\)-mod.
+Choose a nonzero \(\tau\)-torsionfree left \(R\)-module \(M\). Since \(R\)
+is left semiartinian, \(M\) has a simple submodule \(N\). Then \(N\) is
+\(\tau\)-torsionfree and simple, so \(N\) is \(\tau\)-cocritical.
+
+For condition (2), Proposition \ref{prop:52.8} shows that every proper
+torsion theory on \(R\)-mod is the meet of theories \(\chi(M)\) with
+\(M\) simple. Every such \(\chi(M)\) is prime, so \(R\) is left
+semidefinite. Every cocritical left \(R\)-module has a simple submodule,
+and every simple module is decisive. Thus condition (e) above holds, so
+Proposition 33.17 of \cite[Chapter 33]{Golan1986} gives that
+\(\mathbb{V}\) commutes with arbitrary meets. Hence \(R\) is left
+convenient.
+
+For condition (3), let \(\pi\in\mathrm{R\text{-}sp}\). By (1) there is a
+\(\pi\)-cocritical left \(R\)-module \(M\). Since \(R\) is left
+semiartinian, \(M\) has a simple submodule \(N\). Then \(N\) is
+\(\pi\)-torsionfree and simple, hence \(\pi\)-cocritical.
+
+Conversely, assume that \(R\) satisfies (1), (2), and (3). Let \(M\) be a
+nonzero left \(R\)-module. Since \(R\) is left seminoetherian, \(M\) has a
+cocritical submodule \(M'\). Put \(\pi=\chi(M')\). Since \(R\) is left
+convenient, Proposition 33.17 of \cite[Chapter 33]{Golan1986} gives a
+decisive \(\pi\)-cocritical left \(R\)-module \(N\), which we may choose
+cyclic: say \(N=Rx\). Let \(I\) be a maximal left ideal of \(R\)
+containing \((0:x)\). Then \(\chi(R/I)\) is prime, because \(R/I\) is
+simple, and \(N\) is not \(\chi(R/I)\)-torsion. Since \(N\) is decisive,
+it is \(\chi(R/I)\)-torsionfree. Hence
+\[
+  \pi=\chi(N)\geq\chi(R/I).
+\]
+By Corollary 33.11 of \cite[Chapter 33]{Golan1986}, every prime torsion
+theory is minimal in \(\mathrm{R\text{-}sp}\), so we have equality
+\(\pi=\chi(R/I)\).
+
+Thus \(M\) and \(R/I\) have the same cogenerated torsion theory.
+Therefore there is a nonzero \(R\)-homomorphism from \(R/I\) to \(M\).
+Since \(R/I\) is simple, this map is monic: if its kernel were nonzero,
+the kernel would be all of \(R/I\), giving the zero map. Hence \(M\)
+contains a submodule isomorphic to \(R/I\), which is simple. Therefore
+every nonzero left \(R\)-module has a simple submodule, and \(R\) is left
+semiartinian.
+\end{proof}
+
+In particular, left semiartinian rings are left convenient. Since a
+commutative semiartinian ring is noetherian if and only if it is
+artinian, this shows that there exist left convenient rings which are not
+left noetherian.
+
+\begin{proposition}[Golan 53.4]
+\label{prop:53.4}
+The following conditions on a ring \(R\) are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item \(R\) is left convenient;
+  \item the function \(\mathbb{P}\) is a bijection between R-tors and the
+        family of subsets of \(\mathrm{R\text{-}sp}\) closed under
+        generalization;
+  \item \(R\) is left semidefinite and
+        \((R\text{-}\mathrm{tors})^{\mathrm{op}}\) is a frame.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+A subset \(U\subseteq\mathrm{R\text{-}sp}\) is closed under
+generalization when \(\pi\in U\) and \(\pi'\geq\pi\) imply
+\(\pi'\in U\).
+
+(1)\(\Rightarrow\)(2): Let \(\tau\in\mathrm{R\text{-}tors}\). Then
+\(\mathbb{P}(\tau)\) is a subset of \(\mathrm{R\text{-}sp}\) closed under
+generalization. The function \(\tau\mapsto\mathbb{P}(\tau)\) is injective
+because \(R\) is left semidefinite: for every proper \(\tau\) we have
+\(\tau=\bigwedge\mathbb{P}(\tau)\), and \(\mathbb{P}(\chi)=\varnothing\).
+We show that the function is surjective.
+
+Let \(U\) be a nonempty subset of \(\mathrm{R\text{-}sp}\) closed under
+generalization, and put \(\tau=\bigwedge U\). Then \(U\subseteq
+\mathbb{P}(\tau)\). Conversely, let \(\pi\in\mathbb{P}(\tau)\). By
+Proposition 33.17 of \cite[Chapter 33]{Golan1986}, there is a decisive
+\(\pi\)-cocritical left \(R\)-module \(M\). Since \(\pi\geq\tau\),
+\(M\) is \(\tau\)-torsionfree, so \(M\) is not \(\tau\)-torsion. As
+\(\tau=\bigwedge U\), the torsion class of \(\tau\) is the intersection of
+the torsion classes of the elements of \(U\); hence there is an element
+\(\pi'\) of \(U\) such that \(M\) is not \(\pi'\)-torsion. By
+decisiveness, \(M\) is \(\pi'\)-torsionfree, and so
+\(\pi=\chi(M)\geq\pi'\). Since \(U\) is closed under generalization,
+this implies \(\pi\in U\). Thus \(U=\mathbb{P}(\tau)\). The case
+\(U=\varnothing\) corresponds to \(\tau=\chi\) (with the convention
+\(\bigwedge\varnothing=\chi\)). Hence (2) holds.
+
+(2)\(\Rightarrow\)(3): We first note that \(R\) is left semidefinite. If
+\(\tau\) is a proper torsion theory, then \(\mathbb{P}(\tau)\) is closed
+under generalization, and
+\[
+  \mathbb{P}\Big(\bigwedge\mathbb{P}(\tau)\Big)
+  =\mathbb{P}(\tau).
+\]
+By the injectivity part of (2), \(\tau=\bigwedge\mathbb{P}(\tau)\) is
+semiprime. Hence \(R\) is left semidefinite.
+
+Let \(\tau\in\mathrm{R\text{-}tors}\) and let \(U\) be a nonempty subset
+of R-tors. Using Proposition 33.16 of
+\cite[Chapter 33]{Golan1986} for joins, and the left convenience of \(R\)
+for arbitrary meets, we have
+\[
+\begin{aligned}
+  \mathbb{P}\Big(\tau\vee\Big(\bigwedge U\Big)\Big)
+  &=\mathbb{P}(\tau)\cap\mathbb{P}\Big(\bigwedge U\Big) \\
+  &=\mathbb{P}(\tau)\cap
+    \bigcup_{\sigma\in U}\mathbb{P}(\sigma) \\
+  &=\bigcup_{\sigma\in U}\big(\mathbb{P}(\tau)\cap\mathbb{P}(\sigma)\big)\\
+  &=\bigcup_{\sigma\in U}\mathbb{P}(\tau\vee\sigma) \\
+  &=\mathbb{P}\Big(\bigwedge\{\tau\vee\sigma\mid\sigma\in U\}\Big).
+\end{aligned}
+\]
+Since \(\mathbb{P}\) is injective by (2), we get
+\[
+  \tau\vee\Big(\bigwedge U\Big)
+  =\bigwedge\{\tau\vee\sigma\mid\sigma\in U\}.
+\]
+This is the distributive law that says that
+\((R\text{-}\mathrm{tors})^{\mathrm{op}}\) is a frame. Thus (3) holds.
+
+(3)\(\Rightarrow\)(1): Let \(\pi\in\mathrm{R\text{-}sp}\) and suppose
+that \(\pi\in\mathbb{P}(\pi^{\nabla})\), that is, \(\pi\geq\pi^{\nabla}\).
+Then
+\[
+  \pi=\pi\vee\pi^{\nabla}
+  =\bigwedge\{\pi\vee\tau\mid\tau\nleq\pi\}
+\]
+by the distribution law in (3) and the definition of \(\pi^{\nabla}\).
+
+Let \(M\) be a \(\pi\)-cocritical left \(R\)-module. We claim that \(M\)
+is \((\pi\vee\tau)\)-torsion for every \(\tau\nleq\pi\). Indeed, if
+\(M\) were \((\pi\vee\tau)\)-torsionfree for some \(\tau\nleq\pi\), then
+\(\pi=\chi(M)\geq\pi\vee\tau\geq\tau\), contradicting \(\tau\nleq\pi\).
+If \(M\) were not \((\pi\vee\tau)\)-torsion, then
+\(U_{\pi\vee\tau}(M)=M/T_{\pi\vee\tau}(M)\) would be a nonzero
+\((\pi\vee\tau)\)-torsionfree module, hence \(\pi\)-torsionfree. But
+\(U_{\pi\vee\tau}(M)\) is a quotient of \(M\), and every nonzero quotient
+of the \(\pi\)-cocritical module \(M\) is \(\pi\)-torsion. This is a
+contradiction. Thus \(M\) is \((\pi\vee\tau)\)-torsion for every
+\(\tau\nleq\pi\).
+
+Therefore \(M\) is \(\pi^{\nabla}\)-torsion, because
+\(\pi^{\nabla}=\bigwedge\{\tau\mid\tau\nleq\pi\}\) and the torsion class
+of a meet is the intersection of the torsion classes. Since
+\(\pi^{\nabla}\leq\pi\), every \(\pi^{\nabla}\)-torsion module is
+\(\pi\)-torsion, so \(M\) is \(\pi\)-torsion. But \(M\) is
+\(\pi\)-cocritical, hence \(\pi\)-torsionfree; this forces \(M=0\), a
+contradiction. Hence \(\pi\notin\mathbb{P}(\pi^{\nabla})\) for every
+\(\pi\in\mathrm{R\text{-}sp}\). By Proposition 33.17 of
+\cite[Chapter 33]{Golan1986}, \(\mathbb{V}\) commutes with arbitrary
+meets. Together with the left semidefiniteness from (3), this gives (1).
+\end{proof}
+
+\begin{proposition}[Golan 53.5]
+\label{prop:53.5}
+If \(R\) is a left convenient ring, then:
+\begin{enumerate}[label=(\arabic*)]
+  \item a torsion theory \(\tau\) on R-tors is prime if and only if
+        \(\tau^{\nabla}\nleq\tau\);
+  \item if \(\tau\) is a nontrivial torsion theory on R-tors, then
+        \[
+          \tau=\bigvee\{\pi^{\nabla}\mid\pi\in\mathbb{V}(\tau)\};
+        \]
+  \item any nontrivial torsion theory on \(R\)-mod is the join of its
+        basic specializations.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) If \(\tau\) is prime, then \(\tau^{\nabla}\nleq\tau\) by Proposition
+33.17 of \cite[Chapter 33]{Golan1986}. Conversely, suppose that \(\tau\)
+is not prime. Since \(R\) is left semidefinite, \(\tau\) is semiprime, so
+\(\tau=\bigwedge\mathbb{P}(\tau)\). Every element \(\sigma\) of
+\(\mathbb{P}(\tau)\) is prime and satisfies \(\sigma\geq\tau\). Since
+\(\tau\) is not prime, no element of \(\mathbb{P}(\tau)\) equals
+\(\tau\). Hence \(\sigma\nleq\tau\) for every \(\sigma\in\mathbb{P}(\tau)\).
+Therefore
+\[
+  \tau^{\nabla}
+  =\bigwedge\{\sigma\in\mathrm{R\text{-}tors}\mid\sigma\nleq\tau\}
+  \leq\bigwedge\mathbb{P}(\tau)=\tau.
+\]
+Thus \(\tau^{\nabla}\nleq\tau\) fails.
+
+(2) Let \(\tau\) be a nontrivial torsion theory on \(R\)-mod. If
+\(\pi\in\mathbb{V}(\tau)\), then \(\pi\ngeq\tau\). By Proposition
+33.17 of \cite[Chapter 33]{Golan1986}, there is a decisive
+\(\pi\)-cocritical left \(R\)-module \(M\). Since \(\pi\ngeq\tau\),
+\(M\) cannot be \(\tau\)-torsionfree, so by decisiveness \(M\) is
+\(\tau\)-torsion. By Proposition 31.9 of \cite[Chapter 31]{Golan1986},
+\[
+  \pi^{\nabla}=\chi(M)^{\nabla}=\xi(M)\leq\tau.
+\]
+Hence
+\[
+  \tau'=\bigvee\{\pi^{\nabla}\mid\pi\in\mathbb{V}(\tau)\}\leq\tau.
+\]
+Suppose that \(\tau'\neq\tau\). Since \(R\) is left convenient, it is
+left semidefinite, so \(\tau'\) is the meet of its prime
+generalizations. Thus there exists \(\pi\in\mathbb{P}(\tau')\) with
+\(\pi\ngeq\tau\); equivalently, \(\pi\in\mathbb{V}(\tau)\). Then
+\(\pi^{\nabla}\leq\tau'\leq\pi\), contradicting \(\pi^{\nabla}\nleq\pi\)
+(Proposition 33.17 of \cite[Chapter 33]{Golan1986}). Hence
+\(\tau'=\tau\).
+
+(3) This follows directly from (2) and Proposition 33.18 of
+\cite[Chapter 33]{Golan1986}, which says that \(\pi^{\nabla}\) is basic
+for every \(\pi\in\mathrm{R\text{-}sp}\).
+\end{proof}
+
+\begin{proposition}[Golan 53.6]
+\label{prop:53.6}
+For a left seminoetherian ring \(R\) the following conditions are
+equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item \(R\) is left convenient;
+  \item every proper torsion theory on \(R\)-mod is clear;
+  \item every nonzero left \(R\)-module has a decisive cocritical
+        submodule.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)\(\Rightarrow\)(2): Let \(\tau\) be a proper torsion theory on
+\(R\)-mod and let \(\pi\in\mathbb{P}_0(\tau)\). By Corollary
+\ref{cor:51.9}, \(\tau\) is strongly semiprime:
+\[
+  \tau=\bigwedge\{\chi(M)\mid M\text{ is }\tau\text{-cocritical}\}.
+\]
+Thus \(\pi\geq\bigwedge\{\chi(M)\mid M\text{ is }\tau\text{-cocritical}\}\).
+Since prime torsion theories are irreducible and the set above is
+contained in \(\mathbb{P}(\tau)\), Proposition 33.17 of
+\cite[Chapter 33]{Golan1986} gives a \(\tau\)-cocritical left \(R\)-module
+\(M\) with \(\pi\geq\chi(M)\). By the minimality of \(\pi\) in
+\(\mathbb{P}(\tau)\), we have \(\pi=\chi(M)\). Hence \(\tau\) is clear.
+
+(2)\(\Rightarrow\)(1): Let \(\pi\in\mathrm{R\text{-}sp}\) and let \(U\)
+be a nonempty subset of R-tors satisfying \(\bigwedge U\leq\pi\). Put
+\[
+  U'=\{\chi(M)\mid M\text{ is a }\bigwedge U\text{-cocritical left
+  }R\text{-module}\}.
+\]
+We claim that every element of \(U'\) belongs to \(\mathbb{P}(\sigma)\)
+for some \(\sigma\in U\). Indeed, let \(\chi(M)\in U'\). Since \(M\) is
+\(\bigwedge U\)-torsionfree, it is not \(\bigwedge U\)-torsion, so there
+is some \(\sigma\in U\) relative to which \(M\) is not torsion. On the
+other hand, for any nonzero submodule \(N\) of \(M\), the module
+\(M/N\) is \(\bigwedge U\)-torsion and hence \(\sigma\)-torsion.
+Therefore \(M\) is \(\sigma\)-cocritical, and so
+\(\chi(M)\in\mathbb{P}(\sigma)\).
+
+Return to \(\pi\). By Corollary \ref{cor:51.10}, \(\mathrm{R\text{-}sp}\)
+satisfies the descending chain condition. Hence the set
+\(\mathbb{P}(\bigwedge U)\) has a minimal element \(\rho\) which is a
+specialization of \(\pi\), that is, \(\rho\leq\pi\). By (2) applied to
+the proper torsion theory \(\bigwedge U\) (which is proper because
+\(\bigwedge U\leq\pi<\chi\)), the element \(\rho\) is of the form
+\(\chi(M)\) for some \(\bigwedge U\)-cocritical left \(R\)-module \(M\).
+By the claim, \(\chi(M)\in\mathbb{P}(\sigma)\) for some \(\sigma\in U\);
+that is, \(\sigma\leq\chi(M)=\rho\leq\pi\). Thus every prime torsion
+theory is strongly irreducible. Proposition 33.17 of
+\cite[Chapter 33]{Golan1986} gives that \(\mathbb{V}\) commutes with
+arbitrary meets. Moreover, \(R\) is left semidefinite by Corollary
+\ref{cor:51.9}, since every proper torsion theory is strongly
+semiprime. Hence \(R\) is left convenient.
+
+(1)\(\Leftrightarrow\)(3): By Proposition 33.17 of
+\cite[Chapter 33]{Golan1986}, condition (3) is equivalent to the
+existence of a decisive cocritical submodule in every cocritical module.
+Left seminoetherian rings are left definite by
+\cite[Chapter 56]{Golan1986}, so every nonzero left \(R\)-module has a
+cocritical submodule. Hence every nonzero module has a decisive
+cocritical submodule if and only if every cocritical module has a
+nonzero decisive submodule. By Proposition 33.17 of
+\cite[Chapter 33]{Golan1986} this is equivalent to \(\mathbb{V}\)
+commuting with arbitrary meets, which together with left
+semidefiniteness is (1).
+\end{proof}
+
+\begin{proposition}[Golan 53.7]
+\label{prop:53.7}
+The following conditions on a ring \(R\) are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item \(R\) is left seminoetherian and every cocritical left
+        \(R\)-module is decisive;
+  \item \(R\) is left convenient and \(\mathrm{R\text{-}sp}\) satisfies
+        the descending chain condition;
+  \item \(R\) is left convenient and any proper torsion theory \(\tau\) on
+        \(R\)-mod can be written in the form
+        \(\bigwedge\chi(M_i)\), where \(\{M_i\}\) is a set of
+        \(\tau\)-cocritical left \(R\)-modules.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)\(\Rightarrow\)(2): The left convenience of \(R\) follows from (1)
+by Proposition \ref{prop:53.6}. The descending chain condition on
+\(\mathrm{R\text{-}sp}\) follows from Corollary \ref{cor:51.10}.
+
+(2)\(\Rightarrow\)(3): Let \(\tau\) be a proper torsion theory on
+\(R\)-mod. By (2), \(R\) is left semidefinite, so
+\(\tau=\bigwedge\mathbb{P}(\tau)\). The descending chain condition on
+\(\mathrm{R\text{-}sp}\) implies that every element of
+\(\mathbb{P}(\tau)\) lies above a minimal element of \(\mathbb{P}(\tau)\);
+hence
+\[
+  \tau=\bigwedge\mathbb{P}_0(\tau).
+\]
+If \(M\) is \(\tau\)-cocritical, then \(\chi(M)\in\mathbb{P}_0(\tau)\)
+by Proposition 33.21 of \cite[Chapter 33]{Golan1986}.
+
+Conversely, let \(\pi\in\mathbb{P}_0(\tau)\). By Proposition 33.17 of
+\cite[Chapter 33]{Golan1986}, there is a decisive \(\pi\)-cocritical
+left \(R\)-module \(M\). Then \(M\) is \(\tau\)-torsionfree. We claim
+that \(M\) is \(\tau\)-cocritical. Let \(N\) be a nonzero submodule of
+\(M\). Then \(M/N\) is \(\pi\)-torsion. Suppose that \(M/N\) is not
+\(\tau\)-torsion. Since \(\tau=\bigwedge\mathbb{P}_0(\tau)\), there is
+\(\pi'\in\mathbb{P}_0(\tau)\) such that \(M/N\) is not
+\(\pi'\)-torsion. Choose a nonzero element \(x+N\) of \(M/N\) such that
+\((N:x)\) is not \(\pi'\)-dense in \(R\). By Proposition 33.12 of
+\cite[Chapter 33]{Golan1986}, there is an element \(a\in
+R\setminus(N:x)\) such that \(Rax\) has a \(\pi'\)-cocritical
+homomorphic image. By Proposition 33.13 of
+\cite[Chapter 33]{Golan1986}, this implies \(\pi'\leq\pi\). By the
+minimality of \(\pi\) and \(\pi'\) in \(\mathbb{P}(\tau)\), we get
+\(\pi'=\pi\). But \(M/N\) is \(\pi\)-torsion by the hypothesis on \(M\),
+a contradiction. Therefore \(M/N\) is \(\tau\)-torsion for every nonzero
+submodule \(N\) of \(M\), so \(M\) is \(\tau\)-cocritical. Thus every
+element of \(\mathbb{P}_0(\tau)\) is of the form \(\chi(M)\) with \(M\)
+\(\tau\)-cocritical, and (3) holds.
+
+(3)\(\Rightarrow\)(1): By (3), every proper torsion theory on \(R\)-mod is
+strongly semiprime, so \(R\) is left seminoetherian by Corollary
+\ref{cor:51.9}. Let \(M\) be a cocritical left \(R\)-module, and let
+\(\tau\) be a torsion theory on \(R\)-mod such that \(M\) is not
+\(\tau\)-torsion. We must show that \(M\) is \(\tau\)-torsionfree.
+There is a prime torsion theory \(\pi'\in\mathbb{P}(\tau)\) such that
+\(M\) is not \(\pi'\)-torsion (if \(M\) were \(\pi\)-torsion for every
+\(\pi\in\mathbb{P}(\tau)\), then \(M\) would be \(\tau\)-torsion because
+\(\tau\) is semiprime, i.e. \(\tau=\bigwedge\mathbb{P}(\tau)\)). Let
+\(M'\) be a \(\pi'\)-cocritical left \(R\)-module. Then there is a
+nonzero \(R\)-homomorphism \(\alpha\colon M\to E(M')\). Replacing \(M\)
+by \(M'\alpha^{-1}\) and \(M'\) by \(M\alpha\), we may assume that
+\(M'\) is a homomorphic image of \(M\).
+
+If \(M\) is not \(\pi'\)-torsionfree, then \(\sigma=\pi\wedge\pi'\) is a
+proper specialization of \(\pi=\chi(M)\). By (3), there is a subset
+\(U\) of \(\mathrm{R\text{-}sp}\) such that \(\sigma=\bigwedge U\) and
+every element of \(U\) is cogenerated by a \(\sigma\)-cocritical left
+\(R\)-module. Since \(R\) is left convenient, the elements of \(U\) are
+determined by their minimal elements, and in fact one may take
+\(U=\{\pi,\pi'\}\). Therefore a left \(R\)-module is
+\(\sigma\)-cocritical if and only if it is either \(\pi\)-cocritical or
+\(\pi'\)-cocritical. But \(M\) and \(M'\) are both
+\(\sigma\)-cocritical, which is impossible because \(M'\) is a proper
+homomorphic image of \(M\). Thus \(M\) must be \(\pi'\)-torsionfree.
+
+Since \(M\) is not \(\pi'\)-torsionfree would give a contradiction, and
+every quotient of \(M\) is \(\pi\)-torsion (because \(M\) is cocritical),
+we conclude that \(M\) is \(\pi'\)-torsionfree. Together with \(M\)
+\(\pi\)-cocritical and \(\pi'\leq\pi\), this shows that \(M\) is
+decisive. Hence (1) holds.
+\end{proof}
+
+\begin{corollary}[Golan 53.8]
+\label{cor:53.8}
+A left convenient ring \(R\) is left seminoetherian if and only if
+\(\mathrm{R\text{-}sp}\) satisfies the descending chain condition.
+\end{corollary}
+
+\begin{proof}
+If \(R\) is left seminoetherian, then \(\mathrm{R\text{-}sp}\) satisfies
+the descending chain condition by Corollary \ref{cor:51.10}. The converse
+follows from Proposition \ref{prop:53.7}.
+\end{proof}
+
+\section{Compact torsion theories}
+\label{sec:53.3}
+
+We now study compact elements of R-tors. Recall that \(\tau\) is compact
+when \(\tau\leq\bigvee U\) for a nonempty subset \(U\) of R-tors
+implies \(\tau\leq\bigvee U'\) for some finite subset \(U'\subseteq U\).
+
+\lean{TorsionBook.Chapter53.IsCompactTorsionTheory}
+\leancaption{Lean definition: compact torsion theory}
+\begin{leancode}
+-- Lean definition: compact torsion theory.
+import Mathlib.Order.CompactlyGenerated.Basic
+
+namespace TorsionBook.Chapter53
+
+universe u
+
+variable {α : Type u} [CompleteLattice α]
+
+/-- A torsion theory τ is compact when it is below a join of a set of torsion
+theories only if it is below a finite subjoin. -/
+def IsCompactTorsionTheory (τ : α) : Prop :=
+  ∀ U : Set α, τ ≤ sSup U → ∃ U' : Finset α, ↑U' ⊆ U ∧ τ ≤ U'.sup id
+
+end TorsionBook.Chapter53
+\end{leancode}
+
+\lean{TorsionBook.Chapter53.isCompactTorsionTheory_iff_isCompactElement}
+\leancaption{Lean proof: compactness of a torsion theory as a lattice element}
+\begin{leancode}
+-- Lean proof: compact torsion theories are compact lattice elements.
+import Mathlib.Order.CompactlyGenerated.Basic
+
+namespace TorsionBook.Chapter53
+
+universe u
+
+variable {α : Type u} [CompleteLattice α]
+
+/-- A torsion theory τ is compact when it is below a join of a set of torsion
+theories only if it is below a finite subjoin. -/
+def IsCompactTorsionTheory (τ : α) : Prop :=
+  ∀ U : Set α, τ ≤ sSup U → ∃ U' : Finset α, ↑U' ⊆ U ∧ τ ≤ U'.sup id
+
+/-- Compactness of a torsion theory is Mathlib's compactness of a lattice
+element. -/
+theorem isCompactTorsionTheory_iff_isCompactElement (τ : α) :
+    IsCompactTorsionTheory τ ↔ IsCompactElement τ := by
+  rw [IsCompactTorsionTheory, isCompactElement_iff_exists_le_sSup_of_le_sSup]
+
+end TorsionBook.Chapter53
+\end{leancode}
+
+\lean{TorsionBook.Chapter53.isCompactTorsionTheory_finsetSup}
+\leancaption{Lean proof of the finite-join step in Proposition~\ref{prop:53.9}}
+\begin{leancode}
+-- Lean proof: a finite join of compact torsion theories is compact.
+import Mathlib.Order.CompactlyGenerated.Basic
+
+namespace TorsionBook.Chapter53
+
+universe u
+
+variable {α : Type u} [CompleteLattice α]
+
+/-- A torsion theory τ is compact when it is below a join of a set of torsion
+theories only if it is below a finite subjoin. -/
+def IsCompactTorsionTheory (τ : α) : Prop :=
+  ∀ U : Set α, τ ≤ sSup U → ∃ U' : Finset α, ↑U' ⊆ U ∧ τ ≤ U'.sup id
+
+/-- Compactness of a torsion theory is Mathlib's compactness of a lattice
+element. -/
+theorem isCompactTorsionTheory_iff_isCompactElement (τ : α) :
+    IsCompactTorsionTheory τ ↔ IsCompactElement τ := by
+  rw [IsCompactTorsionTheory, isCompactElement_iff_exists_le_sSup_of_le_sSup]
+
+/-- A finite join of compact torsion theories is compact. -/
+theorem isCompactTorsionTheory_finsetSup {β : Type*} (s : Finset β) (f : β → α)
+    (h : ∀ x ∈ s, IsCompactTorsionTheory (f x)) :
+    IsCompactTorsionTheory (s.sup f) := by
+  simp_rw [isCompactTorsionTheory_iff_isCompactElement] at h ⊢
+  exact isCompactElement_finsetSup s h
+
+end TorsionBook.Chapter53
+\end{leancode}
+
+\lean{TorsionBook.Chapter53.IsAlgebraicLattice}
+\leancaption{Lean definition: algebraic complete lattice (Proposition~\ref{prop:53.14})}
+\begin{leancode}
+-- Lean definition: algebraic complete lattice.
+import Mathlib.Order.CompactlyGenerated.Basic
+
+namespace TorsionBook.Chapter53
+
+universe u
+
+variable {α : Type u} [CompleteLattice α]
+
+/-- A complete lattice is algebraic when every element is a join of compact
+elements. -/
+def IsAlgebraicLattice (α : Type u) [CompleteLattice α] : Prop :=
+  ∀ a : α, ∃ s : Set α, (∀ x ∈ s, IsCompactElement x) ∧ a = sSup s
+
+end TorsionBook.Chapter53
+\end{leancode}
+
+\lean{TorsionBook.Chapter53.isAlgebraicLattice_iff_isCompactlyGenerated}
+\leancaption{Lean proof: algebraic lattices are compactly generated (Proposition~\ref{prop:53.14})}
+\begin{leancode}
+-- Lean proof: algebraic lattices are compactly generated.
+import Mathlib.Order.CompactlyGenerated.Basic
+
+namespace TorsionBook.Chapter53
+
+universe u
+
+variable {α : Type u} [CompleteLattice α]
+
+/-- A complete lattice is algebraic when every element is a join of compact
+elements. -/
+def IsAlgebraicLattice (α : Type u) [CompleteLattice α] : Prop :=
+  ∀ a : α, ∃ s : Set α, (∀ x ∈ s, IsCompactElement x) ∧ a = sSup s
+
+/-- The algebraic-lattice condition is Mathlib's `IsCompactlyGenerated`. -/
+theorem isAlgebraicLattice_iff_isCompactlyGenerated :
+    IsAlgebraicLattice α ↔ IsCompactlyGenerated α := by
+  constructor
+  · intro h
+    refine ⟨fun a => ?_⟩
+    obtain ⟨s, hs, hsSup⟩ := h a
+    exact ⟨s, hs, by rw [hsSup]; exact isLUB_sSup s⟩
+  · intro h a
+    obtain ⟨s, hs, hlub⟩ := IsCompactlyGenerated.exists_isLUB (α := α) a
+    exact ⟨s, hs, (hlub.sSup_eq).symm⟩
+
+end TorsionBook.Chapter53
+\end{leancode}
+
+\begin{proposition}[Golan 53.9]
+\label{prop:53.9}
+If \(R\) is a left convenient ring, then a nontrivial torsion theory
+\(\tau\) on \(R\)-mod is compact if and only if it is a finite join of
+torsion theories of the form \(\pi^{\nabla}\), where
+\(\pi\in\mathrm{R\text{-}sp}\).
+\end{proposition}
+
+\begin{proof}
+Assume that there are prime torsion theories \(\pi_1,\dots,\pi_k\) on
+\(R\)-mod with
+\[
+  \tau=\pi_1^{\nabla}\vee\cdots\vee\pi_k^{\nabla}.
+\]
+Let \(U\) be a nonempty subset of R-tors with \(\tau\leq\bigvee U\). For
+each \(1\leq i\leq k\), we have \(\pi_i^{\nabla}\leq\tau\leq\bigvee U\).
+We claim that \(\bigvee U\nleq\pi_i\). Otherwise,
+\(\pi_i^{\nabla}\leq\bigvee U\leq\pi_i\), contradicting
+\(\pi_i^{\nabla}\nleq\pi_i\) (Proposition 33.17 of
+\cite[Chapter 33]{Golan1986}). Hence there is a torsion theory
+\(\tau_i\in U\) with \(\tau_i\nleq\pi_i\), and then
+\[
+  \pi_i^{\nabla}
+  =\bigwedge\{\sigma\in\mathrm{R\text{-}tors}\mid\sigma\nleq\pi_i\}
+  \leq\tau_i.
+\]
+Therefore
+\[
+  \tau=\bigvee_{i=1}^k\pi_i^{\nabla}
+  \leq\bigvee_{i=1}^k\tau_i\leq\bigvee U.
+\]
+The finite set \(\{\tau_1,\dots,\tau_k\}\subseteq U\) witnesses
+compactness of \(\tau\).
+
+Conversely, assume that \(\tau\) is a nontrivial compact torsion theory
+on \(R\)-mod. Since \(R\) is left convenient, Proposition
+\ref{prop:53.5}(2) gives
+\[
+  \tau=\bigvee\{\pi^{\nabla}\mid\pi\in\mathbb{V}(\tau)\}.
+\]
+By compactness, there exist \(\pi_1,\dots,\pi_k\in\mathbb{V}(\tau)\) with
+\[
+  \tau=\pi_1^{\nabla}\vee\cdots\vee\pi_k^{\nabla}.
+\]
+This proves the converse.
+\end{proof}
+
+\begin{corollary}[Golan 53.10]
+\label{cor:53.10}
+If \(R\) is left convenient, then every compact torsion theory on
+\(R\)-mod is basic.
+\end{corollary}
+
+\begin{proof}
+Let \(\pi\) be a prime torsion theory and let \(M\) be a decisive cyclic
+\(\pi\)-cocritical left \(R\)-module. Such a module exists by Proposition
+33.17 of \cite[Chapter 33]{Golan1986}, and we may take it cyclic by
+taking any nonzero cyclic submodule. By Proposition 31.9 of
+\cite[Chapter 31]{Golan1986},
+\[
+  \pi^{\nabla}=\chi(M)^{\nabla}=\xi(M).
+\]
+The theory \(\xi(M)\) is basic because \(M\cong R/I\) for some left ideal
+\(I\). By Proposition \ref{prop:53.9}, every compact torsion theory is a
+finite join of theories of the form \(\pi^{\nabla}\). By Proposition 2.9
+of \cite[Chapter 2]{Golan1986}, the join of finitely many basic torsion
+theories is again basic. Hence every compact torsion theory is basic.
+\end{proof}
+
+\begin{corollary}[Golan 53.11]
+\label{cor:53.11}
+If \(R\) is a left stable left noetherian ring, then a torsion theory
+\(\tau\) on \(R\)-mod is compact if and only if it is basic.
+\end{corollary}
+
+\begin{proof}
+We have already noted that a left stable left noetherian ring is left
+convenient. Hence Corollary \ref{cor:53.10} gives that every compact
+torsion theory on \(R\)-mod is basic.
+
+Conversely, let \(\tau=\xi(R/I)\) be a basic torsion theory, where \(I\)
+is a left ideal of \(R\). Since \(R\) is left noetherian,
+\[
+  E(R/I)=E_1\oplus\cdots\oplus E_k,
+\]
+where the \(E_j\) are indecomposable injective left \(R\)-modules (the
+injective hull of the finitely generated module \(R/I\) is a finite
+direct sum of indecomposable injectives). Each \(E_j\) has a large
+cocritical submodule \(M_j\), and each \(M_j\) is decisive because \(R\)
+is left stable and left noetherian (as noted in the remarks after
+Proposition \ref{prop:53.1}). By stability,
+\[
+  \xi(E_j)=\xi(M_j)=\chi(M_j)^{\nabla}
+  \qquad(1\leq j\leq k).
+\]
+Therefore
+\[
+  \tau=\xi(R/I)=\xi(E(R/I))=\bigvee_{j=1}^k\xi(E_j)
+  =\bigvee_{j=1}^k\chi(M_j)^{\nabla},
+\]
+which is compact by Proposition \ref{prop:53.9}.
+\end{proof}
+
+\begin{proposition}[Golan 53.12]
+\label{prop:53.12}
+If \(R\) is a left convenient ring, then a torsion theory \(\tau\) on
+\(R\)-mod is compact if and only if the set \(\mathbb{V}(\tau)\) has a
+finite final subset.
+\end{proposition}
+
+\begin{proof}
+Suppose that \(\tau\) is compact. By Proposition \ref{prop:53.9}, there
+are decisive cocritical left \(R\)-modules \(M_1,\dots,M_n\) such that
+\[
+  \tau=\bigvee_{j=1}^n\xi(M_j).
+\]
+Then
+\[
+  \mathbb{V}(\tau)=\bigcup_{j=1}^n\mathbb{V}(\xi(M_j)).
+\]
+For each \(1\leq j\leq n\), put \(\pi_j=\chi(M_j)\in\mathbb{V}(\tau)\).
+If \(\pi\in\mathbb{V}(\tau)\), then \(\pi\in\mathbb{V}(\xi(M_j))\)
+for some \(j\). Hence \(M_j\) is not \(\pi\)-torsion, and by
+decisiveness \(M_j\) is \(\pi\)-torsionfree. Therefore
+\(\pi_j=\chi(M_j)\geq\pi\). Thus \(\{\pi_1,\dots,\pi_n\}\) is a final
+subset for \(\mathbb{V}(\tau)\).
+
+Conversely, assume that \(\mathbb{V}(\tau)\) has a finite final subset
+\(\{\pi_1,\dots,\pi_n\}\), and for each \(1\leq i\leq n\), choose a
+decisive \(\pi_i\)-cocritical left \(R\)-module \(M_i\). Since
+\(\pi_i\in\mathbb{V}(\tau)\), the module \(M_i\) is not
+\(\tau\)-torsionfree. By decisiveness, \(M_i\) is \(\tau\)-torsion, so
+\(\xi(M_i)\leq\tau\). Hence
+\[
+  \bigvee_{i=1}^n\xi(M_i)\leq\tau.
+\]
+Let \(\pi\in\mathbb{V}(\tau)\). By the finality of the subset, there is
+an index \(i\) with \(\pi\leq\pi_i\). Then \(M_i\) is not
+\(\pi\)-torsion: if it were, it would be \(\pi_i\)-torsion because
+\(\pi\leq\pi_i\), contradicting that \(M_i\) is
+\(\pi_i\)-torsionfree. Hence \(\pi\in\mathbb{V}(\xi(M_i))\). Thus
+\[
+  \mathbb{V}(\tau)\subseteq
+  \bigcup_{i=1}^n\mathbb{V}(\xi(M_i))
+  =\mathbb{V}\Big(\bigvee_{i=1}^n\xi(M_i)\Big).
+\]
+Taking complements and using that \(R\) is left semidefinite, we get
+\[
+  \tau=\bigwedge\mathbb{P}(\tau)
+  \geq\bigwedge\mathbb{P}\Big(\bigvee_{i=1}^n\xi(M_i)\Big)
+  =\bigvee_{i=1}^n\xi(M_i),
+\]
+so equality holds. Therefore \(\tau\) is compact by Proposition
+\ref{prop:53.9}.
+\end{proof}
+
+\begin{proposition}[Golan 53.13]
+\label{prop:53.13}
+Let \(R\) be a left definite left convenient ring and let \(M\) be a
+nonzero left \(R\)-module having finite uniform dimension and such that
+every element of its support is stable. Then \(\xi(M)\) is compact.
+\end{proposition}
+
+\begin{proof}
+Since \(R\) is left definite and \(M\) has finite uniform dimension, the
+module \(M\) has a large submodule of the form
+\[
+  N_1\oplus\cdots\oplus N_n,
+\]
+where each \(N_j\) is a cocritical submodule of \(M\) (this is the
+standard decomposition of a module of finite uniform dimension over a
+left definite ring). Let \(\pi\in\operatorname{supp}(M)\). Then \(M\) is
+not \(\pi\)-torsion. By the stability of \(\pi\), there is an index
+\(j\) such that \(N_j\) is not \(\pi\)-torsion: if every \(N_j\) were
+\(\pi\)-torsion, then \(\bigoplus_jN_j\) would be \(\pi\)-torsion;
+since it is large in \(M\), its injective hull is \(E(M)\), and
+stability would make \(E(M)\), hence \(M\), \(\pi\)-torsion. Then again
+by stability, \(N_j\) is \(\pi\)-torsionfree: otherwise
+\(T_\pi(N_j)\neq0\) would be large in the uniform module \(N_j\), so
+\(E(T_\pi(N_j))=E(N_j)\) would be \(\pi\)-torsion by stability, and
+\(N_j\) would be \(\pi\)-torsion. Thus \(\chi(N_j)\geq\pi\).
+
+We have shown that \(\{\chi(N_1),\dots,\chi(N_n)\}\) is a finite final
+subset of
+\[
+  \operatorname{supp}(M)=\mathbb{V}(\xi(M)).
+\]
+By Proposition \ref{prop:53.12}, \(\xi(M)\) is compact.
+\end{proof}
+
+\begin{proposition}[Golan 53.14]
+\label{prop:53.14}
+If \(R\) is a left convenient ring, then the lattice R-tors is
+algebraic.
+\end{proposition}
+
+\begin{proof}
+Let \(\tau\) be a nontrivial torsion theory on \(R\)-mod. Put
+\[
+  \tau'=\bigvee\{\pi^{\nabla}\mid\pi\in\mathbb{V}(\tau)\}.
+\]
+As in the proof of Proposition \ref{prop:53.5}(2), we have
+\(\tau'\leq\tau\). If \(\tau'\neq\tau\), then, because \(R\) is left
+semidefinite, the proper torsion theory \(\tau'\) is the meet of its
+prime generalizations. Thus there is a prime torsion theory
+\(\pi\in\mathbb{P}(\tau')\) with \(\pi\in\mathbb{V}(\tau)\):
+otherwise \(\mathbb{P}(\tau')\subseteq\mathbb{P}(\tau)\), and taking
+meets would give \(\tau'\geq\tau\), contrary to \(\tau'<\tau\). Then by
+definition of \(\tau'\) we have \(\pi^{\nabla}\leq\tau'\leq\pi\), which
+contradicts \(\pi^{\nabla}\nleq\pi\). Hence \(\tau'=\tau\).
+
+Thus every nontrivial torsion theory is a join of torsion theories of the
+form \(\pi^{\nabla}\). Each \(\pi^{\nabla}\) is compact by Proposition
+\ref{prop:53.9}. Therefore every nontrivial element of R-tors is a join
+of compact elements, and R-tors is algebraic.
+\end{proof}
+
+\begin{proposition}[Golan 53.15]
+\label{prop:53.15}
+If \(R\) is a left noetherian left convenient ring, then the set of all
+compact torsion theories on \(R\)-mod has a finite final subset.
+\end{proposition}
+
+\begin{proof}
+By Proposition 33.15 of \cite[Chapter 33]{Golan1986},
+\(\mathrm{R\text{-}sp}\) has a finite final subset
+\(\{\pi_1,\dots,\pi_n\}\). For each \(1\leq i\leq n\), choose a decisive
+\(\pi_i\)-cocritical left \(R\)-module \(M_i\). Let \(\tau\) be a
+compact torsion theory on \(R\)-mod. By Proposition \ref{prop:53.9} and
+Proposition 31.9 of \cite[Chapter 31]{Golan1986}, there are decisive
+cocritical left \(R\)-modules \(N_1,\dots,N_k\) with
+\[
+  \tau=\bigvee_{j=1}^k\xi(N_j).
+\]
+For each \(1\leq j\leq k\), there is an index \(i(j)\) with
+\(\chi(N_j)\leq\pi_{i(j)}\), because \(\{\pi_1,\dots,\pi_n\}\) is a
+final subset of \(\mathrm{R\text{-}sp}\). By Proposition 31.8 of
+\cite[Chapter 31]{Golan1986}, this implies
+\[
+  \xi(N_j)\leq\xi(M_{i(j)}).
+\]
+Hence
+\[
+  \tau\leq\bigvee_{j=1}^k\xi(M_{i(j)}).
+\]
+Thus the set
+\[
+  \Big\{\bigvee_{h\in U}\xi(M_h)\mid \varnothing\neq
+  U\subseteq\{1,\dots,n\}\Big\}
+\]
+is a finite final subset of the set of compact torsion theories on
+\(R\)-mod (each of its elements is compact by Proposition
+\ref{prop:53.9}).
+\end{proof}
+
+\begin{proposition}[Golan 53.16]
+\label{prop:53.16}
+If \(R\) is a left seminoetherian left convenient ring, then any
+descending chain of compact torsion theories on \(R\)-mod terminates
+after finitely many steps.
+\end{proposition}
+
+\begin{proof}
+Let
+\[
+  \tau_1>\tau_2>\cdots
+\]
+be a strictly descending chain of compact torsion theories on \(R\)-mod.
+By Proposition \ref{prop:53.9}, each \(\tau_i\) has the form
+\[
+  \tau_i=\bigvee\{\xi(M_{i,j})\mid 1\leq j\leq n(i)\},
+\]
+where the \(M_{i,j}\) are cocritical left \(R\)-modules. For each \(i\),
+put
+\[
+  A_i=\{\xi(M)\mid M\text{ is cocritical and }\xi(M)\leq\tau_i\},
+\]
+and let \(B_i\) be the set of maximal elements of \(A_i\). We claim that
+\[
+  B_i\subseteq\{\xi(M_{i,1}),\dots,\xi(M_{i,n(i)})\}.
+\]
+Indeed, if \(\xi(M)\in B_i\), then \(\xi(M)\leq\tau_i\), so \(M\) is
+\(\tau_i\)-torsion. Hence there is an index \(j\), \(1\leq j\leq n(i)\),
+such that \(M\) is not \(\xi(M_{i,j})\)-torsionfree: otherwise \(M\)
+would be \(\tau_i\)-torsionfree, since \(\tau_i\) is the join of the
+\(\xi(M_{i,j})\). Because \(R\) is left seminoetherian and left
+convenient, every cocritical module is decisive (by Corollary
+\ref{cor:53.8} and Proposition \ref{prop:53.7}). Thus \(M\) is
+\(\xi(M_{i,j})\)-torsion, and so \(\xi(M)\leq\xi(M_{i,j})\). By
+maximality of \(\xi(M)\) in \(A_i\), we get
+\(\xi(M)=\xi(M_{i,j})\). This proves the claim.
+
+Every element of \(A_i\) is below one of the finitely many
+\(\xi(M_{i,j})\): indeed, if \(\xi(M)\leq\tau_i\), the same argument
+gives \(\xi(M)\leq\xi(M_{i,j})\) for some \(j\). Hence \(B_i\) is finite
+and
+\[
+  \tau_i=\bigvee B_i
+\]
+for every \(i\geq0\).
+
+Construct an infinite directed graph \(G\) as follows. The set of
+vertices of \(G\) is \(\bigcup_iB_i\), which is infinite because the
+chain \(\tau_i\) is strictly decreasing. If \(\xi(M)\) and \(\xi(N)\)
+are vertices, put an edge
+\[
+  \xi(M)\longrightarrow\xi(N)
+\]
+when \(\xi(M)\in B_i\), \(\xi(N)\in B_{i+1}\), and
+\(\xi(M)>\xi(N)\).
+
+We claim that if \(\xi(M)\in B_i\) and an edge in \(G\) starts at
+\(\xi(M)\), then \(\xi(M)\notin B_j\) for all \(j>i\). Indeed, assume
+that \(\xi(M)\longrightarrow\xi(N)\) with \(\xi(N)\in B_{i+1}\), and
+that \(\xi(M)\in B_j\) for some \(j>i\). Then
+\[
+  \tau_{i+1}\geq\tau_j\geq\xi(M)>\xi(N),
+\]
+contradicting the fact that \(\xi(N)\) is a maximal element of
+\(A_{i+1}\). This establishes the claim. In particular, at most
+finitely many edges start at any vertex of \(G\).
+
+Let \(h\) be a positive integer. Since each \(B_i\) is finite, and since
+every vertex lying on a path from \(B_0\) has a well-defined level, there
+are only finitely many paths from members of \(B_0\) to a given element
+of \(B_h\). Hence for each element \(\xi(M)\in B_h\) there is a longest
+path from some member of \(B_0\) to it. Thus we can define a number
+\(k(\xi(M))\) for each vertex \(\xi(M)\) of \(G\) by:
+\begin{enumerate}[label=(\arabic*)]
+  \item if \(\xi(M)\in B_0\), set \(k(\xi(M))=0\);
+  \item otherwise, let \(k(\xi(M))\) be the number of edges in a longest
+        path leading from some member of \(B_0\) to \(\xi(M)\).
+\end{enumerate}
+For each nonnegative integer \(n\), let
+\[
+  V_n=\{\xi(M)\mid k(\xi(M))=n\}.
+\]
+Each \(V_n\) is a finite set: this follows from the finiteness of \(B_0\)
+and the fact that each vertex has finitely many successors. Since \(G\)
+has infinitely many vertices, the sets \(V_n\) cannot all be finite and
+bounded in size; hence there are paths in \(G\) of arbitrarily large
+length. By K\"onig's graph theorem (an infinite, finitely branching tree
+has an infinite branch), there is an infinite chain of torsion theories
+\[
+  \xi(M_0)>\xi(M_1)>\cdots
+\]
+on \(R\)-mod, where each \(M_j\) is a cocritical left \(R\)-module. Since
+all these modules are decisive, Proposition 31.8 of
+\cite[Chapter 31]{Golan1986} implies
+\[
+  \chi(M_0)>\chi(M_1)>\cdots
+\]
+in \(\mathrm{R\text{-}sp}\), contradicting Corollary \ref{cor:51.10}.
+This proves the proposition.
+\end{proof}
+
+\begin{corollary}[Golan 53.17]
+\label{cor:53.17}
+If \(R\) is a left noetherian left convenient ring, then every nonempty
+ascending chain of compact torsion theories on \(R\)-mod has a least
+upper bound.
+\end{corollary}
+
+\begin{proof}
+By Proposition \ref{prop:53.16}, it suffices to show that every
+ascending chain of compact torsion theories on \(R\)-mod has an upper
+bound. By Proposition 33.15 of \cite[Chapter 33]{Golan1986},
+\(\mathrm{R\text{-}sp}\) has a finite final subset
+\(\{\pi_1,\dots,\pi_n\}\). We claim that
+\[
+  \pi_1^{\nabla}\vee\cdots\vee\pi_n^{\nabla}
+\]
+is an upper bound for any ascending chain of compact torsion theories on
+\(R\)-mod. Indeed, let \(\alpha\) be a compact torsion theory. By
+Proposition \ref{prop:53.9}, \(\alpha=\bigvee_{j=1}^k\pi_j^{\nabla}\)
+for some \(\pi_j\in\mathrm{R\text{-}sp}\). For each \(j\), the finality
+of \(\{\pi_1,\dots,\pi_n\}\) gives an index \(i(j)\) with
+\(\pi_j\leq\pi_{i(j)}\). Since the map \(\pi\mapsto\pi^{\nabla}\) is
+increasing (Proposition 33.18 of \cite[Chapter 33]{Golan1986}), we have
+\(\pi_j^{\nabla}\leq\pi_{i(j)}^{\nabla}\), and hence
+\[
+  \alpha\leq\pi_1^{\nabla}\vee\cdots\vee\pi_n^{\nabla}.
+\]
+Thus every ascending chain of compact torsion theories has an upper
+bound. As the family of compact upper bounds is nonempty and satisfies
+the descending chain condition by Proposition \ref{prop:53.16}, it has a
+minimal element, which is the least upper bound of the chain.
+\end{proof}
+
+\section{Exercises}
+\label{sec:53.4}
+
+\begin{exercise}[Golan 1983a]
+\label{exr:53.1}
+If \(R\) is a left stable left noetherian ring and if \(M\) is a nonzero
+left \(R\)-module, show that there does not exist an infinite sequence
+\(I_1,I_2,\dots\) of distinct ideals of \(R\) such that
+\begin{enumerate}[label=(\arabic*)]
+  \item \(I_1\) is an \(M\)-regular ideal of \(R\);
+  \item if \(k>1\), then \(N=I_1M+\cdots+I_{k-1}M\) is a proper
+        submodule of \(M\) and \(I_k\) is an \((M/N)\)-regular ideal of
+        \(R\).
+\end{enumerate}
+\end{exercise}
+
+\subsection*{Selected answer}
+
+\paragraph{Exercise \ref{exr:53.1}.}
+Here an ideal \(I\) is \(M\)-regular when \(M\) is
+\(\xi(R/I)\)-torsionfree (see \cite[Chapter 30]{Golan1986}). Suppose
+that such a sequence \(I_1,I_2,\dots\) exists. The ideals
+\(I_1,I_1I_2,I_1I_2I_3,\dots\) are \(M\)-regular by the filter property
+of \(M\)-regular ideals (Proposition 30.14 of
+\cite[Chapter 30]{Golan1986}). For each \(k\), the quotient
+\(M/(I_1M+\cdots+I_kM)\) is not torsion with respect to
+\(\xi(R/I_{k+1})\). This gives a strictly descending chain of basic
+torsion theories
+\[
+  \xi(R/I_1)>\xi(R/I_1I_2)>\xi(R/I_1I_2I_3)>\cdots.
+\]
+Since \(R\) is left stable and left noetherian, every basic torsion theory
+is compact by Corollary \ref{cor:53.11}. Proposition \ref{prop:53.16}
+then says that the descending chain must terminate, a contradiction.

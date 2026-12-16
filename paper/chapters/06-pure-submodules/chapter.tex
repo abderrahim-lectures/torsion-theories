@@ -1,0 +1,1083 @@
+\chapter{Pure submodules}\label{chap:6}
+
+In this chapter we study the quotients of a module by a submodule. A quotient
+$M/N$ measures how much of $M$ lies outside $N$. For a torsion theory $\tau$
+on $R$-$\mathbf{Mod}$, we single out those $N$ for which this quotient has no
+torsion. These submodules are the beginning of a rich lattice theory. We
+follow Golan \cite[Chapter 6]{Golan1986}.
+
+\section{Definition and first properties}\label{sec:6.1}
+
+Before we give the general definition, consider the familiar case of abelian
+groups, where $R=\mathbb{Z}$ and $\tau$ is the torsion theory whose torsion
+modules are the torsion groups. Let $M$ be an abelian group and let $N$ be a
+subgroup. Then $M/N$ has no torsion elements exactly when every element of
+$M/N$ has infinite order or is zero. This is the condition that makes $N$
+useful for studying the torsion-free part of $M$. The general definition keeps
+this condition and replaces the torsion groups by the $\tau$-torsion modules.
+
+\begin{definition}[$\tau$-pure submodule]\label{def:6.1-pure}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. A submodule $N$ of a
+left $R$-module $M$ is \emph{$\tau$-pure} in $M$ when the quotient $M/N$ is
+$\tau$-torsionfree. We write $\mathcal{P}_\tau(M)$ for the family of all
+$\tau$-pure submodules of $M$.
+\end{definition}
+
+\lean{TorsionBook.Chapter6.IsPure}
+\leancaption{Lean definition: $\tau$-pure submodule (Definition~\ref{def:6.1-pure})}
+\begin{leancode}
+-- Lean definition: τ-pure submodule.
+import Mathlib.Algebra.Module.Submodule.Basic
+import Mathlib.Algebra.Module.Submodule.Ker
+import Mathlib.Algebra.Module.Submodule.Lattice
+import Mathlib.Algebra.Module.Submodule.Map
+import Mathlib.Algebra.Module.Submodule.Range
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Quotient.Defs
+
+universe u
+
+namespace TorsionBook.Chapter6
+
+structure TorsionTheory (R : Type u) [Ring R] where
+  T : ∀ (M : Type u) [AddCommGroup M] [Module R M], Submodule R M
+  map_le : ∀ {M N : Type u} [AddCommGroup M] [AddCommGroup N]
+    [Module R M] [Module R N] (f : M →ₗ[R] N), (T M).map f ≤ T N
+  idem : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (T M) = ⊤
+  quot : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (M ⧸ T M) = ⊥
+  comap_subtype : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = (T M).comap N.subtype
+  extension : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = ⊤ → T (M ⧸ N) = ⊤ → T M = ⊤
+
+variable {R : Type u} [Ring R]
+
+def IsTorsion (τ : TorsionTheory R) (M : Type u) [AddCommGroup M]
+    [Module R M] : Prop :=
+  τ.T M = ⊤
+
+def IsTorsionfree (τ : TorsionTheory R) (M : Type u) [AddCommGroup M]
+    [Module R M] : Prop :=
+  τ.T M = ⊥
+
+/-- A submodule `N` is τ-pure in `M` when `M / N` is τ-torsionfree. -/
+def IsPure (τ : TorsionTheory R) {M : Type u} [AddCommGroup M]
+    [Module R M] (N : Submodule R M) : Prop :=
+  IsTorsionfree τ (M ⧸ N)
+
+end TorsionBook.Chapter6
+\end{leancode}
+
+The submodule $M$ is always $\tau$-pure in $M$, because $M/M=0$ is
+$\tau$-torsionfree. The zero submodule $0$ is $\tau$-pure in $M$ exactly when
+$M$ is $\tau$-torsionfree. The first result shows that the torsion submodule
+always gives a pure submodule.
+
+\begin{proposition}\label{prop:6.1}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $M$ be a left
+$R$-module. Then $T_\tau(M)$ is a $\tau$-pure submodule of $M$.
+\end{proposition}
+
+\begin{proof}
+By Proposition 3.12(1) of \cite[Chapter 3]{Golan1986}, the module
+$U_\tau(M)=M/T_\tau(M)$ has zero torsion submodule. By Proposition 5.5 of
+\cite[Chapter 5]{Golan1986}, this means that $U_\tau(M)$ is
+$\tau$-torsionfree. Therefore $T_\tau(M)$ is $\tau$-pure in $M$ by
+Definition~\ref{def:6.1-pure}.
+\end{proof}
+
+\lean{TorsionBook.Chapter6.isPure_torsionSubmodule}
+\leancaption{Lean proof of Proposition~\ref{prop:6.1} (the torsion submodule is pure)}
+\begin{leancode}
+-- Lean proof of Proposition 6.1: the torsion submodule is τ-pure.
+import Mathlib.Algebra.Module.Submodule.Basic
+import Mathlib.Algebra.Module.Submodule.Ker
+import Mathlib.Algebra.Module.Submodule.Lattice
+import Mathlib.Algebra.Module.Submodule.Map
+import Mathlib.Algebra.Module.Submodule.Range
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Quotient.Defs
+
+universe u
+
+namespace TorsionBook.Chapter6
+
+/-- A torsion theory on left modules over a ring `R`. -/
+structure TorsionTheory (R : Type u) [Ring R] where
+  T : ∀ (M : Type u) [AddCommGroup M] [Module R M], Submodule R M
+  map_le : ∀ {M N : Type u} [AddCommGroup M] [AddCommGroup N]
+    [Module R M] [Module R N] (f : M →ₗ[R] N), (T M).map f ≤ T N
+  idem : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (T M) = ⊤
+  quot : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (M ⧸ T M) = ⊥
+  comap_subtype : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = (T M).comap N.subtype
+  extension : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = ⊤ → T (M ⧸ N) = ⊤ → T M = ⊤
+
+variable {R : Type u} [Ring R]
+
+def IsTorsion (τ : TorsionTheory R) (M : Type u) [AddCommGroup M]
+    [Module R M] : Prop :=
+  τ.T M = ⊤
+
+def IsTorsionfree (τ : TorsionTheory R) (M : Type u) [AddCommGroup M]
+    [Module R M] : Prop :=
+  τ.T M = ⊥
+
+def IsPure (τ : TorsionTheory R) {M : Type u} [AddCommGroup M]
+    [Module R M] (N : Submodule R M) : Prop :=
+  IsTorsionfree τ (M ⧸ N)
+
+/-- Proposition 6.1: the torsion submodule is τ-pure. -/
+theorem isPure_torsionSubmodule (τ : TorsionTheory R) (M : Type u)
+    [AddCommGroup M] [Module R M] : IsPure τ (τ.T M) :=
+  τ.quot M
+
+end TorsionBook.Chapter6
+\end{leancode}
+
+We record a useful consequence. If $N$ is $\tau$-pure in $M$, then every
+$\tau$-torsion submodule of $M$ lies in $N$. In particular, $T_\tau(M)\subseteq
+N$.
+
+\begin{proof}[Proof of the inclusion]
+Suppose that $N$ is $\tau$-pure in $M$ and that $T_\tau(M)$ is not contained
+in $N$. Then the image of $T_\tau(M)$ in $M/N$ is a nonzero submodule. It is
+$\tau$-torsion, because it is a homomorphic image of the torsion module
+$T_\tau(M)$. This contradicts the fact that $M/N$ is $\tau$-torsionfree.
+\end{proof}
+
+The next result describes $\tau$-pure submodules through maps into injective
+modules. Recall from \cite[Chapter 1]{Golan1986} that a torsion theory can be
+viewed as an equivalence class of injective modules, and a member $E$ of $\tau$
+is one such injective module.
+
+\begin{proposition}\label{prop:6.2}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $E$ be a member
+of $\tau$. For a submodule $N$ of a left $R$-module $M$ the following
+conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $N$ is a $\tau$-pure submodule of $M$;
+  \item $N=\{m\in M\mid m\alpha=0$ for every $\alpha\in\operatorname{Hom}_R(M,E)$
+  satisfying $N\alpha=(0)\}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$(1)\Rightarrow(2)$. Let $m\in M$ satisfy $m\alpha=0$ for every $\alpha\colon
+M\to E$ with $N\alpha=0$. Suppose that $m\notin N$. Since $N$ is
+$\tau$-pure, $M/N$ is $\tau$-torsionfree. Therefore there exists a nonzero
+$R$-homomorphism $\beta\colon M/N\to E$ with $(m+N)\beta\neq 0$. Indeed, a
+nonzero element of $M/N$ is detected by a map to some member of $\tau$, and we
+may take that member to be $E$ after embedding it in a product of copies of
+$E$. Let $\nu\colon M\to M/N$ be the canonical surjection. Then $m\nu\beta
+\neq 0$, while $N\nu\beta=(0)$. This is a contradiction.
+
+$(2)\Rightarrow(1)$. Let $m\in M\setminus N$. By (2), there exists an
+$R$-homomorphism $\alpha\colon M\to E$ with $N\alpha=(0)$ and $m\alpha\neq0$.
+Hence $\alpha$ induces an $R$-homomorphism $\beta\colon M/N\to E$ defined by
+$\beta\colon m+N\mapsto m\alpha$. Since $(m+N)\beta=m\alpha\neq0$, the
+quotient $M/N$ has a nonzero map to the member $E$ of $\tau$. Thus $M/N$ is
+not $\tau$-torsionfree, so $N$ is not $\tau$-pure. This proves (1).
+\end{proof}
+
+\begin{proposition}\label{prop:6.3}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $M$ be a left
+$R$-module. Then $\mathcal{P}_\tau(M)$ is closed under arbitrary
+intersections.
+\end{proposition}
+
+\begin{proof}
+Let $\{N_i\mid i\in\Omega\}$ be a set of $\tau$-pure submodules of $M$, and
+set $N'=\bigcap_{i\in\Omega}N_i$. For each $i$, the canonical map $M\to M/N_i$
+has kernel $N_i$ and hence factors through a map $M/N'\to M/N_i$. Together
+these maps give an $R$-monomorphism
+\[
+  M/N' \longrightarrow \prod_{i\in\Omega} M/N_i.
+\]
+Each $M/N_i$ is $\tau$-torsionfree. By Proposition 1.10 of
+\cite[Chapter 1]{Golan1986}, a direct product of $\tau$-torsionfree modules is
+$\tau$-torsionfree, and a submodule of a $\tau$-torsionfree module is
+$\tau$-torsionfree. Hence $M/N'$ is $\tau$-torsionfree, so $N'$ is
+$\tau$-pure in $M$.
+\end{proof}
+
+\lean{TorsionBook.Chapter6.isPure_iInf}
+\leancaption{Lean proof of Proposition~\ref{prop:6.3} (intersections of pure submodules)}
+\begin{leancode}
+-- Lean proof of Proposition 6.3: pure submodules are closed under intersections.
+import Mathlib.Algebra.Module.Submodule.Basic
+import Mathlib.Algebra.Module.Submodule.Ker
+import Mathlib.Algebra.Module.Submodule.Lattice
+import Mathlib.Algebra.Module.Submodule.Map
+import Mathlib.Algebra.Module.Submodule.Range
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Quotient.Defs
+
+universe u
+
+namespace TorsionBook.Chapter6
+
+structure TorsionTheory (R : Type u) [Ring R] where
+  T : ∀ (M : Type u) [AddCommGroup M] [Module R M], Submodule R M
+  map_le : ∀ {M N : Type u} [AddCommGroup M] [AddCommGroup N]
+    [Module R M] [Module R N] (f : M →ₗ[R] N), (T M).map f ≤ T N
+  idem : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (T M) = ⊤
+  quot : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (M ⧸ T M) = ⊥
+  comap_subtype : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = (T M).comap N.subtype
+  extension : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = ⊤ → T (M ⧸ N) = ⊤ → T M = ⊤
+
+variable {R : Type u} [Ring R]
+
+def IsTorsion (τ : TorsionTheory R) (M : Type u) [AddCommGroup M]
+    [Module R M] : Prop :=
+  τ.T M = ⊤
+
+def IsTorsionfree (τ : TorsionTheory R) (M : Type u) [AddCommGroup M]
+    [Module R M] : Prop :=
+  τ.T M = ⊥
+
+def IsPure (τ : TorsionTheory R) {M : Type u} [AddCommGroup M]
+    [Module R M] (N : Submodule R M) : Prop :=
+  IsTorsionfree τ (M ⧸ N)
+
+/-- Proposition 6.3: an intersection of τ-pure submodules is τ-pure. -/
+theorem isPure_iInf {ι : Type*} (τ : TorsionTheory R) {M : Type u}
+    [AddCommGroup M] [Module R M] (P : ι → Submodule R M)
+    (hP : ∀ i, IsPure τ (P i)) : IsPure τ (⨅ i, P i) := by
+  unfold IsPure IsTorsionfree
+  set Q : Submodule R M := ⨅ i, P i
+  rw [eq_bot_iff]
+  intro x hx
+  obtain ⟨m, rfl⟩ := Q.mkQ_surjective x
+  have hm : m ∈ Q := by
+    rw [Submodule.mem_iInf]
+    intro i
+    have hle : Q ≤ (P i) := iInf_le P i
+    let qi : (M ⧸ Q) →ₗ[R] (M ⧸ P i) :=
+      Q.mapQ (P i) LinearMap.id (by rw [Submodule.comap_id]; exact hle)
+    have hmap : (τ.T (M ⧸ Q)).map qi ≤ τ.T (M ⧸ P i) := τ.map_le qi
+    have hmem : qi (Q.mkQ m) ∈ τ.T (M ⧸ P i) :=
+      hmap ⟨Q.mkQ m, hx, rfl⟩
+    have hzero : qi (Q.mkQ m) = 0 := by
+      rw [show τ.T (M ⧸ P i) = ⊥ from hP i] at hmem
+      exact (Submodule.mem_bot R).mp hmem
+    have hmk : (P i).mkQ m = 0 := by
+      exact hzero
+    exact (Submodule.Quotient.mk_eq_zero (p := P i)).mp hmk
+  exact (Submodule.Quotient.mk_eq_zero (p := Q)).mpr hm
+
+end TorsionBook.Chapter6
+\end{leancode}
+
+\section{The purification of a submodule}\label{sec:6.2}
+
+Proposition~\ref{prop:6.3} allows us to take the smallest $\tau$-pure
+submodule containing a given submodule.
+
+\begin{definition}[$\tau$-purification]\label{def:6.3-purification}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$, let $M$ be a left
+$R$-module, and let $N$ be a submodule of $M$. The intersection of all
+$\tau$-pure submodules of $M$ containing $N$ is again $\tau$-pure by
+Proposition~\ref{prop:6.3}. It is the unique minimal $\tau$-pure submodule of
+$M$ containing $N$, and it is called the \emph{$\tau$-purification} of $N$ in
+$M$. We write it as $N'$ when $M$ and $\tau$ are clear from the context.
+\end{definition}
+
+There is always at least one such submodule, since $M$ itself is $\tau$-pure
+in $M$. The next proposition describes the purification in terms of the
+torsion submodule of a quotient.
+
+\begin{proposition}\label{prop:6.4}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $N$ be a
+submodule of a left $R$-module $M$ having $\tau$-purification $N'$ in $M$.
+Then $N'/N=T_\tau(M/N)$.
+\end{proposition}
+
+\begin{proof}
+Let $N''/N=T_\tau(M/N)$. By Proposition~\ref{prop:6.1}, $N''/N$ is
+$\tau$-pure in $M/N$. Hence $N''/N$ is a $\tau$-torsionfree module. From the
+isomorphism $(M/N)/(N''/N)\cong M/N''$ we see that $N''$ is $\tau$-pure in
+$M$. Also $N\subseteq N''$, so the minimality of $N'$ gives $N'\subseteq
+N''$. Suppose this inclusion is strict. Then $N''/N'$ is a nonzero submodule
+of $M/N'$. Since $M/N'$ is $\tau$-torsionfree, its submodule $N''/N'$ is also
+$\tau$-torsionfree. On the other hand, $N''/N'$ is a homomorphic image of
+$N''/N$, which is $\tau$-torsion, so $N''/N'$ is $\tau$-torsion. This is
+impossible because a nonzero module cannot be both $\tau$-torsion and
+$\tau$-torsionfree. Therefore $N'=N''$.
+\end{proof}
+
+\lean{TorsionBook.Chapter6.purification}
+\leancaption{Lean definition: $\tau$-purification (Definition~\ref{def:6.3-purification})}
+\begin{leancode}
+-- Lean definition: τ-purification of a submodule.
+import Mathlib.Algebra.Module.Submodule.Basic
+import Mathlib.Algebra.Module.Submodule.Ker
+import Mathlib.Algebra.Module.Submodule.Lattice
+import Mathlib.Algebra.Module.Submodule.Map
+import Mathlib.Algebra.Module.Submodule.Range
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Quotient.Defs
+
+universe u
+
+namespace TorsionBook.Chapter6
+
+structure TorsionTheory (R : Type u) [Ring R] where
+  T : ∀ (M : Type u) [AddCommGroup M] [Module R M], Submodule R M
+  map_le : ∀ {M N : Type u} [AddCommGroup M] [AddCommGroup N]
+    [Module R M] [Module R N] (f : M →ₗ[R] N), (T M).map f ≤ T N
+  idem : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (T M) = ⊤
+  quot : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (M ⧸ T M) = ⊥
+  comap_subtype : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = (T M).comap N.subtype
+  extension : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = ⊤ → T (M ⧸ N) = ⊤ → T M = ⊤
+
+variable {R : Type u} [Ring R]
+
+/-- The τ-purification of `N` in `M`: the preimage of `T_τ(M/N)`. -/
+def purification (τ : TorsionTheory R) {M : Type u} [AddCommGroup M]
+    [Module R M] (N : Submodule R M) : Submodule R M :=
+  (τ.T (M ⧸ N)).comap N.mkQ
+
+end TorsionBook.Chapter6
+\end{leancode}
+
+\lean{TorsionBook.Chapter6.map_purification_mkQ}
+\leancaption{Lean proof of Proposition~\ref{prop:6.4} ($N'/N=T_\tau(M/N)$)}
+\begin{leancode}
+-- Lean proof of Proposition 6.4: N'/N = T_τ(M/N).
+import Mathlib.Algebra.Module.Submodule.Basic
+import Mathlib.Algebra.Module.Submodule.Ker
+import Mathlib.Algebra.Module.Submodule.Lattice
+import Mathlib.Algebra.Module.Submodule.Map
+import Mathlib.Algebra.Module.Submodule.Range
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Quotient.Defs
+
+universe u
+
+namespace TorsionBook.Chapter6
+
+structure TorsionTheory (R : Type u) [Ring R] where
+  T : ∀ (M : Type u) [AddCommGroup M] [Module R M], Submodule R M
+  map_le : ∀ {M N : Type u} [AddCommGroup M] [AddCommGroup N]
+    [Module R M] [Module R N] (f : M →ₗ[R] N), (T M).map f ≤ T N
+  idem : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (T M) = ⊤
+  quot : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (M ⧸ T M) = ⊥
+  comap_subtype : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = (T M).comap N.subtype
+  extension : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = ⊤ → T (M ⧸ N) = ⊤ → T M = ⊤
+
+variable {R : Type u} [Ring R]
+
+def purification (τ : TorsionTheory R) {M : Type u} [AddCommGroup M]
+    [Module R M] (N : Submodule R M) : Submodule R M :=
+  (τ.T (M ⧸ N)).comap N.mkQ
+
+/-- Proposition 6.4: modulo `N`, the purification is the torsion submodule. -/
+theorem map_purification_mkQ (τ : TorsionTheory R) {M : Type u}
+    [AddCommGroup M] [Module R M] (N : Submodule R M) :
+    (purification τ N).map N.mkQ = τ.T (M ⧸ N) := by
+  unfold purification
+  exact Submodule.map_comap_eq_of_surjective N.mkQ_surjective (τ.T (M ⧸ N))
+
+end TorsionBook.Chapter6
+\end{leancode}
+
+Assume now that $N$ is a submodule of $M$ and that $K$ is a submodule of
+$N$. Let $K'$ be the $\tau$-purification of $K$ in $N$ and let $K''$ be the
+$\tau$-purification of $K$ in $M$. By Proposition~\ref{prop:6.4} and
+Proposition 3.12(2) of \cite[Chapter 3]{Golan1986},
+\[
+  K'/K = T_\tau(N/K) = T_\tau(M/K)\cap(N/K)
+  = (K''/K)\cap(N/K) = (K''\cap N)/K,
+\]
+and hence $K'=K''\cap N$. We shall use this formula several times.
+
+\begin{proposition}\label{prop:6.5}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $M$ be a left
+$R$-module. For a submodule $N$ of $M$ denote its $\tau$-purification in $M$
+by $N'$. Then:
+\begin{enumerate}[label=(\arabic*)]
+  \item $(N')'=N'$ for every submodule $N'$ of $M$;
+  \item if $N$ is a submodule of $M$ and $m\in M$, then the
+  $\tau$-purification of $(N:m)$ in $R$ is $(N':m)$;
+  \item if $N\subseteq W$ are submodules of $M$, then $N'\subseteq W'$;
+  \item if $N$ and $W$ are submodules of $M$, then $N'\cap W'=(N\cap W)'$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Parts (1) and (3) follow directly from the definitions: a pure submodule
+equals its own purification, and a pure submodule containing $W$ also contains
+$N$.
+
+For (2), let $a\in R$. By Proposition~\ref{prop:6.4} and the definition of the
+torsion submodule, $a$ belongs to the purification of $(N:m)$ in $R$ if and
+only if there exists a $\tau$-dense left ideal $I$ of $R$ satisfying
+$Ia\subseteq(N:m)$. This holds if and only if there exists a $\tau$-dense left
+ideal $I$ of $R$ satisfying $Iam\subseteq N$. The latter condition says exactly
+that $am\in N'$, which is the condition $a\in(N':m)$.
+
+Finally, for (4), part (3) shows that $(N\cap W)'$ is a submodule of
+$N'\cap W'$. Conversely, let $x\in N'\cap W'$. Then there exist $\tau$-dense
+left ideals $I$ and $H$ of $R$ satisfying $Ix\subseteq N$ and $Hx\subseteq W$.
+The intersection $I\cap H$ is again $\tau$-dense in $R$, and $(I\cap H)x
+\subseteq N\cap W$. Hence $x\in(N\cap W)'$.
+\end{proof}
+
+\begin{proposition}\label{prop:6.6}
+A torsion theory $\tau$ on $R$-$\mathbf{Mod}$ is jansian if and only if
+$\tau$-purification commutes with taking arbitrary intersections.
+\end{proposition}
+
+\begin{proof}
+Let $N$ be a submodule of a left $R$-module $M$ and denote its
+$\tau$-purification in $M$ by $N'$. Assume that $\tau$ is jansian. If
+$\{N_i\mid i\in\Omega\}$ is a family of submodules of $M$, then, writing
+$(N:x)=\{a\in R\mid ax\in N\}$,
+\[
+  x\in(\textstyle\bigcap_i N_i)'
+  \iff (x:\bigcap_i N_i)\in\mathcal{L}_\tau
+  \iff \bigcap_i(x:N_i)\in\mathcal{L}_\tau
+  \iff x\in\bigcap_i N_i'.
+\]
+The middle equivalence uses that $\mathcal{L}_\tau$ is closed under arbitrary
+intersections and that $L_\tau(R)\in\mathcal{L}_\tau$ when $\tau$ is
+jansian (Proposition 4.17 of \cite[Chapter 4]{Golan1986}). Hence
+$(\bigcap_i N_i)'=\bigcap_i N_i'$.
+
+Conversely, assume that $\tau$-purification commutes with arbitrary
+intersections. Let $\{I_j\mid j\in\Omega\}$ be the family of all
+$\tau$-dense left ideals of $R$. Then every $I_j$ has purification $R$, so
+\[
+  L_\tau(R)'=\Big(\bigcap_j I_j\Big)'=\bigcap_j I_j'=R.
+\]
+Thus $L_\tau(R)$ is $\tau$-dense in $R$, and Proposition 4.17 of
+\cite[Chapter 4]{Golan1986} shows that $\tau$ is jansian.
+\end{proof}
+
+\begin{proposition}\label{prop:6.7}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $\alpha\colon
+M\to M''$ be a homomorphism of left $R$-modules. Let $N$ be a submodule of
+$M$ having $\tau$-purification $N'$ in $M$. Then $N'\alpha$ is contained in
+the $\tau$-purification of $N\alpha$ in $M''$.
+\end{proposition}
+
+\begin{proof}
+Let $x\in N'$. Then $(N\alpha:x\alpha)\supseteq(N:x)\in\mathcal{L}_\tau$.
+Therefore the quotient $N'\alpha/N\alpha$ is $\tau$-torsion. By
+Proposition~\ref{prop:6.4} this means that every element of $N'\alpha/N\alpha$
+lies in the torsion submodule of $M''/N\alpha$, so $N'\alpha$ is contained in
+the purification of $N\alpha$ in $M''$.
+\end{proof}
+
+\begin{proposition}\label{prop:6.8}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $N$ be a
+submodule of a left $R$-module $M$. If $W$ is a $\tau$-pure submodule of $N$
+having $\tau$-purification $W'$ in $M$, then $W=W'\cap N$.
+\end{proposition}
+
+\begin{proof}
+Clearly $W\subseteq W'\cap N$. The quotient $(W'\cap N)/W$ is a submodule of
+$W'/W$, which is $\tau$-torsion because $W'$ is the purification of $W$ in
+$M$. Hence $(W'\cap N)/W$ is $\tau$-torsion. On the other hand, it is a
+submodule of $N/W$, which is $\tau$-torsionfree because $W$ is $\tau$-pure in
+$N$. Thus $(W'\cap N)/W$ is both $\tau$-torsion and $\tau$-torsionfree, so it
+is zero. Therefore $W=W'\cap N$.
+\end{proof}
+
+\begin{proposition}\label{prop:6.9}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $\alpha\colon
+M\to M''$ be an $R$-epimorphism of left $R$-modules whose kernel is
+$\tau$-torsion. Let $N$ be a submodule of $M$ and let $N'$ be the
+$\tau$-purification of $N$ in $M$. Then $N'\alpha$ is the $\tau$-purification
+of $N\alpha$ in $M''$.
+\end{proposition}
+
+\begin{proof}
+Let $W$ be the $\tau$-purification of $N\alpha$ in $M''$. By
+Proposition~\ref{prop:6.7}, $N'\alpha\subseteq W$. The epimorphism $\alpha$
+induces an epimorphism
+\[
+  \alpha'\colon M/N'\longrightarrow M''/N'\alpha
+\]
+whose kernel is $[\ker(\alpha)+N']/N'\cong\ker(\alpha)/[\ker(\alpha)\cap N']$.
+Since $\ker(\alpha)$ is $\tau$-torsion, $\ker(\alpha')$ is $\tau$-torsion.
+On the other hand, $M/N'$ is $\tau$-torsionfree, so its submodule
+$\ker(\alpha')$ is $\tau$-torsionfree. Hence $\ker(\alpha')=(0)$ and
+$\alpha'$ is an isomorphism. Thus $N'\alpha$ is $\tau$-pure in $M''$, and
+since it contains $N\alpha$, minimality of $W$ gives $W\subseteq N'\alpha$.
+Therefore $W=N'\alpha$.
+\end{proof}
+
+\begin{proposition}\label{prop:6.10}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $N$, $M'$, and
+$M''$ be submodules of a left $R$-module $M$ such that $N=M'\cap M''$ and
+$M=M'+M''$. Assume moreover that $N$ is $\tau$-pure in $M'$ and
+$\tau$-dense in $M''$. Then $M'$ is a $\tau$-dense large submodule of $M$.
+\end{proposition}
+
+\begin{proof}
+Since $M/M'=[M'+M'']/M'\cong M''/[M'\cap M'']=M''/N$, the submodule $M'$ is
+$\tau$-dense in $M$. Suppose that $M'$ is not large in $M$. Then there exists
+a nonzero element $m\in M$ satisfying $Rm\cap M'=(0)$. Write $m=m'+m''$ with
+$m'\in M'$ and $m''\in M''$.
+
+If $r\in(0:m)$, then $rm'+rm''=0$, so $rm''=-rm'\in N$. Hence
+$r\in(N:m'')$. Conversely, if $r\in(N:m'')$, then $rm=rm'+rm''\in M'$, and
+the choice of $m$ gives $rm=0$. Thus $(0:m)=(N:m'')$.
+
+Set $N'=N+Rm'\subseteq M'$ and let $x=n+r'm'\in N'\setminus N$, where $n\in
+N$ and $r'\in R$. Then
+\[
+  r'm=r'm'+r'm''=(r'm'+n)+(r'm''-n)=x+y,
+\]
+where $y=r'm''-n\notin N$. Indeed, if $y\in N$, then $r'\in(N:m'')=(0:m)$,
+so $r'm=0$ and hence $r'm'\in N$. We claim that $(0:r'm)\subseteq(N:x)$.
+Take $r''\in(0:r'm)$. Then $r''x+r''y=0$, so $r''x=-r''y=-r''r'm''+r''n$.
+Since $r''r'\in(0:m)=(N:m'')$, we obtain $r''x\in N$, which proves the claim.
+Moreover, $(0:r'm)=(N:y)$. Since $y\in M''$ and $N$ is $\tau$-dense in
+$M''$, the ideal $(N:y)$ is $\tau$-dense in $R$. Therefore $(N:x)$ is
+$\tau$-dense in $R$. This contradicts the fact that $x\in M'\setminus N$ and
+$N$ is $\tau$-pure in $M'$. Hence $M'$ is large in $M$.
+\end{proof}
+
+For any left $R$-module $M$ the set $\mathcal{P}_\tau(M)$ of all
+$\tau$-pure submodules of $M$ is a complete lattice. The infimum of a set
+$\{N_i\}$ in $\mathcal{P}_\tau(M)$ is $\bigcap_i N_i$, and the supremum is
+the $\tau$-purification of $\sum_i N_i$ in $M$. The unique minimal element of
+this lattice is $T_\tau(M)$. If $N$ is a $\tau$-dense submodule of $M$, then
+the map $N'\mapsto N'\cap N$ gives a canonical bijection between
+$\mathcal{P}_\tau(M)$ and $\mathcal{P}_\tau(N)$; it is in fact a lattice
+isomorphism. The next result concerns the structure of this lattice.
+
+\begin{proposition}\label{prop:6.11}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $M$ be a left
+$R$-module. Then the complete lattice $\mathcal{P}_\tau(M)$ is modular.
+\end{proposition}
+
+\begin{proof}
+Denote the $\tau$-purification of a submodule $N$ of $M$ by $N'$. Let $K$,
+$L$, and $N$ be $\tau$-pure submodules of $M$ with $K\supseteq L$. Then
+\[
+  K\cap(L+N)'=K'\cap(L+N)'=[K\cap(L+N)]'=[L+(K\cap N)]',
+\]
+by Proposition~\ref{prop:6.5}(4). This is the modular law in
+$\mathcal{P}_\tau(M)$.
+\end{proof}
+
+\begin{proposition}\label{prop:6.12}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $M$ be a left
+$R$-module such that every proper $\tau$-pure submodule of $M$ is contained in
+a maximal proper $\tau$-pure submodule. Then the following conditions on a
+submodule $N$ of $M$ are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $N$ is contained in every maximal proper $\tau$-pure submodule of $M$;
+  \item if $K$ is a submodule of $M$, then $N+K$ is $\tau$-dense in $M$ if
+  and only if $K$ is $\tau$-dense in $M$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$(1)\Rightarrow(2)$. If $K$ is $\tau$-dense in $M$, then so is $N+K$.
+Conversely, assume that $N+K$ is $\tau$-dense in $M$ and that $K$ is not. Let
+$K'$ be the $\tau$-purification of $K$ in $M$. Then $K'$ is a proper
+$\tau$-pure submodule of $M$, so by hypothesis $K'$ is contained in a maximal
+proper $\tau$-pure submodule $K''$ of $M$. By (1), $N$ is also contained in
+$K''$, and hence $N+K\subseteq K''$. This contradicts the assumption that
+$N+K$ is $\tau$-dense in $M$.
+
+$(2)\Rightarrow(1)$. Let $W$ be a maximal proper $\tau$-pure submodule of $M$
+which does not contain $N$. Then $N+W$ is $\tau$-dense in $M$. By (2), $W$ is
+$\tau$-dense in $M$, which is a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:6.13}
+If $\tau$ is a cohereditary torsion theory on $R$-$\mathbf{Mod}$, then, for
+any left $R$-module $M$, the intersection of all large $\tau$-pure submodules
+of $M$ is $T_\tau(M)+\operatorname{soc}(M)$.
+\end{proposition}
+
+\begin{proof}
+Let $N'$ be the intersection of all large $\tau$-pure submodules of $M$. Then
+$N'$ is itself a $\tau$-pure submodule of $M$, and so it contains $T_\tau(M)$
+by the remark after Proposition~\ref{prop:6.1}. Moreover,
+$\operatorname{soc}(M)$ is contained in every large submodule of $M$, so
+$T_\tau(M)+\operatorname{soc}(M)\subseteq N'$.
+
+Conversely, let $W$ be a $\tau$-pure submodule of $N'$. Then $W$ is also a
+$\tau$-pure submodule of $M$. Choose a submodule $W'$ of $M$ maximal with
+respect to $W\cap W'=(0)$. Then $W\oplus W'$ is large in $M$. Since $\tau$ is
+cohereditary, $W\oplus W'$ is also $\tau$-pure in $M$. Hence
+$N'\subseteq W\oplus W'$, and so
+\[
+  N'=N'\cap(W\oplus W')=W\oplus(N'\cap W').
+\]
+In particular, every $\tau$-pure submodule of $N'$ is a direct summand of
+$N'$. Thus $T_\tau(M)$ is a direct summand of $N'$, and we can write
+$N'=T_\tau(M)\oplus Y$ for some $\tau$-torsionfree submodule $Y$ of $N'$. If
+$Y'$ is a submodule of $Y$, then by coheredity $Y'$ is $\tau$-pure in $Y$,
+and so $Y'\oplus T_\tau(M)$ is $\tau$-pure in $N'$. Hence
+$N'=Y''\oplus Y'\oplus T_\tau(M)$ for some submodule $Y''$ of $Y$, and
+$Y=Y''\oplus Y'$. Therefore $Y$ is completely reducible, and so
+$Y\subseteq\operatorname{soc}(M)$. Thus
+$N'=T_\tau(M)\oplus Y\subseteq T_\tau(M)+\operatorname{soc}(M)$.
+\end{proof}
+
+\begin{proposition}\label{prop:6.14}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $E$ be a member
+of $\tau$. Then a left ideal $I$ of $R$ is $\tau$-pure in $R$ if and only if
+it is the annihilator of some nonzero subset of $E$.
+\end{proposition}
+
+\begin{proof}
+If $A$ is a nonzero subset of $E$, then
+\[
+  (0:A)=\bigcap_{x\in A}(0:x).
+\]
+Since $E$ is $\tau$-torsionfree, each left ideal $(0:x)$ is $\tau$-pure in
+$R$, and so their intersection is $\tau$-pure in $R$ by
+Proposition~\ref{prop:6.3}.
+
+Conversely, let $I$ be a $\tau$-pure left ideal of $R$ and set
+$A=\{x\in E\mid Ix=(0)\}$. Clearly $I\subseteq(0:A)$. Let $a\in(0:A)$ and
+let $\alpha$ be an $R$-homomorphism from $R/(I:a)$ to $E$. Let
+$\beta\colon R/(I:a)\to R/I$ be the $R$-monomorphism defined by
+$\beta\colon r+(I:a)\mapsto ra+I$. By the injectivity of $E$ there exists an
+$R$-homomorphism $\theta\colon R/I\to E$ satisfying $\alpha=\beta\theta$. Set
+$x=(1+I)\theta$. Then $Ix=(0)$, so $x\in A$. But this means that $ax=0$, so
+$\beta\theta$ is the zero map. Hence $\alpha=0$. Thus
+$\operatorname{Hom}_R(R/(I:a),E)=(0)$. Therefore $(I:a)$ is $\tau$-dense in
+$R$. Since $I$ is $\tau$-pure in $R$, we must have $a\in I$. Thus
+$(0:A)\subseteq I$, and equality follows.
+\end{proof}
+
+\begin{definition}[$\tau$-large submodule]\label{def:6.14-large}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. A submodule $N$ of a
+left $R$-module $M$ is \emph{$\tau$-large} in $M$ when, for every submodule
+$W$ of $M$, the inclusion $N\cap W\subseteq T_\tau(M)$ implies
+$W\subseteq T_\tau(M)$.
+\end{definition}
+
+\lean{TorsionBook.Chapter6.IsTauLarge}
+\leancaption{Lean definition: $\tau$-large submodule (Definition~\ref{def:6.14-large})}
+\begin{leancode}
+-- Lean definition: τ-large submodule.
+import Mathlib.Algebra.Module.Submodule.Basic
+import Mathlib.Algebra.Module.Submodule.Ker
+import Mathlib.Algebra.Module.Submodule.Lattice
+import Mathlib.Algebra.Module.Submodule.Map
+import Mathlib.Algebra.Module.Submodule.Range
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Quotient.Defs
+
+universe u
+
+namespace TorsionBook.Chapter6
+
+structure TorsionTheory (R : Type u) [Ring R] where
+  T : ∀ (M : Type u) [AddCommGroup M] [Module R M], Submodule R M
+  map_le : ∀ {M N : Type u} [AddCommGroup M] [AddCommGroup N]
+    [Module R M] [Module R N] (f : M →ₗ[R] N), (T M).map f ≤ T N
+  idem : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (T M) = ⊤
+  quot : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (M ⧸ T M) = ⊥
+  comap_subtype : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = (T M).comap N.subtype
+  extension : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = ⊤ → T (M ⧸ N) = ⊤ → T M = ⊤
+
+variable {R : Type u} [Ring R]
+
+def IsTorsion (τ : TorsionTheory R) (M : Type u) [AddCommGroup M]
+    [Module R M] : Prop :=
+  τ.T M = ⊤
+
+def IsTorsionfree (τ : TorsionTheory R) (M : Type u) [AddCommGroup M]
+    [Module R M] : Prop :=
+  τ.T M = ⊥
+
+/-- A submodule `N` is τ-large when every submodule meeting `N` inside
+`T_τ(M)` lies in `T_τ(M)`. -/
+def IsTauLarge (τ : TorsionTheory R) {M : Type u} [AddCommGroup M]
+    [Module R M] (N : Submodule R M) : Prop :=
+  ∀ W : Submodule R M, N ⊓ W ≤ τ.T M → W ≤ τ.T M
+
+end TorsionBook.Chapter6
+\end{leancode}
+
+The $\xi$-large submodules of a left $R$-module $M$ are just its large
+submodules, where $\xi$ denotes the trivial torsion theory.
+
+\begin{proposition}\label{prop:6.15}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $N$ be a
+submodule of a left $R$-module $M$ having $\tau$-purification $N'$ in $M$.
+Then the following conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $N$ is $\tau$-large in $M$;
+  \item $N'$ is $\tau$-large in $M$;
+  \item $[N+T_\tau(M)]/T_\tau(M)$ is large in $U_\tau(M)$;
+  \item $N'/T_\tau(M)$ is large in $U_\tau(M)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$(1)\Leftrightarrow(2)$. Assume (1), and let $W$ be a submodule of $M$
+satisfying $N'\cap W\subseteq T_\tau(M)$. Then $N\cap W\subseteq T_\tau(M)$,
+so by (1), $W\subseteq T_\tau(M)$. Thus (1) implies (2). Conversely, assume
+(2) and let $W$ be a submodule of $M$ satisfying $N\cap W\subseteq
+T_\tau(M)$. We have an exact sequence
+\[
+  (0)\to N\cap W\to N'\cap W\to [N'\cap W]/[N\cap W]\to(0),
+\]
+in which $N\cap W$ is $\tau$-torsion by assumption and
+$[N'\cap W]/[N\cap W]$ is $\tau$-torsion since it is isomorphic to a
+submodule of the $\tau$-torsion left $R$-module $N'/N$. Thus $N'\cap W
+\subseteq T_\tau(M)$, and by (2), $W\subseteq T_\tau(M)$.
+
+$(1)\Rightarrow(3)$. Let $W/T_\tau(M)$ be a submodule of $U_\tau(M)$
+satisfying
+\[
+  [N+T_\tau(M)]/T_\tau(M)\cap W/T_\tau(M)=(0).
+\]
+Then $[N+T_\tau(M)]\cap W=T_\tau(M)$ in $M$. Since $N'$ is also the
+$\tau$-purification of $N+T_\tau(M)$ in $W$, we conclude that
+$N'\cap W=T_\tau(M)$, so by (2), $W=T_\tau(M)$, that is,
+$W/T_\tau(M)=(0)$. This proves (3).
+
+$(3)\Rightarrow(4)\Rightarrow(1)$ is immediate, since
+$(N+T_\tau(M))'/T_\tau(M)=N'/T_\tau(M)$.
+\end{proof}
+
+In particular, if $N$ is a $\tau$-pure submodule of a left $R$-module $M$,
+then $N$ is $\tau$-large in $M$ if and only if $N/T_\tau(M)$ is large in
+$U_\tau(M)$.
+
+\begin{corollary}\label{cor:6.16}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$ and if $N$ is a
+$\tau$-large $\tau$-pure submodule of a left $R$-module $M$, then $N$ is
+large in $M$.
+\end{corollary}
+
+\begin{proof}
+If $W$ is a submodule of $M$ satisfying $N\cap W=(0)$, then
+$N\cap W\subseteq T_\tau(M)$ and hence $W\subseteq T_\tau(M)$ because $N$ is
+$\tau$-large. But $T_\tau(M)\subseteq N$ since $N$ is $\tau$-pure in $M$.
+Hence $W=(0)$.
+\end{proof}
+
+\lean{TorsionBook.Chapter6.large_of_isPure_isTauLarge}
+\leancaption{Lean proof of Corollary~\ref{cor:6.16} (a $\tau$-large pure submodule is large)}
+\begin{leancode}
+-- Lean proof of Corollary 6.16: a τ-large τ-pure submodule is large.
+import Mathlib.Algebra.Module.Submodule.Basic
+import Mathlib.Algebra.Module.Submodule.Ker
+import Mathlib.Algebra.Module.Submodule.Lattice
+import Mathlib.Algebra.Module.Submodule.Map
+import Mathlib.Algebra.Module.Submodule.Range
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Quotient.Defs
+
+universe u
+
+namespace TorsionBook.Chapter6
+
+structure TorsionTheory (R : Type u) [Ring R] where
+  T : ∀ (M : Type u) [AddCommGroup M] [Module R M], Submodule R M
+  map_le : ∀ {M N : Type u} [AddCommGroup M] [AddCommGroup N]
+    [Module R M] [Module R N] (f : M →ₗ[R] N), (T M).map f ≤ T N
+  idem : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (T M) = ⊤
+  quot : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (M ⧸ T M) = ⊥
+  comap_subtype : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = (T M).comap N.subtype
+  extension : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = ⊤ → T (M ⧸ N) = ⊤ → T M = ⊤
+
+variable {R : Type u} [Ring R]
+
+def IsTorsionfree (τ : TorsionTheory R) (M : Type u) [AddCommGroup M]
+    [Module R M] : Prop :=
+  τ.T M = ⊥
+
+def IsPure (τ : TorsionTheory R) {M : Type u} [AddCommGroup M]
+    [Module R M] (N : Submodule R M) : Prop :=
+  IsTorsionfree τ (M ⧸ N)
+
+theorem torsion_le_of_isTorsionfree_quot (τ : TorsionTheory R) {M : Type u}
+    [AddCommGroup M] [Module R M] (N : Submodule R M)
+    (hN : IsTorsionfree τ (M ⧸ N)) : τ.T M ≤ N := by
+  have hmap : (τ.T M).map N.mkQ ≤ τ.T (M ⧸ N) := τ.map_le N.mkQ
+  rw [show τ.T (M ⧸ N) = ⊥ from hN] at hmap
+  intro x hx
+  have hmem : N.mkQ x ∈ (⊥ : Submodule R (M ⧸ N)) := hmap ⟨x, hx, rfl⟩
+  have hzero : N.mkQ x = 0 := (Submodule.mem_bot R).mp hmem
+  exact (Submodule.Quotient.mk_eq_zero (p := N)).mp hzero
+
+theorem torsion_le_of_isPure (τ : TorsionTheory R) {M : Type u}
+    [AddCommGroup M] [Module R M] {N : Submodule R M} (hN : IsPure τ N) :
+    τ.T M ≤ N :=
+  torsion_le_of_isTorsionfree_quot τ N hN
+
+/-- A submodule `N` is τ-large when every submodule meeting `N` inside
+`T_τ(M)` lies in `T_τ(M)`. -/
+def IsTauLarge (τ : TorsionTheory R) {M : Type u} [AddCommGroup M]
+    [Module R M] (N : Submodule R M) : Prop :=
+  ∀ W : Submodule R M, N ⊓ W ≤ τ.T M → W ≤ τ.T M
+
+/-- Corollary 6.16: a τ-large τ-pure submodule is large. -/
+theorem large_of_isPure_isTauLarge (τ : TorsionTheory R) {M : Type u}
+    [AddCommGroup M] [Module R M] {N : Submodule R M}
+    (hNpure : IsPure τ N) (hNlarge : IsTauLarge τ N) :
+    ∀ W : Submodule R M, N ⊓ W = ⊥ → W = ⊥ := by
+  intro W hW
+  have hle : N ⊓ W ≤ τ.T M := by rw [hW]; exact bot_le
+  have hWT : W ≤ τ.T M := hNlarge W hle
+  have hTN : τ.T M ≤ N := torsion_le_of_isPure τ hNpure
+  have hWN : W ≤ N := le_trans hWT hTN
+  have hWle : W ≤ N ⊓ W := le_inf hWN le_rfl
+  rw [hW] at hWle
+  exact le_bot_iff.mp hWle
+
+end TorsionBook.Chapter6
+\end{leancode}
+
+\begin{definition}[$\tau$-purely large]\label{def:6.16-purely-large}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. A $\tau$-pure submodule
+$N$ of a left $R$-module $M$ is \emph{$\tau$-purely large} in $M$ when there
+is no nonzero submodule $N'$ of $M$ disjoint from $N$ such that $N\oplus N'$
+is also $\tau$-pure in $M$.
+\end{definition}
+
+\begin{proposition}\label{prop:6.17}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $M$ be a left
+$R$-module having a submodule $N$. Let $\{M_i\mid i\in\Omega\}$ be a chain of
+submodules of $M$, each containing $N$ as a $\tau$-purely large submodule.
+Then $N$ is also $\tau$-purely large in $\bigcup_{i\in\Omega}M_i$.
+\end{proposition}
+
+\begin{proof}
+Without loss of generality, we may assume that $M=\bigcup_{i\in\Omega}M_i$.
+Suppose that there exists a nonzero submodule $N'$ of $M$ disjoint from $N$
+such that $N\oplus N'$ is $\tau$-pure in $M$. For each $i\in\Omega$ we have
+\[
+  N\subseteq N\oplus(N'\cap M_i)=(N+N')\cap M_i.
+\]
+But
+\[
+  M/[(N+N')\cap M_i]\cong(M_i+N')/(N+N')
+\]
+is a quotient of $M_i$ by a $\tau$-pure submodule, so it is
+$\tau$-torsionfree. Thus $N\oplus(N'\cap M_i)$ is $\tau$-pure in $M_i$,
+contradicting the assumption that $N$ is $\tau$-purely large in $M_i$ unless
+$N'\cap M_i=(0)$. Hence $N'\cap M_i=(0)$ for every $i$. Since the $M_i$ form
+a chain whose union is $M$, this forces $N'=(0)$, a contradiction.
+\end{proof}
+
+A torsion theory $\tau$ is \emph{pure inductive} when the union of an
+ascending chain of $\tau$-pure submodules of a left $R$-module is again
+$\tau$-pure. An important class of pure inductive torsion theories will be
+studied in Chapter 42. If $\tau$ is a pure inductive torsion theory and $M$ is
+a left $R$-module, then by Zorn's Lemma every set of $\tau$-pure submodules of
+$M$ has a maximal element.
+
+\begin{proposition}\label{prop:6.18}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$ such that the filter of
+$\tau$-dense left ideals of $R$ has a cofinal subset of finitely generated
+left ideals, then $\tau$ is pure inductive.
+\end{proposition}
+
+\begin{proof}
+Let $\{N_i\mid i\in\Omega\}$ be a chain of $\tau$-pure submodules of a left
+$R$-module $M$ and let $N=\bigcup_{i\in\Omega}N_i$. Pick an element
+$m\in M\setminus N$ and suppose that there is a $\tau$-dense left ideal $I$
+of $R$ contained in $(N:m)$. By the stated condition, we may assume that $I$
+is finitely generated, say $I=Ra_1+\cdots+Ra_k$. Then $a_jm\in N$ for each
+$j$, and so there exists $h\in\Omega$ such that $Ra_j\subseteq N_h$ for all
+$1\leqslant j\leqslant k$. Thus $Im\subseteq N_h$, contradicting the
+assumption that $N_h$ is $\tau$-pure in $M$, since $m\notin N$. Therefore
+$N$ is $\tau$-pure in $M$.
+\end{proof}
+
+In particular, if $R$ is left noetherian, then every torsion theory on
+$R$-$\mathbf{Mod}$ is pure inductive.
+
+\begin{proposition}\label{prop:6.19}
+If $\tau$ is a pure inductive torsion theory on $R$-$\mathbf{Mod}$ and if
+$N$ is a $\tau$-pure submodule of a left $R$-module $M$, then there exists a
+submodule $N'$ of $M$ such that $N$ is isomorphic to a $\tau$-purely large
+submodule of $M/N'$.
+\end{proposition}
+
+\begin{proof}
+The set of all submodules $N''$ of $M$ satisfying $N''\cap N=(0)$ and
+$N''\oplus N$ $\tau$-pure in $M$ is nonempty, since it contains $(0)$. By
+the hypothesis on $\tau$ and by Zorn's Lemma, it contains a maximal member
+$N'$. We have a canonical embedding $\alpha$ of $N$ into $M/N'$. Moreover,
+$N\alpha$ is $\tau$-purely large in $M/N'$. Indeed, if $M'/N'$ is a nonzero
+submodule of $M/N'$ disjoint from $N\alpha$ such that $(M'/N')+N\alpha$ is
+$\tau$-pure in $M/N'$, then $M'\cap N=(0)$ and $M'\oplus N$ is $\tau$-pure in
+$M$, contradicting the maximality of $N'$.
+\end{proof}
+
+\begin{proposition}\label{prop:6.20}
+For a left $R$-module $M$ and a torsion theory $\tau$ on
+$R$-$\mathbf{Mod}$ the following conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item the canonical inclusion map
+  \[
+    \bigoplus_{i\in\Omega}\operatorname{Hom}_R(M,N_i)
+    \longrightarrow \operatorname{Hom}_R\Big(M,\bigoplus_{i\in\Omega}N_i\Big)
+  \]
+  is an isomorphism for any set $\{N_i\mid i\in\Omega\}$ of
+  $\tau$-torsionfree left $R$-modules;
+  \item if $\{N_i\mid i\in\Omega\}$ is a set of $\tau$-torsionfree left
+  $R$-modules and if $\alpha\colon M\to\bigoplus_{i\in\Omega}N_i$ is an
+  $R$-homomorphism, then there exists a finite subset $\Lambda$ of $\Omega$
+  such that $M\alpha\subseteq\bigoplus_{i\in\Lambda}N_i$;
+  \item $M$ is not the union of a countably infinite chain of proper
+  $\tau$-pure submodules.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Conditions (1) and (2) are clearly equivalent.
+
+$(2)\Rightarrow(3)$. Let $N_1\subsetneq N_2\subsetneq\cdots$ be a countably
+infinite ascending chain of proper $\tau$-pure submodules of $M$ satisfying
+$\bigcup N_j=M$. Define an $R$-homomorphism $\alpha\colon M\to\bigoplus_j
+(M/N_j)$ by $\alpha\colon m\mapsto\langle m+N_j\rangle$. By (2), there exists
+a positive integer $k$ such that $M\alpha\subseteq M/N_1\oplus\cdots\oplus
+M/N_k$. This implies that $M=N_k$, contradicting the assumption that each
+$N_j$ is a proper submodule of $M$. Thus (3) holds.
+
+$(3)\Rightarrow(2)$. Let $\{N_i\mid i\in\Omega\}$ be a set of
+$\tau$-torsionfree left $R$-modules and let $\alpha\colon M\to\bigoplus_{i\in
+\Omega}N_i$ be an $R$-homomorphism. Suppose that $M\alpha$ is not contained
+in $\bigoplus_{i\in\Lambda}N_i$ for any finite subset $\Lambda$ of $\Omega$.
+Then, after relabeling, we may assume that $\alpha\pi_j\neq0$ for each
+natural number $j$, where $\pi_j\colon\bigoplus_{i\in\Omega}N_i\to N_j$ is
+the canonical projection. For each natural number $n$, set
+$W_n=\bigoplus_{j<n}N_j$. Then $W_1\subsetneq W_2\subsetneq\cdots$ is a
+countably infinite ascending chain of proper submodules of $\bigoplus_{i\in
+\Omega}N_i$. Define an $R$-homomorphism
+\[
+  \beta\colon M\longrightarrow\bigoplus\{N_j\mid j\in\mathbb{N}\}
+\]
+by $\beta\colon m\mapsto\sum_j m\alpha\pi_j$, and for each natural number $n$
+set $M_n=W_n\beta^{-1}$. Then $M_1\subsetneq M_2\subsetneq\cdots$ is a
+countably infinite ascending chain of proper $\tau$-pure submodules of $M$
+satisfying $\bigcup M_j=M$. This contradicts (3).
+\end{proof}
+
+\section{Exercises}\label{sec:6.3}
+
+\begin{exercise}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$, then a left $R$-module
+$M$ is $\tau$-direct if and only if for every nonzero submodule $N$ of $M$
+there exists a direct summand $N'$ of $M$ such that $N$ is $\tau$-dense in
+$N'$. Show that a left $R$-module $M$ is $\tau$-direct if and only if every
+$\tau$-pure submodule of $M$ is a direct summand of $M$.
+\end{exercise}
+
+\begin{exercise}[Nishida, 1977a]
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $N$ be a
+submodule of a left $R$-module $M$ which is a direct summand of its
+$\tau$-purification $N'$ in $M$. Show that for each element $x$ of $N'$ there
+exists an element $y$ of $N$ satisfying $(0:x-y)\supseteq(M:x)$.
+\end{exercise}
+
+\begin{exercise}[Bueso and Torrecillas, 1983a]
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. Show that a submodule
+$N$ of a left $R$-module $M$ is $\tau$-pure in $M$ if and only if
+$\mathcal{P}_\tau(N)\subseteq\mathcal{P}_\tau(M)$.
+\end{exercise}
+
+\begin{exercise}[Bueso and Torrecillas, 1983a]
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. Show that a submodule
+$N$ of a left $R$-module $M$ is $\tau$-dense in $M$ if and only if the map
+from $\mathcal{P}_\tau(N)$ to $\mathcal{P}_\tau(M)$ which sends each
+submodule $N'$ of $N$ to its $\tau$-purification in $M$ is a lattice
+isomorphism.
+\end{exercise}
+
+\begin{exercise}
+Show that the following conditions are equivalent for torsion theories
+$\tau$, $\tau'$, and $\sigma$ on $R$-$\mathbf{Mod}$:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\tau\wedge\tau'\leqslant\sigma$;
+  \item every left ideal $H$ of $R$ which is $\sigma$-pure and
+  $\tau'$-dense in $R$ is $\tau$-dense in $R$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Chew, 1965]
+An operator $I\mapsto I^c$ on the modular lattice of left ideals of $R$ is a
+modular closure operator if and only if the following conditions are
+satisfied:
+\begin{enumerate}[label=(\arabic*)]
+  \item $I\subseteq I^c$ for all left ideals $I$ of $R$;
+  \item $I^c=I^{cc}$ for all left ideals $I$ of $R$;
+  \item $I\subseteq H\Rightarrow I^c\subseteq H^c$ for all left ideals $I$
+  and $H$ of $R$;
+  \item $(I^c:a)=(I:a)^c$ for all left ideals $I$ of $R$ and elements $a$ of
+  $R$.
+\end{enumerate}
+Show that for any modular closure operator $I\mapsto I^c$ there exists a
+torsion theory $\tau$ on $R$-$\mathbf{Mod}$ such that $I^c$ is the
+$\tau$-purification of $I$ in $R$ for any left ideal $I$ of $R$.
+\end{exercise}
+
+\begin{exercise}[G\'omez, 1985a]
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $N$, $W$ be
+submodules of a left $R$-module $M$. Show that:
+\begin{enumerate}[label=(\arabic*)]
+  \item if $N\subseteq W$ and $N$ is $\tau$-large in $M$, then $W$ is
+  $\tau$-large in $M$;
+  \item if $N$ is $\tau$-large in $W$ and $W$ is $\tau$-large in $M$, then
+  $N$ is $\tau$-large in $M$;
+  \item if $N$ and $W$ are both $\tau$-large in $M$, then so is $N\cap W$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[G\'omez, 1985a]
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $\alpha\colon
+M\to N$ be an $R$-homomorphism. If $W$ is a $\tau$-large submodule of $N$,
+show that $W\alpha^{-1}$ is a $\tau$-large submodule of $M$.
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\textbf{6.1.} If every $\tau$-pure submodule is a direct summand, then for a
+nonzero submodule $N$ of $M$ its $\tau$-purification $N'$ is a direct summand
+of $M$ and $N$ is $\tau$-dense in $N'$. Conversely, if $M$ is $\tau$-direct
+and $P$ is $\tau$-pure in $M$, write $M=P\oplus Q$. If $Q\neq(0)$, choose a
+direct summand $Q'$ of $M$ contained in $Q$ with $Q$ $\tau$-dense in $Q'$.
+Then $P$ is contained in the proper submodule $P\oplus Q'$, and the quotient
+$M/(P\oplus Q')\cong Q/Q'$ is $\tau$-torsion. This contradicts the purity of
+$P$ in $M$.
+
+\textbf{6.5.} Assume (2) and let $H$ be a $\sigma$-pure, $\tau'$-dense left
+ideal of $R$. If $H$ is not $\tau$-dense, then $H$ is contained in some
+maximal left ideal $K$ of $R$ which is not $\tau$-dense. Using the definition
+of the meet of torsion theories one obtains a contradiction with
+$\tau\wedge\tau'\leqslant\sigma$; the details are a direct modification of
+the proof of Proposition 2.15 of \cite[Chapter 2]{Golan1986}.
+
+\textbf{6.7.} For (2), note that if $N\cap W\subseteq T_\tau(M)$ and
+$W\nsubseteq T_\tau(M)$, then $(W+T_\tau(M))/T_\tau(M)$ is a nonzero
+submodule of $U_\tau(M)$; one checks directly that its intersection with
+$(N+T_\tau(M))/T_\tau(M)$ is zero, contradicting that $N$ is $\tau$-large in
+$M$. Part (3) follows by applying (2) to the inclusions $N\cap W\subseteq N$
+and $N\cap W\subseteq W$.
+
+\textbf{6.8.} Let $W$ be a submodule of $M$ with $W\cap W\alpha^{-1}\subseteq
+T_\tau(M)$. Then $W\alpha\cap W=(W\alpha)\cap(W\alpha)\cap N$; more
+precisely, $(W\cap M\alpha^{-1})\alpha=W\alpha\cap M$, and this is contained
+in $T_\tau(N)$ because $T_\tau(M)\alpha^{-1}$ contains the preimage of
+$T_\tau(N)$. Since $W$ is $\tau$-large in $N$, it follows that
+$W\alpha^{-1}\subseteq T_\tau(M)$.

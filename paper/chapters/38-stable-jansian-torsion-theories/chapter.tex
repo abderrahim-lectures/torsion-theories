@@ -1,0 +1,1050 @@
+\chapter{Stable jansian torsion theories}
+\label{chap:38}
+
+Let $R$ be a ring with identity and let $R$-mod be the category of unitary
+left $R$-modules. Recall that a torsion theory $\tau$ on $R$-mod is
+\emph{stable} when the class of $\tau$-torsion modules is closed under
+taking injective hulls. It is \emph{jansian} when the class of
+$\tau$-torsion modules is closed under taking direct products
+\cite[Chapter 3]{Golan1986}. The set of all jansian torsion theories on
+$R$-mod is denoted by $R$-jans, and the set of all stable and jansian
+torsion theories is denoted by $R$-sjans. The set $R$-jans is closed under
+taking arbitrary meets in $R$-tors \cite[Chapter 3]{Golan1986}.
+
+For a torsion theory $\tau$ we write:
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+  \item $T_{\tau}(M)$ for the $\tau$-torsion submodule of a module $M$,
+    and $U_{\tau}(M)=M/T_{\tau}(M)$;
+  \item $C_{\tau}(M)$ for the unique maximal $\tau$-cotorsionfree
+    submodule of $M$ \cite[Chapter 7]{Golan1986};
+  \item $L_{\tau}(M)$ for the intersection of all $\tau$-dense submodules
+    of $M$, and $L_{\tau}(R)$ for the corresponding ideal of $R$
+    \cite[Chapter 4]{Golan1986};
+  \item $W(\tau)=L_{\tau}(R)\otimes_R L_{\tau}(R)$
+    \cite[Chapter 4]{Golan1986};
+  \item $\tau^{\perp}$ for the pseudocomplement of $\tau$ in $R$-tors
+    \cite[Chapter 29]{Golan1986}.
+\end{itemize}
+We follow \cite[Chapter 38]{Golan1986}.
+
+\section{Characterizations of stable jansian theories}
+\label{sec:38.1}
+
+\begin{example}[Raggi \& Rios, 1983; Golan 38.1]
+\label{ex:38.1}
+Every generalization of $\tau_G^{\perp\perp}$ in $R$-tors is both stable
+and jansian. Here $\tau_G$ is the Goldie torsion theory and
+$\tau^{\perp\perp}=(\tau^{\perp})^{\perp}$.
+\end{example}
+
+The next proposition is the main result of the chapter. It gives eighteen
+conditions equivalent to stability for a jansian torsion theory.
+
+\begin{proposition}[Golan 38.2]
+\label{prop:38.2}
+For a jansian torsion theory $\tau$ on $R$-mod the following conditions
+are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\tau$ is stable;
+  \item The class of all $\tau$-cotorsionfree left $R$-modules is closed
+    under taking submodules;
+  \item $C_{\tau}(N)=N\cap C_{\tau}(M)$ for any submodule $N$ of a left
+    $R$-module $M$;
+  \item $C_{\tau}(I)=I\cap C_{\tau}(R)$ for any left ideal $I$ of $R$;
+  \item $I=L_{\tau}(R)I$ for any left ideal $I$ of $R$ contained in
+    $L_{\tau}(R)$;
+  \item A left $R$-module $M$ is $\tau^{\perp}$-torsion if and only if
+    $L_{\tau}(R)M=M$;
+  \item $x\in L_{\tau}(R)x$ for every element $x$ of $W(\tau)$;
+  \item For any left $R$-module $M$, the canonical map
+    $L_{\tau}(R)\otimes_R M\to L_{\tau}(R)M$ is an isomorphism;
+  \item $R/L_{\tau}(R)$ is flat as a right $R$-module;
+  \item There exists a torsion theory $\sigma$ on $R$-tors satisfying the
+    condition that a left $R$-module is $\sigma$-torsionfree if and only
+    if it is $\tau$-torsion;
+  \item A left $R$-module is $\tau^{\perp}$-torsionfree if and only if it
+    is $\tau$-torsion;
+  \item If $a_1,\dots,a_n$ are elements of $L_{\tau}(R)$, then
+    $\bigcap_{i=1}^n(0:a_i)+L_{\tau}(R)=R$;
+  \item If $a$ is an element of $L_{\tau}(R)$, then
+    $(0:a)+L_{\tau}(R)=R$;
+  \item Every $\tau$-torsionfree left $R$-module is $\tau$-projective;
+  \item Injective left $[R/L_{\tau}(R)]$-modules are injective as left
+    $R$-modules;
+  \item Injective hulls of simple modules in $[R/L_{\tau}(R)]$-mod are
+    injective as left $R$-modules;
+  \item $[R/L_{\tau}(R)]$-mod has an injective cogenerator which is
+    injective as a left $R$-module;
+  \item Every colocalization of a left $R$-module at $\tau$ is an
+    $R$-monomorphism.
+\end{enumerate}
+Moreover, if these conditions hold, then $\tau^{\perp}$ is the complement
+of $\tau$ in $R$-tors.
+\end{proposition}
+
+\begin{proof}
+We prove the implications in several cycles.
+
+(1)$\Rightarrow$(2). This is a consequence of Proposition 7.5 of
+\cite{Golan1986}.
+
+(2)$\Rightarrow$(3)$\Rightarrow$(4). These implications follow directly
+from the definition of $C_{\tau}$ as the unique maximal
+$\tau$-cotorsionfree submodule (Proposition 7.7 of \cite{Golan1986}).
+
+(4)$\Rightarrow$(5). Since $\tau$ is jansian, $C_{\tau}(R)=L_{\tau}(R)$.
+If $I$ is a left ideal of $R$ contained in $L_{\tau}(R)$, then by (4) and
+by Propositions 7.8 and 7.10 of \cite{Golan1986} we have
+\[
+  I=I\cap L_{\tau}(R)=C_{\tau}(I)=L_{\tau}(R)I.
+\]
+
+(5)$\Rightarrow$(3). Let $N$ be a submodule of a left $R$-module $M$. We
+always have $C_{\tau}(N)\subseteq N\cap C_{\tau}(M)$. Conversely, let
+$x\in N\cap C_{\tau}(M)$. Write
+\[
+  x=r_1m_1+\cdots+r_nm_n
+\]
+with $m_j\in M$ and $r_j\in L_{\tau}(R)$. We claim that there exists
+$a\in L_{\tau}(R)$ with $x=ax$. We prove the claim by induction on $n$.
+For $n=1$, condition (5) gives $Rr_1=L_{\tau}(R)r_1$, so there is
+$a\in L_{\tau}(R)$ with $ar_1=r_1$, and then $ax=r_1m_1=x$. Assume that
+the claim holds for $n-1$ and write $x=a'y+r_nm_n$, where
+$y=r_1m_1+\cdots+r_{n-1}m_{n-1}$ and $a'\in L_{\tau}(R)$. By (5),
+$Ra'=L_{\tau}(R)a'$, so there is $b_1\in L_{\tau}(R)$ with $a'=b_1a'$.
+Similarly $r_n-b_1r_n\in L_{\tau}(R)$, so there is $b_2\in L_{\tau}(R)$
+with $b_2(r_n-b_1r_n)=r_n-b_1r_n$. Put $a=b_1+b_2-b_2b_1$. A direct
+calculation gives $ax=x$, and $a\in L_{\tau}(R)$. Thus $x=ax$ with
+$a\in L_{\tau}(R)$ and $x\in N$, so $x\in L_{\tau}(R)N=C_{\tau}(N)$.
+Therefore $C_{\tau}(N)=N\cap C_{\tau}(M)$.
+
+(2)$\Rightarrow$(6). By Proposition 29.9 of \cite{Golan1986}, a left
+$R$-module is $\tau^{\perp}$-torsion if and only if it is
+$\tau$-cotorsionfree. By Propositions 7.8 and 7.10 of \cite{Golan1986},
+this is equivalent to $L_{\tau}(R)M=M$ when $\tau$ is jansian.
+
+(6)$\Rightarrow$(7). By definition, $L_{\tau}(R)$ is idempotent, so
+$L_{\tau}(R)W(\tau)=W(\tau)$. Hence $W(\tau)$ is
+$\tau^{\perp}$-torsion by (6). Proposition 29.14 of \cite{Golan1986} now
+gives $x\in L_{\tau}(R)x$ for every $x\in W(\tau)$.
+
+(7)$\Rightarrow$(1). Let $M$ be a $\tau$-torsion left $R$-module, and
+suppose that $\alpha\colon W(\tau)\to E(M)$ is a nonzero
+$R$-homomorphism. Choose $x\in W(\tau)$ with $x\alpha\neq0$. Since $M$ is
+large in $E(M)$, there exists $r\in R$ with $0\neq rx\alpha\in M$. By (7)
+there is $a\in L_{\tau}(R)$ with $rx=arx$. Define an $R$-homomorphism
+$\beta\colon W(\tau)\to M$ by
+\[
+  \beta\colon\sum(c_j\otimes d_j)\mapsto\sum c_jd_jrx.
+\]
+Then $\beta$ is nonzero because $arx\in\operatorname{im}\beta$. Hence
+$\operatorname{Hom}_R(W(\tau),M)\neq(0)$, contradicting the assumption
+that $M$ is $\tau$-torsion (Proposition 4.21 of \cite{Golan1986}).
+Therefore $\operatorname{Hom}_R(W(\tau),E(M))=(0)$, so $E(M)$ is
+$\tau$-torsion and $\tau$ is stable.
+
+(1)$\Rightarrow$(8). Let $M$ be a left $R$-module, and let
+\[
+  (0)\to N\to F\to M\to(0)
+\]
+be an exact sequence of left $R$-modules in which $F$ is flat. Then
+$L_{\tau}(R)N$ is a $\tau$-dense submodule of $L_{\tau}(R)F\cap N$. By
+Zorn's Lemma, there is a submodule $N'$ of $L_{\tau}(R)F$ containing
+$L_{\tau}(R)N$ and maximal with respect to
+\[
+  N'\cap[L_{\tau}(R)F\cap N]=L_{\tau}(R)N.
+\]
+Then $[L_{\tau}(R)F\cap N]/L_{\tau}(R)N$ is isomorphic to
+$[(L_{\tau}(R)F\cap N)+N']/N'$, and this is a large submodule of
+$L_{\tau}(R)F/N'$. Since $\tau$ is stable, $L_{\tau}(R)F/N'$ is
+$\tau$-torsion. Thus
+\[
+  L_{\tau}(R)F/N'=L_{\tau}(R)[L_{\tau}(R)F/N']=(0),
+\]
+so $N'=L_{\tau}(R)F$. Therefore $L_{\tau}(R)F\cap N=L_{\tau}(R)N$. A
+standard flatness argument now shows that the canonical map
+$L_{\tau}(R)\otimes_RM\to L_{\tau}(R)M$ is an isomorphism.
+
+(8)$\Rightarrow$(9). For a left $R$-module $M$, consider the commutative
+diagram with exact rows
+\[
+  \begin{array}{ccccccc}
+    0&\to&\operatorname{Tor}_1^R(R/L_{\tau}(R),M)&\to&
+      L_{\tau}(R)\otimes_R M&\to&R\otimes_R M\\[-2pt]
+    &&&&\Big\downarrow\theta&&\Big\downarrow\cong\\[-2pt]
+    0&\to&&&L_{\tau}(R)M&\to&M
+  \end{array}
+\]
+in which $\theta$ is an isomorphism by (8). The map
+$L_{\tau}(R)\otimes_RM\to R\otimes_RM$ is therefore monic. Since
+$\operatorname{Tor}_1^R(R/L_{\tau}(R),M)$ is its kernel, it follows that
+$\operatorname{Tor}_1^R(R/L_{\tau}(R),M)=(0)$ for every left
+$R$-module $M$. Hence $R/L_{\tau}(R)$ is flat as a right $R$-module.
+
+(9)$\Rightarrow$(10). By Proposition 1.7 of \cite{Golan1986}, the class
+of $\tau$-torsion left $R$-modules is closed under submodules and
+homomorphic images. Since $\tau$ is jansian, it is also closed under
+direct products. By (9), for every left ideal $I$ of $R$ we have
+$I\cap L_{\tau}(R)=L_{\tau}(R)I$ \cite[Chapter 4]{Golan1986}. Let $M$ be
+a $\tau$-torsion left $R$-module and let $x$ be a nonzero element of
+$E(M)$. Suppose that $L_{\tau}(R)x\neq(0)$. Since $M$ is large in $E(M)$,
+we get $M\cap L_{\tau}(R)x\neq(0)$. Hence there is
+$a\in L_{\tau}(R)\cap(M:x)$. Then
+\[
+  ax\in L_{\tau}(R)(M:x)x\subseteq L_{\tau}(M)=(0).
+\]
+Thus $L_{\tau}(R)x=(0)$ for every $x\in E(M)$, and $E(M)$ is
+$\tau$-torsion. Proposition 1.10 of \cite{Golan1986} now gives the
+torsion theory $\sigma$ with the required property.
+
+(10)$\Rightarrow$(11). From (10) it follows that a left $R$-module is
+$\sigma$-torsion exactly when $L_{\tau}(R)M=M$. Proposition 29.14 of
+\cite{Golan1986} gives $\tau^{\perp}\leq\sigma$. Conversely, if $M$ is
+$\sigma$-torsion and $m\in M$, then $Rm$ is $\sigma$-torsion, so
+\[
+  m\in Rm=L_{\tau}(R)Rm=L_{\tau}(R)m.
+\]
+Hence $M$ is $\tau^{\perp}$-torsion. Thus $\sigma\leq\tau^{\perp}$, and
+equality holds. This proves (11).
+
+(11)$\Rightarrow$(1). Let $M$ be a $\tau$-torsion left $R$-module. By
+(11), $M$ is $\tau^{\perp}$-torsionfree. Suppose that $E(M)$ is not
+$\tau$-torsion. By (11), $E(M)$ is not $\tau^{\perp}$-torsionfree, so it
+contains a nonzero $\tau^{\perp}$-torsion submodule $N$. Since $M$ is
+large in $E(M)$, we have $N\cap M\neq(0)$. But $N\cap M$ is both
+$\tau^{\perp}$-torsion and $\tau^{\perp}$-torsionfree, a contradiction.
+Thus $E(M)$ is $\tau$-torsion, and $\tau$ is stable.
+
+(11)$\Rightarrow$(12). Since $L_{\tau}(R)$ is idempotent, condition (6)
+(with (11)$\Rightarrow$(1)$\Rightarrow$(2)$\Rightarrow$(6)) shows that
+$L_{\tau}(R)$ is $\tau^{\perp}$-torsion. Hence for every
+$a\in L_{\tau}(R)$ the quotient $R/(0:a)\cong Ra$ is
+$\tau^{\perp}$-torsion, so $(0:a)$ is $\tau^{\perp}$-dense in $R$. The
+intersection of finitely many dense left ideals is dense, so
+$\bigcap_{i=1}^n(0:a_i)$ is $\tau^{\perp}$-dense in $R$. By Proposition
+29.4 of \cite{Golan1986},
+\[
+  \bigcap_{i=1}^n(0:a_i)+L_{\tau}(R)=R.
+\]
+
+(12)$\Rightarrow$(13). This is immediate by taking $n=1$.
+
+(13)$\Rightarrow$(9). Let $a\in L_{\tau}(R)$. By (13), we can write
+$1=a'+b$ with $a'\in L_{\tau}(R)$ and $b\in(0:a)$. Then
+\[
+  a=a'a+ba=a'a\in L_{\tau}(R)a.
+\]
+By Chase's flatness criterion \cite[Chase, 1960]{Golan1986}, this shows that
+$R/L_{\tau}(R)$ is flat as a right $R$-module.
+
+(2)$\Rightarrow$(14). The fact that (2) implies (14) is a direct
+consequence of Propositions 11.5, 7.8 and 7.10 of \cite{Golan1986}.
+Conversely, assume (14). Let $M$ be a $\tau$-cotorsionfree left
+$R$-module and let $N$ be a submodule of $M$. We have an exact sequence
+\[
+  (0)\to N/C_{\tau}(N)\to M/C_{\tau}(N)\to M/N\to(0)
+\]
+in $R$-mod. Since $M$ is $\tau$-cotorsionfree, so is $M/N$, and by (14)
+it is $\tau$-projective. Thus this sequence splits, whence
+\[
+  M/C_{\tau}(N)\cong M/N\oplus N/C_{\tau}(N).
+\]
+Therefore we obtain an induced $R$-epimorphism
+$M\to M/C_{\tau}(N)\to N/C_{\tau}(N)$, and so $N/C_{\tau}(N)$ is
+$\tau$-cotorsionfree. Since it is also $\tau$-torsion, this implies
+$N=C_{\tau}(N)$. Hence $N$ is $\tau$-cotorsionfree, and (2) holds.
+
+(9)$\Rightarrow$(15). This is a standard homological algebra fact: when
+$R/L$ is flat as a right $R$-module, every injective left $[R/L]$-module
+is injective as a left $R$-module.
+
+(15)$\Rightarrow$(16). This implication is immediate.
+
+(16)$\Rightarrow$(17). Let $\{N_i\mid i\in\Omega\}$ be a complete set of
+representatives of the isomorphism classes of simple left
+$[R/L_{\tau}(R)]$-modules. Then
+$\prod_{i\in\Omega}E(N_i)$ is an injective cogenerator in
+$[R/L_{\tau}(R)]$-mod, and by (16) it is injective as a left
+$R$-module.
+
+(17)$\Rightarrow$(9). Set $S=R/L_{\tau}(R)$, and let $E$ be an injective
+cogenerator of $S$-mod which is injective as a left $R$-module. Then
+$E\cong\operatorname{Hom}_S(S,E)$ in $R$-mod, and for every left
+$R$-module $M$ we have
+\[
+  (0)=\operatorname{Ext}^1_R(M,E)
+   \cong\operatorname{Ext}^1_R(M,\operatorname{Hom}_S(S,E))
+   \cong\operatorname{Hom}_S(\operatorname{Tor}_1^R(S,M),E).
+\]
+Since $E$ is a cogenerator of $S$-mod, it follows that
+$\operatorname{Tor}_1^R(S,M)=(0)$ for every left $R$-module $M$. Hence
+$S$ is flat as a right $R$-module.
+
+(1)$\Rightarrow$(18). Let $\alpha\colon N\to M$ be a colocalization of
+$M$ at $\tau$. By definition, $N$ is $\tau$-cotorsionfree and
+$\ker(\alpha)$ is $\tau$-torsion. By Proposition 7.5 of
+\cite{Golan1986}, $\ker(\alpha)$ is also $\tau$-cotorsionfree, so
+$\ker(\alpha)=(0)$. Thus $\alpha$ is an $R$-monomorphism.
+
+(18)$\Rightarrow$(14). Let $M$ be a $\tau$-torsionfree left $R$-module.
+By Proposition 28.6 of \cite{Golan1986}, it has a colocalization
+$\alpha\colon M\to M'$ at $\tau$, which is an $R$-monomorphism by (18).
+By definition, $\operatorname{coker}(\alpha)$ is $\tau$-torsion, and by
+Proposition 7.2 of \cite{Golan1986} it is $\tau$-cotorsionfree. Thus
+$\operatorname{coker}(\alpha)=(0)$, so $\alpha$ is an isomorphism. In
+particular, $M$ is $\tau$-projective.
+
+Finally, assume that all of these conditions hold. By (11), there is no
+nonzero left $R$-module which is both $\tau$-torsionfree and
+$\tau^{\perp}$-torsionfree, so $\tau\vee\tau^{\perp}=\chi$. Since
+$\tau\wedge\tau^{\perp}=\xi$, the theory $\tau^{\perp}$ is the
+complement of $\tau$ in $R$-tors.
+\end{proof}
+
+\begin{corollary}[Golan 38.3]
+\label{cor:38.3}
+If $\tau$ is a stable jansian torsion theory on $R$-mod, then
+\[
+  L_{\tau}(R)=T_{\tau^{\perp}}(R).
+\]
+\end{corollary}
+
+\begin{proof}
+This follows from Proposition \ref{prop:38.2}, Proposition 7.10 of
+\cite{Golan1986}, and the remarks before Proposition 7.8 of
+\cite{Golan1986}. In detail, $L_{\tau}(R)$ is the
+intersection of the $\tau$-dense left ideals and is also
+$T_{\tau^{\perp}}(R)$ by condition (11) of Proposition \ref{prop:38.2}.
+\end{proof}
+
+\begin{corollary}[Golan 38.4]
+\label{cor:38.4}
+If $\tau$ is a stable jansian torsion theory on $R$-mod, then the functor
+$K_{\tau}()=W(\tau)\otimes_R()$ is exact.
+\end{corollary}
+
+\begin{proof}
+By Proposition \ref{prop:38.2}, $R/L_{\tau}(R)$ is a flat right
+$R$-module. Since $R$ is flat as a right $R$-module, the exact sequence
+\[
+  (0)\to L_{\tau}(R)\to R\to R/L_{\tau}(R)\to(0)
+\]
+shows that $L_{\tau}(R)$ is flat as a right $R$-module
+\cite[Bourbaki, 1961, p.~16]{Golan1986}. Thus $W(\tau)$ is also flat
+as a right $R$-module, and so
+$K_{\tau}()=W(\tau)\otimes_R()$ is exact.
+\end{proof}
+
+\begin{corollary}[Golan 38.5]
+\label{cor:38.5}
+If $\tau$ is a stable jansian torsion theory on $R$-mod, then
+$Q_{\tau}()$ is naturally equivalent to
+$\operatorname{Hom}_R(L_{\tau}(R),)$.
+\end{corollary}
+
+\begin{proof}
+From the exact sequence
+\[
+  (0)\to L_{\tau}(R)\to R\to R/L_{\tau}(R)\to(0)
+\]
+and Proposition \ref{prop:38.2} we deduce that $L_{\tau}(R)$ is flat as a
+right $R$-module. Tensoring this sequence with $L_{\tau}(R)$, we see that
+\[
+  L_{\tau}(R)\cong L_{\tau}(R)\otimes_R L_{\tau}(R)=W(\tau).
+\]
+The result now follows by Proposition 26.10 of \cite{Golan1986}.
+\end{proof}
+
+\begin{corollary}[Golan 38.6]
+\label{cor:38.6}
+If $P$ is a projective left $R$-module, then a sufficient condition for
+$\eta(P)$ to be stable is that every $\eta(P)$-cotorsionfree left
+$R$-module is flat.
+\end{corollary}
+
+\begin{proof}
+Let $\Omega$ be a nonempty set and let $x$ be a nonzero element of
+$P^{(\Omega)}$. Then $P^{(\Omega)}/Rx$ is $\eta(P)$-cotorsionfree and,
+by hypothesis, is flat. Therefore there exists an $R$-homomorphism
+$\alpha$ from $P^{(\Omega)}$ to $Rx$ satisfying $x\alpha=x$. Since
+$P^{(\Omega)}$ is $\eta(P)$-cotorsionfree, we have
+$L_{\eta(P)}(R)P^{(\Omega)}=P^{(\Omega)}$ and so, in particular, we can
+write $x=\sum a_iy_i$, where the $a_i$ are elements of
+$L_{\eta(P)}(R)$ and the $y_i$ are elements of $P^{(\Omega)}$. Then for
+any element $r$ of $R$ we have
+\[
+  rx=rx\alpha=\sum ra_i(y_i\alpha)\in L_{\eta(P)}(R)Rx
+\]
+and so $Rx=L_{\eta(P)}(R)x$. Therefore $Rx$ is
+$\eta(P)$-cotorsionfree for any element $x$ of $P^{(\Omega)}$. Thus any
+submodule of $P^{(\Omega)}$ is $\eta(P)$-cotorsionfree. If $N$ is a
+submodule of an arbitrary $\eta(P)$-cotorsionfree left $R$-module $M$ and
+if $\alpha\colon P^{(\Omega)}\to M$ is an $R$-epimorphism, set
+$P'=N\alpha^{-1}\subseteq P^{(\Omega)}$. Then $P'$ is
+$\eta(P)$-cotorsionfree and hence so is $N$. By Proposition
+\ref{prop:38.2}, this implies that $\eta(P)$ is stable.
+\end{proof}
+
+\section{Examples}
+\label{sec:38.2}
+
+\begin{example}[Kielpinski, 1971; Skornjakov, 1967; Golan 38.7]
+\label{ex:38.7}
+Let $R$ be the algebra over $GF(2)$ with basis $\{1,e,f,g\}$ in which $1$
+is the multiplicative identity and multiplication is otherwise defined by
+\[
+  e^2=e,\qquad fe=f,\qquad eg=g,
+\]
+and
+\[
+  ef=f^2=fg=gf=g^2=ge=0.
+\]
+Then
+\[
+  I=\{0,f,g,f+g,1+e,1+e+f,1+e+g,1+e+f+g\}
+\]
+is an idempotent ideal of $R$ and so is $L_{\tau}(R)$ for some jansian
+torsion theory $\tau$ on $R$-mod. However, $H=\{0,g\}$ is a left ideal of
+$R$ contained in $I$ and satisfying $IH=(0)$. By Proposition
+\ref{prop:38.2}, this implies that $\tau$ is not stable.
+\end{example}
+
+\begin{example}[Golan 38.8]
+\label{ex:38.8}
+A ring $R$ is \emph{left weakly regular} if and only if $R/I$ is a flat
+right $R$-module for every ideal $I$ of $R$. In particular, every ideal
+of a left weakly regular ring is idempotent. Therefore, by Proposition
+\ref{prop:38.2}, to every ideal of a left weakly regular ring $R$ there
+corresponds a stable jansian torsion theory $\tau$ defined by the
+condition that a left $R$-module $M$ is $\tau$-torsion if and only if
+$IM=(0)$. Feigelstock \cite[Feigelstock, 1978]{Golan1986} observed that any left
+weakly regular ring $R$ can be embedded as an ideal in a ring $S$ such
+that $S/R$ is a commutative regular ring.
+\end{example}
+
+\begin{example}[Ikeyama, 1981; Golan 38.9]
+\label{ex:38.9}
+In Example 1.13 of \cite{Golan1986} we saw that if $I$ is a left ideal of
+$R$ and if $A=\{1-a\mid a\in I\}$ is a left Ore set, then $I$ defines a
+torsion theory $\mu(A)$ having the property that a left ideal $K$ of $R$
+is $\tau$-dense in $R$ if and only if $I+K=R$. If $I$ has a supplement
+$H$ (that is, if $I+H=R$ and $H$ is minimal with respect to this
+property), then $\mu(A)$ is jansian and $L_{\mu(A)}(R)=H$. Thus $H$ must
+be an ideal of $R$. Moreover, if for every element $(a,r)$ of $I\times R$
+satisfying $r(1-a)=0$ there exists an element $b$ of $I$ satisfying
+$(1-b)r=0$, then $H=Re$ for some idempotent $e$ of $R$. In this case we
+can form the ring
+\[
+  RA^{-1}=(R\times A)/{\sim},
+\]
+where $\sim$ is the equivalence relation defined by $(r,a)\sim(s,b)$ if
+and only if there exist elements $t$ and $u$ of $R$ such that $tr=us$ and
+$ta=ub$. Addition and multiplication in this ring are defined by
+\[
+  (r,a)+(s,b)=(tr+us,ta),
+  \qquad
+  (r,a)\cdot(s,b)=(tr,tab).
+\]
+Also, $RA^{-1}\cong R_{\mu(A)}$. In particular, this situation occurs if
+$\tau$ is stable and jansian.
+\end{example}
+
+\section{The ideal \texorpdfstring{$L_{\tau}(R)$}{L\_tau(R)} and stability}
+\label{sec:38.3}
+
+A left $R$-module $M$ is \emph{regular} if, for every $m\in M$,
+there is an $R$-homomorphism $\alpha\colon M\to R$ with $m=(m\alpha)m$.
+
+\begin{proposition}[Golan 38.10]
+\label{prop:38.10}
+A sufficient condition for a jansian torsion theory $\tau$ on $R$-mod to
+be stable is that $W(\tau)$ be a regular left $R$-module.
+\end{proposition}
+
+\begin{proof}
+Since $W(\tau)=L_{\tau}(R)W(\tau)$, for any $R$-homomorphism $\alpha$ from
+$W(\tau)$ to $R$ we have
+\[
+  W(\tau)\alpha=L_{\tau}(R)W(\tau)\alpha\subseteq L_{\tau}(R).
+\]
+If $W(\tau)$ is regular and $x\in W(\tau)$, then there exists an
+$R$-homomorphism $\alpha\colon W(\tau)\to R$ such that $x=(x\alpha)x$.
+Since $x\alpha\in L_{\tau}(R)$, we get $x\in L_{\tau}(R)x$. The result
+now follows from condition (7) of Proposition \ref{prop:38.2}.
+\end{proof}
+
+\begin{proposition}[Golan 38.11]
+\label{prop:38.11}
+Let $\mathcal{A}$ be a set of nonisomorphic projective elements of
+$R$-simp. Then:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\chi(\mathcal{A})$ is a stable jansian torsion theory;
+  \item $\xi(\mathcal{A})=\chi(R\text{-}\mathrm{simp}\setminus\mathcal{A})$;
+  \item The elements of $\mathcal{A}$ are injective if and only if
+    $\operatorname{Hom}_R(E(M),E(N))=(0)$ for every $M\in\mathcal{A}$ and
+    $N\in R\text{-}\mathrm{simp}\setminus\mathcal{A}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $P$ be the direct sum of the elements of $\mathcal{A}$. As in the
+proof of Proposition 7.13 of \cite{Golan1986}, we see that
+$\chi(\mathcal{A})=\eta(P)$. Then (1) follows from Proposition 7.13 and
+Corollary \ref{cor:38.6}.
+
+(2) If $N\in\mathcal{A}$ and $N'\in R\text{-}\mathrm{simp}\setminus
+\mathcal{A}$, then $\operatorname{Hom}_R(N,E(N'))=(0)$, so
+$\xi(\mathcal{A})\leq\chi(R\text{-}\mathrm{simp}\setminus\mathcal{A})$.
+Assume that this inequality is strict, and let $M$ be a nonzero
+finitely-generated left $R$-module which is
+$\chi(R\text{-}\mathrm{simp}\setminus\mathcal{A})$-torsion and
+$\xi(\mathcal{A})$-torsionfree. Then $M$ has a maximal submodule $N$.
+Since $M/N$ is a simple left $R$-module which is
+$\chi(R\text{-}\mathrm{simp}\setminus\mathcal{A})$-torsion, we see that
+it is isomorphic to an element of $\mathcal{A}$. This element is
+projective, hence isomorphic to a direct summand of $M$. Thus $M$ has a
+submodule isomorphic to an element of $\mathcal{A}$, contradicting the
+assumption that $M$ is $\xi(\mathcal{A})$-torsionfree. Hence
+$\xi(\mathcal{A})=\chi(R\text{-}\mathrm{simp}\setminus\mathcal{A})$.
+
+(3) If every element of $\mathcal{A}$ is injective, then
+$\operatorname{Hom}_R(E(M),E(N))=(0)$ for every $M\in\mathcal{A}$ and
+every $N\in R\text{-}\mathrm{simp}\setminus\mathcal{A}$. Conversely,
+assume that this condition holds. By (2), if $M\in\mathcal{A}$, then
+$E(M)$ is $\xi(\mathcal{A})$-torsion. These modules are
+$\chi(\mathcal{A})$-cotorsionfree, and so by Proposition 7.13 of
+\cite{Golan1986} they are completely reducible. Hence $E(M)=M$ for all
+$M\in\mathcal{A}$.
+\end{proof}
+
+In particular, if $\mathcal{A}$ is as in Proposition \ref{prop:38.11}
+and if $\tau=\chi(\mathcal{A})$, then by Proposition 7.13 of
+\cite{Golan1986},
+\[
+  L_{\tau}(R)=C_{\tau}(R)
+    =\sum\{I\mid I \text{ is a left ideal of } R \text{ isomorphic to a
+    member of }\mathcal{A}\}\subseteq\operatorname{soc}(_R R).
+\]
+
+\begin{proposition}[Golan 38.12]
+\label{prop:38.12}
+If $\tau$ is a stable jansian torsion theory on $R$-mod, then a left
+$R$-module $M$ is $\tau$-torsionfree if and only if $L_{\tau}(R)M$ is
+large in $M$.
+\end{proposition}
+
+\begin{proof}
+Let $M$ be a nonzero $\tau$-torsionfree left $R$-module, and let $x$ be a
+nonzero element of $M$. Let $\alpha\colon R\to M$ be the $R$-homomorphism
+defined by $r\mapsto rx$. Then
+$L_{\tau}(R)\not\subseteq\ker(\alpha)=(0:x)$, since
+$\operatorname{Hom}_R(R/L_{\tau}(R),M)=(0)$ by condition (11) of
+Proposition \ref{prop:38.2}. Therefore there exists $a\in L_{\tau}(R)$
+satisfying $0\neq ax\in M$. This proves that
+$Rx\cap L_{\tau}(R)M\neq(0)$, and so $L_{\tau}(R)M$ is large in $M$.
+
+Conversely, assume that $L_{\tau}(R)M$ is large in $M$. If $M$ is not
+$\tau$-torsionfree, then $L_{\tau}(R)M\cap T_{\tau}(M)\neq(0)$. By the
+remark before Proposition 7.8 of \cite{Golan1986}, $L_{\tau}(R)$ is
+$\tau$-cotorsionfree, and by Proposition 7.2 of \cite{Golan1986} so is
+$L_{\tau}(R)M$. Thus $L_{\tau}(R)M\cap T_{\tau}(M)$ is both
+$\tau$-torsion and $\tau$-cotorsionfree, a contradiction. Hence $M$ is
+$\tau$-torsionfree.
+\end{proof}
+
+In particular, if $\tau$ is a stable jansian torsion theory on $R$-mod,
+then $L_{\tau}(R)=L_{\tau}(R)L_{\tau}(R)$ and so, by Proposition
+\ref{prop:38.12}, $L_{\tau}(R)$ is $\tau$-torsionfree.
+
+\begin{proposition}[Golan 38.13]
+\label{prop:38.13}
+For a nonzero ideal $I$ of $R$ contained in $\operatorname{soc}(_R R)$,
+the following conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $I$ is a projective left $R$-module;
+  \item $I=L_{\tau}(R)$ for some jansian torsion theory $\tau$ on
+    $R$-mod;
+  \item $I=L_{\tau}(R)$ for some stable jansian torsion theory $\tau$ on
+    $R$-mod;
+  \item $IH=I\cap H$ for every left ideal $H$ of $R$;
+  \item $R/I$ is flat as a right $R$-module;
+  \item If $0\neq a\in I$, then $Ia\neq(0)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2). Assume that $I=\bigoplus_{j\in\Omega}I_j$, where
+each $I_j$ is a projective simple left ideal of $R$. If
+$\alpha\in\operatorname{Hom}_R(I,R)$, then $I_j\alpha=(0)$ or
+$I_j\alpha\cong I_j$ for each $j\in\Omega$, and so $I\alpha\subseteq I$.
+Since $I$ is projective as a left $R$-module, this implies that
+$I=I^2$, proving (2).
+
+(2)$\Rightarrow$(1),(3). Let $K$ be a left ideal of $R$ contained in
+$L_{\tau}(R)$. Since $L_{\tau}(R)$ is completely reducible, there exists a
+left ideal $H$ of $R$ satisfying
+\[
+  L_{\tau}(R)=K\oplus H.
+\]
+In particular,
+\[
+  L_{\tau}(R)=L_{\tau}(R)^2=L_{\tau}(R)K\oplus L_{\tau}(R)H,
+\]
+and so $K=L_{\tau}(R)K$. By condition (5) of Proposition
+\ref{prop:38.2}, we now see that $\tau$ is stable, proving (3).
+
+Since $L_{\tau}(R)$ is completely reducible, we can write
+\[
+  L_{\tau}(R)=\bigoplus_{j\in\Omega}I_j,
+\]
+where the $I_j$ are simple left ideals of $R$. Let $a$ be an element of
+$I_j$ and assume that $(0:a)$ is a large left ideal of $R$. Then
+\[
+  L_{\tau}(R)\subseteq\operatorname{soc}(_R R)\subseteq(0:a),
+\]
+so $L_{\tau}(R)a=(0)$. But we have already seen that
+$L_{\tau}(R)a=L_{\tau}(R)Ra=Ra$, and so $Ra=(0)$, hence $a=0$. We
+conclude that each $I_j$ is nonsingular. Write $I_j=R/H_j$, where $H_j$
+is a maximal left ideal of $R$. Then $H_j$ cannot be large in $R$ by
+nonsingularity, so there exists a nonzero left ideal $L_j$ of $R$
+disjoint from $H_j$. By maximality, $H_j+L_j=R$, and hence
+$I_j\cong L_j$ is projective. Therefore $I$ is projective, proving (1).
+
+(3)$\Rightarrow$(5). This is a direct consequence of condition (9) of
+Proposition \ref{prop:38.2}.
+
+(4)$\Leftrightarrow$(5). This is a standard equivalence for flat quotient
+modules; see, for example, Theorem 3.55 of \cite[Rotman, 1979]{Golan1986}.
+
+(4)$\Rightarrow$(6). This is immediate.
+
+(6)$\Rightarrow$(2). Write $I=\bigoplus_{j\in\Omega}I_j$, where each
+$I_j$ is a simple left ideal of $R$. If $a_j$ is a nonzero element of
+$I_j$, then by (6), $Ia_j\neq(0)$ and so $Ia_j=I_j$. Thus
+$I_j\subseteq I^2$ for all $j$, proving that $I=I^2$. This establishes
+(2).
+\end{proof}
+
+\begin{example}[Manocha, 1976; Golan 38.14]
+\label{ex:38.14}
+If $\operatorname{soc}(_R R)$ is large in $R$, then the Goldie torsion
+theory on $R$-mod is stable and jansian, corresponding to the idempotent
+ideal $\operatorname{soc}(_R R)^2$ of $R$. This ideal is a projective
+nonsingular left $R$-module. Moreover, $\operatorname{soc}(_R R)$ is
+idempotent if and only if it is projective as a left $R$-module or,
+equivalently, if and only if it is nonsingular.
+\end{example}
+
+For a torsion theory $\tau$ on $R$-mod, the space $X_{\tau}(M)$ is the
+topological space on $M$ with a basis of neighborhoods of $0$ given by
+the $\tau$-dense submodules of $M$ \cite[Chapter 4]{Golan1986}.
+
+\begin{proposition}[Golan 38.15]
+\label{prop:38.15}
+For a stable torsion theory $\tau$ on $R$-mod the following conditions are
+equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\tau$ is jansian;
+  \item For any left $R$-module $M$, the topological space
+    $X_{\tau}(M)$ is locally connected;
+  \item The topological space $X_{\tau}(R)$ is locally connected.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Condition (1) implies (2) by Propositions 38.2, 7.10 and 29.12 of
+\cite{Golan1986}. Moreover, (2) clearly implies (3). Now assume (3). By
+Proposition 29.12 of \cite{Golan1986}, $C_{\tau}(R)$ is $\tau$-dense in
+$R$. Since $C_{\tau}(R)$ is contained in every $\tau$-dense left ideal
+of $R$, this implies that $C_{\tau}(R)=L_{\tau}(R)$, and so
+$L_{\tau}(R)$ is $\tau$-dense in $R$. Thus $\tau$ is jansian.
+\end{proof}
+
+\section{Complements and decompositions}
+\label{sec:38.4}
+
+\begin{proposition}[Golan 38.16]
+\label{prop:38.16}
+Let $R$ be a ring satisfying $J(R)=(0)$, and let $\tau$ be a torsion
+theory on $R$-mod such that both $\tau$ and $\tau^{\perp}$ are jansian.
+Then the following conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\tau^{\perp}$ is the complement of $\tau$ in $R$-tors;
+  \item $R=L_{\tau}(R)\oplus L_{\tau^{\perp}}(R)$;
+  \item $\tau$ is stable.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2). By Proposition 7.6 of \cite{Golan1986} and the
+remark before Proposition 7.8 there, $T_{\tau}(L_{\tau}(R))$ is a small
+submodule of $L_{\tau}(R)$. Since $J(R)=(0)$, it follows that in fact
+$L_{\tau}(R)$ is $\tau$-torsionfree. Similarly,
+$L_{\tau^{\perp}}(R)$ is $\tau^{\perp}$-torsionfree. Thus
+$L_{\tau}(R)\cap L_{\tau^{\perp}}(R)$ is
+$(\tau\vee\tau^{\perp})$-torsionfree. By (1), this intersection is
+$(0)$. By Proposition 4.24 of \cite{Golan1986},
+\[
+  L_{\tau}(R)+L_{\tau^{\perp}}(R)
+    =L_{\tau\wedge\tau^{\perp}}(R)=L_{\xi}(R)=R,
+\]
+and this proves (2).
+
+(2)$\Rightarrow$(3). By (2) we see that
+$L_{\tau^{\perp}}(R)L_{\tau}(R)\subseteq
+L_{\tau}(R)\cap L_{\tau^{\perp}}(R)=(0)$, so
+$L_{\tau^{\perp}}(R)\subseteq(0:a)$ for any element $a$ of
+$L_{\tau}(R)$. Similarly,
+\[
+  C_{\tau}(L_{\tau^{\perp}}(R))
+    =C_{\tau}(R)L_{\tau^{\perp}}(R)
+    =L_{\tau}(R)L_{\tau^{\perp}}(R)=(0)
+\]
+by (2), and so $L_{\tau^{\perp}}(R)$ is $\tau$-torsion. In particular it
+contains $T_{\tau}(R)$. By Proposition 7.18 of \cite{Golan1986}, we then
+have $L_{\tau}(R)+(0:a)=R$ for all $a\in L_{\tau}(R)$. By condition (13)
+of Proposition \ref{prop:38.2}, this implies (3).
+
+(3)$\Rightarrow$(1). This is a direct consequence of Proposition
+\ref{prop:38.2}.
+\end{proof}
+
+\begin{example}[Baccella \& Golan, 1983; Golan 38.17]
+\label{ex:38.17}
+Let $R$ be the ring of $2\times 2$ upper-triangular matrices over a field
+$F$. For $1\leq i,j\leq 2$, let $e_{ij}$ be the matrix having $1$ in the
+$(i,j)$-position and $0$ elsewhere. Then $R$ has two distinct maximal left
+ideals, namely
+\[
+  H_1=Re_{12}+Re_{22},\qquad H_2=Re_{11}+Re_{12}.
+\]
+Both of these left ideals are in fact two-sided. The torsion theories
+$\chi(R/H_1)$ and $\chi(R/H_2)$ are both jansian; the second of them is
+stable while the first is not. The Jacobson radical of $R$ is $Re_{12}$,
+and $S=R/J(R)$ is just $Re_{11}\times Re_{22}$. In $S$-mod both
+$\chi(R/H_1)$ and $\chi(R/H_2)$ are stable and jansian.
+\end{example}
+
+\begin{proposition}[Golan 38.18]
+\label{prop:38.18}
+If $\tau$ is a stable jansian torsion theory on $R$-mod, then
+\[
+  Q_{\tau^{\perp}}(M)\cong M/C_{\tau}(M)
+\]
+for any left $R$-module $M$.
+\end{proposition}
+
+\begin{proof}
+By Propositions \ref{prop:38.2} and 7.8 of \cite{Golan1986}, a left
+$R$-module is $\tau^{\perp}$-torsion if and only if it is
+$\tau$-cotorsionfree. Let $M$ be a left $R$-module and put
+$M'=M/C_{\tau}(M)$. Then $M'$ is $\tau$-torsion by Proposition 7.10 of
+\cite{Golan1986}, and hence $E(M')$ is $\tau$-torsion by the stability of
+$\tau$. Therefore $N=M'\cap C_{\tau}(E(M'))$ is also $\tau$-torsion. On
+the other hand, it is $\tau$-cotorsionfree by condition (2) of
+Proposition \ref{prop:38.2}, and so it must equal $(0)$. Thus
+$C_{\tau}(E(M'))=(0)$. By Proposition 7.8 of \cite{Golan1986}, this
+implies that $C_{\tau}(E(M')/M')=(0)$, and so $M'$ is absolutely
+$\tau^{\perp}$-pure. This implies that
+$M'=Q_{\tau^{\perp}}(M)$.
+\end{proof}
+
+\begin{proposition}[Golan 38.19]
+\label{prop:38.19}
+If $R$ is a left $V$-ring, then every jansian torsion theory on $R$-mod
+is stable.
+\end{proposition}
+
+\begin{proof}
+Let $\tau$ be a jansian torsion theory on $R$-mod and let $M$ be a
+$\tau$-torsion left $R$-module. Since $R$ is a left $V$-ring, there exists
+a set $\{N_i\mid i\in\Omega\}$ of simple left $R$-modules, all of which
+are injective, and an $R$-monomorphism $\alpha$ from $E(M)$ to
+$\prod_{i\in\Omega}N_i$. Since $\tau$ is jansian, we have
+\[
+  T_{\tau}\Bigl(\prod_{i\in\Omega}N_i\Bigr)
+    =\prod_{i\in A}N_i
+\]
+for some subset $A\subseteq\Omega$. This product is an injective left
+$R$-module containing $M\alpha$, and so it must also contain
+$E(M)\alpha$. Thus $E(M)$ is $\tau$-torsion, and $\tau$ is stable.
+\end{proof}
+
+\begin{proposition}[Golan 38.20]
+\label{prop:38.20}
+For a jansian torsion theory $\tau$ on $R$-mod the following conditions
+are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\tau$ is stable and $\tau^{\perp}$ is jansian;
+  \item $L_{\tau}(R)=eR$ for some idempotent element $e$ of $R$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2). Let $I=L_{\tau}(R)$. Then by (1) and Corollary
+\ref{cor:38.3} we see that
+\[
+  L_{\tau}(R)\otimes_R I
+    =T_{\tau^{\perp}}(RI)=T_{\tau^{\perp}}(R)I=L_{\tau}(R)I.
+\]
+In particular, the canonical element of $L_{\tau}(R)\otimes_R I$
+associated with the identity map can be written as a finite sum
+$\sum_{j=1}^n b_j\otimes y_j$ with $b_j\in L_{\tau}(R)$ and
+$y_j\in RI$. Evaluating the multiplication map gives
+\[
+  L_{\tau}(R)=b_1R+\cdots+b_nR.
+\]
+By condition (9) of Proposition \ref{prop:38.2}, $R/L_{\tau}(R)$ is flat
+as a right $R$-module. Since flat finitely-presented modules are
+projective, the exact sequence of right $R$-modules
+\[
+  (0)\to L_{\tau}(R)\to R\to R/L_{\tau}(R)\to(0)
+\]
+splits, and so $L_{\tau}(R)=eR$ for some idempotent element $e$ of $R$.
+
+(2)$\Rightarrow$(1). Since $L_{\tau}(R)=eR$ is a direct summand of $R$,
+the module $R/L_{\tau}(R)$ is projective as a right $R$-module, and so
+$\tau$ is stable by Proposition \ref{prop:38.2}. If
+$\{M_j\mid j\in\Omega\}$ is a set of left $R$-modules and if
+$M=\prod_{j\in\Omega}M_j$, then
+\[
+  T_{\tau}(M)=T_{\tau}(R)M=(eR)M=\prod_{j\in\Omega}eM_j
+    =\prod_{j\in\Omega}L_{\tau}(R)M_j
+    =\prod_{j\in\Omega}T_{\tau}(M_j),
+\]
+and so $\tau$ is jansian. Since $\tau$ is stable, Corollary \ref{cor:38.3}
+and Proposition \ref{prop:38.2} show that $\tau^{\perp}$ is jansian.
+\end{proof}
+
+\begin{proposition}[Golan 38.21]
+\label{prop:38.21}
+If $R$ is a ring such that $\chi(M)$ is jansian for every simple left
+$R$-module $M$, then the following conditions on a simple left
+$R$-module $M$ are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\chi(M)$ is stable;
+  \item $L_{\chi(M)}(R)=eR$ for some idempotent element $e$ of $R$;
+  \item $\operatorname{Hom}_R(E(N),E(M))=(0)$ for every simple left
+    $R$-module $N$ not isomorphic to $M$;
+  \item $L_{\chi(N)}(R)L_{\chi(M)}(R)=(0)$ for every simple left
+    $R$-module $N$ not isomorphic to $M$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2). Assume (1). Since $\chi(M)$ is stable and jansian,
+condition (11) of Proposition \ref{prop:38.2} shows that a left
+$R$-module is $\chi(M)$-torsion if and only if it is
+$\chi(M)^{\perp}$-torsionfree. By Proposition 34.5 of
+\cite{Golan1986}, $\chi(M)^{\perp}$ is jansian. Therefore Proposition
+\ref{prop:38.20} gives $L_{\chi(M)}(R)=eR$ for some idempotent
+$e\in R$. Conversely, assume (2). Then $R/L_{\chi(M)}(R)$ is projective
+as a right $R$-module, hence flat, and (1) follows from Proposition
+\ref{prop:38.2}.
+
+(1)$\Rightarrow$(3). Assume (1). If $N$ is a simple left $R$-module not
+isomorphic to $M$, then $N$ is $\chi(M)$-torsion. By stability, $E(N)$
+is also $\chi(M)$-torsion. This gives
+$\operatorname{Hom}_R(E(N),E(M))=(0)$. The converse follows from
+Proposition \ref{prop:38.2}.
+
+(3)$\Leftrightarrow$(4). If $N$ is a simple left $R$-module not
+isomorphic to $M$, then
+\[
+  \begin{aligned}
+    \operatorname{Hom}_R(E(N),E(M))=(0)
+    &\iff E(N) \text{ is } \chi(M)\text{-torsion}\\
+    &\iff \operatorname{Hom}_R(L_{\chi(M)}(R),E(N))=(0)\\
+    &\iff L_{\chi(M)}(R) \text{ is } \chi(N)\text{-torsion}\\
+    &\iff L_{\chi(N)}(R)L_{\chi(M)}(R)=(0).
+  \end{aligned}
+\]
+\end{proof}
+
+\begin{example}[Baccella; Golan 38.22]
+\label{ex:38.22}
+Let $S$ be a commutative local ring with unique maximal ideal $I$, and
+let $R$ be the subring of the ring of all $2\times 2$ matrices
+$[a_{ij}]$ of elements of $S$ satisfying $a_{21}\in I$. Then $J(R)$
+consists of all those elements $[a_{ij}]$ of $R$ with $a_{11}$ and
+$a_{22}$ also in $I$, and $R/J(R)\cong S/I\times S/I$. For $i=1,2$ let
+$e_i$ be the element of $R$ having $1$ in the $(i,i)$-position and $0$
+elsewhere. Then $\{e_1,e_2\}$ is a complete set of orthogonal idempotents
+in $R$ satisfying $e_1+e_2=1$. Moreover, $R$ is semiperfect and the
+canonical map $Re_i\to Re_i/J(R)e_i$ is a projective cover for $i=1,2$.
+Then $\eta(Re_1)$ and $\eta(Re_2)$ are jansian torsion theories on
+$R$-mod which are not stable by Proposition \ref{prop:38.21}, since the
+traces of the $Re_i$ are not of the form $fR$ for $f=f^2$.
+\end{example}
+
+\section{Exercises}
+\label{sec:38.5}
+
+\begin{exercise}[Golan E38.1; Jones, Teply \& Harui, 1982]
+\label{exr:38.1}
+If $\tau$ is a stable jansian torsion theory on $R$-mod, show that for
+any set $\Omega$ the canonical $R$-homomorphism
+$L_{\tau}(R)\otimes_R R^{\Omega}\to L_{\tau}(R)^{\Omega}$ is monic.
+\end{exercise}
+
+\begin{exercise}[Golan E38.2; Raggi \& Rios, 1983]
+\label{exr:38.2}
+Show that the Goldie torsion theory on $R$-mod is jansian if and only if
+it is of the form $\bigwedge\chi(M_i)$, where the $M_i$ are simple
+projective left $R$-modules.
+\end{exercise}
+
+\begin{exercise}[Golan E38.3; Storrer, 1971]
+\label{exr:38.3}
+Let $R$ be a ring satisfying the condition that $\chi(R)$ is jansian.
+Show that $R_{\chi(R)}$ is a right $S$-ring if and only if
+$L_{\chi(R)}(R)$ is finitely-generated and projective as a left
+$R$-module.
+\end{exercise}
+
+\begin{exercise}[Golan E38.4; Armendariz \& McDonald, 1972]
+\label{exr:38.4}
+Let $R$ be a commutative ring satisfying the condition that $\chi(R)$ is
+jansian. Show that $R_{\chi(R)}$ is a finite direct product of fields if
+and only if $L_{\chi(R)}(R)$ is a finitely-generated projective module
+satisfying the condition that every cyclic submodule is a direct summand.
+\end{exercise}
+
+\begin{exercise}[Golan E38.5; Jones, Teply \& Harui, 1982]
+\label{exr:38.5}
+Show that a jansian torsion theory $\tau$ on $R$-mod is stable if and
+only if the canonical multiplication map
+$L_{\tau}(R)\otimes_R M\to L_{\tau}(R)M$ is an isomorphism for each left
+$R$-module $M$.
+\end{exercise}
+
+\begin{exercise}[Golan E38.6; Jones, Teply \& Harui, 1982]
+\label{exr:38.6}
+For a stable jansian torsion theory $\tau$ on $R$-mod, show that the
+following conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item Any finitely-generated right ideal of $R$ contained in
+    $L_{\tau}(R)$ is finitely presented;
+  \item[(2)] \begin{enumerate}[label=(\roman*)]
+    \item If $a\in L_{\tau}(R)$, then $H=\{r\in R\mid ar=0\}$ is a
+      finitely-generated right ideal of $R$; and
+    \item The intersection of any two finitely-generated right ideals of
+      $R$ contained in $L_{\tau}(R)$ is finitely generated.
+  \end{enumerate}
+\end{enumerate}
+\end{exercise}
+
+\section*{Selected answers}
+\addcontentsline{toc}{section}{Selected answers}
+
+\begin{description}[leftmargin=3em, style=nextline]
+  \item[Exercise \ref{exr:38.2}.]
+    If the Goldie torsion theory is jansian, then it is the join of the
+    simple torsion theories $\xi(M)$ for those simple left $R$-modules
+    $M$ which are projective. Taking pseudocomplements expresses it as
+    $\bigwedge\chi(M_i)$ over the same simple projective modules $M_i$.
+    Conversely, a meet of theories of the form $\chi(M_i)$ with $M_i$
+    simple projective is jansian because each $\chi(M_i)$ is jansian and
+    meets of jansian theories are jansian.
+  \item[Exercise \ref{exr:38.5}.]
+    This is exactly the equivalence of conditions (1) and (8) in
+    Proposition \ref{prop:38.2}. For one direction, use the flatness of
+    $R/L_{\tau}(R)$; for the other, show that the multiplication map is
+    an isomorphism from condition (8), which was proved above.
+  \item[Exercise \ref{exr:38.6}.]
+    The equivalence follows from the characterization of flatness by
+    relations and from condition (9) of Proposition \ref{prop:38.2}. A
+    finitely-generated right ideal $K\subseteq L_{\tau}(R)$ is finitely
+    presented exactly when the kernel of each presentation is finitely
+    generated; the two conditions in (2) are the case of principal
+    relations $ar=0$ and intersections of two principal right ideals.
+\end{description}
+
+\lean{TorsionBook.Chapter38.idealMul}
+\lean{TorsionBook.Chapter38.smul_mem_idealMul}
+\lean{TorsionBook.Chapter38.IsLarge}
+\lean{TorsionBook.Chapter38.idealMul_large_of_no_hom}
+\leancaption{Lean definitions and proof: the forward direction of Proposition~\ref{prop:38.12}}
+\begin{leancode}
+-- Lean definitions and proof: if Hom(R/L, M) = 0 then L M is large in M.
+import Mathlib.RingTheory.Ideal.Basic
+import Mathlib.Algebra.Module.Submodule.Basic
+import Mathlib.Algebra.Module.Submodule.Lattice
+import Mathlib.Algebra.Module.Submodule.Map
+import Mathlib.Algebra.Module.Submodule.Ker
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.Tactic
+
+noncomputable section
+
+namespace TorsionBook.Chapter38
+
+variable {R : Type*} [CommRing R]
+
+/-- The submodule of `M` spanned by all products `a • x` with `a ∈ L`. -/
+def idealMul {M : Type*} [AddCommGroup M] [Module R M]
+    (L : Ideal R) (N : Submodule R M) : Submodule R M :=
+  Submodule.span R {m | ∃ a ∈ L, ∃ x ∈ N, a • x = m}
+
+/-- Every product `a • x` with `a ∈ L` and `x ∈ N` lies in `L N`. -/
+lemma smul_mem_idealMul {M : Type*} [AddCommGroup M] [Module R M]
+    (L : Ideal R) {N : Submodule R M} {a : R} (ha : a ∈ L)
+    {x : M} (hx : x ∈ N) : a • x ∈ idealMul L N := by
+  exact Submodule.subset_span ⟨a, ha, x, hx, rfl⟩
+
+/-- A submodule `N` is large in `M` when it meets every nonzero submodule. -/
+def IsLarge {M : Type*} [AddCommGroup M] [Module R M]
+    (N : Submodule R M) : Prop :=
+  ∀ K : Submodule R M, K ≠ ⊥ → N ⊓ K ≠ ⊥
+
+/-- If there is no nonzero map `R/L → M`, then `L M` is large in `M`.
+This is the first half of Proposition 38.12. -/
+theorem idealMul_large_of_no_hom {M : Type*} [AddCommGroup M] [Module R M]
+    (L : Ideal R)
+    (hHom : ∀ f : R ⧸ (L : Submodule R R) →ₗ[R] M, f = 0) :
+    IsLarge (idealMul L (⊤ : Submodule R M)) := by
+  intro K hK
+  by_contra hbot
+  have hdisj : ∀ x ∈ K, x = 0 := by
+    intro x hx
+    by_contra hx0
+    let φ : R →ₗ[R] M :=
+      { toFun := fun r => r • x
+        map_add' := fun r s => add_smul r s x
+        map_smul' := fun r s => by
+          simp [smul_smul] }
+    have hxker : ∀ a ∈ L, a • x = 0 := by
+      intro a ha
+      by_contra hax
+      have hmem : a • x ∈ K ⊓ idealMul L (⊤ : Submodule R M) :=
+        ⟨K.smul_mem a hx, smul_mem_idealMul L ha Submodule.mem_top⟩
+      have hmem' : a • x ∈ idealMul L (⊤ : Submodule R M) ⊓ K :=
+        ⟨hmem.2, hmem.1⟩
+      rw [hbot] at hmem'
+      exact hax (by simpa using hmem')
+    have hLker : (L : Submodule R R) ≤ LinearMap.ker φ := by
+      intro a ha
+      exact hxker a ha
+    let α : (R ⧸ (L : Submodule R R)) →ₗ[R] M :=
+      Submodule.liftQ (L : Submodule R R) φ hLker
+    have hα0 : α = 0 := hHom α
+    have h1 : α (Submodule.Quotient.mk (1 : R)) = x := by
+      change (Submodule.liftQ (L : Submodule R R) φ hLker)
+        (Submodule.Quotient.mk (1 : R)) = x
+      rw [Submodule.liftQ_apply]
+      simp [φ]
+    have h0 : α (Submodule.Quotient.mk (1 : R)) = 0 := by
+      rw [hα0]
+      rfl
+    rw [h1] at h0
+    exact hx0 h0
+  apply hK
+  apply le_antisymm
+  · intro x hx
+    exact hdisj x hx
+  · exact bot_le
+
+end TorsionBook.Chapter38
+
+end
+\end{leancode}

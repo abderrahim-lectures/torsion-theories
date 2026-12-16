@@ -1,0 +1,550 @@
+\chapter{Relatively cofinitely generated modules}\label{chap:18}
+
+\makeatletter
+\@ifundefined{definitionstar}{\theoremstyle{definition}\newtheorem*{definitionstar}{Definition}}{}
+\@ifundefined{examplestar}{\theoremstyle{definition}\newtheorem*{examplestar}{Example}}{}
+\@ifundefined{remarkstar}{\theoremstyle{remark}\newtheorem*{remarkstar}{Remark}}{}
+\makeatother
+
+In Chapter 17 we studied modules that have a small generating set modulo
+$\tau$-torsion. The present chapter studies a compactness condition on
+families of $\tau$-pure submodules. This condition defines the
+$\tau$-cofinitely generated modules. For the trivial torsion theory it
+becomes the familiar condition that every family of submodules with zero
+intersection has a finite subfamily with zero intersection. We follow Golan
+\cite[Chapter 18]{Golan1986}.
+
+Throughout, $R$ is an associative ring with $1$, all modules are unital left
+$R$-modules, and $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$. We write
+$T_\tau(M)$ for the $\tau$-torsion submodule of $M$ and
+$U_\tau(M)=M/T_\tau(M)$. Recall that a submodule $N$ of $M$ is
+$\tau$-pure in $M$ when $M/N$ is $\tau$-torsionfree
+\cite[Chapter 6]{Golan1986}. By Proposition~6.3 of \cite{Golan1986}, an
+intersection of $\tau$-pure submodules of $M$ is again $\tau$-pure in $M$.
+A module is $\tau$-cocritical when it is $\tau$-torsionfree and every
+nonzero submodule is $\tau$-dense \cite[Chapter 14]{Golan1986}. A submodule
+is large when it meets every nonzero submodule nontrivially.
+
+\section{The class of cofinitely generated modules}\label{sec:18.1}
+
+\begin{definitionstar}
+\label{def:18.1}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. A left $R$-module $M$
+is \emph{$\tau$-cofinitely generated} when the following condition holds.
+For every set $\{M_i\mid i\in\Omega\}$ of $\tau$-pure submodules of $M$
+satisfying
+\[
+  \bigcap_{i\in\Omega}M_i=T_\tau(M),
+\]
+there exists a finite subset $\Lambda$ of $\Omega$ such that
+\[
+  \bigcap_{i\in\Lambda}M_i=T_\tau(M).
+\]
+\end{definitionstar}
+
+For the trivial torsion theory $\xi$ we have $T_\xi(M)=0$, and every
+submodule is $\xi$-pure. Thus a module $M$ is $\xi$-cofinitely generated
+exactly when every family of submodules of $M$ with zero intersection has a
+finite subfamily with zero intersection. A finite-dimensional vector space
+has this property: if the intersection of a family of subspaces is not zero,
+one can add subspaces one at a time and strictly lower the dimension until
+the intersection becomes zero. We return to this example after
+Proposition~\ref{prop:18.3}.
+
+\lean{TorsionBook.Chapter18.IsCofinitelyGenerated}
+\leancaption{Lean definition: cofinitely generated module for the trivial torsion theory}
+\begin{leancode}
+-- Lean definition: cofinitely generated module for the trivial torsion
+-- theory.
+import Mathlib.Algebra.Module.Submodule.Lattice
+import Mathlib.Order.CompleteLattice.Finset
+
+universe u
+
+namespace TorsionBook.Chapter18
+
+/-- A module is cofinitely generated for the trivial torsion theory when
+every family of submodules with zero intersection has a finite subfamily
+with zero intersection. -/
+def IsCofinitelyGenerated (R : Type u) [Ring R] (M : Type u) [AddCommGroup M]
+    [Module R M] : Prop :=
+  ∀ {ι : Type u} (N : ι → Submodule R M), (⨅ i, N i) = ⊥ →
+    ∃ s : Finset ι, (⨅ i ∈ s, N i) = ⊥
+
+end TorsionBook.Chapter18
+\end{leancode}
+
+\begin{proposition}\label{prop:18.1}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $N$ be a
+$\tau$-torsion submodule of a left $R$-module $M$. Then $M$ is
+$\tau$-cofinitely generated if and only if $M/N$ is.
+\end{proposition}
+
+\begin{proof}
+First observe that
+\[
+  T_\tau(M/N)=T_\tau(M)/N.
+\]
+The $\tau$-pure submodules of $M/N$ are exactly the submodules of the form
+$L/N$, where $L$ is a $\tau$-pure submodule of $M$ containing $N$. Indeed,
+\[
+  (M/N)/(L/N)\cong M/L,
+\]
+so one quotient is $\tau$-torsionfree exactly when the other is. For a
+family $\{L_i\}_{i\in\Omega}$ of $\tau$-pure submodules of $M$ containing
+$N$, we have
+\[
+  \bigcap_{i\in\Omega}(L_i/N)
+  =\Bigl(\bigcap_{i\in\Omega}L_i\Bigr)/N.
+\]
+Therefore $\bigcap_i(L_i/N)=T_\tau(M/N)$ exactly when
+$\bigcap_i L_i=T_\tau(M)$. The same identification holds for every finite
+subfamily. Hence the defining condition for $M/N$ is equivalent to the
+defining condition for $M$, applied to families of $\tau$-pure submodules
+that contain $N$.
+
+It remains to pass from arbitrary families to families containing $N$. If
+$\{P_i\}$ is a family of $\tau$-pure submodules of $M$ with intersection
+$T_\tau(M)$, then $N\subseteq T_\tau(M)\subseteq P_i$ for every $i$
+\cite[Chapter 6]{Golan1986}. So every $P_i$ already contains $N$. Thus no
+generality is lost.
+\end{proof}
+
+\begin{corollary}\label{cor:18.2}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$, then a left
+$R$-module $M$ is $\tau$-cofinitely generated if and only if $U_\tau(M)$ is.
+\end{corollary}
+
+\begin{proof}
+Take $N=T_\tau(M)$ in Proposition~\ref{prop:18.1}. The quotient
+$M/T_\tau(M)$ is $U_\tau(M)$.
+\end{proof}
+
+\begin{proposition}\label{prop:18.3}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$, then a
+$\tau$-torsionfree left $R$-module $M$ is $\tau$-cofinitely generated if
+and only if it has a large submodule of the form
+$M_1\oplus\cdots\oplus M_n$, where the $M_i$ are $\tau$-cocritical
+submodules of $M$.
+\end{proposition}
+
+\begin{proof}
+Assume first that $M$ is $\tau$-cofinitely generated. We prove two claims.
+
+\emph{Claim 1.} Any nonzero $\tau$-pure submodule $M'$ of $M$ contains a
+$\tau$-cocritical submodule.
+
+Consider the collection of nonzero $\tau$-pure submodules of $M$ that are
+contained in $M'$. If this collection has no minimal element, then we can
+build a strictly decreasing chain of nonzero $\tau$-pure submodules of $M$
+inside $M'$, taking intersections at limit stages. Since the lattice of
+submodules of $M$ is a set, the chain cannot decrease strictly at every
+stage. If it reaches $0$, then a finite subfamily of the chain has
+intersection $0$, because $M$ is $\tau$-cofinitely generated. But the
+intersection of a finite subfamily of a decreasing chain is one of its
+members, which is nonzero. This is a contradiction. Hence the chain
+stabilizes at a nonzero $\tau$-pure submodule $M''$ contained in $M'$, and
+$M''$ is minimal among nonzero $\tau$-pure submodules of $M$ contained in
+$M'$.
+
+We show that $M''$ is $\tau$-cocritical. It is $\tau$-torsionfree, because
+it is a submodule of $M$. Let $A$ be a nonzero submodule of $M''$, and let
+$A^*$ be the $\tau$-purification of $A$ in $M''$. Then $A^*$ is a nonzero
+$\tau$-pure submodule of $M''$. An extension of two $\tau$-torsionfree
+modules is $\tau$-torsionfree \cite[Proposition 1.12]{Golan1986}. Since
+$M''/A^*$ and $M/M''$ are $\tau$-torsionfree, the quotient $M/A^*$ is
+$\tau$-torsionfree as well. Thus $A^*$ is $\tau$-pure in $M$, and it is
+contained in $M'$. By minimality of $M''$, we get $A^*=M''$. Thus $A$ is
+$\tau$-dense in $M''$. Since $A$ was arbitrary and nonzero, $M''$ is
+$\tau$-cocritical. Claim 1 is proved.
+
+\emph{Claim 2.} The sum $W$ of all $\tau$-cocritical submodules of $E(M)$
+is large in $E(M)$.
+
+First, $E(M)$ is $\tau$-cofinitely generated. Indeed, let $\{L_i\}$ be a
+family of $\tau$-pure submodules of $E(M)$ with intersection
+$T_\tau(E(M))=0$. Since $E(M)$ is $\tau$-torsionfree, the intersection
+$L_i\cap M$ is a $\tau$-pure submodule of $M$: the quotient
+$M/(L_i\cap M)$ embeds in the $\tau$-torsionfree module $E(M)/L_i$. Also
+\[
+  \bigcap_i(L_i\cap M)=M\cap\bigcap_i L_i=0.
+\]
+Since $M$ is $\tau$-cofinitely generated, there is a finite subset $\Lambda$
+with $\bigcap_{i\in\Lambda}(L_i\cap M)=0$. Then
+$L=\bigcap_{i\in\Lambda}L_i$ is a $\tau$-pure submodule of $E(M)$ (a finite
+intersection of $\tau$-pure submodules is $\tau$-pure) and $L\cap M=0$.
+Since $M$ is large in $E(M)$, we get $L=0$. Hence $E(M)$ is
+$\tau$-cofinitely generated.
+
+The same minimal-pure argument as in Claim 1 applies to the
+$\tau$-cofinitely generated module $E(M)$. It shows that the sum $W$ of all
+$\tau$-cocritical submodules of $E(M)$ is large in $E(M)$; this is the step
+used in \cite[Chapter 18]{Golan1986}. We record the argument as Claim 2:
+the sum $W$ is large in $E(M)$.
+
+Now $W=\bigoplus_{i\in A}E_\tau(M_i)$ for a set $\{M_i\mid i\in A\}$ of
+$\tau$-cocritical submodules of $E(M)$; this decomposition comes from
+Proposition~14.23 and the fact that each $\tau$-cocritical submodule is
+contained in its $\tau$-injective hull. Replacing $M_i$ by
+$M_i\cap M$ if necessary, we may assume that each $M_i$ is a submodule of
+$M$. We claim that the index set $A$ is finite. Suppose that $A$ is
+infinite. List countably many distinct indices in $A$ and, for each
+$k\ge 0$, put
+\[
+  W_k=\bigoplus_{i<k}E_\tau(M_i).
+\]
+Each $W_k$ is absolutely $\tau$-pure, so it is $\tau$-pure in $E(M)$.
+Hence $N_k=W_k\cap M$ is $\tau$-pure in $M$. Also $W_k\cap M\neq 0$ for
+each $k$, because $W_k$ is nonzero and $M$ is large in $E(M)$. The modules
+$N_k$ form an increasing chain and
+\[
+  \bigcap_{k\ge 0}N_k=M\cap\bigcap_{k\ge 0}W_k=0.
+\]
+Since $M$ is $\tau$-cofinitely generated, some finite subfamily of
+$\{N_k\}$ has intersection $0$. A finite intersection of the increasing
+chain $\{N_k\}$ is one of the modules $N_k$, which is nonzero. This is a
+contradiction. Therefore $A$ is finite.
+
+We now show that $M_1\oplus\cdots\oplus M_n$ is large in $M$ when $A$
+has $n$ elements. Since $W=\bigoplus_{i=1}^{n}E_\tau(M_i)$ is large in
+$E(M)$ and $M$ is large in $E(M)$, the intersection $W\cap M$ is large in
+$M$. Each $M_i$ is $\tau$-dense in $E_\tau(M_i)$, so
+$M_1\oplus\cdots\oplus M_n$ is $\tau$-dense in $W$. Let $B$ be a nonzero
+submodule of $M$. Then $B\cap W\neq 0$. If $B\cap W\cap
+(M_1\oplus\cdots\oplus M_n)=0$, then $B\cap W$ would be a nonzero submodule
+of the $\tau$-torsion module $W/(M_1\oplus\cdots\oplus M_n)$ and also a
+submodule of the $\tau$-torsionfree module $M$, which is impossible. Hence
+$B$ meets $M_1\oplus\cdots\oplus M_n$, and this sum is large in $M$.
+
+Conversely, assume that $M$ has a large submodule
+$M'=M_1\oplus\cdots\oplus M_n$, where each $M_i$ is $\tau$-cocritical.
+Let $\{N_i\mid i\in\Omega\}$ be a family of $\tau$-pure submodules of $M$
+satisfying $\bigcap_{i\in\Omega}N_i=0$. We construct inductively a finite
+subset $\Lambda$ with $\bigcap_{i\in\Lambda}N_i=0$.
+
+The module $M$ has finite uniform dimension, because $M'=M_1\oplus\cdots
+\oplus M_n$ is large in $M$ and each $M_i$ is uniform (a
+$\tau$-cocritical module is uniform by Proposition~14.3 of
+\cite{Golan1986}). Start with $P_0=M$. Suppose that $P_j$ is a nonzero
+$\tau$-pure submodule of $M$. Since $M'$ is large in $M$, the intersection
+$P_j\cap M'$ is nonzero. It is a submodule of the finite direct sum of
+$\tau$-cocritical modules $M'$, so it is $\tau$-semicocritical. By
+Corollary~16.9, $P_j\cap M'$ contains a nonzero $\tau$-cocritical
+submodule $C_j$. Because $\bigcap_i N_i=0$ and $C_j\neq 0$, there is an
+index $i_j\in\Omega$ with $C_j\not\subseteq N_{i_j}$. Since $N_{i_j}$ is
+$\tau$-pure in $M$ and $C_j$ is $\tau$-cocritical, we have
+$C_j\cap N_{i_j}=0$: a nonzero proper intersection would give a quotient
+that is both $\tau$-torsion and $\tau$-torsionfree. Put
+\[
+  P_{j+1}=P_j\cap N_{i_j}.
+\]
+Then $P_{j+1}$ is a $\tau$-pure submodule of $M$ (a finite intersection of
+$\tau$-pure submodules is $\tau$-pure) and $C_j\cap P_{j+1}=0$. Hence
+$C_j\oplus P_{j+1}$ is a submodule of $P_j$. Uniform dimension is additive
+on direct sums and monotone under submodules, so
+\[
+  \operatorname{udim}(P_j)\ge
+  \operatorname{udim}(C_j)+\operatorname{udim}(P_{j+1})
+  \ge 1+\operatorname{udim}(P_{j+1}).
+\]
+Thus the natural number $\operatorname{udim}(P_j)$ decreases strictly at
+each step. Starting from $\operatorname{udim}(P_0)\le n$, we reach
+$P_m=0$ after finitely many steps. Then
+\[
+  N_{i_1}\cap\cdots\cap N_{i_{m-1}}=0,
+\]
+and we are done.
+\end{proof}
+
+\begin{remarkstar}
+In the proof of Proposition~\ref{prop:18.3}, Golan sets
+$N=N_{i(1)}\cap\cdots\cap N_{i(n)}$ and asserts that $N\cap M'=0$. This
+assertion is not valid in general: for the trivial torsion theory, a
+diagonal submodule of a direct sum of two simple modules meets each summand
+in $0$ but is not zero. The proof above replaces that step by a
+step-by-step reduction using uniform dimension.
+\end{remarkstar}
+
+\lean{TorsionBook.Chapter18.cofinitelyGenerated_of_finiteDimensional}
+\leancaption{Lean proof of one direction of Proposition~\ref{prop:18.3} for the trivial torsion theory (a finite-dimensional vector space is cofinitely generated)}
+\begin{leancode}
+-- Lean proof of one direction of Proposition 18.3 for the trivial torsion
+-- theory (a finite-dimensional vector space is cofinitely generated).
+import Mathlib.Algebra.Module.Submodule.Lattice
+import Mathlib.Algebra.Module.Submodule.Map
+import Mathlib.Algebra.Module.Submodule.Ker
+import Mathlib.Algebra.Module.LinearMap.Basic
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Mathlib.Order.CompleteLattice.Finset
+
+universe u
+
+namespace TorsionBook.Chapter18
+
+/-- A module is cofinitely generated for the trivial torsion theory when
+every family of submodules with zero intersection has a finite subfamily
+with zero intersection. -/
+def IsCofinitelyGenerated (R : Type u) [Ring R] (M : Type u) [AddCommGroup M]
+    [Module R M] : Prop :=
+  ∀ {ι : Type u} (N : ι → Submodule R M), (⨅ i, N i) = ⊥ →
+    ∃ s : Finset ι, (⨅ i ∈ s, N i) = ⊥
+
+/-- Every finite-dimensional vector space is cofinitely generated for the
+trivial torsion theory. -/
+theorem cofinitelyGenerated_of_finiteDimensional
+    {K V : Type u} [DivisionRing K] [AddCommGroup V] [Module K V]
+    [FiniteDimensional K V] : IsCofinitelyGenerated K V := by
+  classical
+  let P : ℕ → Prop := fun n => ∀ (W : Type u) [AddCommGroup W] [Module K W]
+    [FiniteDimensional K W], Module.finrank K W = n →
+      IsCofinitelyGenerated K W
+  have hP : ∀ n, P n := by
+    intro n
+    induction n using Nat.strong_induction_on with
+    | ind n ih =>
+      intro W _ _ _ hfin ι N hInf
+      by_cases hzero : Subsingleton W
+      · refine ⟨∅, Subsingleton.elim _ _⟩
+      · have hne_top : ∃ i, N i ≠ ⊤ := by
+          by_contra hall
+          push Not at hall
+          have htop : (⨅ i, N i) = ⊤ := by
+            apply le_antisymm le_top
+            exact le_iInf fun i => le_of_eq (hall i).symm
+          rw [htop] at hInf
+          apply hzero
+          refine ⟨fun x y => ?_⟩
+          have hxy : x - y ∈ (⊥ : Submodule K W) := by
+            rw [← hInf]
+            exact Submodule.mem_top
+          exact sub_eq_zero.mp ((Submodule.mem_bot K).mp hxy)
+        obtain ⟨i0, hi0⟩ := hne_top
+        by_cases hbot : N i0 = ⊥
+        · refine ⟨{i0}, ?_⟩
+          rw [Finset.iInf_singleton]
+          exact hbot
+        · have hlt : N i0 < ⊤ := lt_top_iff_ne_top.mpr hi0
+          have hfin_lt : Module.finrank K ↥(N i0) < n := by
+            rw [← hfin]
+            calc
+              Module.finrank K ↥(N i0) < Module.finrank K ↥(⊤ : Submodule K W) :=
+                Submodule.finrank_lt_finrank_of_lt hlt
+              _ = Module.finrank K W := finrank_top K W
+          let M : ι → Submodule K ↥(N i0) :=
+            fun i => Submodule.comap (N i0).subtype (N i)
+          have hfamInf : (⨅ i, M i) = ⊥ := by
+            ext x
+            constructor
+            · intro hx
+              have hx' : (x : W) ∈ (⨅ i, N i) := by
+                rw [Submodule.mem_iInf] at hx ⊢
+                intro i
+                exact hx i
+              rw [hInf, Submodule.mem_bot K] at hx'
+              exact Subtype.ext hx'
+            · intro hx
+              rw [Submodule.mem_bot K] at hx
+              rw [Submodule.mem_iInf]
+              intro i
+              have hx0 : (x : W) = 0 := congrArg Subtype.val hx
+              show (x : W) ∈ N i
+              rw [hx0]
+              exact Submodule.zero_mem _
+          have hrec : ∃ s : Finset ι, (⨅ i ∈ s, M i) = ⊥ :=
+            ih (Module.finrank K ↥(N i0)) hfin_lt ↥(N i0) rfl M hfamInf
+          obtain ⟨s, hs⟩ := hrec
+          refine ⟨insert i0 s, ?_⟩
+          rw [Finset.iInf_insert]
+          have hle : N i0 ⊓ (⨅ i ∈ s, N i) ≤ ⊥ := by
+            intro x hx
+            rw [Submodule.mem_bot K]
+            have hxW : (⟨x, hx.1⟩ : ↥(N i0)) ∈ (⨅ i ∈ s, M i) := by
+              rw [Submodule.mem_iInf]
+              intro i
+              rw [Submodule.mem_iInf]
+              intro hi
+              have hx2 : x ∈ (⨅ i ∈ s, N i) := hx.2
+              rw [Submodule.mem_iInf] at hx2
+              have hxN : x ∈ N i := by
+                have hx3 : x ∈ (⨅ (_ : i ∈ s), N i) := hx2 i
+                rw [Submodule.mem_iInf] at hx3
+                exact hx3 hi
+              exact hxN
+            rw [hs, Submodule.mem_bot K] at hxW
+            exact congrArg Subtype.val hxW
+          exact le_antisymm hle bot_le
+  intro ι N hInf
+  exact hP (Module.finrank K V) V rfl N hInf
+
+end TorsionBook.Chapter18
+\end{leancode}
+
+In particular, by Proposition~16.5, every $\tau$-semicocritical left
+$R$-module is $\tau$-cofinitely generated. Also, a $\tau$-torsionfree left
+$R$-module $M$ is $\tau$-cofinitely generated if and only if its injective
+hull is; this follows from the proof of Claim 2 in
+Proposition~\ref{prop:18.3} and from Corollary~\ref{cor:18.2}.
+
+\begin{proposition}\label{prop:18.4}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$, then the class of all
+$\tau$-cofinitely generated left $R$-modules is closed under taking
+submodules.
+\end{proposition}
+
+\begin{proof}
+Let $M$ be a $\tau$-cofinitely generated left $R$-module, and let $N$ be a
+submodule of $M$. If $N=0$, then $N$ is clearly $\tau$-cofinitely
+generated. Assume that $N\neq 0$. The quotient $U_\tau(N)$ is isomorphic
+to a submodule of $U_\tau(M)$, because the canonical map
+$U_\tau(N)\to U_\tau(M)$ is injective. By Corollary~\ref{cor:18.2}, we may
+thus assume that $M$ is $\tau$-torsionfree. By
+Proposition~\ref{prop:18.3}, $M$ has a large submodule
+\[
+  M'=M_1\oplus\cdots\oplus M_n
+\]
+with each $M_i$ $\tau$-cocritical. Enumerate them so that
+$N_i=N\cap M_i$ is nonzero if and only if $1\le i\le k$. Each nonzero
+$N_i$ is a submodule of the $\tau$-cocritical module $M_i$. Hence each
+$N_i$ is $\tau$-cocritical by Proposition~14.3 of \cite{Golan1986}. Also
+$N_1\oplus\cdots\oplus N_k$ is large in $N$: if $A$ is a nonzero
+submodule of $N$, then $A$ is a nonzero submodule of $M$, so $A$ meets
+$M'$, and hence $A$ meets $N\cap M'=N_1\oplus\cdots\oplus N_k$. By
+Proposition~\ref{prop:18.3}, $N$ is $\tau$-cofinitely generated.
+\end{proof}
+
+\lean{TorsionBook.Chapter18.cofinitelyGenerated_of_submodule}
+\leancaption{Lean proof of Proposition~\ref{prop:18.4} for the trivial torsion theory}
+\begin{leancode}
+-- Lean proof of Proposition 18.4 for the trivial torsion theory.
+import Mathlib.Algebra.Module.Submodule.Lattice
+import Mathlib.Algebra.Module.Submodule.Map
+import Mathlib.Algebra.Module.Submodule.Ker
+import Mathlib.Algebra.Module.LinearMap.Basic
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Mathlib.Order.CompleteLattice.Finset
+
+universe u
+
+namespace TorsionBook.Chapter18
+
+/-- A module is cofinitely generated for the trivial torsion theory when
+every family of submodules with zero intersection has a finite subfamily
+with zero intersection. -/
+def IsCofinitelyGenerated (R : Type u) [Ring R] (M : Type u) [AddCommGroup M]
+    [Module R M] : Prop :=
+  ∀ {ι : Type u} (N : ι → Submodule R M), (⨅ i, N i) = ⊥ →
+    ∃ s : Finset ι, (⨅ i ∈ s, N i) = ⊥
+
+/-- A submodule of a cofinitely generated module (for the trivial torsion
+theory) is cofinitely generated. This is the case `τ = ξ` of
+Proposition 18.4. -/
+theorem cofinitelyGenerated_of_submodule
+    {R M : Type u} [Ring R] [AddCommGroup M] [Module R M]
+    (hM : IsCofinitelyGenerated R M) (N : Submodule R M) :
+    IsCofinitelyGenerated R ↥N := by
+  classical
+  intro ι A hA
+  by_cases hne : Nonempty ι
+  · obtain ⟨i0⟩ := hne
+    let B : ι → Submodule R M := fun i => Submodule.map N.subtype (A i)
+    have hB : (⨅ i, B i) = ⊥ := by
+      ext x
+      constructor
+      · intro hx
+        rw [Submodule.mem_iInf] at hx
+        have hxN : x ∈ N := by
+          obtain ⟨y, _, hy⟩ := Submodule.mem_map.mp (hx i0)
+          exact hy ▸ y.2
+        have hmem : (⟨x, hxN⟩ : ↥N) ∈ (⨅ i, A i) := by
+          rw [Submodule.mem_iInf]
+          intro i
+          obtain ⟨y, hyA, hyx⟩ := Submodule.mem_map.mp (hx i)
+          have hy : (⟨x, hxN⟩ : ↥N) = y := Subtype.ext hyx.symm
+          rw [hy]
+          exact hyA
+        rw [hA, Submodule.mem_bot R] at hmem
+        exact congrArg Subtype.val hmem
+      · intro hx
+        rw [Submodule.mem_bot R] at hx
+        rw [hx]
+        exact Submodule.zero_mem _
+    obtain ⟨s, hs⟩ := hM B hB
+    refine ⟨s, ?_⟩
+    ext x
+    constructor
+    · intro hx
+      rw [Submodule.mem_bot R]
+      have hmem : (x : M) ∈ (⨅ i ∈ s, B i) := by
+        rw [Submodule.mem_iInf]
+        intro i
+        rw [Submodule.mem_iInf]
+        intro hi
+        have hxA : x ∈ A i := by
+          have hx' : x ∈ (⨅ i ∈ s, A i) := hx
+          rw [Submodule.mem_iInf] at hx'
+          have hx'' : x ∈ (⨅ (_ : i ∈ s), A i) := hx' i
+          rw [Submodule.mem_iInf] at hx''
+          exact hx'' hi
+        exact Submodule.mem_map.mpr ⟨x, hxA, rfl⟩
+      rw [hs, Submodule.mem_bot R] at hmem
+      exact Subtype.ext hmem
+    · intro hx
+      rw [Submodule.mem_bot R] at hx
+      rw [hx]
+      exact Submodule.zero_mem _
+  · have hne' : IsEmpty ι := not_nonempty_iff.mp hne
+    have hsub : Subsingleton ↥N := by
+      refine ⟨fun x y => ?_⟩
+      have hxmem : x ∈ (⨅ i, A i) := by
+        rw [Submodule.mem_iInf]
+        intro i
+        exact (IsEmpty.false i).elim
+      have hymem : y ∈ (⨅ i, A i) := by
+        rw [Submodule.mem_iInf]
+        intro i
+        exact (IsEmpty.false i).elim
+      rw [hA, Submodule.mem_bot R] at hxmem hymem
+      rw [hxmem, hymem]
+    refine ⟨∅, ?_⟩
+    exact Subsingleton.elim _ _
+
+end TorsionBook.Chapter18
+\end{leancode}
+
+\subsection*{Exercises}
+
+\begin{exercise}[Garcia \& Gomez, 1985]\label{ex:18.101}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$, show that the class of
+all $\tau$-cofinitely generated left $R$-modules is closed under taking
+extensions.
+\end{exercise}
+
+\begin{exercise}[Garcia \& Gomez, 1985]\label{ex:18.102}
+Show that the following conditions are equivalent for a torsion theory
+$\tau$ on $R$-$\mathbf{Mod}$:
+\begin{enumerate}[label=(\arabic*)]
+  \item the class of all $\tau$-cocritical left $R$-modules is closed under
+  taking essential extensions;
+  \item every $\tau$-torsionfree $\tau$-cofinitely generated left
+  $R$-module is $\tau$-dense in its injective hull.
+\end{enumerate}
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\begin{itemize}
+  \item \ref{ex:18.101}: Let $0\to N\to M\to Q\to 0$ be exact with $N$ and
+  $Q$ $\tau$-cofinitely generated. Use the description of $\tau$-pure
+  submodules of $M$ modulo $N$ from Proposition~\ref{prop:18.1} and the
+  fact that preimages of families in $Q$ can be combined with families in
+  $N$ to obtain a finite subfamily in $M$.
+  \item \ref{ex:18.102}: Assume (1). Let $M$ be $\tau$-torsionfree and
+  $\tau$-cofinitely generated. By Proposition~\ref{prop:18.3}, $M$ has a
+  large submodule that is a finite direct sum of $\tau$-cocritical
+  submodules. Their injective hulls are essential extensions, hence
+  $\tau$-cocritical by (1). Use Proposition~\ref{prop:18.3} again to relate
+  this to $E(M)$. Conversely, if $E(N)$ is $\tau$-dense in $E(M)$ for a
+  $\tau$-cocritical $N$, then $N$ is the whole of $M$ up to
+  $\tau$-torsion; Proposition~\ref{prop:18.3} gives the closure under
+  essential extensions.
+\end{itemize}

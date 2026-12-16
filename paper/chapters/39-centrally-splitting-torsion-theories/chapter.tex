@@ -1,0 +1,826 @@
+\chapter{Centrally splitting torsion theories}
+\label{chap:39}
+
+Let $R$ be a ring with identity and let $R$-mod be the category of unitary
+left $R$-modules. Recall that a torsion theory $\tau$ is jansian when the
+class of $\tau$-torsion modules is closed under direct products
+\cite[Chapter 3]{Golan1986}. We write $\tau^{\perp}$ for the
+pseudocomplement of $\tau$ in $R$-tors, and we use the notation
+$T_{\tau}$, $L_{\tau}(R)$ and $\xi(M)$ from the previous chapters. We
+follow \cite[Chapter 39]{Golan1986}.
+
+\begin{definition}[Centrally splitting torsion theory]
+\label{def:39.centrally-splitting}
+A jansian torsion theory $\tau$ on $R$-mod is \emph{centrally splitting}
+if and only if $R\cong S\times S'$, where $S$ is a ring which is
+$\tau$-torsion as a left $R$-module and $S'$ is a ring which is
+$\tau^{\perp}$-torsion as a left $R$-module.
+\end{definition}
+
+\section{Basic equivalences}
+\label{sec:39.1}
+
+\begin{example}[Alin \& Dickson, 1968; Golan 39.1]
+\label{ex:39.1}
+The Goldie torsion theory $\tau_G$ is centrally splitting if and only if
+$R$ is isomorphic to a direct product of a completely reducible ring and a
+ring having a large left singular ideal.
+\end{example}
+
+\begin{example}[Bernhard, 1969; Golan 39.2]
+\label{ex:39.2}
+If $R$ is a quasi-Frobenius ring, then a torsion theory on $R$-mod is
+stable if and only if it is centrally splitting.
+\end{example}
+
+\begin{proposition}[Golan 39.3]
+\label{prop:39.3}
+For a jansian torsion theory $\tau$ on $R$-mod the following conditions
+are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\tau$ is centrally splitting;
+  \item[(2)] \begin{enumerate}[label=(\roman*)]
+    \item A left $R$-module is $\tau$-torsion if and only if it is
+      $\tau^{\perp}$-torsionfree; and
+    \item A left $R$-module is $\tau^{\perp}$-torsion if and only if it
+      is $\tau$-torsionfree;
+  \end{enumerate}
+  \item Any left $R$-module $M$ is a direct sum of its $\tau$-torsion
+    submodule and its $\tau^{\perp}$-torsion submodule;
+  \item $\tau$ is stable and $T_{\tau^{\perp}}(R)$ is a direct summand of
+    $_R R$;
+  \item $\tau$ is stable and $R/L_{\tau}(R)$ has a projective cover in
+    $R$-mod;
+  \item $\tau$ is stable and cohereditary;
+  \item Both $\tau$ and $\tau^{\perp}$ are stable;
+  \item A left $R$-module is $\tau$-cotorsionfree if and only if it is
+    $\tau$-torsionfree;
+  \item $\tau=\xi(R/Re)$ for some central idempotent element $e$ of $R$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2). By (1) we know that
+$R=T_{\tau}(R)\oplus T_{\tau^{\perp}}(R)$, so $1=e_1+e_2$, where the $e_i$
+are orthogonal central idempotents of $R$ satisfying
+$e_1\in T_{\tau}(R)$ and $e_2\in T_{\tau^{\perp}}(R)$. We claim that a
+left $R$-module $M$ is $\tau$-torsion if and only if $e_2M=(0)$. Indeed,
+if $m\in M$ and $e_2m=0$, then $m=e_1m\in T_{\tau}(R)m\subseteq
+T_{\tau}(M)$. Conversely, if $m$ is an element of a $\tau$-torsion left
+$R$-module $M$, then $L_{\tau}(R)=e_2R=T_{\tau^{\perp}}(R)$. Indeed,
+every $\tau$-dense left ideal contains $e_2R$, because the image of the
+$\tau^{\perp}$-torsion module $e_2R$ in the $\tau$-torsion module $R/I$
+is zero. Also $e_2R$ is itself $\tau$-dense. Hence
+$e_2\in L_{\tau}(R)e_2=e_2L_{\tau}(R)$, so
+$e_2m\in e_2L_{\tau}(R)m=(0)$. A similar argument shows that a left
+$R$-module $M$ is $\tau^{\perp}$-torsion if and only if $e_1M=(0)$.
+
+Moreover, the class of all left $R$-modules $M$ satisfying $e_2M=(0)$
+satisfies the conditions of Proposition 1.10 of \cite{Golan1986}, so there
+is a torsion theory $\sigma$ on $R$-mod such that a left $R$-module $M$ is
+$\tau$-torsion if and only if it is $\sigma$-torsionfree. Then
+$\sigma=\tau^{\perp}$ by Proposition \ref{prop:38.2}. Also, if $x$ is an
+element of a $\tau$-torsionfree left $R$-module $M$, then $x=e_1x+e_2x$.
+Since $e_2e_1x=0$, we have $e_1x\in T_{\tau}(M)=(0)$. Thus $e_1M=(0)$.
+Conversely, if $e_1M=(0)$ and $m\in T_{\tau}(M)$, then
+$m=e_1m+e_2m=0$. Therefore a left $R$-module is $\tau$-torsionfree if and
+only if it is $\tau^{\perp}$-torsion. This proves (2).
+
+(2)$\Rightarrow$(3). If $M$ is a left $R$-module, then by (2),
+$T_{\tau^{\perp}}(M)$ is $\tau$-torsionfree and $U_{\tau}(M)$ is
+$\tau^{\perp}$-torsion. In particular,
+$T_{\tau}(M)\cap T_{\tau^{\perp}}(M)=(0)$. Also,
+$M/[T_{\tau}(M)+T_{\tau^{\perp}}(M)]$ is a homomorphic image of
+$U_{\tau}(M)$ and of $U_{\tau^{\perp}}(M)$, and hence is
+$(\tau\wedge\tau^{\perp})$-torsion. Since $\tau\wedge\tau^{\perp}=\xi$,
+this quotient is $(0)$. Thus
+$M=T_{\tau}(M)\oplus T_{\tau^{\perp}}(M)$.
+
+(3)$\Rightarrow$(4). If $M$ is a $\tau$-torsion left $R$-module, then by
+(3), $E(M)=T_{\tau}(E(M))\oplus T_{\tau^{\perp}}(E(M))$. Since
+$T_{\tau}(E(M))$ contains $M$, it is large in $E(M)$, and hence it must
+equal all of $E(M)$. This shows that $\tau$ is stable. Also, by (3),
+$T_{\tau^{\perp}}(R)$ is a direct summand of $_R R$.
+
+(4)$\Rightarrow$(5). This follows at once, since $L_{\tau}(R)=
+T_{\tau^{\perp}}(R)$ by Proposition \ref{prop:38.2} and Corollary
+\ref{cor:38.3}. The quotient $R/L_{\tau}(R)$ is a direct summand of $R$
+and is therefore projective, so it is its own projective cover.
+
+(5)$\Rightarrow$(2). Let $\mu\colon P\to R/L_{\tau}(R)$ be a projective
+cover, and let $\nu\colon R\to R/L_{\tau}(R)$ be the canonical
+surjection. Since $R$ is projective, there is an $R$-epimorphism
+$\alpha\colon R\to P$ satisfying $\alpha\mu=\nu$. Since $\nu$ is an
+epimorphism, we have $R\alpha+\ker(\mu)=P$. Because $\ker(\mu)$ is small
+in $P$, we get $R\alpha=P$. Since $P$ is projective, $\alpha$ splits,
+and so $P\cong Re$ for some idempotent $e\in R$. Therefore the restriction
+$\nu'$ of $\nu$ to $Re$ is also a projective cover of $R/L_{\tau}(R)$.
+In particular, $Re+L_{\tau}(R)=R$ and
+\[
+  \ker(\nu')=Re\cap L_{\tau}(R)=L_{\tau}(R)e
+\]
+is a small submodule of $Re$.
+
+Let $a\in L_{\tau}(R)$ and let $\beta\colon Re\to Rea$ be the
+$R$-homomorphism defined by $x\mapsto xa$. By Proposition \ref{prop:38.2},
+the element $ea$ is an element of the $\tau^{\perp}$-torsion left
+$R$-module $L_{\tau}(R)$, and so
+\[
+  Rea=L_{\tau}(R)ea=[L_{\tau}(R)e]\beta.
+\]
+Therefore $Re=L_{\tau}(R)e+\ker(\beta)$. Since $L_{\tau}(R)e$ is small in
+$Re$, we get $Re=\ker(\beta)$ and so $Rea=(0)$ for every element $a$ of
+$L_{\tau}(R)$. Hence $ReL_{\tau}(R)=(0)$. Moreover,
+\[
+  ReR=Re[Re+L_{\tau}(R)]=ReRe+ReL_{\tau}(R)=ReRe\subseteq Re,
+\]
+so $Re$ is an ideal of $R$. Since $R/L_{\tau}(R)$ is flat as a right
+$R$-module, this gives
+\[
+  L_{\tau}(R)e=L_{\tau}(R)\cap Re=ReL_{\tau}(R)=(0)
+\]
+by \cite[Chapter 4]{Golan1986}. Hence $R=T_{\tau}(R)+L_{\tau}(R)$, so
+(2)(ii) follows from Proposition 29.15 and Proposition 7.18 of
+\cite{Golan1986}. Moreover, (2)(i) follows from (5) by Proposition
+\ref{prop:38.2}.
+
+(2)$\Rightarrow$(1). The ideal $T_{\tau}(R)\cap T_{\tau^{\perp}}(R)$ is
+$(\tau\wedge\tau^{\perp})$-torsion and must equal $(0)$. Moreover,
+$R/[T_{\tau}(R)+T_{\tau^{\perp}}(R)]$ is a homomorphic image of
+$U_{\tau}(R)$ and of $U_{\tau^{\perp}}(R)$, and so is both $\tau$-torsion
+and $\tau^{\perp}$-torsionfree. Thus it also equals $(0)$. Therefore
+$R=T_{\tau}(R)\oplus T_{\tau^{\perp}}(R)$ as left $R$-modules. Write
+$1=e+f$ with $e\in T_{\tau}(R)$ and $f\in T_{\tau^{\perp}}(R)$. Then $ef$
+and $fe$ belong to $T_{\tau}(R)\cap T_{\tau^{\perp}}(R)=(0)$. Indeed, if
+$a\in T_{\tau}(R)$, then $a=ae+af=ae$ since
+$af\in T_{\tau}(R)\cap T_{\tau^{\perp}}(R)=(0)$, so $T_{\tau}(R)=Re$. In
+particular $e$ is idempotent. Similarly $T_{\tau^{\perp}}(R)=Rf$ and $f$
+is idempotent. If $a\in R$ is arbitrary, then $ae=eae=ea$, so $e$ is
+central. Likewise $f$ is central. This proves (1).
+
+(2)$\Leftrightarrow$(6). This follows from Proposition 7.18 and
+Proposition 29.15 of \cite{Golan1986}, and from the already-proved
+equivalence of (2), (3) and (4).
+
+(1)$\Leftrightarrow$(7). We have observed that (1) implies that $\tau$ is
+stable. Moreover, (1) implies that $T_{\tau^{\perp}}(R)=Re$, where $e$ is
+a central idempotent of $R$. Therefore, by Proposition \ref{prop:38.20},
+$\tau^{\perp}$ is jansian. If $N$ is an indecomposable injective left
+$R$-module, then $T_{\tau^{\perp}}(N)=L_{\tau}(N)=eN$ and
+$N=eN\oplus(1-e)N$. By indecomposability, either $eN=(0)$, in which case
+$N$ is $\tau^{\perp}$-torsionfree, or $(1-e)N=(0)$, in which case it is
+$\tau^{\perp}$-torsion. Therefore $\tau^{\perp}$ is semistable, and since
+it is jansian, Proposition \ref{prop:38.2} shows that it is stable.
+
+Conversely, assume (7). If $\{M_i\mid i\in\Omega\}$ is a set of
+$\tau^{\perp}$-torsion left $R$-modules, then by Proposition
+\ref{prop:38.2} and Corollary \ref{cor:38.3},
+\[
+  T_{\tau^{\perp}}\Bigl(\prod_{i\in\Omega}M_i\Bigr)
+    =L_{\tau}(R)\prod_{i\in\Omega}M_i,
+\]
+and this is a large submodule of $\prod_{i\in\Omega}M_i$. By the stability
+of $\tau^{\perp}$, the product $\prod_{i\in\Omega}M_i$ is
+$\tau^{\perp}$-torsion, and so $\tau^{\perp}$ is jansian. Therefore, by
+Proposition \ref{prop:38.20}, $L_{\tau}(R)=eR$ for some idempotent $e\in R$.
+Let $K=R(1-e)$ and let $E=E(T_{\tau^{\perp}}(K))$. Then the inclusion map
+$T_{\tau^{\perp}}(K)\to E$ can be extended to an $R$-monomorphism
+$\beta\colon K\to E$. Moreover, $K=K^2$, so $K\beta\subseteq KE$. But $E$
+is $\tau^{\perp}$-torsion by the stability of $\tau^{\perp}$, and so
+$E=L_{\tau}(R)E=eE$. Then $K\beta\subseteq K\cdot eE=(0)$. This implies
+that $K$ is $\tau^{\perp}$-torsionfree. Thus
+$L_{\tau}(R)\cap K=(0)$, so $R\cong L_{\tau}(R)\times K$ as rings,
+proving (1).
+
+(6)$\Leftrightarrow$(8). Assume (6). Then by Proposition 7.5 of
+\cite{Golan1986}, the class of all $\tau$-cotorsionfree left
+$R$-modules is closed under taking submodules. We have already seen that
+(6) implies (2), so (8) follows from Proposition 29.9 of
+\cite{Golan1986}. Conversely, assume (8). Then $\tau$ is cohereditary by
+Proposition 7.18 of \cite{Golan1986}. Moreover, the class of all
+$\tau$-cotorsionfree left $R$-modules is closed under taking submodules,
+so $\tau$ is stable by Proposition \ref{prop:38.2}.
+
+(1)$\Leftrightarrow$(9). This is immediate from the definition and from
+Proposition \ref{prop:38.20}.
+\end{proof}
+
+As an immediate consequence of Proposition \ref{prop:39.3} we see that if
+$R$ is a commutative noetherian ring, then every jansian torsion theory on
+$R$-mod is centrally splitting.
+
+\begin{proposition}[Golan 39.4]
+\label{prop:39.4}
+Let $\tau$ be a stable jansian torsion theory, and assume that
+$L_{\tau}(R)$ contains no nonzero nilpotent ideals of $R$. Then $\tau$ is
+centrally splitting if and only if $L_{\tau}(R)$ is finitely generated as
+a right ideal of $R$.
+\end{proposition}
+
+\begin{proof}
+If $\tau$ is centrally splitting, then $L_{\tau}(R)$ is a direct summand
+of $R$ in $\mathrm{mod}\text{-}R$ and so is surely finitely generated as a
+right ideal of $R$. Conversely, assume that this condition holds. Since
+$\tau$ is stable, it follows from Proposition \ref{prop:38.2} that
+$R/L_{\tau}(R)$ is flat as a right $R$-module. We claim that it is in
+fact projective. To show this it suffices, by the criterion of
+\cite[Chapter 1]{Golan1986} (see also \cite[Rotman, 1979, Chapter 1]{Golan1986}), to
+show that
+\[
+  H\cap L_{\tau}(R)=L_{\tau}(R)H
+\]
+for every left ideal $H$ of $R$. Clearly
+$L_{\tau}(R)H\subseteq H\cap L_{\tau}(R)$. Conversely, since $\tau$ is
+stable we know by Proposition \ref{prop:38.2}(6) that
+$L_{\tau}(R)=T_{\tau^{\perp}}(R)$ and so $H\cap L_{\tau}(R)$ is
+$\tau^{\perp}$-torsion. Therefore, if $x\in H\cap L_{\tau}(R)$, then
+$x\in L_{\tau}(R)x\subseteq L_{\tau}(R)H$, and equality holds.
+
+Since $R/L_{\tau}(R)$ is projective as a right $R$-module, we have
+$R=L_{\tau}(R)\oplus I$ for some right ideal $I$ of $R$. In particular,
+$IL_{\tau}(R)\subseteq I\cap L_{\tau}(R)=(0)$. Therefore
+$[L_{\tau}(R)I]^2=(0)$, and so, by hypothesis, $L_{\tau}(R)I=(0)$.
+Therefore $RI$ is a $\tau$-torsion left ideal of $R$, whence
+\[
+  R=L_{\tau}(R)+RI\subseteq L_{\tau}(R)+T_{\tau}(R).
+\]
+By Proposition 7.18 of \cite{Golan1986}, this implies that $\tau$ is
+cohereditary, and so, by Proposition \ref{prop:39.3}, it is centrally
+splitting.
+\end{proof}
+
+\begin{corollary}[Golan 39.5]
+\label{cor:39.5}
+If $R$ is a semiprime right noetherian ring, then every stable jansian
+torsion theory on $R$-mod is centrally splitting.
+\end{corollary}
+
+\begin{proof}
+This is an immediate consequence of Proposition \ref{prop:39.4}: in a
+semiprime ring there are no nonzero nilpotent ideals, and in a right
+noetherian ring every right ideal is finitely generated.
+\end{proof}
+
+\begin{proposition}[Golan 39.6]
+\label{prop:39.6}
+If $\tau$ is a stable jansian torsion theory and if $L_{\tau}(R)$ is
+generated by a finite subset of the center of $R$, then $\tau$ is
+centrally splitting.
+\end{proposition}
+
+\begin{proof}
+Write $L_{\tau}(R)=Ra_1+\cdots+Ra_k$, where the $a_i$ belong to the
+center of $R$. If $N$ is a $\tau$-torsionfree left $R$-module, then there
+is a canonical $R$-monomorphism
+\[
+  \alpha\colon N\to(L_{\tau}(R)N)^k,
+  \qquad x\mapsto(a_1x,\dots,a_kx).
+\]
+The map is injective because an element killed by $L_{\tau}(R)$ is zero in
+a torsionfree module. But $L_{\tau}(R)$ is $\tau^{\perp}$-torsion by
+Proposition \ref{prop:38.2}, and hence so is $N$. Thus every
+$\tau$-torsionfree left $R$-module is $\tau^{\perp}$-torsion. Conversely,
+since $\tau$ and $\tau^{\perp}$ are disjoint, every $\tau^{\perp}$-torsion
+left $R$-module is $\tau$-torsionfree. The result now follows from
+Propositions \ref{prop:38.2} and \ref{prop:39.3}.
+\end{proof}
+
+\section{The complemented sublattice and simple modules}
+\label{sec:39.2}
+
+\begin{proposition}[Golan 39.7]
+\label{prop:39.7}
+The set of centrally-splitting torsion theories on $R$-mod is a
+complemented sublattice of $R$-tors.
+\end{proposition}
+
+\begin{proof}
+If $e$ and $f$ are central idempotent elements of $R$, then so are $ef$,
+$e+f-ef$ and $1-e$. Moreover, if $\tau=\xi(R/Re)$ and $\sigma=\xi(R/Rf)$,
+then
+\[
+  \tau\wedge\sigma=\xi(R/R[e+f-ef]),\qquad
+  \tau\vee\sigma=\xi(R/Ref),\qquad
+  \tau^{\perp}=\xi(R/[1-e]).
+\]
+Thus the set of all centrally-splitting torsion theories on $R$-mod is a
+complemented sublattice of $R$-tors.
+\end{proof}
+
+\begin{proposition}[Golan 39.8]
+\label{prop:39.8}
+If $R$ is a ring satisfying $J(R)=(0)$, then the following conditions are
+equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\chi(M)$ is jansian for every simple left $R$-module $M$;
+  \item $\chi(M)$ is stable and jansian for every simple left $R$-module
+    $M$;
+  \item $\chi(M)$ is centrally splitting for every simple left $R$-module
+    $M$;
+  \item $R$-simp is a finite set $\{M_1,\dots,M_n\}$ and for each
+    $1\leq i\leq n$ there exists a central idempotent element $e_i$ of $R$
+    such that:
+    \begin{enumerate}[label=(\roman*)]
+      \item $e_ie_j=0$ whenever $i\neq j$,
+      \item $R=Re_1\oplus\cdots\oplus Re_n$, and
+      \item Each $Re_i$ is a simple left local ring all simple left
+        modules over which are isomorphic to $M_i$.
+    \end{enumerate}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2). If $M$ is a simple left $R$-module, then by (1),
+$\chi(M)$ and $\chi(M)^{\perp}$ are both jansian torsion theories, and so,
+by Proposition 4.24 of \cite{Golan1986},
+\[
+  L_{\chi(M)}(R)+L_{\chi(M)^{\perp}}(R)=R.
+\]
+Moreover, by Proposition 34.5 of \cite{Golan1986},
+$L_{\chi(M)}(R)\cap L_{\chi(M)^{\perp}}(R)=(0)$ since $J(R)=(0)$.
+Therefore (2) follows from Proposition \ref{prop:38.16}.
+
+(2)$\Rightarrow$(3). By Propositions 4.17 and 38.16 of \cite{Golan1986} we
+see that a left $R$-module is $\chi(M)$-torsionfree if and only if it is
+$\chi(M)^{\perp}$-torsion. Then (3) follows from Propositions 7.18, 29.14
+and 39.3.
+
+(3)$\Rightarrow$(4). By (3), there exists a family
+$\{e_M\mid M\in R\text{-}\mathrm{simp}\}$ of central idempotent elements
+of $R$ satisfying $L_{\chi(M)}(R)=Re_M$ for every element $M$ of $R$-simp.
+We claim that these idempotents are orthogonal. Indeed, if $M$ and $N$ are
+distinct elements of $R$-simp, then the torsion theory $\chi(M)$ is prime,
+and so
+\[
+  \chi(M)\geq\xi=\chi(N)\wedge\chi(N)^{\perp}
+\]
+implies $\chi(M)\geq\chi(N)$ or $\chi(M)\geq\chi(N)^{\perp}$. The first
+alternative is impossible for non-isomorphic simple left $R$-modules, so
+we must have $\chi(M)\geq\chi(N)^{\perp}$. But $Re_N$ is
+$\chi(N)$-torsionfree, whence it is $\chi(N)^{\perp}$-torsion by (3).
+Therefore $Re_N$ is also $\chi(M)$-torsion, and so $(Re_M)(Re_N)=(0)$.
+This implies in particular that $e_Me_N=0$.
+
+Since we also have
+\[
+  \sum\{Re_M\mid M\in R\text{-}\mathrm{simp}\}
+    =\sum\{L_{\chi(M)}(R)\mid M\in R\text{-}\mathrm{simp}\}
+    =L_{\xi}(R)=R,
+\]
+the above orthogonality relation shows that in fact
+\[
+  R=\bigoplus\{Re_M\mid M\in R\text{-}\mathrm{simp}\}.
+\]
+In particular, the set $R$-simp must be finite. Moreover, each $Re_M$ is
+clearly a simple left local ring, all simple left modules over which are
+isomorphic to $M$.
+
+(4)$\Rightarrow$(1). This is immediate: a product of simple left local
+rings has jansian cogenerated theories by the same idempotent
+decomposition.
+\end{proof}
+
+\begin{proposition}[Golan 39.9]
+\label{prop:39.9}
+The following conditions on a ring $R$ are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item Every torsion theory on $R$-mod cogenerated by a simple left
+    $R$-module is both jansian and stable;
+  \item Every torsion theory on $R$-mod cogenerated by a simple left
+    $R$-module is centrally splitting;
+  \item[(3)] \begin{enumerate}[label=(\roman*)]
+    \item Every torsion theory on $R$-mod cogenerated by a simple left
+      $R$-module is jansian, and
+    \item $\operatorname{Hom}_R(E(M),E(N))=(0)$ for nonisomorphic simple
+      left $R$-modules $M$ and $N$;
+  \end{enumerate}
+  \item $R$-simp is a finite set $\{M_1,\dots,M_n\}$ and for each
+    $1\leq i\leq n$ there exists a central idempotent $e_i$ of $R$ such
+    that:
+    \begin{enumerate}[label=(\roman*)]
+      \item $e_ie_j=0$ whenever $i\neq j$,
+      \item $R=Re_1\oplus\cdots\oplus Re_n$, and
+      \item Each $Re_i$ is a left local ring all simple left modules over
+        which are isomorphic to $M_i$.
+    \end{enumerate}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The proof of the equivalence of conditions (1), (2) and (4) is the same as
+the proof of the equivalence of conditions (2), (3) and (4) of Proposition
+\ref{prop:39.8}; the hypothesis that $J(R)=(0)$ is not used there.
+Moreover, (1) clearly implies (3)(i), while (3)(ii) follows from (1) by
+Proposition \ref{prop:38.21}. Conversely, by Proposition \ref{prop:38.21},
+we see that (3) implies (1).
+\end{proof}
+
+\begin{proposition}[Golan 39.10]
+\label{prop:39.10}
+If $S=R/J(R)$, then the following conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\chi(M)\in R$-jans for every simple left $R$-module $M$;
+  \item[(2)] \begin{enumerate}[label=(\roman*)]
+    \item $\chi(N)\in S$-jans for every simple left $S$-module $N$; and
+    \item If $M$ is a simple left $R$-module, viewed as a simple left
+      $S$-module, then $J(R)+L_{\chi(M)}(R)$ equals the intersection of
+      all left ideals $K$ of $R$ containing $J(R)$ such that $K/J(R)$ is a
+      $\chi(_SM)$-dense left ideal of $S$.
+  \end{enumerate}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2). Clearly (1) implies (2)(i). If $M$ is a simple left
+$R$-module, then by (1), $\chi(M)$ is jansian and the equality in (2)(ii)
+holds by the definition of the dense ideals.
+
+(2)$\Rightarrow$(1). By (2)(ii), $J(R)+L_{\chi(M)}(R)$ is the intersection
+of all left ideals $K$ of $R$ containing $J(R)$ and satisfying the
+condition that $K/J(R)$ is a $\chi(_SM)$-dense left ideal of $S$.
+Therefore, by (2)(i) and Proposition \ref{prop:39.8},
+\[
+  [J(R)+L_{\chi(M)}(R)]/J(R)=Re
+\]
+for some central idempotent $e$ of $S$. Assume that
+$L_{\chi(M)}(R)$ is not $\chi(M)$-dense in $R$. Then there exists a
+nonzero $R$-homomorphism
+$\alpha\colon R/L_{\chi(M)}(R)\to E(M)$, and so, in particular, there
+exists an element $r$ of $R\setminus L_{\chi(M)}(R)$ such that
+$0\neq(r+L_{\chi(M)}(R))\alpha\in M$. Set
+\[
+  Y=[Rr+L_{\chi(M)}(R)]/L_{\chi(M)}(R).
+\]
+Then $Y$ is cyclic, and so $J(R)Y$ is a proper submodule of $Y$. Set
+$W=Y/J(R)Y$. Since $J(R)Y\alpha\subseteq J(R)M=(0)$, we see that
+$\alpha$ canonically induces a nonzero $S$-homomorphism $\alpha'$ from
+$W$ to $M$. Thus $W$ is not $\chi(_SM)$-torsion, and so $(Re)W\neq(0)$.
+But
+\[
+  (Re)W=([J(R)+L_{\chi(M)}(R)]/J(R))W=(0),
+\]
+yielding a contradiction. Thus $R/L_{\chi(M)}(R)$ must be
+$\chi(M)$-torsion, and so $\chi(M)$ is jansian, proving (1).
+\end{proof}
+
+\begin{proposition}[Golan 39.11]
+\label{prop:39.11}
+The following conditions on a commutative ring $R$ are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\chi(M)$ is jansian for every simple left $R$-module $M$;
+  \item $\chi(M)$ is jansian and stable for every left $R$-module $M$;
+  \item $R$ is isomorphic to a direct product of finitely-many local
+    rings.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+From Proposition \ref{prop:39.9} we know that (3)$\Leftrightarrow$(2)
+$\Rightarrow$(1), and so all we are left to show is that (1) implies (2).
+Assume (1). By Propositions \ref{prop:39.10} and \ref{prop:39.8} we know
+that $R$-simp is finite, say $R$-simp $=\{M_1,\dots,M_n\}$. For each
+$1\leq i\leq n$, let $H_i$ be the intersection of all $\chi(M_i)$-dense
+left ideals of $R$, and let $K_i=\sum_{j\neq i}H_j$. Then $K_i$ is the
+intersection of all $\chi(M_i)^{\perp}$-dense left ideals of $R$. For
+each $i$ we have $H_i+K_i=R$ as a consequence of the remark before
+Proposition 29.16 of \cite{Golan1986}. Moreover, by Proposition 34.5 of
+\cite{Golan1986},
+\[
+  H_i\cap K_i=H_iK_i\subseteq J(R).
+\]
+
+We claim that each $H_i$ is finitely-generated. Indeed, for each $i$ let
+$N_i$ be a maximal ideal of $R$ satisfying $M_i=R/N_i$. We see that a
+left $R$-module $W$ is $\chi(M_i)$-torsion if and only if
+$(R\setminus N_i)\cap(0:w)$ is nonempty for every element $w$ of $W$. In
+particular, $R/H_i$ is $\chi(M_i)$-torsion, so there exists an element
+$a_i\in(R\setminus N_i)\cap H_i$. Thus $Ra_i\subseteq H_i$. On the other
+hand, $R/Ra_i$ is also $\chi(M_i)$-torsion by the above criterion, and so
+$H_i\subseteq Ra_i$ by the definition of $H_i$. Thus $H_i=Ra_i$, which
+establishes the claim.
+
+Since each $H_i$ is finitely-generated, the same is true for each $K_i$,
+and hence for each $H_iK_i$. But $H_iK_i$ is an idempotent ideal of $R$,
+since both $H_i$ and $K_i$ are idempotent. Since $H_iK_i\subseteq J(R)$, we
+conclude that $H_iK_i=(0)$ for all $i$ by Nakayama's lemma. As in the
+proof of (2)$\Rightarrow$(3) of Proposition \ref{prop:38.16}, this
+implies that each $\chi(M_i)$ is stable. Thus we have proved (2).
+\end{proof}
+
+\section{Central idempotents and direct products}
+\label{sec:39.3}
+
+\begin{proposition}[Golan 39.12]
+\label{prop:39.12}
+If $\tau$ is a torsion theory on $R$-mod, then $\xi(T_{\tau}(R))$ is
+centrally splitting if and only if $T_{\tau}(R)$ is generated by a central
+idempotent element of $R$.
+\end{proposition}
+
+\begin{proof}
+Let $\sigma=\xi(T_{\tau}(R))$, and assume that it is centrally splitting.
+Clearly $\sigma\leq\tau$ and so $T_{\sigma}(R)\subseteq T_{\tau}(R)$. But
+$T_{\tau}(R)$ is $\sigma$-torsion, and so we in fact have equality. By
+Proposition \ref{prop:39.3}, $T_{\tau}(R)$ is then generated by a central
+idempotent.
+
+Conversely, assume that $T_{\tau}(R)$ is generated by a central
+idempotent. Then $R=T_{\tau}(R)\oplus I$, where $I$ is an idempotent
+ideal of $R$. Thus there exists a jansian torsion theory $\tau'$ on
+$R$-mod with $L_{\tau'}(R)=I$. Moreover, by Proposition \ref{prop:39.3},
+$\tau'$ is centrally splitting. Since $IT_{\tau}(R)=(0)$, we see that
+$T_{\tau}(R)$ is $\tau'$-torsion and so $\sigma\leq\tau'$. On the other
+hand, if $M$ is a $\tau'$-torsion left $R$-module, then $IM=(0)$ and so
+$T_{\tau}(R)M=M$. Thus $M$ is a homomorphic image of a direct sum of
+copies of $T_{\tau}(R)$, and so it is $\sigma$-torsion. This implies
+$\tau'\leq\sigma$, and therefore equality holds.
+\end{proof}
+
+\begin{proposition}[Golan 39.13]
+\label{prop:39.13}
+The class of those rings $R$ satisfying the condition that every torsion
+theory on $R$-mod is centrally splitting is closed under taking finite
+direct products and direct factors.
+\end{proposition}
+
+\begin{proof}
+It suffices to consider the case $R=Re+R(1-e)$, where $e$ is a central
+idempotent element of $R$.
+
+Assume that every torsion theory on $R$-mod is centrally splitting, and
+let $\sigma$ be a torsion theory on $Re$-mod. Then there exists a torsion
+theory $\tau$ on $R$-mod defined by the condition that a left $R$-module
+$M$ is $\tau$-torsion if and only if $eM$ is $\sigma$-torsion. By
+assumption, $\tau$ is centrally splitting, and so there exists a central
+idempotent element $f$ of $R$ such that a left $R$-module $M$ is
+$\tau$-torsion if and only if $fM=M$. Moreover, $ef$ is a central
+idempotent element of $eR$, and a left $eR$-module $N$ is $\sigma$-torsion
+if and only if $(ef)N=N$. By Proposition \ref{prop:39.3}, this proves that
+$\sigma$ is centrally splitting.
+
+Conversely, assume that all torsion theories on $eR$-mod and on
+$(1-e)R$-mod are centrally splitting, and let $\tau$ be a torsion theory
+on $R$-mod. Then there exist torsion theories $\sigma$ and $\sigma'$ on
+$eR$-mod and $(1-e)R$-mod respectively defined by the condition that a
+left $eR$-module $N$ is $\sigma$-torsion (respectively, a left
+$(1-e)R$-module $N'$ is $\sigma'$-torsion) if and only if it is
+$\tau$-torsion as a left $R$-module. By hypothesis, $\sigma$ and $\sigma'$
+are centrally splitting, so there exist central idempotents $ef$ of $eR$
+and $(1-e)g$ of $(1-e)R$ such that a left $eR$-module $N$ is
+$\sigma$-torsion if and only if $(ef)N=N$, and a left $(1-e)R$-module $N'$
+is $\sigma'$-torsion if and only if $(1-e)gN'=N'$. If $M$ is a left
+$R$-module, then $M$ is $\tau$-torsion if and only if $eM$ and $(1-e)M$
+are, and this is the case if and only if $x=[ef+(1-e)g]x$ for every
+element $x$ of $M$. But $ef+(1-e)g$ is a central idempotent element of
+$R$, and so $\tau$ is centrally splitting by Proposition
+\ref{prop:39.3}.
+\end{proof}
+
+\section{Exercises}
+\label{sec:39.4}
+
+\begin{exercise}[Golan E39.1; Raggi \& Rios, 1983]
+\label{exr:39.1}
+Show that a specialization of $(\tau_G)^{\perp}$ is stable if and only if
+it is centrally splitting.
+\end{exercise}
+
+\begin{exercise}[Golan E39.2]
+\label{exr:39.2}
+Show that every centrally splitting torsion theory on $R$-mod is
+semiprime.
+\end{exercise}
+
+\begin{exercise}[Golan E39.3]
+\label{exr:39.3}
+Let $e$ be a central idempotent element of $R$ and let $\tau=\xi(R/Re)$.
+Show that the functor $Q_{\tau}()$ is naturally equivalent to the
+endofunctor of $R$-mod which sends an $R$-module $M$ to $eM$.
+\end{exercise}
+
+\begin{exercise}[Golan E39.4; Bernhardt, 1969]
+\label{exr:39.4}
+Let $R$ be a semiperfect ring and let $\tau$ be a jansian torsion theory
+defined on $R$-mod. Show that $\tau$ is centrally splitting if and only if
+the following conditions are satisfied for all principal indecomposable
+left $R$-modules $Re$:
+\begin{enumerate}[label=(\arabic*)]
+  \item $Re$ is $\tau$-torsion if and only if $Re/J(R)e$ is
+    $\tau$-torsion; and
+  \item $Re$ is $\tau$-torsionfree if and only if $Re/J(R)e$ is
+    $\tau$-torsionfree.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Golan E39.5; Bland, 1975a]
+\label{exr:39.5}
+For a centrally-splitting torsion theory $\tau$ on $R$-mod, show that the
+following conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item The class of all $\tau$-codivisible left $R$-modules is closed
+    under taking submodules;
+  \item The class of all $\tau^{\perp}$-injective left $R$-modules is
+    closed under taking homomorphic images.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Golan E39.6; Bland, 1975a]
+\label{exr:39.6}
+For a centrally-splitting torsion theory $\tau$ on $R$-mod, show that the
+following conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item Every $\tau^{\perp}$-injective left $R$-module is
+    $\tau$-codivisible;
+  \item Every $\tau$-codivisible left $R$-module is
+    $\tau^{\perp}$-injective.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Golan E39.7; Fuelberth, Kuzmanovich \& Shores, 1975]
+\label{exr:39.7}
+Let $R$ be a commutative noetherian ring, and let $\tau$ be a torsion
+theory on $R$-mod satisfying the condition that $T_{\tau}(M)$ is a direct
+summand of $M$ for every left $R$-module $M$. Show that $\tau$ is
+centrally splitting.
+\end{exercise}
+
+\begin{exercise}[Golan E39.8; Rutter, 1972]
+\label{exr:39.8}
+Let $R$ be a semiperfect ring and let $\tau$ be a torsion theory on
+$R$-mod. Show that the following conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\tau$ is centrally splitting;
+  \item $\mathcal{T}_{\tau}$ is closed under taking injective hulls and
+    projective covers of simple modules;
+  \item A simple left $R$-module is $\tau$-torsion (respectively,
+    $\tau$-torsionfree) if and only if its projective cover is
+    $\tau$-torsion (respectively, $\tau$-torsionfree).
+\end{enumerate}
+\end{exercise}
+
+\section*{Selected answers}
+\addcontentsline{toc}{section}{Selected answers}
+
+\begin{description}[leftmargin=3em, style=nextline]
+  \item[Exercise \ref{exr:39.3}.]
+    For a central idempotent $e$, the torsion theory $\tau=\xi(R/Re)$ has
+    $\tau$-torsion class consisting of modules killed by $e$. By
+    Proposition \ref{prop:39.3}, the theory is centrally splitting, and
+    its localisation is the projection onto the $e$-component. Hence
+    $Q_{\tau}(M)\cong eM$ naturally.
+  \item[Exercise \ref{exr:39.2}.]
+    Write $R=Re\times R(1-e)$ as in Proposition \ref{prop:39.3}(9). A
+    module which is $\tau$-cocritical is annihilated by one factor and
+    hence is a module over the other factor. The lattice of torsion
+    theories on a product of rings splits, so a join of prime torsion
+    theories containing $\tau$ recovers $\tau$. Therefore $\tau$ is
+    semiprime.
+  \item[Exercise \ref{exr:39.8}.]
+    The equivalence of (1) and (3) follows from Proposition
+    \ref{prop:39.3}(9): a simple module $M$ and its projective cover $Re$
+    are both torsion for $\xi(R/Re)$ exactly when the corresponding
+    idempotent acts as zero. The passage from simple modules to their
+    injective hulls and projective covers gives the equivalence with (2).
+\end{description}
+
+\lean{TorsionBook.Chapter39.IsCentralIdem}
+\lean{TorsionBook.Chapter39.isCentralIdem_mul}
+\lean{TorsionBook.Chapter39.isCentralIdem_add_sub_mul}
+\lean{TorsionBook.Chapter39.isCentralIdem_one_sub}
+\lean{TorsionBook.Chapter39.span_inf_eq_span_mul}
+\lean{TorsionBook.Chapter39.span_sup_eq_span_add_sub_mul}
+\lean{TorsionBook.Chapter39.span_inf_span_one_sub}
+\lean{TorsionBook.Chapter39.span_sup_span_one_sub}
+\leancaption{Lean definitions and proofs: central idempotents and the complemented lattice of ideals (Proposition~\ref{prop:39.7})}
+\begin{leancode}
+-- Lean definitions and proofs: central idempotents and their ideals.
+import Mathlib.RingTheory.Ideal.Basic
+import Mathlib.RingTheory.Ideal.Operations
+import Mathlib.RingTheory.Ideal.Pointwise
+import Mathlib.Tactic
+
+noncomputable section
+
+namespace TorsionBook.Chapter39
+
+variable {R : Type*} [CommRing R]
+
+/-- An element is a central idempotent if it is idempotent.  In a
+commutative ring every element is central. -/
+def IsCentralIdem (e : R) : Prop := e * e = e
+
+/-- A product of central idempotents is a central idempotent. -/
+lemma isCentralIdem_mul {e f : R} (he : IsCentralIdem e)
+    (hf : IsCentralIdem f) : IsCentralIdem (e * f) := by
+  unfold IsCentralIdem at he hf ⊢
+  calc
+    e * f * (e * f) = e * e * (f * f) := by ac_rfl
+    _ = e * f := by rw [he, hf]
+
+/-- The join `e + f - e f` of two central idempotents is a central
+idempotent. -/
+lemma isCentralIdem_add_sub_mul {e f : R} (he : IsCentralIdem e)
+    (hf : IsCentralIdem f) : IsCentralIdem (e + f - e * f) := by
+  unfold IsCentralIdem at he hf ⊢
+  have he' : e ^ 2 = e := by rw [pow_two]; exact he
+  have hf' : f ^ 2 = f := by rw [pow_two]; exact hf
+  ring_nf
+  rw [he', hf']
+  ring
+
+/-- The complement `1 - e` of a central idempotent is a central
+idempotent. -/
+lemma isCentralIdem_one_sub {e : R} (he : IsCentralIdem e) :
+    IsCentralIdem (1 - e) := by
+  unfold IsCentralIdem at he ⊢
+  have he' : e ^ 2 = e := by rw [pow_two]; exact he
+  ring_nf
+  rw [he']
+  ring
+
+/-- The intersection of the ideals generated by `e` and `f` is the ideal
+generated by `e * f`. -/
+lemma span_inf_eq_span_mul {e f : R} (_he : IsCentralIdem e)
+    (hf : IsCentralIdem f) :
+    Ideal.span {e} ⊓ Ideal.span {f} = Ideal.span {e * f} := by
+  apply le_antisymm
+  · intro x hx
+    rcases hx with ⟨hxe, hxf⟩
+    change x ∈ Ideal.span {e} at hxe
+    change x ∈ Ideal.span {f} at hxf
+    rw [Ideal.mem_span_singleton'] at hxe hxf
+    rw [Ideal.mem_span_singleton']
+    rcases hxe with ⟨a, rfl⟩
+    rcases hxf with ⟨b, hb⟩
+    have hxfe : a * e * f = a * e := by
+      calc
+        a * e * f = (b * f) * f := by rw [← hb]
+        _ = b * (f * f) := by ring
+        _ = b * f := by rw [hf]
+        _ = a * e := hb
+    exact ⟨a, by simpa [mul_assoc] using hxfe⟩
+  · intro x hx
+    rw [Ideal.mem_span_singleton'] at hx
+    rcases hx with ⟨c, rfl⟩
+    constructor
+    · change c * (e * f) ∈ Ideal.span {e}
+      rw [Ideal.mem_span_singleton']
+      exact ⟨c * f, by ring⟩
+    · change c * (e * f) ∈ Ideal.span {f}
+      rw [Ideal.mem_span_singleton']
+      exact ⟨c * e, by ring⟩
+
+/-- The join of the ideals generated by `e` and `f` is the ideal generated
+by `e + f - e * f`. -/
+lemma span_sup_eq_span_add_sub_mul {e f : R} (he : IsCentralIdem e)
+    (hf : IsCentralIdem f) :
+    Ideal.span {e} ⊔ Ideal.span {f} = Ideal.span {e + f - e * f} := by
+  apply le_antisymm
+  · rw [sup_le_iff]
+    constructor
+    · rw [Ideal.span_singleton_le_iff_mem, Ideal.mem_span_singleton']
+      refine ⟨e, ?_⟩
+      have he' : e ^ 2 = e := by rw [pow_two]; exact he
+      have hf' : f ^ 2 = f := by rw [pow_two]; exact hf
+      ring_nf
+      rw [he']
+      ring
+    · rw [Ideal.span_singleton_le_iff_mem, Ideal.mem_span_singleton']
+      refine ⟨f, ?_⟩
+      have hf' : f ^ 2 = f := by rw [pow_two]; exact hf
+      ring_nf
+      rw [hf']
+      ring
+  · rw [Ideal.span_singleton_le_iff_mem, Submodule.mem_sup]
+    refine ⟨e, ?_, f - e * f, ?_, ?_⟩
+    · change e ∈ Ideal.span {e}
+      rw [Ideal.mem_span_singleton']; exact ⟨1, by ring⟩
+    · change f - e * f ∈ Ideal.span {f}
+      rw [Ideal.mem_span_singleton']; exact ⟨1 - e, by ring⟩
+    · ring
+
+/-- The ideals generated by `e` and `1 - e` meet in zero. -/
+lemma span_inf_span_one_sub {e : R} (he : IsCentralIdem e) :
+    Ideal.span {e} ⊓ Ideal.span {1 - e} = ⊥ := by
+  have h := span_inf_eq_span_mul he (isCentralIdem_one_sub he)
+  rw [h]
+  have hzero : e * (1 - e) = 0 := by
+    unfold IsCentralIdem at he
+    rw [mul_sub, mul_one, he, sub_self]
+  rw [hzero, Ideal.span_singleton_eq_bot]
+
+/-- The ideals generated by `e` and `1 - e` join to the whole ring. -/
+lemma span_sup_span_one_sub {e : R} (he : IsCentralIdem e) :
+    Ideal.span {e} ⊔ Ideal.span {1 - e} = ⊤ := by
+  have h := span_sup_eq_span_add_sub_mul he (isCentralIdem_one_sub he)
+  rw [h]
+  have hone : e + (1 - e) - e * (1 - e) = 1 := by
+    unfold IsCentralIdem at he
+    rw [mul_sub, mul_one, he]
+    ring
+  rw [hone, Ideal.span_singleton_one]
+
+end TorsionBook.Chapter39
+
+end
+\end{leancode}

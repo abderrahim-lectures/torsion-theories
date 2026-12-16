@@ -1,0 +1,1094 @@
+\chapter{Perfect ring epimorphisms}
+\label{chap:48}
+
+In this chapter we study a class of epimorphisms in the category of rings.
+An epimorphism $\gamma\colon R\to S$ need not be surjective. For example, the
+inclusion of a localization $R\to A^{-1}R$ is often an epimorphism. A
+\emph{perfect ring epimorphism} is a ring epimorphism $\gamma\colon R\to S$
+such that $S$ is flat as a right $R$-module. This condition makes the
+extension of scalars $S\otimes_R(-)$ exact, and it identifies $S$ with a
+localization $R_\tau$ for a perfect torsion theory $\tau$. Perfect ring
+epimorphisms preserve many ring and module properties. We follow Golan
+\cite[Chapter 48]{Golan1986}.
+
+\section{Epimorphisms in the category of rings}
+\label{sec:48.1}
+
+Recall that a ring homomorphism $\gamma\colon R\to S$ is an epimorphism in
+the category of rings when for any two ring homomorphisms
+$\delta,\delta'\colon S\to S'$, the equality
+$\delta\gamma=\delta'\gamma$ implies $\delta=\delta'$. We denote by
+$\operatorname{Hom}_S(M,N)$ the additive group of left $S$-linear maps, and
+we write $S\otimes_R N$ for the tensor product of the right $R$-module
+$S/R$ and the left $R$-module $N$.
+
+\begin{proposition}
+\label{prop:48.1}
+The following conditions on a ring homomorphism $\gamma\colon R\to S$ are
+equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\gamma$ is an epimorphism in the category of rings;
+  \item If $M$ is an object of $S$-$\mathbf{Mod}$-$S$ and $m\in M$
+  satisfies $\gamma(r)m=m\gamma(r)$ for every $r\in R$, then $am=ma$ for
+  every $a\in S$;
+  \item The embedding functor of $S$-$\mathbf{Mod}$ into $R$-$\mathbf{Mod}$
+  defined by $\gamma$ is full;
+  \item If $N$ is a left $S$-module, then the $S$-homomorphism
+  $S\otimes_RN\to N$ defined by $\sum(s_i\otimes x_i)\mapsto\sum s_ix_i$ is
+  an isomorphism;
+  \item The $S$-homomorphism $S\otimes_RS\to S$ defined by
+  $\sum(s_i\otimes t_i)\mapsto\sum s_it_i$ is an isomorphism.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2). Let $M$ be an object of $S$-$\mathbf{Mod}$-$S$, and
+let $m\in M$ satisfy $\gamma(r)m=m\gamma(r)$ for every $r\in R$. Put
+$W=S\times M\times S$ as an abelian group, and define multiplication by
+\[
+  (a,m,a')\cdot(b,m',b')=(ab,\ am'+mb',\ a'b).
+\]
+A direct computation shows that $W$ is a ring. The map
+$\delta\colon S\to W$ given by $\delta(a)=(a,0,a)$ is a ring homomorphism.
+For each $m\in M$, the map $\delta_m\colon S\to W$ given by
+$\delta_m(a)=(a,am-ma,a)$ is also a ring homomorphism. If
+$\gamma(r)m=m\gamma(r)$ for every $r\in R$, then
+$\delta\gamma=\delta_m\gamma$. Since $\gamma$ is an epimorphism, this gives
+$\delta=\delta_m$ for all such $m$. Hence $am=ma$ for every $a\in S$.
+
+(2)$\Rightarrow$(3). Let $N$ and $N'$ be left $S$-modules. Then
+$\operatorname{Hom}_{\mathbb{Z}}(N,N')$ is an object of
+$S$-$\mathbf{Mod}$-$S$ with actions
+\[
+  (s\alpha)(n)=s(\alpha(n)),\qquad
+  (\alpha s)(n)=\alpha(sn)
+\]
+for $s\in S$, $n\in N$, and $\alpha\in\operatorname{Hom}_{\mathbb{Z}}(N,N')$.
+If $\alpha\in\operatorname{Hom}_R(N,N')\subseteq
+\operatorname{Hom}_{\mathbb{Z}}(N,N')$, then
+\[
+  \gamma(r)\alpha(n)-\alpha(\gamma(r)n)=(rn)\alpha-r(n\alpha)=0
+\]
+for all $r\in R$ and $n\in N$. Thus $\gamma(r)\alpha=\alpha\gamma(r)$ for
+all $r\in R$. By (2), $s\alpha=\alpha s$ for all $s\in S$, so
+$\alpha\in\operatorname{Hom}_S(N,N')$. Hence the embedding functor is full.
+
+(3)$\Rightarrow$(4). Let $N$ be a left $S$-module and let
+$\alpha\colon S\otimes_RN\to N$ be the given $S$-homomorphism. The map
+$\beta\colon N\to S\otimes_RN$, $n\mapsto1\otimes n$, is an
+$R$-homomorphism. By (3), it is also an $S$-homomorphism. Hence
+$\beta$ is an inverse to $\alpha$, and $\alpha$ is an isomorphism.
+
+(4)$\Rightarrow$(5). This is the special case $N=S$.
+
+(5)$\Rightarrow$(1). Let $\delta,\delta'\colon S\to S'$ be ring
+homomorphisms with $\delta\gamma=\delta'\gamma$. There is a well-defined
+homomorphism $\theta\colon S\otimes_RS\to S'$ given by
+\[
+  \theta\Bigl(\sum_i(a_i\otimes b_i)\Bigr)
+  =\sum_i\delta(a_i)\delta'(b_i).
+\]
+Let $\varphi\colon S\otimes_RS\to S$ be the isomorphism in (5). For every
+$a\in S$ we have $a\otimes1=\varphi^{-1}(a)=1\otimes a$. Therefore
+\[
+  \delta(a)=\theta(a\otimes1)=\theta(1\otimes a)=\delta'(a).
+\]
+Thus $\delta=\delta'$ and $\gamma$ is an epimorphism in the category of
+rings.
+\end{proof}
+
+A ring homomorphism $\gamma\colon R\to S$ is a \emph{perfect ring
+epimorphism} when it is an epimorphism in the category of rings and $S$ is
+flat as a right $R$-module. Perfect ring epimorphisms between commutative
+rings are studied in detail by Lazard [1969].
+
+\lean{TorsionBook.Chapter48.epi_iff_one_tmul_eq}
+\lean{TorsionBook.Chapter48.tensorLid}
+\lean{TorsionBook.Chapter48.tensorLid_tmul}
+\leancaption{Lean proof of Proposition~\ref{prop:48.1} (commutative case)}
+\begin{leancode}
+-- Lean proof of Proposition 48.1 (commutative case).
+import Mathlib.Algebra.Algebra.Epi
+import Mathlib.Algebra.Category.Ring.Epi
+import Mathlib.RingTheory.TensorProduct.Basic
+
+noncomputable section
+
+namespace TorsionBook.Chapter48
+
+open CategoryTheory TensorProduct
+
+universe u
+
+/-- Proposition 48.1, (1) ↔ (5), for a commutative algebra `R → S`: the
+algebra map is an epimorphism in the category of rings if and only if
+`1 ⊗ s = s ⊗ 1` in `S ⊗[R] S` for every `s ∈ S`. -/
+theorem epi_iff_one_tmul_eq {R S : Type u} [CommRing R] [CommRing S] [Algebra R S] :
+    Epi (CommRingCat.ofHom (algebraMap R S)) ↔
+      ∀ s : S, (1 : S) ⊗ₜ[R] s = s ⊗ₜ[R] (1 : S) := by
+  rw [CommRingCat.epi_iff_epi]
+  exact Algebra.isEpi_iff_forall_one_tmul_eq R S
+
+/-- If `R → S` is a commutative ring epimorphism, then the multiplication
+map `S ⊗[R] M → M` is an isomorphism for every `S`-module `M`. This is the
+conclusion of Proposition 48.1(4). -/
+def tensorLid {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
+    [Algebra.IsEpi R S] (M : Type u) [AddCommMonoid M] [Module R M] [Module S M]
+    [IsScalarTower R S M] : S ⊗[R] M ≃ₗ[S] M :=
+  TensorProduct.lid' R S M
+
+/-- The isomorphism `tensorLid` sends a pure tensor `s ⊗ m` to `s • m`. -/
+theorem tensorLid_tmul {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
+    [Algebra.IsEpi R S] (M : Type u) [AddCommMonoid M] [Module R M] [Module S M]
+    [IsScalarTower R S M] (s : S) (m : M) :
+    tensorLid (R := R) (S := S) M (s ⊗ₜ[R] m) = s • m :=
+  rfl
+
+end TorsionBook.Chapter48
+\end{leancode}
+
+\begin{proposition}
+\label{prop:48.2}
+The following conditions are equivalent for a ring homomorphism
+$\gamma\colon R\to S$:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\gamma$ is perfect;
+  \item $\gamma$ is an epimorphism in the category of rings and every
+  injective left $S$-module is injective as a left $R$-module;
+  \item There exist a perfect torsion theory $\tau$ on $R$-$\mathbf{Mod}$ and
+  an isomorphism $\delta\colon S\to R_\tau$ satisfying
+  $\delta\gamma=\lambda^\tau$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2). Let $N$ be an injective left $S$-module. Since $S_R$
+is flat, the functor $F=S\otimes_R(-)$ from $R$-$\mathbf{Mod}$ to
+$S$-$\mathbf{Mod}$ is exact. If
+\[
+  (0)\longrightarrow M'\longrightarrow M\longrightarrow M''\longrightarrow(0)
+\]
+is a short exact sequence of left $R$-modules, then
+\[
+  (0)\longrightarrow F(M')\longrightarrow F(M)\longrightarrow F(M'')\longrightarrow(0)
+\]
+is exact, and by injectivity of $N$ the sequence
+\[
+  (0)\to\operatorname{Hom}_S(F(M'),N)\to\operatorname{Hom}_S(F(M),N)
+  \to\operatorname{Hom}_S(F(M''),N)\to(0)
+\]
+is exact. Using the canonical adjunction isomorphism, we obtain the exact
+sequence
+\[
+  (0)\to\operatorname{Hom}_R(M',N)\to\operatorname{Hom}_R(M,N)
+  \to\operatorname{Hom}_R(M'',N)\to(0).
+\]
+Thus $N$ is injective as a left $R$-module.
+
+(2)$\Rightarrow$(1). Let $N'$ be a submodule of a left $R$-module $M$, and
+let $N$ be the injective hull of $S\otimes_RM'$ in $S$-$\mathbf{Mod}$. By
+(2), $N$ is injective as a left $R$-module. Let $\alpha\colon M'\to M$ be
+the inclusion and let $\beta\colon M'\to S\otimes_RM'$ be the
+$R$-homomorphism $x\mapsto1\otimes x$. By injectivity of $N$, there exists
+an $R$-homomorphism $\psi$ making the diagram
+\[
+\begin{tikzcd}
+  0 \arrow[r] & M' \arrow[r,"\alpha"] \arrow[d,"\beta"] & M \arrow[d,"\psi"] \\
+  0 \arrow[r] & S\otimes_RM' \arrow[r] & N
+\end{tikzcd}
+\]
+commute. Apply $S\otimes_R(-)$. Since $S\otimes_RW\cong W$ for every left
+$S$-module $W$ by Proposition~\ref{prop:48.1}(4), we obtain a commutative
+diagram
+\[
+\begin{tikzcd}
+  S\otimes_RM' \arrow[r,"1\otimes\alpha"] \arrow[d,equal] & S\otimes_RM \arrow[d,"1\otimes\psi"] \\
+  0 \arrow[r] & S\otimes_RM' \arrow[r] & N
+\end{tikzcd}
+\]
+whose bottom row is exact. Therefore $1\otimes\alpha$ is injective for every
+inclusion $\alpha$, and so $S_R$ is flat.
+
+(1)$\Rightarrow$(3). By Proposition~\ref{prop:48.1}, the embedding functor
+of $S$-$\mathbf{Mod}$ into $R$-$\mathbf{Mod}$ is full and
+$F=S\otimes_R(-)$ is its left adjoint. Since $S_R$ is flat, $F$ is exact.
+Let $\mathcal{A}$ be the class of left $R$-modules $M$ with $F(M)=(0)$.
+Because $F$ is a left adjoint, it commutes with direct sums, so
+$\mathcal{A}$ is closed under direct sums; exactness gives closure under
+submodules, quotients, and extensions. By \cite[Proposition 1.7]{Golan1986},
+there is a torsion theory $\tau$ on $R$-$\mathbf{Mod}$ such that
+$\mathcal{A}=\mathcal{T}_\tau$.
+
+Let $M$ be a left $R$-module and let $\alpha\colon M\to F(M)$ be the
+$R$-homomorphism $m\mapsto1\otimes m$. If $m\in\ker\alpha$, then
+$F(Rm)=(0)$, so $Rm$ is $\tau$-torsion and $\ker\alpha$ is $\tau$-torsion.
+Let $x\in F(M)$ and let $x'$ be its image in $\operatorname{coker}\alpha$.
+Consider the exact sequence of left $S$-modules
+\[
+  (0)\longrightarrow F(M\alpha)\longrightarrow F(Rx+M\alpha)
+  \longrightarrow F(Rx')\longrightarrow(0).
+\]
+We claim that $F(M\alpha)\to F(Rx+M\alpha)$ is surjective. Write
+$x=\sum s_i\otimes m_i$; then $1\otimes x=\sum(1\otimes s_i)\otimes m_i$.
+Since $\gamma$ is an epimorphism in the category of rings, the proof of
+Proposition~\ref{prop:48.1} gives $1\otimes s_i=s_i\otimes1$. Hence
+\[
+  x=\sum(s_i\otimes1)\otimes m_i=\sum s_i\otimes(1\otimes m_i)
+  \in\operatorname{im}(F(M\alpha)).
+\]
+Thus the map is surjective, so by exactness $F(Rx')=(0)$. This shows that
+$\operatorname{coker}\alpha$ is $\tau$-torsion.
+
+Now let $N$ be any left $S$-module. If $M$ is $\tau$-torsion, then
+\[
+  \operatorname{Hom}_R(M,N)
+  \cong\operatorname{Hom}_R(M,\operatorname{Hom}_S(S,N))
+  \cong\operatorname{Hom}_R(F(M),N)=(0),
+\]
+so $N$ is $\tau$-torsionfree as a left $R$-module. Moreover, if $E$ is the
+injective hull of ${}_RN$ and $E'$ is the injective hull of ${}_SN$, then by
+the equivalence of (1) and (2), $E'$ is injective as a left $R$-module and
+so $E\subseteq E'$. Thus $E/N\subseteq E'/N$. But $E'/N$ is a left
+$S$-module, hence $\tau$-torsionfree, so $E/N$ is $\tau$-torsionfree.
+
+We now apply \cite[Proposition 26.9]{Golan1986}. For every left $R$-module
+$M$ there is an isomorphism $\beta_M\colon F(M)\to Q_\tau(M)$ with
+$\alpha\beta_M=\lambda^\tau_M$. The isomorphism is unique, so the functors
+$F$ and $Q_\tau$ are naturally equivalent. By
+Proposition~\ref{prop:48.1}, $\tau$ is perfect.
+
+(3)$\Rightarrow$(1). Since $\tau$ is perfect, it is exact by
+\cite[Proposition 45.1]{Golan1986}; by (3), the functor
+$F=S\otimes_R(-)$ is exact. This proves that $S_R$ is flat. Let $s\in S$.
+By (3) there exists a $\tau$-dense left ideal $I$ of $R$ satisfying
+$Is\subseteq\gamma(R)$. Since $\tau$ is perfect, it is of finite type and so
+we may assume that $I$ is finitely generated, say
+$I=Rr_1+\cdots+Rr_n$. Then $S\gamma(I)=S$ and so
+$1=\sum s_i\gamma(r_i)$ for some $s_i\in S$. This implies
+$S\gamma(R)=S$ and $F(S/\gamma(R))=(0)$. Thus we have canonical
+epimorphisms $S\to F(R)\to F(\gamma(R))\to F(S)$. This shows that the map
+$S\otimes_RS\to S$ defined in Proposition~\ref{prop:48.1}(5) is an
+isomorphism, proving (1).
+\end{proof}
+
+\begin{example}[Ribenboim, 1972]
+\label{ex:48.3}
+If $A$ is a multiplicatively closed set of nonzero elements of a
+commutative ring $R$, then the canonical map $R\to A^{-1}R$ is a perfect
+ring epimorphism. Moreover, if $R$ is a noncommutative ring and $A$ is a
+multiplicatively closed set of nonzero elements of $R$, then there exists a
+monic perfect ring epimorphism $\gamma\colon R\to S$ such that for every
+$s\in S$ there exist $r\in R$ and $a\in A$ which is not a right zero divisor
+such that $s\gamma(a)=\gamma(r)$.
+\end{example}
+
+\begin{example}[Jones, 1981]
+\label{ex:48.4}
+If $R[X]$ is the polynomial ring in one indeterminate over a commutative
+ring $R$, then $R[X]$ is projective, hence flat, as a right $R$-module.
+However, the inclusion map $R\hookrightarrow R[X]$ is not an epimorphism in
+the category of rings, and so it is not a perfect ring epimorphism.
+\end{example}
+
+\begin{example}[Robson, 1972; Teply, 1977]
+\label{ex:48.5}
+Let $I$ be a right ideal of a ring $S$ satisfying $SI=S$, and let $R$ be a
+subring of the idealizer of $I$ in $S$ containing $I$. Then there exist
+elements $a_1,\dots,a_n\in I$ and $s_1,\dots,s_n\in S$ satisfying
+$\sum s_ia_i=1$. Hence the map $R^n\to S$ given by
+$(r_1,\dots,r_n)\mapsto\sum s_ir_i$ is an epimorphism in
+$\mathbf{Mod}$-$R$. This epimorphism is split by the map
+$S\to R^n$, $s\mapsto(a_1s,\dots,a_ns)$, and so $S$ is finitely generated
+and projective as a right $R$-module. Therefore the map
+$S\to S\otimes_RS$ is monic. Moreover,
+\[
+  S\otimes_RS=SI\otimes_RS=S\otimes_RIS=S\otimes_RIR
+  =SI\otimes_RR=S\otimes_RR\cong S.
+\]
+Thus the inclusion $R\hookrightarrow S$ is a perfect ring epimorphism. Hence
+$S=R_\tau$ for some faithful perfect torsion theory $\tau$ on
+$R$-$\mathbf{Mod}$. This torsion theory is jansian and is defined by the
+condition that a left $R$-module $M$ is $\tau$-torsion if and only if
+$IM=(0)$. The map $H\mapsto H\cap R$ is a lattice isomorphism from the
+lattice of all left ideals of $S$ to the lattice of all $\tau$-pure left
+ideals of $R$.
+\end{example}
+
+\begin{example}[Goodearl, 1976]
+\label{ex:48.6}
+Let $F$ be a field and let $A$ be a countably infinite set. Let
+$S=F^A$ and let $I=F^{(A)}$. Set $R=F1+I$. Then $R$ is a subring of $S$.
+Moreover, $S$ is flat as a left and right $R$-module. However, the
+homomorphism $S\otimes_RS\to S$ given by $\sum s_i\otimes t_i\mapsto\sum s_it_i$
+is not an isomorphism, and so the inclusion $R\hookrightarrow S$ is not a
+perfect ring epimorphism.
+\end{example}
+
+\section{Perfect torsion theories and perfect hulls}
+\label{sec:48.2}
+
+Recall that a torsion theory $\tau$ is perfect when the natural map
+$G_\tau(M)=R_\tau\otimes_RM\to Q_\tau(M)$ is an $R_\tau$-isomorphism for
+every left $R$-module $M$. The Goldie torsion theory $\tau_G$ is defined by
+the condition that a left $R$-module is $\tau_G$-torsionfree exactly when
+it is nonsingular.
+
+\begin{proposition}
+\label{prop:48.7}
+For a generalization $\tau$ of $\tau_G$ the following conditions are
+equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\tau$ is perfect;
+  \item If $M$ is a left ideal of $R$ or an $R$-submodule of $Q_\tau(R)$,
+  then $G_\tau(M)$ is $\tau$-torsionfree;
+  \item $R$ is $\tau$-coherent and every finitely generated $R$-submodule
+  of $Q_\tau(R)$ is $\tau$-finitely presented.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2). For any left $R$-module $M$, the module $G_\tau(M)$ is
+a left $R_\tau$-module, hence $\tau$-torsionfree as a left $R$-module by
+\cite[Proposition 45.1]{Golan1986}. Thus (2) follows.
+
+(2)$\Rightarrow$(3). This is a direct consequence of
+\cite[Proposition 44.7]{Golan1986}.
+
+(3)$\Rightarrow$(1). By \cite[Proposition 44.8]{Golan1986}, $R_\tau$ is flat
+as a right $R$-module. By Propositions~\ref{prop:48.2} and
+\ref{prop:48.1}, it suffices to show that the canonical map
+\[
+  \alpha\colon R_\tau\otimes_RQ_\tau(R)\longrightarrow Q_\tau(R)
+\]
+is an $R_\tau$-isomorphism. Let
+$x\in\ker\alpha$. Then there exists a finitely generated $R$-submodule $M$
+of $Q_\tau(R)$ and an element $y\in G_\tau(M)$ which is mapped to $x$ by
+the canonical map $\iota\colon Q_\tau(M)\to R_\tau\otimes_RQ_\tau(R)$.
+Since $R_\tau$ is flat as a right $R$-module, $\iota$ is monic. By (3), $M$
+is $\tau$-finitely presented, and hence by
+\cite[Proposition 44.7]{Golan1986} the module $G_\tau(M)$ is
+$\tau$-torsionfree. Thus $\eta^\tau_M\colon G_\tau(M)\to Q_\tau(M)$ is an
+$R$-monomorphism. The diagram
+\[
+\begin{tikzcd}
+  (0) \arrow[r] & G_\tau(M) \arrow[r] \arrow[d,"\eta^\tau_M"] & R_\tau\otimes_RQ_\tau(R) \arrow[d,"\alpha"] \\
+  & Q_\tau(M) \arrow[r] & Q_\tau(R)
+\end{tikzcd}
+\]
+commutes, and so $y=0$, implying $x=0$. Therefore $\alpha$ is monic and
+hence an isomorphism.
+\end{proof}
+
+By \cite[Proposition 45.20]{Golan1986}, the Lambek torsion theory $\chi(R)$
+has a unique largest perfect specialization $\sigma$. Then
+$\lambda^\sigma\colon R\to R_\sigma$ is a monic perfect ring epimorphism.
+Moreover, if $\gamma\colon R\to S$ is another monic perfect ring
+epimorphism, then there is a unique ring homomorphism $\delta\colon S\to
+R_\sigma$ with $\delta\gamma=\lambda^\sigma$. The ring $R_\sigma$ is called
+the \emph{perfect hull} of $R$. Findlay [1970] showed that the perfect hull
+of a ring $R$ is completely reducible if and only if $\tau_G$ is faithful
+and $R$ has finite left uniform dimension. If $\gamma\colon R\to S$ and
+$\gamma'\colon R\to S'$ are monic perfect ring epimorphisms, the induced map
+$R\to S\otimes_RS'$ need not be a monic perfect ring epimorphism [Morita,
+1971a].
+
+An ideal $I$ of a ring $R$ is \emph{still} when $I=R$ or $I$ is proper and
+the canonical surjection $R\to R/I$ is a perfect ring epimorphism. By
+\cite[Proposition 38.2]{Golan1986}, a jansian torsion theory $\tau$ on
+$R$-$\mathbf{Mod}$ is stable if and only if $L_\tau(R)$ is still. Using the
+characterization of flat cyclic modules (see, for example, Lambek [1966,
+p.~133]), an ideal $I$ of $R$ is still if and only if $a\in Ia$ for each
+$a\in I$. In particular, still ideals are idempotent. Every ring $R$ has at
+least two still ideals, namely $(0)$ and $R$ itself.
+
+\begin{example}[Hirano, 1980]
+\label{ex:48.8}
+Let $R$ be a ring, let $G$ be a group, and let
+$\Theta\colon G\to\operatorname{Aut}(R)$ be a group homomorphism. Write
+$\theta(g)\colon r\mapsto r^g$ for the corresponding automorphism. The skew
+group ring $R*G$ is the set $\bigoplus_{g\in G}Rg$ with componentwise
+addition and with multiplication determined by
+\[
+  (rg)(sh)=r\,s^{g}\,(gh),\qquad r,s\in R,\ g,h\in G.
+\]
+If every left ideal of $R$ is idempotent, then every ideal of the ring $R*G$
+is still.
+\end{example}
+
+\begin{example}[Simmons, 1982]
+\label{ex:48.9}
+Let $X$ be a compact Hausdorff space and let $R$ be the ring of all
+continuous real-valued functions on $X$. For $f\in R$, let
+$Z(f)=\{x\in X\mid f(x)=0\}$. If $U$ is an open subset of $X$, put
+\[
+  L(U)=\{f\in R\mid U\subseteq Z(f)\}.
+\]
+Then $L(U)$ is an ideal of $R$ which is still.
+\end{example}
+
+\begin{proposition}
+\label{prop:48.10}
+If $I$ is an ideal of $R$ contained in $\operatorname{soc}({}_RR)$, then
+$I^2$ is still.
+\end{proposition}
+
+\begin{proof}
+Let $I$ be an ideal of $R$ contained in $\operatorname{soc}({}_RR)$. To show
+that $I^2$ is still, it suffices by \cite[Proposition 38.13]{Golan1986} to
+show that $I^2=I^3$. This is trivial if $I^2=(0)$, so assume $I^2\ne(0)$.
+Write $I=\bigoplus_{j\in\Omega}H_j$, where the $H_j$ are simple left ideals
+of $R$. Let $j,k\in\Omega$ and let $a\in H_j$, $b\in H_k$ with $ab\ne0$.
+Then $(0)\ne H_jH_k=H_k$, so $H_j(H_k)^2=H_k$. Therefore $(H_k)^2=H_k$.
+Since $H_k$ is simple, this implies $H_k=Re$ for some idempotent $e\in R$
+[Lambek, 1966, p.~62]. Hence $b=be$, so $ab=abe\in I^3$. Thus
+$I^2=I^3$, as desired.
+\end{proof}
+
+\begin{proposition}
+\label{prop:48.11}
+The set of all still ideals of a ring $R$ is a frame.
+\end{proposition}
+
+\begin{proof}
+Let $I$ and $H$ be still ideals of $R$. If $a\in I\cap H$, then there exist
+$e\in I$ and $f\in H$ with $a=ea=fa$. Thus
+$(fe)a=f(ea)=fa=a$, where $fe\in I\cap H$. This proves that $I\cap H$ is
+still. If $a=b+c\in I+H$ with $b\in I$ and $c\in H$, then there exists
+$e\in I$ with $b=eb$. But $c-ec\in H$, so there exists $f\in H$ with
+$c-ec=f(c-ec)$. Hence $c=dc$, where $d=e+f-fe\in I+H$ satisfies $da=a$.
+This proves that $I+H$ is still. Thus the still ideals form a sublattice of
+the lattice of all ideals of $R$.
+
+To see that the lattice is complete, let $\{I_j\mid j\in\Omega\}$ be a set
+of still ideals and put $I=\sum_{j\in\Omega}I_j$. For each $a\in I$ there
+is a finite subset $\Lambda\subseteq\Omega$ with
+$a\in\sum_{j\in\Lambda}I_j$. This finite sum of still ideals is still, so
+it contains an element $e$ with $a=ea$; then $e\in I$ and $a=ea$, so $I$ is
+still.
+
+The lattice is distributive. Indeed, let $I,H,K$ be still ideals. Clearly
+$I\cap(H+K)\supseteq(I\cap H)+(I\cap K)$. Conversely, let
+$a\in I\cap(H+K)$. By stillness of $I$ there exists $e\in I$ with $a=ea$.
+Also $a=h+k$ with $h\in H$ and $k\in K$. Then $eh\in I\cap H$ and
+$ek\in I\cap K$, so $a=ea=eh+ek\in(I\cap H)+(I\cap K)$.
+
+Finally, let $\{H_j\mid j\in\Omega\}$ be a family of still ideals and let
+$I$ be still. Clearly $I\cap(\sum_jH_j)\supseteq\sum_j(I\cap H_j)$.
+Conversely, if $a\in I\cap(\sum_jH_j)$, there is a finite subset
+$\Lambda\subseteq\Omega$ such that
+$a\in I\cap(\sum_{j\in\Lambda}H_j)$. By distributivity,
+$I\cap(\sum_{j\in\Lambda}H_j)=\sum_{j\in\Lambda}(I\cap H_j)\subseteq
+\sum_j(I\cap H_j)$. Thus the lattice is a frame.
+\end{proof}
+
+\section{Properties preserved by perfect ring epimorphisms}
+\label{sec:48.3}
+
+Perfect ring epimorphisms preserve many properties of rings, modules, and
+torsion theories.
+
+\begin{proposition}
+\label{prop:48.12}
+If $\gamma\colon R\to S$ is a perfect ring epimorphism and $N$ is a left
+$S$-module, then:
+\begin{enumerate}[label=(\arabic*)]
+  \item $N$ is injective as a left $S$-module if and only if it is injective
+  as a left $R$-module;
+  \item $N$ is indecomposable as a left $S$-module if and only if it is
+  indecomposable as a left $R$-module;
+  \item $N$ is uniform as a left $S$-module if and only if it is uniform as
+  a left $R$-module;
+  \item $N$ is finitely-cogenerating if and only if it is
+  finitely-cogenerating as a left $R$-module.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) This is a direct consequence of Proposition~\ref{prop:48.2}.
+
+(2) If $N$ is indecomposable as a left $R$-module, then it is surely
+indecomposable as a left $S$-module. Conversely, assume that $N$ is
+indecomposable as a left $S$-module and that $N=N'\oplus N''$ in
+$R$-$\mathbf{Mod}$. Then
+\[
+  N\cong S\otimes_RN\cong(S\otimes_RN')\oplus(S\otimes_RN''),
+\]
+and so, by indecomposability of $N$, either $S\otimes_RN'=(0)$ or
+$S\otimes_RN''=(0)$. This implies $N'=(0)$ or $N''=(0)$, so $N$ is
+indecomposable as a left $R$-module.
+
+(3) If $N$ is uniform as a left $R$-module, then it is surely uniform as a
+left $S$-module. Conversely, assume that $N$ is uniform as a left
+$S$-module. Then the injective hull $E$ of $N$ in $S$-$\mathbf{Mod}$ is
+indecomposable and so, by (2), $E$ is indecomposable as a left $R$-module.
+By (1), $E$ is the injective hull of $N$ in $R$-$\mathbf{Mod}$ as well, so
+$N$ is uniform as a left $R$-module.
+
+(4) If $N$ is finitely-cogenerating as a left $S$-module, then there exist
+elements $x_1,\dots,x_n$ of $N$ such that
+$(0:N)=\bigcap_{i=1}^n(0:x_i)$ in $S$, and hence the same equality holds in
+$R$. Conversely, assume that $N$ is finitely-cogenerating as a left
+$R$-module. By Proposition~\ref{prop:48.2}, $S$ is canonically isomorphic to
+$R_\tau$ for some perfect torsion theory $\tau$ on $R$-$\mathbf{Mod}$. In
+particular, if $s\in S$, there exists a $\tau$-dense left ideal $I$ of $R$
+with $Is\subseteq\operatorname{im}(\gamma)$. Since $\gamma$ is a perfect
+ring epimorphism, there exist $a_1,\dots,a_k\in I$ and $s_1,\dots,s_k\in S$
+with $1=\sum s_j\gamma(a_j)$. If $x_1,\dots,x_n\in N$ satisfy
+$(0:N)=\bigcap_{i=1}^n(0:x_i)$ in $R$, and if $sx_i=0$ for all $i$, then for
+all $1\le j\le k$ we have $\gamma(a_j)sx_i=0$ for all $i$. Hence
+$\gamma(a_j)s=0$ on $N$. Therefore
+$sx=\sum s_j\gamma(a_j)sx=0$ for all $x\in N$, proving that $N$ is
+finitely-cogenerating as a left $S$-module.
+\end{proof}
+
+\begin{corollary}
+\label{cor:48.13}
+For a perfect torsion theory $\tau$ on $R$-$\mathbf{Mod}$ the following
+conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $R_\tau$ is left artinian;
+  \item If $E$ is a member of $\tau$, then every submodule of $E$ is
+  finitely-cogenerating;
+  \item Every $\tau$-torsionfree left $R$-module is finitely-cogenerating.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1)$\Rightarrow$(2). By \cite[Corollary 45.5]{Golan1986}, (1) implies that
+$R$ is $\tau$-artinian. If $A$ is a nonempty subset of $E$, then $(0:A)$ is
+a $\tau$-pure left ideal of $R$, so $R$ satisfies the descending chain
+condition on annihilators of subsets of $E$. This gives (2).
+
+(2)$\Rightarrow$(3). If $M$ is a $\tau$-torsionfree left $R$-module, then
+$M$ embeds in a member $E$ of $\tau$. By (2), $M$ is finitely-cogenerating.
+
+(3)$\Rightarrow$(1). By (3) and \cite[Proposition 45.1]{Golan1986}, every
+left $R_\tau$-module is finitely-cogenerating as a left $R$-module and
+hence, by Proposition~\ref{prop:48.12}, finitely-cogenerating as a left
+$R_\tau$-module. Thus $R_\tau$ is left artinian by Theorem 17A of
+[Faith, 1972].
+\end{proof}
+
+\begin{proposition}
+\label{prop:48.14}
+Let $R\to S$ be a perfect ring epimorphism. Then:
+\begin{enumerate}[label=(\arabic*)]
+  \item If $R$ is left noetherian, so is $S$;
+  \item If $R$ is left artinian, so is $S$;
+  \item If $R$ is left hereditary, so is $S$;
+  \item If $R$ is left semihereditary, so is $S$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Parts (1) and (2) follow directly from Proposition~\ref{prop:48.2} and
+\cite[Corollary 45.5]{Golan1986}. Part (3) follows from them and
+\cite[Proposition 45.22]{Golan1986}. For (4), let $H$ be a finitely
+generated left ideal of $S$. Using Propositions~\ref{prop:48.2} and
+\ref{prop:48.1}, there exist a left ideal $I$ of $R$ and an $R$-isomorphism
+$\alpha\colon H\to S\otimes_RI$. Let $\{h_1,\dots,h_n\}$ be a generating
+set for $H$ and, for each $i$, write
+\[
+  \alpha(h_i)=\sum_{j\in\Omega(i)}(s_j\otimes a_{ij}),
+\]
+where $s_j\in S$ and $a_{ij}\in R$. Let $I'=\sum_{i,j}Ra_{ij}$. Then $I'$
+is a finitely generated left ideal of $R$ and so is projective. Moreover,
+$H\alpha\subseteq S\otimes_RI'\subseteq S\otimes_RI=H\alpha$, so
+$H\alpha=S\otimes_RI'$. Thus, by \cite[Proposition 45.24]{Golan1986}, $H$
+is projective in $S$-$\mathbf{Mod}$ and so $S$ is left semihereditary.
+\end{proof}
+
+\begin{proposition}
+\label{prop:48.15}
+Let $\gamma\colon R\to S$ be a perfect ring epimorphism. If $\sigma$ is a
+torsion theory on $S$-$\mathbf{Mod}$, then $\gamma^\#(\sigma)$ is
+compatible with $\gamma$.
+\end{proposition}
+
+\begin{proof}
+If $M$ is a $\gamma^\#(\sigma)$-torsion left $R$-module, then by definition
+$S\otimes_RM$ is $\sigma$-torsion. By Proposition~\ref{prop:48.1},
+$S\otimes_RS\otimes_RM$ is also $\sigma$-torsion, and so
+$S\otimes_RM$ is $\gamma^\#(\sigma)$-torsion as a left $R$-module. The
+result now follows from Proposition~\ref{prop:47.2}.
+\end{proof}
+
+\begin{proposition}
+\label{prop:48.16}
+If $\gamma\colon R\to S$ is a perfect ring epimorphism, then
+$\gamma^\#\colon S\text{-}\mathbf{tors}\to R\text{-}\mathbf{tors}$ is an
+embedding of complete lattices. In fact, there exists a perfect torsion
+theory $\tau$ on $R$-$\mathbf{Mod}$ such that:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\operatorname{im}(\gamma^\#)$ is the set of all generalizations of
+  $\tau$ in $R$-$\mathbf{tors}$;
+  \item $\gamma^\#(S\text{-}\mathbf{sp})=\mathbb{P}(\tau)$.
+\end{enumerate}
+Here $\mathbb{P}(\tau)$ is the set of prime torsion theories $\pi\geq\tau$
+such that every $\pi$-cocritical module is $\tau$-cocritical.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:48.2}, there is a perfect torsion theory $\tau$ on
+$R$-$\mathbf{Mod}$ such that $\gamma=\lambda^\tau$ and $S\cong R_\tau$. By
+Proposition~\ref{prop:46.4}, the map $\gamma^\#$ is injective. If $\sigma'$
+is a torsion theory on $S$-$\mathbf{Mod}$ and $\tau'=\gamma^\#(\sigma')$,
+then a left $R$-module $M$ is $\tau'$-torsion if and only if
+$S\otimes_RM$ is $\sigma'$-torsion. In particular, if $M$ is
+$\tau$-torsion, then $S\otimes_RM\cong Q_\tau(M)=(0)$, so $M$ is surely
+$\tau'$-torsion. Thus $\tau'$ is a generalization of $\tau$.
+
+Finally, a left $S$-module $N$ is $\gamma^\#(\tau')$-torsion if and only
+if it is $\tau'$-torsion as a left $R$-module, that is, if and only if
+$S\otimes_RN$ is $\sigma'$-torsion. Since $\gamma$ is a ring epimorphism,
+this holds if and only if $N$ is $\sigma'$-torsion. Therefore
+$\sigma'=\gamma^\#(\tau')$, and so $\gamma^\#$ is a bijective
+correspondence between $S$-$\mathbf{tors}$ and the set of all
+generalizations of $\tau$ in $R$-$\mathbf{tors}$. This proves (1).
+
+For (2), let $\pi\in\mathbb{P}(\tau)$. By
+\cite[Proposition 26.15]{Golan1986}, $Q_\tau(M)$ is $\pi$-cocritical for
+every $\pi$-cocritical $M$, so $\pi=\chi(Q_\tau(M))$. A left $S$-module
+$N$ is $\gamma^\#(\pi)$-torsion if and only if
+$\operatorname{Hom}_R(N,E(Q_\tau(M)))=(0)$. An $R$-homomorphism from $N$ to
+$E(Q_\tau(M))$ is the same as an $S$-homomorphism, so
+$\gamma^\#(\pi)=\chi(Q_\tau(M))$ in $S$-$\mathbf{Mod}$. Since $Q_\tau(M)$
+is a cocritical left $S$-module by Corollary~\ref{cor:47.18}, we see that
+$\gamma^\#(\pi)\in S$-$\mathbf{sp}$. Conversely, if $\sigma\in
+S$-$\mathbf{sp}$ and $N$ is a $\sigma$-cocritical left $S$-module, then
+$N$ is $\gamma^\#(\sigma)$-cocritical by Corollary~\ref{cor:47.18} and
+$\gamma^\#(\sigma)=\chi(N)$. Thus $\gamma^\#(\sigma)$ is prime, proving
+(2).
+\end{proof}
+
+In particular, if $\gamma\colon R\to S$ is a perfect ring epimorphism and
+$\sigma$ is a torsion theory on $S$-$\mathbf{Mod}$, then by
+Propositions~\ref{prop:48.15} and \ref{prop:47.3} we have
+$\gamma^\#(\sigma)=\gamma^\#\gamma_\#\gamma^\#(\sigma)$, and so by
+Proposition~\ref{prop:48.16} we have
+$\sigma=\gamma_\#\gamma^\#(\sigma)$.
+
+\begin{proposition}
+\label{prop:48.17}
+If $\gamma\colon R\to S$ is a perfect ring epimorphism, $\sigma\in
+S$-$\mathbf{tors}$, and $\tau=\gamma^\#(\sigma)\in R$-$\mathbf{tors}$,
+then:
+\begin{enumerate}[label=(\arabic*)]
+  \item A left ideal $I$ of $R$ is $\tau$-dense in $R$ if and only if
+  $S\otimes_RI$ is $\sigma$-dense in $S\otimes_RR$;
+  \item A left $S$-module $N$ is $\sigma$-injective if and only if ${}_RN$
+  is $\tau$-injective;
+  \item A left $S$-module $N$ is absolutely $\sigma$-pure if and only if
+  ${}_RN$ is absolutely $\tau$-pure.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) This is a direct consequence of the definitions.
+
+(2) Assume that $N$ is a left $S$-module which is $\sigma$-injective. Let
+$I$ be a $\tau$-dense left ideal of $R$ and let $\alpha\colon I\to N$ be an
+$R$-homomorphism. Define an $S$-homomorphism
+$\alpha'\colon S\otimes_RI\to N$ by
+$\alpha'(\sum(s_i\otimes a_i))=\sum s_i(\alpha(a_i))$. By (1),
+$S\otimes_RI$ is $\sigma$-dense in $S\otimes_RR$, so $\alpha'$ extends to
+an $R$-homomorphism $\beta'\colon S\otimes_RR\to N$. Let
+$x=(1\otimes1)\beta'$. Then $r\mapsto rx$ is an $R$-homomorphism from $R$
+to $N$ extending $\alpha$. Thus ${}_RN$ is $\tau$-injective.
+
+Conversely, assume that ${}_RN$ is $\tau$-injective. Let $H$ be a
+$\sigma$-dense left ideal of $S$ and let $\alpha\colon H\to N$ be an
+$S$-homomorphism. Put $I=\gamma^{-1}(H)$. By Proposition~\ref{prop:47.4},
+$I$ is $\tau$-dense in $R$. Define an $R$-homomorphism
+$\alpha'\colon I\to N$ by $\alpha'(a)=\gamma(a)\alpha$. Since ${}_RN$ is
+$\tau$-injective, $\alpha'$ extends to an $R$-homomorphism
+$\beta'\colon R\to N$. Let $x=1\beta'$. If $\sum(s_i\otimes a_i)\in
+S\otimes_RI\cong H$, then
+\[
+  \Bigl[\sum_i(s_i\otimes a_i)\Bigr]\alpha
+  =\sum_i s_i(\alpha(a_i))
+  =\sum_i s_ia_ix
+  =\Bigl[\sum_i(s_i\otimes a_i)\Bigr](\beta''),
+\]
+where $\beta''\colon S\to N$ is defined by $s\mapsto sx$. Thus $\beta''$
+extends $\alpha$. Therefore $N$ is $\sigma$-injective.
+
+(3) This follows directly from (2) and Proposition~\ref{prop:47.4}.
+\end{proof}
+
+\begin{proposition}
+\label{prop:48.18}
+Let $\tau'$ be a generalization of a perfect torsion theory $\tau$ on
+$R$-$\mathbf{Mod}$ and let $\sigma'=(\lambda^\tau)_\#(\tau')\in
+R_\tau$-$\mathbf{tors}$. Then the $\sigma'$-dense left ideals of $R_\tau$
+are precisely those of the form $Q_\tau(I)$, where $I$ is a $\tau'$-dense
+left ideal of $R$.
+\end{proposition}
+
+\begin{proof}
+If $I$ is a $\tau'$-dense left ideal of $R$, then by
+Proposition~\ref{prop:48.17}, $Q_\tau(I)=R_\tau\otimes_RI$ is
+$\sigma'$-dense in $R_\tau\cong R_\tau\otimes_RR$.
+
+Conversely, let $H$ be a $\sigma'$-dense left ideal of $R_\tau$ and put
+$I=(\lambda^\tau)^{-1}(H)$. By \cite[Corollary 45.5]{Golan1986},
+$H=Q_\tau(I)\cong R_\tau\otimes_RI$ and $I$ is $\tau$-pure in $R$. Thus
+$R/I$ is a submodule of
+$Q_\tau(R/I)\cong Q_\tau(R)/Q_\tau(I)\cong R_\tau/H$. Since $R_\tau/H$ is
+$\tau'$-torsion, this implies that $R/I$ is $\tau'$-torsion and so $I$ is
+$\tau'$-dense in $R$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:48.19}
+If $\tau$ is a perfect torsion theory on $R$-$\mathbf{Mod}$ and $\tau'$ is
+a stable torsion theory on $R$-$\mathbf{Mod}$, then
+\[
+  (\lambda^\tau)_\#(\tau\wedge\tau')=(\lambda^\tau)_\#(\tau').
+\]
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{prop:48.2}, $\lambda^\tau$ is a perfect ring
+epimorphism. Let $\sigma'=(\lambda^\tau)_\#(\tau')$ and
+$\sigma''=(\lambda^\tau)_\#(\tau\wedge\tau')$. By
+Proposition~\ref{prop:48.17}, a left ideal $H$ of $S=R_\tau$ is
+$\sigma''$-dense in $S$ if and only if $(\lambda^\tau)^{-1}(H)$ is
+$(\tau\wedge\tau')$-dense in $R$. In particular, if $H$ is
+$\sigma''$-dense and $I=(\lambda^\tau)^{-1}(H)$, then by
+\cite[Corollary 45.5]{Golan1986} the ideal $I$ is $\tau$-pure in $R$.
+Since $I$ is also $(\tau\wedge\tau')$-dense in $R$, it must be
+$\tau'$-dense in $R$. Hence the $\sigma''$-dense left ideals of $R_\tau$
+are precisely those of the form $Q_\tau(I)$ with $I$ $\tau'$-dense in $R$.
+By Proposition~\ref{prop:48.18}, this is the set of all $\sigma'$-dense
+left ideals of $R_\tau$, so $\sigma'=\sigma''$.
+\end{proof}
+
+\begin{proposition}
+\label{prop:48.20}
+Let $\gamma\colon R\to S$ be a perfect ring epimorphism. Let $\sigma$ be a
+torsion theory on $S$-$\mathbf{Mod}$ and put $\tau=\gamma^\#(\sigma)$.
+Then:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\tau$ is noetherian if and only if $\sigma$ is;
+  \item $\tau$ is of finite type if and only if $\sigma$ is;
+  \item $\tau$ is exact if and only if $\sigma$ is;
+  \item $\tau$ is perfect if and only if $\sigma$ is;
+  \item $\tau$ is stable if and only if $\sigma$ is.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Assume that $\tau$ is noetherian and let
+$H_1\subseteq H_2\subseteq\cdots$ be an ascending chain of left ideals of
+$S$ whose union $H=\bigcup H_j$ is $\sigma$-dense in $S$. For each $j\ge1$,
+put $I_j=\gamma^{-1}(H_j)$. Then
+$\gamma^{-1}(H)=\bigcup I_j$ and, by Proposition~\ref{prop:48.16}, this is
+$\tau$-dense in $R$. Thus there exists $k$ such that $I_k$ is $\tau$-dense
+in $R$. Hence $H_k$ is $\sigma$-dense in $S$. The converse follows in the
+same way.
+
+(2) Assume that $\tau$ is of finite type. Let $H$ be a $\sigma$-dense left
+ideal of $S$ and put $I=\gamma^{-1}(H)$. Then $I$ is $\tau$-dense in $R$,
+so it contains a finitely generated $\tau$-dense left ideal $I'$ of $R$.
+Then $H'=S\gamma^{-1}(I')$ is a finitely generated $\sigma$-dense left
+ideal of $S$ contained in $H$, proving that $\sigma$ is of finite type.
+Conversely, assume that $\sigma$ is of finite type and let $I$ be a
+$\tau$-dense left ideal of $R$. Then $S\gamma(I)$ is a $\sigma$-dense left
+ideal of $S$, so there exists a finitely generated $\sigma$-dense left
+ideal $H'$ of $S$ containing $S\gamma(I)$. Let $\{h_1,\dots,h_n\}$ be a
+generating set for $H'$, where each $h_i=\sum(s_{ij}\gamma(a_{ij}))$ for
+elements $s_{ij}\in S$ and $a_{ij}\in I$. Then
+$I'=\sum_{i,j}Ra_{ij}$ is a finitely generated left ideal of $R$ contained
+in $I$. Moreover, $H'\subseteq S\gamma(I')$, and $H'$ is
+$\sigma$-dense, so $S\gamma(I')$ is $\sigma$-dense in $S$. By
+Proposition~\ref{prop:48.17}, this yields that $I'$ is $\tau$-dense in $R$.
+Thus $\tau$ is of finite type.
+
+(3) Assume that $\tau$ is an exact torsion theory on $R$-$\mathbf{Mod}$ and
+let $H$ be a $\sigma$-dense left ideal of $S$. Set $I=\gamma^{-1}(H)$. This
+is a $\tau$-dense left ideal of $R$. Let $\alpha\colon N\to N''$ be an
+$S$-homomorphism from an absolutely $\sigma$-pure left $S$-module $N$ to a
+$\sigma$-torsionfree left $S$-module $N''$, and let
+$\beta\colon H\to N''$ be an $S$-epimorphism. Then $\beta$ defines an
+$R$-homomorphism $\beta'\colon I\to{}_RN''$ by
+$\beta'(a)=[\gamma(a)]\beta$. By Proposition~\ref{prop:48.17}, $N$ is
+absolutely $\tau$-pure in $R$-$\mathbf{Mod}$ and, by
+Proposition~\ref{prop:48.15}, $N''$ is $\tau$-torsionfree there. By
+\cite[Proposition 44.1]{Golan1986}, $\beta'$ can be lifted to an
+$R$-homomorphism $\theta'\colon I\to N$, which in turn defines an
+$S$-homomorphism
+\[
+  \theta\colon S\otimes_RI\cong H\longrightarrow S\otimes_RN\cong N
+\]
+which lifts $\beta$. Thus $\sigma$ is exact by
+\cite[Proposition 44.1]{Golan1986}. The converse is proved in the same way.
+
+(4) This is an immediate consequence of (2), (3), and
+\cite[Proposition 45.1]{Golan1986}.
+
+(5) Let $M$ be a left $S$-module. Then $M\cong S\otimes_RM$ by
+Proposition~\ref{prop:48.1}, and so $M$ is $\tau$-torsion as a left
+$R$-module if and only if it is $\sigma$-torsion as a left $S$-module.
+Moreover, by Proposition~\ref{prop:48.12}, the injective hulls of $M$ in
+$R$-$\mathbf{Mod}$ and in $S$-$\mathbf{Mod}$ coincide. From this, (5)
+follows directly.
+\end{proof}
+
+A left noetherian ring $R$ is \emph{left effective} if and only if every
+prime torsion theory on $R$-$\mathbf{Mod}$ is stable and perfect.
+Commutative noetherian rings are left effective. Left noetherian Azumaya
+algebras are also left effective. A full ring of matrices over a left
+effective ring is again left effective.
+
+\begin{example}
+\label{ex:48.21}
+Let $R$ be a prime hereditary noetherian quasi-local ring which is a
+bounded order in its classical ring of quotients. We claim that $R$ is left
+effective. Since $R$ is left hereditary, every torsion theory on
+$R$-$\mathbf{Mod}$ is exact by \cite[Corollary 44.2]{Golan1986} and so is
+perfect by \cite[Proposition 45.1]{Golan1986}. By [Maury \& Raynaud, 1980,
+Proposition IV.1.1], the Goldie torsion theory on $R$-$\mathbf{tors}$ is
+faithful and so equals the Lambek torsion theory $\chi(R)$. Therefore
+$\chi(R)$ is stable. If $R$ is not simple, then quasi-locality implies that
+$J(R)$ is the only nonzero prime ideal of $R$ and
+$\chi(R/J(R))$ is the only other element of the left spectrum, since every
+nonzero ideal of $R$ is a power of $J(R)$ [Maury \& Raynaud, 1980,
+pp.~50--51]. Therefore $\chi(R/J(R))$ is also stable, so $R$ is left
+stable and hence left effective. Examples of such rings are found in
+Sections 1.8 and III.4 of that book.
+\end{example}
+
+\begin{proposition}
+\label{prop:48.22}
+If $R$ is a left effective ring, then for any prime torsion theory $\pi$ on
+$R$-$\mathbf{Mod}$ the following conditions hold:
+\begin{enumerate}[label=(\arabic*)]
+  \item $R_\pi$ is a left local ring;
+  \item $Q_\pi(M)$ is a simple left $R_\pi$-module for every
+  $\pi$-cocritical left $R$-module $M$;
+  \item There is an isomorphism of lattices between
+  $R_\pi$-$\mathbf{sp}$ and $\mathbb{P}(\pi)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+This is a direct consequence of \cite[Proposition 45.22]{Golan1986} and
+Proposition~\ref{prop:48.16}.
+\end{proof}
+
+\begin{proposition}
+\label{prop:48.23}
+If $R$ is a left effective ring, then so is $R_\pi$ for every $\pi\in
+R$-$\mathbf{sp}$.
+\end{proposition}
+
+\begin{proof}
+Let $\pi$ be a prime torsion theory on $R$-$\mathbf{Mod}$. By
+Proposition~\ref{prop:48.14}, $R_\pi$ is left noetherian. Let $\sigma$ be a
+torsion theory on $R_\pi$-$\mathbf{Mod}$. By
+Proposition~\ref{prop:48.16}, there exists a torsion theory $\tau$ on
+$R$-$\mathbf{Mod}$ such that a left $R_\pi$-module $N$ is $\sigma$-torsion
+if and only if it is $\tau$-torsion as a left $R$-module. Since $\pi$ is
+perfect, $N$ is $\pi$-torsionfree as a left $R$-module and so, by
+\cite[Corollary 26.40]{Golan1986}, the injective hull $E(N)$ in
+$R$-$\mathbf{Mod}$ is also the injective hull of $N$ in
+$R_\pi$-$\mathbf{Mod}$. Moreover, $\tau$ is stable by hypothesis on $R$,
+and so $E(N)$ is $\tau$-torsion, whence it is $\sigma$-torsion as a left
+$R_\pi$-module. This proves that $\sigma$ is stable and so $R_\pi$ is a
+left stable ring.
+
+Finally, assume that $\sigma$ is a torsion theory on $R_\pi$-$\mathbf{Mod}$
+and let $\tau$ be as before. By Proposition~\ref{prop:48.16}, we can assume
+that $\tau$ is prime and so, by hypothesis, it is exact. By
+Proposition~\ref{prop:48.20}, this implies that $\sigma$ is also exact.
+Thus the ring $R_\pi$ is left effective.
+\end{proof}
+
+\section{Exercises}
+\label{sec:48.4}
+
+\begin{exercise}
+\label{exer:48.1}
+[Findlay, 1970] Let $R$ be a commutative semiprime ring having complete ring
+of quotients $Q$. Let $a\in R$ be an element for which there exists $b\in Q$
+such that $aba=a$ and $bab=b$ and such that $ab\in R$. Let $S$ be the
+subring of $Q$ obtained by adjoining $b$ to $R$. Show that the inclusion
+map $R\hookrightarrow S$ is a perfect ring epimorphism.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:48.2}
+[Findlay, 1970] Let $R$ be a commutative semiprime ring having complete ring
+of quotients $Q$ and containing all idempotent elements of $Q$. Show that
+the inclusion map $R\hookrightarrow Q$ is a perfect ring epimorphism.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:48.3}
+[Goodearl, 1974] Let $R$ be a left and right hereditary left and right
+noetherian prime ring having maximal ring of quotients $Q$, and let $S$ be
+any subring of $Q$ containing $R$. Show that the inclusion map
+$R\hookrightarrow S$ is a perfect ring epimorphism.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:48.4}
+[Cunningham, 1974] Let $R$ be a right perfect ring and let $\mathcal{A}$ be
+the set of all faithful idempotent ideals of $R$ of the form $ReR$, where
+$e$ is an idempotent of $R$, which are finitely generated and projective as
+left $R$-modules. Show that the perfect hull of $R$ is isomorphic to the
+ring of left $R$-endomorphisms of a minimal member of $\mathcal{A}$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:48.5}
+[Ponomarev, 1979] Let $I$ be a proper ideal of a ring $R$ satisfying the
+condition that for every maximal left ideal $H$ of $R$ containing $I$, the
+simple left $R$-module $R/H$ is injective with respect to inclusion maps
+$Ra\hookrightarrow R$ for all $a\in R$. Show that $I$ is still.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:48.6}
+[Ponomarev, 1979] Let $I$ be a proper ideal of $R$ which is maximal as a
+left ideal of $R$. Show that $I$ is still if and only if $R/I$ is flat as a
+left $R$-module.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:48.7}
+[Silver, 1967] If $\gamma\colon R\to S$ is an epimorphism in the category
+of rings, show that $S$ is commutative whenever $R$ is.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:48.8}
+[Silver, 1967] If $n$ is an integer greater than $1$, show that the
+canonical map $\mathbb{Z}\to\mathbb{Q}\times\mathbb{Z}/n\mathbb{Z}$ is an
+epimorphism in the category of rings. Is it perfect?
+\end{exercise}
+
+\begin{exercise}
+\label{exer:48.9}
+[Raynaud, 1970a] If $R\to S$ is a perfect ring epimorphism and $P$ is a
+projective left $R$-module, show that $S\otimes_RP$ is a projective left
+$S$-module.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:48.10}
+[Storrer, 1973a] Let $I$ be an idempotent ideal of a right perfect ring $R$
+satisfying the conditions that the right annihilator of $I$ in $R$ is $(0)$
+and that $I$ is finitely generated and projective as a left $R$-module.
+Show that the canonical injection of $R$ into the endomorphism ring of
+${}_RI$ is a perfect ring epimorphism. Show that every monic perfect ring
+epimorphism $R\to S$ is of this form.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:48.11}
+Assume that a ring $R$ satisfies the following conditions:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\chi(R)$ is perfect;
+  \item $R_{\chi(R)}$ is flat as a left and right $R$-module;
+  \item Every subring of $R_{\chi(R)}$ containing $R$ is flat as a right
+  $R$-module.
+\end{enumerate}
+Then show that each subring $S$ of $R_{\chi(R)}$ containing $R$ is of the
+form $R_\tau$ for some faithful torsion theory $\tau$ on $R$-$\mathbf{Mod}$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:48.12}
+[N\u{a}st\u{a}sescu \& Popescu, 1970] Let $\gamma\colon R\to S$ be an
+epimorphism in the category of commutative rings whose domain is a division
+ring. Show that $\gamma$ is an isomorphism.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:48.13}
+[Spulber, 1973] If $\gamma\colon R\to S$ is a perfect ring epimorphism and
+$\delta\colon R\to R'$ is an arbitrary ring homomorphism, show that there is
+a canonically defined perfect ring epimorphism
+$\gamma'\colon R'\to S\otimes_RR'$ such that the diagram
+\[
+\begin{tikzcd}
+  R \arrow[r,"\gamma"] \arrow[d,"\delta"] & S \arrow[d] \\
+  R' \arrow[r,"\gamma'"] & S\otimes_RR'
+\end{tikzcd}
+\]
+commutes.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:48.14}
+[Jones, 1981] Let $\gamma\colon R\to S$ be a perfect ring epimorphism and
+let $N$ be a finitely generated submodule of ${}_RS$. Show that the
+inclusion map $N\hookrightarrow S$ factors through a finitely generated free
+right $R$-module.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:48.15}
+[Morita, 1971b] Let $R$ be a subring of a ring $S$ and let
+$\{S_i\mid i\in\Omega\}$ be a family of subrings of $S$ containing $R$. Let
+$S'$ be the smallest subring of $S$ containing $\bigcup S_i$. If each
+inclusion map $R\hookrightarrow S_i$ is a perfect ring epimorphism, show
+that the same is true for the inclusion map $R\hookrightarrow S'$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:48.16}
+[Rutter, 1975] Show that the following conditions are equivalent for a
+subring $R$ of a ring $S$:
+\begin{enumerate}[label=(\arabic*)]
+  \item There is an ideal $H$ of $R$ satisfying $SH=S$ and $HS\subseteq H$;
+  \item There is an ideal $I$ of $R$ satisfying $SI=S$;
+  \item The inclusion map $R\hookrightarrow S$ is an epimorphism in the
+  category of rings and $S$ is finitely generated and projective as a right
+  $R$-module.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\label{exer:48.17}
+[Campbell, 1973] If $\tau$ is a perfect torsion theory on $R$-$\mathbf{Mod}$,
+show that $R$ is $\tau$-coherent if and only if $R_\tau$ is a left coherent
+ring.
+\end{exercise}
+
+\section*{Selected answers}
+\addcontentsline{toc}{section}{Selected answers}
+
+\noindent\textbf{Exercise \ref{exer:48.7}.} Let $a,b\in S$. Since $\gamma$ is
+an epimorphism, the two maps $S\to S\otimes_RS$ sending $s$ to $s\otimes1$
+and to $1\otimes s$ agree. In the commutative tensor product? For a
+noncommutative ring one uses the proof of Proposition~48.1 and the
+multiplication in the ring $S\times M\times S$. Taking $M=S$ with the
+bimodule structure given by multiplication and applying condition (2) to
+the element $1\otimes1$ shows that every element of $S$ commutes with every
+other when $R$ is commutative.
+
+\noindent\textbf{Exercise \ref{exer:48.8}.} The map
+$\mathbb{Z}\to\mathbb{Q}\times\mathbb{Z}/n\mathbb{Z}$ is an epimorphism
+because any ring homomorphisms agreeing on $\mathbb{Z}$ agree on
+$\mathbb{Q}$ and on $\mathbb{Z}/n\mathbb{Z}$. It is not perfect, since
+$\mathbb{Q}\times\mathbb{Z}/n\mathbb{Z}$ is not flat as a
+$\mathbb{Z}$-module (it has $n$-torsion).
+
+\noindent\textbf{Exercise \ref{exer:48.9}.} Write $P$ as a direct summand
+of a free left $R$-module $F$. Since $S\otimes_R(-)$ is exact and
+commutes with direct sums, $S\otimes_RP$ is a direct summand of
+$S\otimes_RF$, which is a free left $S$-module. Hence $S\otimes_RP$ is
+projective.
+
+\noindent\textbf{Exercise \ref{exer:48.12}.} Let $R$ be a division ring and
+let $\gamma\colon R\to S$ be an epimorphism in commutative rings. For every
+$a\in R$, the element $\gamma(a)$ is invertible in $S$ if $a\ne0$, because
+$\gamma(a^{-1})$ is an inverse. Hence the image of $\gamma$ is a subfield of
+$S$. An epimorphism of rings is determined by its image via the
+multiplication map $S\otimes_RS\to S$ of Proposition~48.1(5). Since the
+image is a field, this multiplication map is an isomorphism only when
+$S$ equals the image. Thus $\gamma$ is surjective, and a surjective
+injective map is an isomorphism.

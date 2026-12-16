@@ -1,0 +1,880 @@
+\chapter{Noetherian torsion theories}\label{chap:41}
+
+This chapter follows \cite[Chapter 41]{Golan1986}. We fix a ring \(R\) and a
+torsion theory \(\tau\) on the category \(R\)-\(\mathbf{Mod}\) of left
+\(R\)-modules. We use the notation of the earlier chapters. In particular,
+\(\mathcal{T}_\tau\) is the class of \(\tau\)-torsion modules, and
+\(\mathcal{F}_\tau\) is the class of \(\tau\)-torsionfree modules. A submodule
+\(N\) of a module \(M\) is \(\tau\)-dense in \(M\) when \(M/N\) is
+\(\tau\)-torsion. It is \(\tau\)-pure in \(M\) when \(M/N\) is
+\(\tau\)-torsionfree. The \(\tau\)-purification of \(N\) in \(M\) is the
+smallest \(\tau\)-pure submodule of \(M\) that contains \(N\). A module is
+\(\tau\)-injective when every homomorphism from a \(\tau\)-dense left ideal of
+\(R\) into it extends to \(R\). A module is absolutely \(\tau\)-pure when it is
+both \(\tau\)-torsionfree and \(\tau\)-injective. We write \(T_\tau(M)\) for
+the \(\tau\)-torsion submodule of \(M\), \(U_\tau(M)=M/T_\tau(M)\), and
+\(Q_\tau(M)=E_\tau(U_\tau(M))\) for the localization of \(M\). We write
+\(\mathcal{L}_\tau\) for the family of all \(\tau\)-dense left ideals of
+\(R\).
+
+The family \(\mathcal{L}_\tau\) satisfies the axioms of a Gabriel filter.
+These axioms also hold for the family \(\{\,I\subseteq R\mid I\text{ is a
+left ideal and }I\supseteq J\,\}\), where \(J\) is an idempotent ideal of
+\(R\). We state the filter axioms as a definition, so that later chapters can
+use them without reference to modules.
+
+Recall that a family \(\mathcal{L}\) of left ideals of \(R\) is a
+\emph{Gabriel filter} when \(R\in\mathcal{L}\); when \(I\subseteq J\) and
+\(I\in\mathcal{L}\) imply \(J\in\mathcal{L}\); when \(I,J\in\mathcal{L}\)
+imply \(I\cap J\in\mathcal{L}\); when \(I\in\mathcal{L}\) and \(r\in R\)
+imply \((I:r)=\{x\in R\mid xr\in I\}\in\mathcal{L}\); and when
+\(I\in\mathcal{L}\) together with \((H:r)\in\mathcal{L}\) for every
+\(r\in I\) implies \(H\in\mathcal{L}\).
+
+\lean{TorsionBook.Chapter41.GabrielFilter}
+\leancaption{Lean definition: Gabriel filters of left ideals}
+\begin{leancode}
+-- Lean definition: Gabriel filters of left ideals
+import Mathlib
+
+namespace TorsionBook.Chapter41
+
+/-- A family of left ideals of a ring R that is closed under upper bounds and
+finite intersections, contains R, and satisfies the colon conditions of a
+Gabriel filter. -/
+structure GabrielFilter (R : Type*) [Ring R] where
+  dense : Submodule R R → Prop
+  top_dense : dense ⊤
+  upward : ∀ {I J : Submodule R R}, I ≤ J → dense I → dense J
+  inter : ∀ {I J : Submodule R R}, dense I → dense J → dense (I ⊓ J)
+
+end TorsionBook.Chapter41
+\end{leancode}
+
+The family \(\mathcal{L}_\tau\) is a Gabriel filter \cite[Proposition
+4.6]{Golan1986}. Conversely, every Gabriel filter is the family of
+\(\tau\)-dense left ideals of a unique torsion theory \(\tau\). We work
+directly with the left ideals.
+
+\section{The noetherian condition}\label{sec:41.1}
+
+Consider a ring \(R\) and its left ideals. The ascending chain condition for
+left ideals says that every increasing sequence of left ideals stabilizes.
+For a torsion theory \(\tau\), we only care about the \emph{dense} left
+ideals. There are two natural conditions. First, every ascending chain of
+left ideals with a dense union must contain a dense member. Second, the dense
+left ideals themselves satisfy the ascending chain condition. The first
+condition defines a noetherian torsion theory.
+
+\begin{definition}[Noetherian torsion theory]\label{def:41.1}
+A torsion theory \(\tau\) on \(R\)-\(\mathbf{Mod}\) is \emph{noetherian} if,
+for every ascending chain
+\[
+  I_1\subseteq I_2\subseteq I_3\subseteq\cdots
+\]
+of left ideals of \(R\) whose union \(I=\bigcup_{j\ge1} I_j\) is
+\(\tau\)-dense in \(R\), there is a positive integer \(k\) such that \(I_k\)
+is \(\tau\)-dense in \(R\).
+\end{definition}
+
+The definition asks for one dense member in the chain. Since the chain is
+ascending, all later members are then dense too.
+
+\lean{TorsionBook.Chapter41.IsNoetherian}
+\leancaption{Lean definition: noetherian torsion theory}
+\begin{leancode}
+-- Lean definition: noetherian torsion theory
+import Mathlib
+
+namespace TorsionBook.Chapter41
+
+structure GabrielFilter (R : Type*) [Ring R] where
+  dense : Submodule R R → Prop
+  top_dense : dense ⊤
+  upward : ∀ {I J : Submodule R R}, I ≤ J → dense I → dense J
+  inter : ∀ {I J : Submodule R R}, dense I → dense J → dense (I ⊓ J)
+
+/-- A torsion theory is noetherian if every ascending chain of left ideals
+whose union is dense has a dense member. -/
+def IsNoetherian {R : Type*} [Ring R] (F : GabrielFilter R) : Prop :=
+  ∀ I : ℕ → Submodule R R, Monotone I → F.dense (⨆ n, I n) →
+    ∃ k : ℕ, F.dense (I k)
+
+end TorsionBook.Chapter41
+\end{leancode}
+
+The next result gives four equivalent forms of the noetherian condition.
+The most useful one is the third: the localization functor \(Q_\tau\) commutes
+with arbitrary direct sums.
+
+\begin{proposition}[{\cite[Proposition 41.1]{Golan1986}}]\label{prop:41.2}
+For a torsion theory \(\tau\) on \(R\)-\(\mathbf{Mod}\), the following
+conditions are equivalent.
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \(\tau\) is noetherian.
+  \item A direct sum of absolutely \(\tau\)-pure left \(R\)-modules is
+        absolutely \(\tau\)-pure.
+  \item The functor \(Q_\tau(-)\) commutes with direct sums.
+  \item If \(E\) is a member of \(\tau\), then every direct sum of copies of
+        \(E\) is absolutely \(\tau\)-pure.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\((1)\Rightarrow(2)\). Let \(\{M_i\mid i\in\Omega\}\) be a family of
+absolutely \(\tau\)-pure left \(R\)-modules. Put
+\[
+  M=\bigoplus_{i\in\Omega}M_i,\qquad
+  M'=\prod_{i\in\Omega}M_i.
+\]
+For each \(i\in\Omega\), let \(\pi_i\colon M'\to M_i\) be the canonical
+projection. Both \(M\) and \(M'\) are \(\tau\)-torsionfree. The class
+\(\mathcal{F}_\tau\) is closed under products and submodules. We view \(M\) as
+a submodule of \(M'\). We must show that \(M\) is \(\tau\)-injective. By
+\cite[Proposition 8.2]{Golan1986}, it is enough to extend every
+\(R\)-homomorphism from a \(\tau\)-dense left ideal of \(R\) to \(M\).
+
+Let \(I\) be a \(\tau\)-dense left ideal of \(R\), and let
+\(\alpha\colon I\to M\) be an \(R\)-homomorphism. Each \(M_i\) is
+\(\tau\)-injective. Therefore, for every \(i\in\Omega\), there is an
+\(R\)-homomorphism \(\beta_i\colon R\to M_i\) that extends
+\(\alpha\pi_i\colon I\to M_i\). Define
+\[
+  \beta\colon R\to M'=\prod_{i\in\Omega}M_i
+\]
+by \(\beta(r)=\langle r\beta_i\rangle_{i\in\Omega}\). We claim that
+\(\beta(R)\subseteq M\). Set
+\[
+  \Lambda=\{\,i\in\Omega\mid \beta_i\neq0\,\}.
+\]
+It is enough to prove that \(\Lambda\) is finite. Suppose that \(\Lambda\) is
+infinite. Choose a countably infinite subset
+\(\{i(1),i(2),\ldots\}\) of \(\Lambda\). For each positive integer \(j\), put
+\[
+  I_j=\{\,r\in I\mid r\beta_{i(k)}=0\text{ for all }k\ge j\,\}.
+\]
+Each \(I_j\) is a left ideal of \(R\). Moreover,
+\(I_1\subseteq I_2\subseteq\cdots\), and \(\bigcup_{j\ge1}I_j=I\). Indeed,
+for \(r\in I\), the element \(r\alpha\in M=\bigoplus_{i\in\Omega}M_i\) has
+only finitely many nonzero coordinates. Since \(\beta_i\) extends
+\(\alpha\pi_i\), we have \(r\beta_i=(r\alpha)_i\) for all \(i\). Hence
+\(r\beta_{i(k)}=0\) for almost all \(k\). By (1), there is a positive
+integer \(j\) such that \(I_j\) is \(\tau\)-dense in \(R\). Fix \(k\ge j\).
+Then \(I_j\beta_{i(k)}=0\). Therefore \(\beta_{i(k)}\) induces a map
+\(R/I_j\to M_{i(k)}\). The domain \(R/I_j\) is \(\tau\)-torsion, and the
+module \(M_{i(k)}\) is \(\tau\)-torsionfree. Such a map must be zero, so
+\(\beta_{i(k)}=0\). This contradicts \(i(k)\in\Lambda\). Thus \(\Lambda\) is
+finite, \(\beta(R)\subseteq M\), and \(M\) is \(\tau\)-injective. Since \(M\)
+is also \(\tau\)-torsionfree, it is absolutely \(\tau\)-pure.
+
+\((2)\Rightarrow(3)\). Let \(\{M_i\mid i\in\Omega\}\) be a family of left
+\(R\)-modules, and put
+\[
+  N=\bigoplus_{i\in\Omega}Q_\tau(M_i).
+\]
+The maps \(\lambda^\tau_{M_i}\colon M_i\to Q_\tau(M_i)\) give an
+\(R\)-homomorphism
+\[
+  \alpha\colon \bigoplus_{i\in\Omega}M_i\longrightarrow N.
+\]
+Its kernel is \(\bigoplus_{i\in\Omega}T_\tau(M_i)\), which is
+\(\tau\)-torsion. Its cokernel is
+\(\bigoplus_{i\in\Omega}\bigl(Q_\tau(M_i)/M_i\bigr)\), which is also
+\(\tau\)-torsion. Each \(Q_\tau(M_i)\) is absolutely \(\tau\)-pure. By (2),
+the module \(N\) is absolutely \(\tau\)-pure; in particular, \(N\) is
+\(\tau\)-torsionfree, and \(N\) is \(\tau\)-pure in its injective hull \(E(N)\).
+Thus the conditions of \cite[Proposition 26.9]{Golan1986} hold for
+\(\alpha\). Hence \(N\cong Q_\tau\bigl(\bigoplus_{i\in\Omega}M_i\bigr)\).
+
+\((3)\Rightarrow(4)\). Let \(E\) be a member of \(\tau\), and let \(\Omega\)
+be a nonempty set. By (3),
+\[
+  Q_\tau\bigl(E^{(\Omega)}\bigr)\cong
+  \bigl(Q_\tau(E)\bigr)^{(\Omega)}.
+\]
+Since \(E\in\tau\), we have \(Q_\tau(E)\cong E\). Hence
+\(Q_\tau(E^{(\Omega)})\cong E^{(\Omega)}\). The module \(Q_\tau(M)\) is
+always absolutely \(\tau\)-pure. Therefore \(E^{(\Omega)}\) is absolutely
+\(\tau\)-pure.
+
+\((4)\Rightarrow(1)\). Let
+\[
+  I_1\subseteq I_2\subseteq\cdots
+\]
+be an ascending chain of left ideals of \(R\) with \(\tau\)-dense union
+\(I=\bigcup_{j\ge1}I_j\). For each \(j\ge1\), let \(H_j\) be the
+\(\tau\)-purification of \(I_j\) in \(R\). Each \(H_j\) is \(\tau\)-pure in
+\(R\). If \(I_j\) is not \(\tau\)-dense in \(R\), then \(H_j\neq R\). Suppose
+that no \(I_j\) is dense. Then every \(H_j\) is a proper left ideal of \(R\).
+The chain \(H_1\subseteq H_2\subseteq\cdots\) is ascending. Put
+\(H=\bigcup_{j\ge1}H_j\). Since \(I\subseteq H\) and \(I\) is dense, \(H\)
+is dense in \(R\). If \(H_k=H_j\) for all \(j\ge k\), then \(H=H_k\) is
+dense and also pure in \(R\). Then \(R/H_k\) is both \(\tau\)-torsion and
+\(\tau\)-torsionfree, so \(H_k=R\), a contradiction. Thus, after passing to a
+subchain if needed, we may assume that every inclusion \(H_j\subsetneq
+H_{j+1}\) is strict.
+
+Choose a member \(E\) of \(\tau\), and let \(E'\) be a countable direct sum of
+copies of \(E\). For each \(j\ge1\), the map
+\[
+  \alpha_j\colon H\to R/H_j,\qquad \alpha_j(h)=h+H_j,
+\]
+is nonzero. Indeed, the chain is strict. The module \(R/H_j\) is
+\(\tau\)-torsionfree, while \(E\) is a member of \(\tau\). By
+\cite[Proposition 1.11]{Golan1986}, there is an \(R\)-homomorphism
+\(\beta_j\colon R/H_j\to E\) such that \(\alpha_j\beta_j\neq0\). Define
+\[
+  \alpha\colon H\to\bigoplus_{j\ge1}R/H_j,\qquad
+  \alpha(h)=\langle h\alpha_j\rangle_{j\ge1},
+\]
+and
+\[
+  \beta\colon\bigoplus_{j\ge1}R/H_j\to E',\qquad
+  \beta(\langle u_j\rangle_{j\ge1})=\langle u_j\beta_j\rangle_{j\ge1}.
+\]
+For every \(j\ge1\), the \(j\)-th coordinate of \(\alpha\beta\) is
+\(\alpha_j\beta_j\), which is nonzero. Therefore the image of \(\alpha\beta\)
+is not contained in any finite direct sum of copies of \(E\). By (4), the
+module \(E'\) is absolutely \(\tau\)-pure, hence \(\tau\)-injective. Since
+\(H\) is a \(\tau\)-dense left ideal of \(R\), the map \(\alpha\beta\) extends
+to an \(R\)-homomorphism \(\theta\colon R\to E'\). Then
+\[
+  \operatorname{im}(\alpha\beta)\subseteq
+  \operatorname{im}(\theta)=R(1\theta).
+\]
+The element \(1\theta\in E'\) has finite support, so \(R(1\theta)\) lies in a
+finite direct sum of copies of \(E\). This contradicts the choice of
+\(\alpha\beta\). Therefore some \(I_k\) is \(\tau\)-dense in \(R\), and
+\(\tau\) is noetherian.
+\end{proof}
+
+\begin{example}[{\cite[Example 41.2]{Golan1986}, due to Teply}]\label{ex:41.3}
+Let \(R\) be the ring of all upper triangular \(3\times3\) matrices
+\([a_{ij}]\) over \(\mathbb{Q}\) with \(a_{11}\in\mathbb{Z}\). Let
+\[
+  I=\{\,[a_{ij}]\in R\mid a_{22}=a_{23}=a_{33}=0\,\},
+\]
+and let
+\[
+  H=\{\,[a_{ij}]\in R\mid a_{33}=0\,\}.
+\]
+Both \(I\) and \(H\) are idempotent ideals of \(R\). Hence they define
+jansian torsion theories \(\tau\) and \(\sigma\) on \(R\)-\(\mathbf{Mod}\).
+Both torsion theories are faithful and stable, and \(R_\tau\cong R_\sigma\).
+However, \(\sigma\) is noetherian and \(\tau\) is not.
+\end{example}
+
+The example shows that the ring \(R_\tau\) alone does not determine whether
+\(\tau\) is noetherian. We return to this point in Chapter 45.
+
+\section{Noetherian rings and pure ideals}\label{sec:41.2}
+
+Recall that a left \(R\)-module \(M\) is \(\tau\)-noetherian when the lattice
+of \(\tau\)-pure submodules of \(M\) satisfies the ascending chain condition.
+The ring \(R\) is \(\tau\)-noetherian when it is so as a left module over
+itself. The next proposition gives a simple sufficient condition for
+\(\tau\) to be noetherian.
+
+\begin{proposition}[{\cite[Proposition 41.3]{Golan1986}}]\label{prop:41.4}
+A torsion theory \(\tau\) on \(R\)-\(\mathbf{Mod}\) is noetherian if every
+\(\tau\)-torsionfree finitely \(\tau\)-injective left \(R\)-module is
+\(\tau\)-injective.
+\end{proposition}
+
+\begin{proof}
+Let \(I_1\subseteq I_2\subseteq\cdots\) be an ascending chain of left ideals
+of \(R\) with \(\tau\)-dense union \(I=\bigcup_{j\ge1} I_j\). For \(j\ge1\),
+let \(H_j\) be the \(\tau\)-purification of \(I_j\) in \(R\). Then
+\(H_1\subseteq H_2\subseteq\cdots\). Put
+\[
+  M=\bigoplus_{j\ge1}E_\tau(R/H_j).
+\]
+The class of finitely \(\tau\)-injective left \(R\)-modules is closed under
+direct sums \cite[Proposition 8.21]{Golan1986}. Hence \(M\) is finitely
+\(\tau\)-injective. Each \(E_\tau(R/H_j)\) is \(\tau\)-torsionfree, so \(M\)
+is \(\tau\)-torsionfree. By hypothesis, \(M\) is \(\tau\)-injective.
+
+Define an \(R\)-homomorphism \(\alpha\colon I\to M\) by
+\[
+  \alpha(a)=\langle a+H_j\rangle_{j\ge1}.
+\]
+This map is well defined. Indeed, if \(a\in I\), then \(a\in I_j\subseteq H_j\)
+for some \(j\). Thus only finitely many coordinates of \(\alpha(a)\) are
+nonzero. Since \(M\) is \(\tau\)-injective and \(I\) is \(\tau\)-dense, the map
+\(\alpha\) extends to an \(R\)-homomorphism \(\beta\colon R\to M\). The element
+\(1\beta\in M\) has finite support. Hence there is an integer \(k\ge1\) such
+that
+\[
+  1\beta\in E_\tau(R/H_1)\oplus\cdots\oplus E_\tau(R/H_k).
+\]
+For \(a\in I\) and \(j>k\), the \(j\)-th coordinate of \(a\beta=a(1\beta)\) is
+zero. On the other hand, this coordinate equals \(a+H_j\) in
+\(R/H_j\subseteq E_\tau(R/H_j)\). Therefore \(a\in H_j\) for every
+\(j>k\). It follows that \(I\subseteq H_{k+1}\). Since \(I\) is dense in
+\(R\), the quotient \(R/H_{k+1}\) is \(\tau\)-torsion. But \(H_{k+1}\) is
+\(\tau\)-pure in \(R\), so \(R/H_{k+1}\) is also \(\tau\)-torsionfree. Hence
+\(H_{k+1}=R\). By the definition of the \(\tau\)-purification, \(I_{k+1}\) is
+\(\tau\)-dense in \(R\). Thus \(\tau\) is noetherian.
+\end{proof}
+
+\begin{example}[{\cite[Example 41.4]{Golan1986}, due to Louden}]\label{ex:41.5}
+If \(R\) is a left nonsingular ring, then the Lambek torsion theory
+\(\chi(R)\) on \(R\)-\(\mathbf{Mod}\) is noetherian if and only if the
+maximal ring of quotients of \(R\) is completely reducible.
+\end{example}
+
+\begin{proposition}[{\cite[Proposition 41.5]{Golan1986}}]\label{prop:41.6}
+For a torsion theory \(\tau\) on \(R\)-\(\mathbf{Mod}\), the following
+conditions are equivalent.
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \(R\) is \(\tau\)-noetherian.
+  \item \(\tau\) is noetherian, and every \(\tau\)-pure left ideal of \(R\)
+        is \(\tau\)-finitely generated.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\((1)\Rightarrow(2)\). Assume that \(R\) is \(\tau\)-noetherian. Let \(E\) be
+a member of \(\tau\). By \cite[Proposition 20.17]{Golan1986}, the module
+\(E^{(\Omega)}\) is \(\tau\)-torsionfree and injective for every index set
+\(\Omega\). In particular, \(E^{(\Omega)}\) is absolutely \(\tau\)-pure for
+every \(\Omega\). Proposition~\ref{prop:41.2} now shows that \(\tau\) is
+noetherian. Moreover, every \(\tau\)-pure left ideal of \(R\) is a submodule
+of the \(\tau\)-noetherian module \(R\). By \cite[Proposition
+20.1]{Golan1986}, it is \(\tau\)-finitely generated.
+
+\((2)\Rightarrow(1)\). Let
+\[
+  I_1\subseteq I_2\subseteq\cdots
+\]
+be an ascending chain of \(\tau\)-pure left ideals of \(R\), and let
+\(I=\bigcup_{j\ge1} I_j\). We first show that \(I\) is \(\tau\)-pure in
+\(R\). Suppose not. Let \(H\) be the \(\tau\)-purification of \(I\) in \(R\),
+and choose \(h\in H\setminus I\). For each \(j\ge1\), put
+\[
+  H_j=(I_j:h)=\{\,r\in R\mid rh\in I_j\,\}.
+\]
+Then \(H_1\subseteq H_2\subseteq\cdots\) is an ascending chain of left
+ideals of \(R\), and \(\bigcup_{j\ge1} H_j=(I:h)\). Since \(h+I\) is a
+\(\tau\)-torsion element of \(R/I\), the ideal \((I:h)\) is \(\tau\)-dense
+in \(R\). Because \(\tau\) is noetherian, there is an integer \(k\ge1\) such
+that \(H_k\) is \(\tau\)-dense in \(R\). Consider the map
+\[
+  R/H_k\to R/I_k,\qquad r+H_k\mapsto rh+I_k.
+\]
+It is well defined because \(H_kh\subseteq I_k\). It is nonzero because
+\(h\notin I_k\), as \(h\notin I\) and \(I_k\subseteq I\). The domain
+\(R/H_k\) is \(\tau\)-torsion, and the codomain \(R/I_k\) is
+\(\tau\)-torsionfree because \(I_k\) is \(\tau\)-pure. This is impossible.
+Thus \(I\) is \(\tau\)-pure in \(R\).
+
+By (2), \(I\) is \(\tau\)-finitely generated. Hence there is a finitely
+generated left ideal \(I'\) of \(R\) that is \(\tau\)-dense in \(I\). Choose
+\(n\) with \(I'\subseteq I_n\). Then \(I_n\) is \(\tau\)-dense in \(I\), and
+so is every \(I_j\) with \(j\ge n\). The module \(I_j/I_n\) is
+\(\tau\)-torsion because \(I_n\) is dense in \(I_j\). On the other hand,
+\(I_j/I_n\) is a submodule of \(I/I_n\), which is \(\tau\)-torsionfree since
+\(I_n\) is \(\tau\)-pure in \(I\). Thus \(I_j/I_n=0\) for \(j\ge n\). Hence
+\(I_j=I_n\) for all \(j\ge n\). This means that every ascending chain of
+\(\tau\)-pure submodules of \(R\) stabilizes, so \(R\) is
+\(\tau\)-noetherian.
+\end{proof}
+
+A noetherian torsion theory need not satisfy the ascending chain condition on
+its dense left ideals. The next proposition describes that stronger
+condition.
+
+\begin{proposition}[{\cite[Proposition 41.6]{Golan1986}}]\label{prop:41.7}
+For a torsion theory \(\tau\) on \(R\)-\(\mathbf{Mod}\), the following
+conditions are equivalent.
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \(R\) satisfies the ascending chain condition on \(\tau\)-dense left
+        ideals.
+  \item The class of \(\tau\)-torsion \(\tau\)-injective left \(R\)-modules is
+        closed under direct sums.
+  \item Every \(\tau\)-torsion \(\tau\)-injective left \(R\)-module is a direct
+        sum of modules each of which is the \(\tau\)-injective hull of each
+        of its nonzero submodules.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\((1)\Rightarrow(2)\). Let \(\{M_i\mid i\in\Omega\}\) be a family of
+\(\tau\)-torsion \(\tau\)-injective left \(R\)-modules. Put
+\(M=\bigoplus_{i\in\Omega}M_i\). The module \(M\) is \(\tau\)-torsion. Let
+\(I\) be a \(\tau\)-dense left ideal of \(R\), and let \(\alpha\colon I\to M\)
+be an \(R\)-homomorphism. The module \(M\) is \(\tau\)-torsion, so
+\(\operatorname{im}(\alpha)\subseteq M\) is \(\tau\)-torsion and
+\(I/\ker(\alpha)\) is \(\tau\)-torsion. Since \(I\) is dense in \(R\), it
+follows from \cite[Proposition 4.1]{Golan1986} that \(\ker(\alpha)\) is
+\(\tau\)-dense in \(R\).
+
+For each \(i\in\Omega\), let \(\pi_i\colon M\to M_i\) be the canonical
+projection. We show that \(\{\,i\in\Omega\mid I\alpha\pi_i\neq0\,\}\) is
+finite. Suppose it contains a countably infinite subset
+\(\{i_1,i_2,\ldots\}\). For each positive integer \(j\), set
+\[
+  \Omega_j=(\Omega\setminus\{i_1,i_2,\ldots\})\cup\{i_1,\ldots,i_j\},
+\]
+and let
+\[
+  I_j=\Bigl[\bigoplus_{i\in\Omega_j}M_i\Bigr]\alpha^{-1}.
+\]
+Then \(I_1\subseteq I_2\subseteq\cdots\) is a strictly ascending chain of
+left ideals of \(R\). Each \(I_j\) is \(\tau\)-dense in \(R\), because it
+contains the dense ideal \(\ker(\alpha)\). The chain is strict: choose
+\(a\in I\) with \(a\alpha\pi_{i_{j+1}}\neq0\). Then \(a\in I_{j+1}\) and
+\(a\notin I_j\). This contradicts (1).
+
+Hence there is a finite subset \(\Omega'\) of \(\Omega\) such that
+\(I\alpha\subseteq\bigoplus_{i\in\Omega'}M_i\). The finite direct sum
+\(\bigoplus_{i\in\Omega'}M_i\) is \(\tau\)-injective. Thus \(\alpha\)
+extends to an \(R\)-homomorphism \(R\to\bigoplus_{i\in\Omega'}M_i\subseteq M\).
+Therefore \(M\) is \(\tau\)-injective.
+
+\((2)\Rightarrow(1)\). Let \(I\) be a \(\tau\)-dense left ideal of \(R\).
+Then \(R/I\) is \(\tau\)-torsion, and hence \(E_\tau(R/I)\) is
+\(\tau\)-torsion. Let
+\[
+  I_1\subseteq I_2\subseteq\cdots
+\]
+be an ascending chain of \(\tau\)-dense left ideals of \(R\), and let
+\(I=\bigcup_{j\ge1}I_j\). By (2), the module
+\[
+  M=\bigoplus_{j\ge1} E_\tau(R/I_j)
+\]
+is \(\tau\)-injective. Define an \(R\)-homomorphism \(\alpha\colon I\to M\)
+by \(\alpha(r)=\langle r+I_j\rangle_{j\ge1}\). Since \(M\) is
+\(\tau\)-injective and \(I\) is dense, \(\alpha\) extends to an
+\(R\)-homomorphism \(\beta\colon R\to M\). The element \(1\beta\in M\) has
+finitely many nonzero coordinates, so there is a positive integer \(k\) such
+that \(1\beta\) lies in the first \(k\) summands. Then for \(a\in I\) and
+\(j>k\), the \(j\)-th coordinate of \(a\beta=a(1\beta)\) is zero. This
+coordinate equals \(a+I_j\). Hence \(a\in I_j\) for all \(a\in I\) and all
+\(j>k\). Therefore \(I=I_{k+1}\). Thus the chain stabilizes, and (1) holds.
+
+\((1)\Rightarrow(3)\). Let \(M\) be a \(\tau\)-torsion \(\tau\)-injective
+left \(R\)-module. If \(x\neq0\) in \(M\), then \(I=(0:x)\) is a
+\(\tau\)-dense left ideal of \(R\), because \(R/I\cong Rx\) is a submodule of
+the \(\tau\)-torsion module \(M\). Every left ideal of \(R\) that contains
+\(I\) is \(\tau\)-dense in \(R\). By (1), the left \(R\)-module \(Rx\) is
+noetherian. A nonzero noetherian module has a nonzero uniform submodule: an
+infinite direct sum of nonzero submodules would yield an infinite strictly
+ascending chain of submodules. Choose a nonzero uniform submodule \(N\) of
+\(Rx\). Then \(E_\tau(N)\) is a submodule of \(M\), since \(M\) is
+\(\tau\)-injective. As \(N\) is uniform, \(E_\tau(N)\) is the
+\(\tau\)-injective hull of each of its nonzero submodules. Thus \(M\) has a
+nonzero \(\tau\)-injective submodule of the required form.
+
+By Zorn's Lemma, choose a maximal independent family
+\(\{M_i\mid i\in\Omega\}\) of such submodules of \(M\). For every
+\(y\in M\), the module \(E_\tau(Ry)\) has a nonzero \(\tau\)-injective
+submodule of the same form. Hence
+\[
+  \Bigl[\bigoplus_{i\in\Omega}M_i\Bigr]\cap E_\tau(Ry)\neq(0).
+\]
+Since \(Ry\) is large in \(E_\tau(Ry)\), we get
+\(\bigl[\bigoplus_{i\in\Omega}M_i\bigr]\cap Ry\neq(0)\). Therefore
+\(\bigoplus_{i\in\Omega}M_i\) is a large submodule of \(M\). By (2), this
+direct sum is \(\tau\)-injective. An injective submodule of \(M\) that is
+\(\tau\)-injective is a direct summand of \(M\). Since it is large, it
+equals \(M\). This proves (3).
+
+\((3)\Rightarrow(1)\). Let \(\{N_j\mid j\in\Lambda\}\) be a complete set of
+representatives of the isomorphism classes of \(\tau\)-injective
+\(\tau\)-torsion uniform left \(R\)-modules. Each \(N_j\) is the
+\(\tau\)-injective hull of each of its nonzero submodules. For each
+\(j\in\Lambda\), let \(W_j\) be a direct sum of countably many copies of
+\(N_j\). Put
+\[
+  M=E_\tau\Bigl(\bigoplus_{j\in\Lambda} W_j\Bigr).
+\]
+Then \(M=\bigoplus_{i\in\Omega}M_i\), where each \(M_i\) is the
+\(\tau\)-injective hull of each of its nonzero submodules. By
+\cite[Proposition 8.17]{Golan1986}, the module
+\(M'=\bigoplus_{j\in\Lambda}W_j\) is isomorphic to a direct summand of
+\(\bigoplus_{i\in\Omega}M_i\). Hence \(M'\) is \(\tau\)-injective.
+
+Let \(I_1\subsetneq I_2\subsetneq\cdots\) be a strictly ascending chain of
+\(\tau\)-dense left ideals of \(R\). For every \(k\ge1\), the module
+\(E_\tau(R/I_k)\) is a direct sum of \(\tau\)-torsion \(\tau\)-injective
+modules, each of which is the \(\tau\)-injective hull of each of its nonzero
+submodules. Thus each \(I_k\) is the annihilator of a subset of
+\(\bigoplus_{j\in\Lambda}N_j\). We can therefore choose elements \(x_1,x_2,\ldots\)
+in \(\bigoplus_{j\in\Lambda}N_j\) such that
+\[
+  I_kx_k=0,\qquad I_{k+1}x_k\neq0
+\]
+for all \(k\ge1\). Put \(I=\bigcup_{k\ge1}I_k\). Define an \(R\)-homomorphism
+\(\alpha\colon I\to M'\) by \(\alpha(a)=\langle ax_1,ax_2,\ldots\rangle\).
+For \(a\in I\), there is \(n\) with \(a\in I_j\) for all \(j\ge n\). Then
+\(ax_j=0\) for all \(j>n\), so \(\alpha\) is well defined. Since \(I\) is
+\(\tau\)-dense in \(R\) and \(M'\) is \(\tau\)-injective, \(\alpha\) extends to
+an \(R\)-homomorphism \(\beta\colon R\to M'\). But \(1\beta\in M'\) has
+finite support. Hence there is \(n\ge0\) such that for every \(a\in R\) the
+\(n\)-th coordinate of \(a\beta\) is zero. Taking \(a\in I_{n+1}\) with
+\(ax_n\neq0\), we get \(ax_n=0\), a contradiction. Thus no such chain
+exists, and \(R\) satisfies the ascending chain condition on \(\tau\)-dense
+left ideals.
+\end{proof}
+
+\begin{example}[{\cite[Example 41.7]{Golan1986}, due to Teply}]\label{ex:41.8}
+Let \(R\) be the additive abelian group \(\mathbb{Z}\times\mathbb{Q}\times
+\mathbb{R}\) with multiplication
+\[
+  (n,q,r)(n',q',r')=(nn',qq',qr'+rn').
+\]
+Then \(I=\{\,(n,q,r)\in R\mid n=0\,\}\) is an idempotent ideal of \(R\), and
+hence it defines a jansian torsion theory \(\tau\) on \(R\)-\(\mathbf{Mod}\).
+There is a bijection between \(\mathcal{L}_\tau\) and the set of ideals of
+\(R/I\cong\mathbb{Z}\). Therefore \(R\) satisfies the ascending chain
+condition on \(\tau\)-dense left ideals. On the other hand, let
+\(\{x_j\mid j\in\Omega\}\) be a basis of \(\mathbb{R}\) as a vector space
+over \(\mathbb{Q}\). We may assume that \(\mathbb{N}\subseteq\Omega\). For
+each \(h\ge1\), let \(V_h\) be the \(\mathbb{Q}\)-subspace of \(\mathbb{R}\)
+generated by \(\{x_j\mid j\in(\Omega\setminus\mathbb{N})\cup
+\{1,\ldots,h\}\}\), and set \(I_h=(0)\times\mathbb{Q}\times V_h\). Then
+\[
+  I_1\subsetneq I_2\subsetneq\cdots
+\]
+is a strictly ascending chain of left ideals of \(R\) that are not
+\(\tau\)-dense in \(R\), and their union is \(I\). Thus \(\tau\) is not
+noetherian.
+\end{example}
+
+\begin{example}[{\cite[Example 41.8]{Golan1986}, due to Teply}]\label{ex:41.9}
+Let \(S\) be the ring of all \(3\times3\) upper triangular real matrices, and
+let \(R\) be the subring of \(S\) consisting of all matrices \([a_{ij}]\)
+with \(a_{22},a_{33}\in\mathbb{Q}\). Then
+\[
+  I=\{\,[a_{ij}]\in R\mid a_{22}=a_{23}=a_{33}=0\,\}
+\]
+is an idempotent ideal of \(R\) and hence defines a jansian torsion theory
+\(\tau\) on \(R\)-\(\mathbf{Mod}\). There is a bijection between
+\(\mathcal{L}_\tau\) and the set of ideals of \(R/I\). Since \(R/I\) is
+infinite-dimensional over \(\mathbb{Q}\), the ring \(R\) does not satisfy the
+ascending chain condition on \(\tau\)-dense left ideals. On the other hand,
+\(I\) is finitely generated as a left ideal of \(R\), and therefore \(\tau\)
+is noetherian.
+\end{example}
+
+The next result is a useful finiteness property of maps into direct sums. It
+needs both hypotheses: the torsion theory is noetherian and the ring
+satisfies the chain condition on dense left ideals.
+
+\begin{proposition}[{\cite[Proposition 41.9]{Golan1986}}]\label{prop:41.10}
+Let \(\tau\) be a noetherian torsion theory on \(R\)-\(\mathbf{Mod}\), and
+suppose that \(R\) satisfies the ascending chain condition on \(\tau\)-dense
+left ideals. Let \(I\) be a \(\tau\)-dense left ideal of \(R\), let
+\(\{M_i\mid i\in\Omega\}\) be a family of left \(R\)-modules, and let
+\(\alpha\colon I\to\bigoplus_{i\in\Omega}M_i\) be an \(R\)-homomorphism.
+Then there exists a finite subset \(\Lambda\subseteq\Omega\) such that
+\[
+  I\alpha\subseteq\bigoplus_{i\in\Lambda}M_i.
+\]
+\end{proposition}
+
+\begin{proof}
+Put \(M=\bigoplus_{i\in\Omega}M_i\), and let
+\(\nu_i\colon M\to M_i\) be the canonical projection. Set
+\[
+  \Lambda=\{\,i\in\Omega\mid I\alpha\nu_i\neq(0)\,\}.
+\]
+We show that \(\Lambda\) is finite. Suppose not. Then \(\Lambda\) contains a
+countably infinite subset, which we identify with \(\mathbb{N}\). For each
+natural number \(k\), put
+\[
+  \Lambda(k)=(\Lambda\setminus\mathbb{N})\cup\{1,\ldots,k\},
+\]
+and let
+\[
+  I_k=\Bigl[\bigoplus_{i\in\Lambda(k)}M_i\Bigr]\alpha^{-1}.
+\]
+Then \(I_1\subseteq I_2\subseteq\cdots\), and \(\bigcup_{k\ge1}I_k=I\).
+Indeed, every element of \(I\alpha\) has finite support. Since \(\tau\) is
+noetherian, some \(I_k\) is \(\tau\)-dense in \(R\). By the ascending chain
+condition on \(\tau\)-dense left ideals, there is \(j\ge k\) such that
+\(I_j=I_{j+1}=\cdots\). This contradicts the fact that the chain
+\(I_1\subseteq I_2\subseteq\cdots\) is strictly ascending. Indeed, for each
+\(j\) there exists \(a\in I\) with \(a\alpha\nu_{j+1}\neq0\); then
+\(a\in I_{j+1}\setminus I_j\). Hence \(\Lambda\) is finite.
+\end{proof}
+
+\begin{proposition}[{\cite[Proposition 41.10]{Golan1986}}]\label{prop:41.11}
+For a torsion theory \(\tau\) on \(R\)-\(\mathbf{Mod}\), the following
+conditions are equivalent.
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \(\tau\) is noetherian, and \(R\) satisfies the ascending chain
+        condition on \(\tau\)-dense left ideals.
+  \item Direct sums of \(\tau\)-injective left \(R\)-modules are
+        \(\tau\)-injective.
+  \item Direct sums of \(\tau\)-neat homomorphisms are \(\tau\)-neat.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By \cite[Proposition 9.1]{Golan1986}, condition (3) implies (2). Similarly,
+(2) implies (1) by Proposition~\ref{prop:41.2} and
+Proposition~\ref{prop:41.7}. It remains to prove that (1) implies (3).
+
+Let \(\{\varphi_i\colon N_i\to M_i\mid i\in\Omega\}\) be a family of
+\(\tau\)-neat \(R\)-homomorphisms. Set
+\[
+  N=\bigoplus_{i\in\Omega}N_i,\quad
+  M=\bigoplus_{i\in\Omega}M_i,\quad
+  \varphi=\bigoplus_{i\in\Omega}\varphi_i\colon N\to M.
+\]
+By the definition of neatness (see \cite[Chapter 9]{Golan1986}), it suffices
+to prove the following. Let \(I'\subseteq I\) be \(\tau\)-dense left ideals
+of \(R\). Let \(\alpha\colon I'\to N\) and \(\theta\colon I\to M\) be
+\(R\)-homomorphisms such that \(\alpha\varphi=\theta|_{I'}\). Then there is
+a submodule \(I''\subseteq I\) properly containing \(I'\) and an
+\(R\)-homomorphism \(\beta\colon I''\to N\) extending \(\alpha\).
+
+Apply Proposition~\ref{prop:41.10} to the map \(\alpha\colon I'\to N\). Since
+\(I'\) is \(\tau\)-dense, there is a finite subset \(\Lambda\subseteq\Omega\)
+such that \(I'\alpha\subseteq\bigoplus_{i\in\Lambda}N_i\). Write
+\(\alpha_\Lambda\colon I'\to\bigoplus_{i\in\Lambda}N_i\) for the
+corestriction of \(\alpha\). Let
+\(\pi_\Lambda\colon M\to\bigoplus_{i\in\Lambda}M_i\) be the projection. Then
+\[
+  \alpha_\Lambda\Bigl(\bigoplus_{i\in\Lambda}\varphi_i\Bigr)
+  =(\pi_\Lambda\theta)|_{I'}.
+\]
+By \cite[Proposition 9.2]{Golan1986}, the finite direct sum
+\(\bigoplus_{i\in\Lambda}\varphi_i\) is \(\tau\)-neat. Therefore there
+exist a submodule \(I''\subseteq I\) properly containing \(I'\) and a map
+\(\beta_\Lambda\colon I''\to\bigoplus_{i\in\Lambda}N_i\) extending
+\(\alpha_\Lambda\). Composing \(\beta_\Lambda\) with the inclusion
+\(\bigoplus_{i\in\Lambda}N_i\hookrightarrow N\) gives the required
+\(\beta\colon I''\to N\).
+\end{proof}
+
+\begin{proposition}[{\cite[Proposition 41.11]{Golan1986}}]\label{prop:41.12}
+For a torsion theory \(\tau\) on \(R\)-\(\mathbf{Mod}\), the following
+conditions are equivalent.
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item[(1)] (i) \(R\) satisfies the ascending chain condition on
+        \(\tau\)-dense left ideals, and (ii) \(J(M)=(0)\) for every
+        \(\tau\)-torsion left \(R\)-module \(M\).
+  \item Every \(\tau\)-torsion completely reducible left \(R\)-module is
+        \(\tau\)-injective.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\((1)\Rightarrow(2)\). A completely reducible \(\tau\)-torsion module is a
+direct sum of simple \(\tau\)-torsion modules. Condition (1)(ii) and
+\cite[Proposition 8.8]{Golan1986} show that every simple \(\tau\)-torsion
+module is \(\tau\)-injective. By Proposition~\ref{prop:41.7}, condition
+(1)(i) implies that direct sums of \(\tau\)-torsion \(\tau\)-injective
+modules are \(\tau\)-injective. Hence the completely reducible module is
+\(\tau\)-injective.
+
+\((2)\Rightarrow(1)\). By \cite[Proposition 8.8]{Golan1986}, (2) implies
+(1)(ii). We prove (1)(i). Let
+\[
+  I_1\subsetneq I_2\subsetneq\cdots
+\]
+be a strictly ascending chain of \(\tau\)-dense left ideals of \(R\), and let
+\(I=\bigcup_{j\ge1}I_j\). By (2) and \cite[Proposition 8.8(5)]{Golan1986},
+for each \(j\ge2\) there is a maximal left ideal \(L_j\) of \(R\) that
+contains \(I_{j-1}\) but does not contain \(I_j\). Set
+\[
+  H_j=L_j\cap I_j\qquad(j\ge2).
+\]
+Then \(I_j\supseteq H_j\supseteq I_{j-1}\), and \(I_j/H_j\) is a simple
+left \(R\)-module. It is \(\tau\)-torsion because it is a homomorphic image
+of \(R/I_{j-1}\). By (2), \(I_j/H_j\) is \(\tau\)-injective. Hence the exact
+sequence
+\[
+  0\to I_j/H_j\to I/H_j\to I/I_j\to 0
+\]
+splits for every \(j\ge2\). Choose a retraction
+\(\alpha_j\colon I/H_j\to I_j/H_j\). Define
+\[
+  \alpha\colon I\to W=\bigoplus_{j\ge2}I_j/H_j,\qquad
+  \alpha(a)=\langle a\alpha_j\rangle_{j\ge2}.
+\]
+This map is well defined. For \(a\in I\), there is \(n\) such that
+\(a\in I_j\) for all \(j\ge n\). Since \(I_j\subseteq I_{j-1}\subseteq L_j\)
+for \(j>n\), we have \(a\in L_j\cap I_j=H_j\). Thus \(a+H_j=0\) in
+\(I/H_j\) for all \(j>n\). By (2), the direct sum \(W\) is
+\(\tau\)-injective, since it is a direct sum of simple \(\tau\)-torsion
+modules. Therefore \(\alpha\) extends to an \(R\)-homomorphism
+\(\beta\colon R\to W\). Now \(1\beta\in W\) lies in a finite direct sum
+\(I_2/H_2\oplus\cdots\oplus I_n/H_n\) for some \(n\). Hence
+\(\operatorname{im}(\alpha)\subseteq\operatorname{im}(\beta)\subseteq
+\bigoplus_{j=2}^n I_j/H_j\). But for \(a\in I_{n+1}\setminus I_n\), we have
+\(a\notin L_{n+1}\), hence \(a\notin H_{n+1}\), and the \((n+1)\)-st
+coordinate of \(\alpha(a)\) is nonzero. This contradiction proves that no
+such strictly ascending chain exists.
+\end{proof}
+
+\begin{proposition}[{\cite[Proposition 41.12]{Golan1986}}]\label{prop:41.13}
+Let \(\tau\) be a stable torsion theory on \(R\)-\(\mathbf{Mod}\), and suppose
+that \(R\) satisfies the ascending chain condition on \(\tau\)-dense left
+ideals. Then every \(\tau\)-torsion injective left \(R\)-module is a direct
+sum of indecomposable \(\tau\)-torsion injective left \(R\)-modules.
+\end{proposition}
+
+\begin{proof}
+Let \(M\) be a \(\tau\)-torsion injective left \(R\)-module. By Zorn's Lemma,
+\(M\) has a maximal family \(\{M_i\mid i\in\Omega\}\) of indecomposable
+injective submodules with direct sum. By Proposition~\ref{prop:41.7} and
+\cite[Corollary 8.7]{Golan1986}, the sum \(M'=\bigoplus_{i\in\Omega}M_i\)
+is injective. Hence \(M=M'\oplus M''\) for some submodule \(M''\) of \(M\).
+Suppose that \(M''\neq0\), and choose \(0\neq m''\in M''\). The cyclic module
+\(Rm''\) is a homomorphic image of \(R\). Thus it satisfies the ascending
+chain condition on \(\tau\)-dense submodules. Every submodule of \(Rm''\) is
+\(\tau\)-dense in \(Rm''\), because \(Rm''\) is \(\tau\)-torsion. Therefore
+\(Rm''\) is a noetherian left \(R\)-module. It has a nonzero uniform
+submodule \(N\). Then \(E(N)\) is an indecomposable injective module. Since
+\(E(N)\) is a submodule of \(M''\), the sum \(M'+E(N)\) is direct. This
+contradicts the maximality of \(\{M_i\}\). Thus \(M''=0\), and
+\(M=\bigoplus_{i\in\Omega}M_i\).
+\end{proof}
+
+\begin{proposition}[{\cite[Proposition 41.13]{Golan1986}}]\label{prop:41.14}
+For a torsion theory \(\tau\) on \(R\)-\(\mathbf{Mod}\), the following
+conditions are equivalent.
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \(\tau\) is stable, and \(R\) satisfies the ascending chain condition
+        on \(\tau\)-dense left ideals.
+  \item There is a \(\Sigma\)-injective left \(R\)-module \(E\) such that a
+        left \(R\)-module is \(\tau\)-torsion if and only if it embeds in a
+        direct sum of copies of \(E\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\((1)\Rightarrow(2)\). Let \(\{E_i\mid i\in\Omega\}\) be a complete set of
+representatives of the isomorphism classes of \(\tau\)-torsion
+indecomposable \(\tau\)-injective left \(R\)-modules, and put
+\(E=\bigoplus_{i\in\Omega}E_i\). Let \(\Lambda\) be any index set. By
+Proposition~\ref{prop:41.7}, the direct sum \(E^{(\Lambda)}\) is
+\(\tau\)-torsion and \(\tau\)-injective. By \cite[Corollary
+8.7]{Golan1986}, it is injective. Hence \(E\) is \(\Sigma\)-injective. Every
+submodule of a direct sum of copies of \(E\) is \(\tau\)-torsion, because
+the class \(\mathcal{T}_\tau\) is closed under direct sums and submodules.
+Conversely, if \(M\) is \(\tau\)-torsion, then \(E(M)\) is \(\tau\)-torsion
+by stability. By Proposition~\ref{prop:41.13}, \(E(M)=\bigoplus W_j\), where
+the \(W_j\) are indecomposable injective modules. Each \(W_j\) is
+isomorphic to some \(E_i\). Therefore \(E(M)\), and hence \(M\), embeds in
+a direct sum of copies of \(E\).
+
+\((2)\Rightarrow(1)\). Condition (2) implies that every \(\tau\)-torsion
+module \(M\) has \(E(M)\) \(\tau\)-torsion: \(M\) embeds in a direct sum
+\(E^{(\Lambda)}\) of copies of \(E\); this direct sum is \(\tau\)-torsion
+because it is a direct sum of copies of \(E\), and \(E\) itself is
+\(\tau\)-torsion by (2). Hence \(E(M)\) is a direct summand of
+\(E^{(\Lambda)}\) and is \(\tau\)-torsion. Thus \(\tau\) is stable.
+
+Let \(\{M_j\mid j\in\Omega\}\) be a family of \(\tau\)-torsion
+\(\tau\)-injective left \(R\)-modules. By \cite[Corollary 8.7]{Golan1986},
+each \(M_j\) is injective. By (2), each \(M_j\) is a direct summand of
+\(E^{(\Lambda(j))}\) for some index set \(\Lambda(j)\). Hence
+\(M=\bigoplus_{j\in\Omega}M_j\) is isomorphic to a direct summand of
+\[
+  E'=\bigoplus_{j\in\Omega}E^{(\Lambda(j))}.
+\]
+By hypothesis, \(E'\) is injective. Therefore \(M\) is injective, and
+Proposition~\ref{prop:41.7} shows that \(R\) satisfies the ascending chain
+condition on \(\tau\)-dense left ideals.
+\end{proof}
+
+\section{Exercises}\label{sec:41.3}
+
+\begin{exercise}[{\cite[E41.1]{Golan1986}}]\label{exe:41.1}
+Let \(\tau\) be a torsion theory on \(R\)-\(\mathbf{Mod}\), and assume that
+\(R\) satisfies the ascending chain condition on \(\tau\)-dense left ideals.
+Show that every finitely generated left \(R\)-module satisfies the ascending
+chain condition on \(\tau\)-dense submodules.
+\end{exercise}
+
+\begin{exercise}[{\cite[E41.2]{Golan1986}}]\label{exe:41.2}
+Show that a sufficient condition for a torsion theory \(\tau\) on
+\(R\)-\(\mathbf{Mod}\) to be noetherian is the following. For every
+\(\tau\)-torsionfree left \(R\)-module \(M\), there is an absolutely
+\(\tau\)-pure left \(R\)-module \(N\) and an \(R\)-homomorphism \(\alpha\colon
+N\to M\) such that:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item every \(R\)-homomorphism from an absolutely \(\tau\)-pure left
+        \(R\)-module \(N'\) to \(M\) lifts to an \(R\)-homomorphism
+        \(N'\to N\);
+  \item \(\ker(\alpha)\) contains no nonzero \(\tau\)-pure submodules of
+        \(N\).
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[{\cite[E41.3]{Golan1986}}]\label{exe:41.3}
+Show that a torsion theory \(\tau\) on \(R\)-\(\mathbf{Mod}\) is noetherian
+if and only if every countable direct sum of absolutely \(\tau\)-pure left
+\(R\)-modules is absolutely \(\tau\)-pure.
+\end{exercise}
+
+\begin{exercise}[{\cite[E41.4]{Golan1986}, due to Louden}]\label{exe:41.4}
+If \(\tau\) is a noetherian torsion theory on \(R\)-\(\mathbf{Mod}\), show
+that \(G_\tau(M)\cong Q_\tau(M)\) for every projective left \(R\)-module
+\(M\).
+\end{exercise}
+
+\begin{exercise}[{\cite[E41.5]{Golan1986}, due to Louden}]\label{exe:41.5}
+Show that a torsion theory \(\tau\) on \(R\)-\(\mathbf{Mod}\) is noetherian
+if and only if there is an infinite cardinal \(\mathfrak{c}\) such that
+\(Q_\tau(-)\) commutes with all direct sums having at most \(\mathfrak{c}\)
+summands.
+\end{exercise}
+
+\begin{exercise}[{\cite[E41.6]{Golan1986}, due to Mohamed and Singh}]
+\label{exe:41.6}
+Let \(R\) be a commutative noetherian ring, and let \(\tau\) be a torsion
+theory on \(R\)-\(\mathbf{Mod}\) such that the \(\tau\)-injective hull of
+every cyclic left \(R\)-module is a direct sum of uniform left
+\(R\)-modules. Let \(H\) be a prime ideal of \(R\) that is not
+\(\tau\)-dense in \(R\), and such that every prime ideal of \(R\) containing
+\(H\) is \(\tau\)-dense in \(R\). Show that:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \(R/H\) is \(\tau\)-cocritical;
+  \item if \(n>1\) and \(s\in R\setminus H\), then \(Rs+H^n\) is
+        \(\tau\)-dense in \(R\).
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[{\cite[E41.7]{Golan1986}, due to Bueso, Lara and
+Torrecillas}]\label{exe:41.7}
+Show that the following conditions are equivalent for a noetherian torsion
+theory \(\tau\) on \(R\)-\(\mathbf{Mod}\).
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item[(1)] (i) \(\tau\)-\(\operatorname{soc}(M)\) is large in \(M\) for
+        every left \(R\)-module \(M\), and (ii) \(R\) satisfies the ascending
+        chain condition on \(\tau\)-dense left ideals.
+  \item Every \(\tau\)-injective left \(R\)-module has a large submodule of
+        the form \(\bigoplus N_j\), where each \(N_j\) is a \(\tau\)-injective
+        uniform left \(R\)-module that is either \(\tau\)-cocritical or
+        \(\tau\)-torsion.
+\end{enumerate}
+\end{exercise}
+
+\subsection*{Answers to selected exercises}
+\addcontentsline{toc}{subsection}{Answers to selected exercises}
+
+\textbf{Exercise~\ref{exe:41.1}.}
+Write \(M\) as a quotient of \(R^n\) and argue by induction on \(n\). The
+case \(n=1\) is the hypothesis on \(R\). For the induction step, use the
+correspondence between submodules of \(R^n\) and pairs of submodules of
+\(R^{n-1}\) and \(R\), and the fact that the class of \(\tau\)-dense
+submodules is closed under finite intersections and upper bounds.
+
+\textbf{Exercise~\ref{exe:41.3}.} The forward implication is
+Proposition~\ref{prop:41.2}. For the converse, repeat the proof of
+\((4)\Rightarrow(1)\) in Proposition~\ref{prop:41.2}. There the module
+\(E'\) was a countable direct sum of copies of \(E\), and condition (4)
+was applied only to \(E'\). Thus countable direct sums suffice.
+
+\textbf{Exercise~\ref{exe:41.4}.} Use the prelocalization map
+\(\eta^\tau_M\colon G_\tau(M)\to Q_\tau(M)\). A projective module is a
+direct summand of a free module. The functors \(G_\tau\) and \(Q_\tau\)
+commute with direct sums when \(\tau\) is noetherian
+(Proposition~\ref{prop:41.2}), and \(\eta^\tau_R\) is an isomorphism. Hence
+\(\eta^\tau_M\) is an isomorphism for every projective module \(M\).

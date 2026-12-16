@@ -1,0 +1,1219 @@
+\chapter{Torsion theories of finite type}\label{chap:42}
+
+This chapter follows \cite[Chapter 42]{Golan1986}. We keep the notation of
+Chapter~\ref{chap:41}. A torsion theory \(\tau\) on \(R\)-\(\mathbf{Mod}\)
+is controlled by its Gabriel filter \(\mathcal{L}_\tau\) of \(\tau\)-dense
+left ideals. The noetherian condition of Definition~\ref{def:41.1} asks for
+a dense member in each ascending chain with dense union. The finite-type
+condition asks for a much smaller dense ideal inside each dense ideal: a
+finitely generated one.
+
+\begin{definition}[Torsion theory of finite type]\label{def:42.1}
+A torsion theory \(\tau\) on \(R\)-\(\mathbf{Mod}\) is of \emph{finite type}
+if every \(\tau\)-dense left ideal of \(R\) is \(\tau\)-finitely generated;
+equivalently, if \(\mathcal{L}_\tau\) has a cofinal subset of finitely
+generated left ideals. The class of all torsion theories of finite type on
+\(R\)-\(\mathbf{Mod}\) is denoted by \(R\text{-}\mathrm{fin}\).
+\end{definition}
+
+By \cite[Proposition 6.18]{Golan1986}, torsion theories of finite type are
+pure-inductive. The finite-type condition is stronger than the noetherian
+condition. We prove this in the remark after Example~\ref{ex:42.6}.
+
+\lean{TorsionBook.Chapter42.IsFiniteType}
+\leancaption{Lean definition: torsion theories of finite type}
+\begin{leancode}
+-- Lean definition: torsion theories of finite type
+import Mathlib
+
+namespace TorsionBook.Chapter42
+
+universe u
+
+structure GabrielFilter (R : Type u) [Ring R] where
+  dense : Submodule R R → Prop
+  top_dense : dense ⊤
+  upward : ∀ {I J : Submodule R R}, I ≤ J → dense I → dense J
+  inter : ∀ {I J : Submodule R R}, dense I → dense J → dense (I ⊓ J)
+
+/-- A torsion theory is of finite type if every dense left ideal has a
+finitely generated dense subideal. -/
+def IsFiniteType {R : Type u} [Ring R] (F : GabrielFilter R) : Prop :=
+  ∀ I : Submodule R R, F.dense I →
+    ∃ s : Finset R, Submodule.span R (s : Set R) ≤ I ∧
+      F.dense (Submodule.span R (s : Set R))
+
+end TorsionBook.Chapter42
+\end{leancode}
+
+We also give a convenient form of the finite-type condition: if a sum of left
+ideals is dense, then a finite subsum is dense. This is condition (4) of
+Proposition~\ref{prop:42.10}.
+
+\lean{TorsionBook.Chapter42.HasFiniteUnionProperty}
+\leancaption{Lean definition: the finite-subfamily property for dense sums}
+\begin{leancode}
+-- Lean definition: the finite-subfamily property for dense sums
+import Mathlib
+
+namespace TorsionBook.Chapter42
+
+universe u
+
+structure GabrielFilter (R : Type u) [Ring R] where
+  dense : Submodule R R → Prop
+  top_dense : dense ⊤
+  upward : ∀ {I J : Submodule R R}, I ≤ J → dense I → dense J
+  inter : ∀ {I J : Submodule R R}, dense I → dense J → dense (I ⊓ J)
+
+/-- The finite-subfamily property for dense unions of left ideals
+(Proposition 42.9(4)). -/
+def HasFiniteUnionProperty {R : Type u} [Ring R] (F : GabrielFilter R) : Prop :=
+  ∀ {ι : Type u} (J : ι → Submodule R R), F.dense (⨆ i, J i) →
+    ∃ s : Finset ι, F.dense (⨆ i ∈ s, J i)
+
+end TorsionBook.Chapter42
+\end{leancode}
+
+\begin{proposition}[{\cite[Proposition 42.1]{Golan1986}}]\label{prop:42.2}
+For a torsion theory \(\tau\) on \(R\)-\(\mathbf{Mod}\), the following
+conditions are equivalent.
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \(R\) is \(\tau\)-noetherian.
+  \item (i) \(\tau\) is of finite type, and (ii) every \(\tau\)-pure left
+        ideal of \(R\) is \(\tau\)-finitely generated.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\((1)\Rightarrow(2)\). By \cite[Proposition 20.1]{Golan1986}, every
+submodule of the \(\tau\)-noetherian module \(R\) is \(\tau\)-finitely
+generated. In particular, every \(\tau\)-dense left ideal of \(R\) is
+\(\tau\)-finitely generated, so \(\tau\) is of finite type. The same result
+applies to every \(\tau\)-pure left ideal of \(R\).
+
+\((2)\Rightarrow(1)\). Let
+\[
+  I_1\subseteq I_2\subseteq\cdots
+\]
+be an ascending chain of \(\tau\)-pure left ideals of \(R\), and put
+\(I=\bigcup_{j\ge1}I_j\). By \cite[Proposition 20.17]{Golan1986}, there is a
+natural number \(k\) such that \(I_k\) is \(\tau\)-dense in \(I\). Since
+\(I_k\) is \(\tau\)-pure in \(R\), it is also \(\tau\)-pure in \(I\). Thus
+\(I/I_k\) is \(\tau\)-torsionfree. On the other hand, \(I_k\) is \(\tau\)-dense
+in \(I\), so \(I/I_k\) is \(\tau\)-torsion. Hence \(I_k=I\), and \(I\) is
+\(\tau\)-pure in \(R\).
+
+By (2)(ii), \(I\) contains a finitely generated left ideal \(H\) of \(R\)
+that is \(\tau\)-dense in \(I\). Choose \(n\) with \(H\subseteq I_n\). Then
+\(I_n\) is \(\tau\)-dense in \(I\), and so is every \(I_j\) with \(j\ge n\).
+Since \(I_n\) is \(\tau\)-pure in \(R\), it is \(\tau\)-pure in \(I\), and
+therefore \(I_j/I_n\) is \(\tau\)-torsionfree. It is also \(\tau\)-torsion
+because \(I_n\) is dense in \(I_j\). Thus \(I_j=I_n\) for all \(j\ge n\).
+This proves that every ascending chain of \(\tau\)-pure left ideals of \(R\)
+stabilizes, so \(R\) is \(\tau\)-noetherian.
+\end{proof}
+
+\begin{example}[{\cite[Example 42.2]{Golan1986}, due to Teply}]\label{ex:42.3}
+Condition (2)(ii) of Proposition~\ref{prop:42.2} does not follow from
+condition (2)(i). Let
+\[
+  S=\mathbb{Q}[X_1,X_2,\ldots]
+\]
+be the polynomial ring in countably many indeterminates over \(\mathbb{Q}\).
+Let \(R\) be the additive abelian group \(S\times S\times\mathbb{Q}\) with
+multiplication
+\[
+  (f,g,a)(f',g',a')=(ff',\,fg'+ga',\,aa')
+\]
+for \(f,g\in S\) and \(a\in\mathbb{Q}\). Let
+\[
+  I=\{\,(f,g,0)\mid f,g\in S\,\}.
+\]
+Then \(I\) is an idempotent ideal of \(R\) and hence defines a jansian
+torsion theory \(\tau\) on \(R\)-\(\mathbf{Mod}\). Since \(I\) is finitely
+generated as a left ideal of \(R\) (by \((1,0,0)\) and \((0,0,1)\)), the
+torsion theory \(\tau\) belongs to \(R\text{-}\mathrm{fin}\). For each
+natural number \(n\), let \(H_n\) be the \(\tau\)-pure left ideal of \(R\)
+consisting of all elements \((f,g,a)\) with \(f\in\mathbb{Q}[X_1,\ldots,
+X_n]\). Then
+\[
+  H_1\subsetneq H_2\subsetneq\cdots
+\]
+is a strictly ascending chain of \(\tau\)-pure left ideals. Hence \(R\) is
+not \(\tau\)-noetherian.
+\end{example}
+
+\begin{example}[{\cite[Example 42.3]{Golan1986}}]\label{ex:42.4}
+By \cite[Proposition 20.1 and Proposition 20.19]{Golan1986}, the ring \(R\)
+is \(\tau_G\)-noetherian if and only if \(\tau_G\in R\text{-}\mathrm{fin}\).
+Other conditions equivalent to the finite-type condition for \(\tau_G\) are
+given by Teply.
+\end{example}
+
+\begin{example}[{\cite[Example 42.4]{Golan1986}}]\label{ex:42.5}
+Let \(\tau\) be a torsion theory on \(R\)-\(\mathbf{Mod}\), and let \(G\) be a
+group. Then there is a torsion theory \(\sigma\) on \(R[G]\)-\(\mathbf{Mod}\)
+defined by the following condition: a left ideal \(H\) of \(R[G]\) is
+\(\sigma\)-dense in \(R[G]\) if and only if it contains a left ideal of
+\(R[G]\) of the form \(I[G]\), where \(I\) is a \(\tau\)-dense left ideal
+of \(R\) (Luedeman). If \(\tau\) is of finite type, then so is
+\(\sigma\). Moreover,
+\[
+  Q_\sigma(M[G])\cong Q_\tau(M)[G]
+\]
+in \(R[G]_\sigma\)-\(\mathbf{Mod}\) for every left \(R\)-module \(M\)
+Burgess.
+\end{example}
+
+\begin{example}[{\cite[Example 42.5]{Golan1986}, due to Boyle and Serven}]
+\label{ex:42.6}
+As noted in Example 2.8 of \cite[Chapter 2]{Golan1986}, if \(k\) is a limit
+ordinal then a torsion theory \(\tau\) on \(R\)-\(\mathbf{Mod}\) need not
+exist with the following property: a left \(R\)-module \(M\) is
+\(\tau\)-torsion if and only if the Krull dimension of every cyclic submodule
+of \(M\) is less than \(k\). However, if such a torsion theory exists, then
+it belongs to \(R\text{-}\mathrm{fin}\).
+\end{example}
+
+Torsion theories of finite type are surely noetherian. Indeed, let
+\(\tau\) be of finite type and let \(I_1\subseteq I_2\subseteq\cdots\) be an
+ascending chain of left ideals with \(\tau\)-dense union \(I\). Since
+\(\tau\) is of finite type, \(I\) contains a finitely generated
+\(\tau\)-dense left ideal \(H\). The generators of \(H\) lie in some \(I_k\),
+so \(I_k\) is \(\tau\)-dense in \(R\). The converse fails.
+
+\lean{TorsionBook.Chapter41.noetherian_of_finiteType}
+\leancaption{Lean proof of the remark: finite type implies noetherian}
+\begin{leancode}
+-- Lean proof of the remark that every finite-type torsion theory is
+-- noetherian
+import Mathlib
+
+namespace TorsionBook.Chapter41
+
+/-- A family of left ideals of a ring R that is closed under upper bounds and
+finite intersections, contains R, and satisfies the colon conditions of a
+Gabriel filter. -/
+structure GabrielFilter (R : Type*) [Ring R] where
+  dense : Submodule R R → Prop
+  top_dense : dense ⊤
+  upward : ∀ {I J : Submodule R R}, I ≤ J → dense I → dense J
+  inter : ∀ {I J : Submodule R R}, dense I → dense J → dense (I ⊓ J)
+
+/-- A torsion theory is noetherian if every ascending chain of left ideals
+whose union is dense has a dense member. -/
+def IsNoetherian {R : Type*} [Ring R] (F : GabrielFilter R) : Prop :=
+  ∀ I : ℕ → Submodule R R, Monotone I → F.dense (⨆ n, I n) →
+    ∃ k : ℕ, F.dense (I k)
+
+/-- A torsion theory is of finite type if every dense left ideal has a
+finitely generated dense subideal. -/
+def IsFiniteType {R : Type*} [Ring R] (F : GabrielFilter R) : Prop :=
+  ∀ I : Submodule R R, F.dense I →
+    ∃ s : Finset R, Submodule.span R (s : Set R) ≤ I ∧
+      F.dense (Submodule.span R (s : Set R))
+
+private lemma mem_iSup_chain {R : Type*} [Ring R] {I : ℕ → Submodule R R}
+    (hmono : Monotone I) {x : R} (hx : x ∈ ⨆ n, I n) : ∃ n, x ∈ I n := by
+  have hdir : Directed (fun x y : Submodule R R => x ≤ y) I := by
+    intro a b
+    exact ⟨max a b, hmono (le_max_left a b), hmono (le_max_right a b)⟩
+  exact (Submodule.mem_iSup_of_directed I hdir).1 hx
+
+private lemma span_finset_le_chain {R : Type*} [Ring R] {I : ℕ → Submodule R R}
+    (hmono : Monotone I) {s : Finset R} (h : ∀ x ∈ s, ∃ n, x ∈ I n) :
+    ∃ n, Submodule.span R (s : Set R) ≤ I n := by
+  classical
+  induction s using Finset.induction_on with
+  | empty =>
+      refine ⟨0, ?_⟩
+      rw [Finset.coe_empty, Submodule.span_empty]
+      exact bot_le
+  | insert a s ha ih =>
+      obtain ⟨n, hn⟩ := h a (by simp)
+      have hs : ∀ x ∈ s, ∃ m, x ∈ I m := by
+        intro x hx
+        exact h x (by simp [hx])
+      obtain ⟨m, hm⟩ := ih hs
+      refine ⟨max n m, ?_⟩
+      have hsubset : (↑(insert a s) : Set R) ⊆ (I (max n m) : Set R) := by
+        intro x hx
+        rw [Finset.coe_insert, Set.mem_insert_iff] at hx
+        rcases hx with rfl | hx
+        · exact hmono (le_max_left n m) hn
+        · exact hmono (le_max_right n m) (hm (Submodule.subset_span hx))
+      exact Submodule.span_le.mpr hsubset
+
+/-- A torsion theory of finite type is noetherian (Golan, Chapter 42). -/
+theorem noetherian_of_finiteType {R : Type*} [Ring R] (F : GabrielFilter R)
+    (h : IsFiniteType F) : IsNoetherian F := by
+  intro I hmono hdense
+  obtain ⟨s, hsI, hsdense⟩ := h (⨆ n, I n) hdense
+  have hmem : ∀ x ∈ s, ∃ n, x ∈ I n := by
+    intro x hx
+    exact mem_iSup_chain hmono (hsI (Submodule.subset_span hx))
+  obtain ⟨n, hn⟩ := span_finset_le_chain hmono hmem
+  exact ⟨n, F.upward hn hsdense⟩
+
+end TorsionBook.Chapter41
+\end{leancode}
+
+\begin{example}[{\cite[Example 42.6]{Golan1986}, due to Bergman}]\label{ex:42.7}
+Let \(G\) be a nondiscrete ordered group in which the identity \(e\) is not
+the infimum of any countable set of elements greater than \(e\). For
+example, \(G\) can be an uncountable product of copies of \(\mathbb{Z}\)
+ordered lexicographically. Let \(S=\{g\in G\mid g>e\}\) be the semigroup of
+all elements of \(G\) greater than \(e\). Let \(K\) be a field, and let
+\(R=K[S]\) be the semigroup algebra. The ideal \(I\) of \(R\) generated by
+all elements of \(S\) is an idempotent maximal ideal of \(R\). Hence it
+defines a jansian torsion theory \(\tau\) on \(R\)-\(\mathbf{Mod}\).
+
+The torsion theory \(\tau\) is not of finite type because \(I\) is not
+finitely generated. On the other hand, let
+\[
+  H_1\subseteq H_2\subseteq\cdots
+\]
+be a countably infinite ascending chain of proper left ideals of \(R\)
+different from \(I\). For each index \(j\), choose an element
+\(g_j\in S\setminus H_j\) different from \(e\). By the choice of \(G\),
+there is \(g\in S\) such that \(e\neq g<g_j\) for all \(j\). Then
+\(g\notin\bigcup H_j\), and therefore \(\bigcup H_j\) is not
+\(\tau\)-dense in \(R\). Thus \(\tau\) is noetherian.
+\end{example}
+
+\begin{proposition}[{\cite[Proposition 42.7]{Golan1986}}]\label{prop:42.8}
+Let \(\tau\) be a torsion theory of finite type on \(R\)-\(\mathbf{Mod}\).
+Then every \(\tau\)-finitely generated left \(R\)-module that is not
+\(\tau\)-torsion has a \(\tau\)-cocritical homomorphic image.
+\end{proposition}
+
+\begin{proof}
+If \(\tau\) is the trivial torsion theory \(\xi\), then every module is
+\(\tau\)-torsion, so the statement is vacuous. Thus we may assume that
+\(\tau\) is proper. Let \(M\) be a \(\tau\)-finitely generated left
+\(R\)-module that is not \(\tau\)-torsion. By definition, \(M\) has a
+finitely generated \(\tau\)-dense submodule \(N\). We show that \(N\) can be
+used to produce a maximal proper \(\tau\)-pure submodule of \(M\).
+
+Let \(\mathcal{S}\) be the set of all proper \(\tau\)-pure submodules of
+\(M\). This set is nonempty because it contains \(T_\tau(M)\). Let
+\(\{M_j\mid j\in\Omega\}\) be a chain in \(\mathcal{S}\) with
+\(\bigcup_{j\in\Omega}M_j=M\). Since \(N\) is finitely generated, its
+generators lie in some \(M_k\). Thus \(N\subseteq M_k\). Then \(M/M_k\) is a
+homomorphic image of \(M/N\), so \(M/M_k\) is \(\tau\)-torsion. This
+contradicts the assumption that \(M_k\in\mathcal{S}\), i.e.\ \(M_k\) is
+proper and \(\tau\)-pure (so \(M/M_k\) is \(\tau\)-torsionfree). Hence the
+union of any chain in \(\mathcal{S}\) is a proper submodule of \(M\). By
+\cite[Proposition 6.18]{Golan1986}, this union is also \(\tau\)-pure in
+\(M\), so it belongs to \(\mathcal{S}\). By Zorn's Lemma, \(\mathcal{S}\)
+has a maximal element \(M'\). By definition, \(M/M'\) is a
+\(\tau\)-cocritical left \(R\)-module.
+\end{proof}
+
+\begin{proposition}[{\cite[Proposition 42.8]{Golan1986}}]\label{prop:42.9}
+If \(\tau\) is a torsion theory of finite type on \(R\)-\(\mathbf{Mod}\),
+then every \(\tau\)-torsionfree finitely \(\tau\)-injective left \(R\)-module
+is absolutely \(\tau\)-pure.
+\end{proposition}
+
+\begin{proof}
+Let \(M\) be a \(\tau\)-torsionfree finitely \(\tau\)-injective left
+\(R\)-module. Let \(I\) be a \(\tau\)-dense left ideal of \(R\), and let
+\(\alpha\colon I\to M\) be an \(R\)-homomorphism. Since \(\tau\) is of
+finite type, there is a finitely generated \(\tau\)-dense left ideal \(H\)
+of \(R\) with \(H\subseteq I\). The restriction of \(\alpha\) to \(H\)
+extends to an \(R\)-homomorphism \(\beta\colon R\to M\), because \(M\) is
+finitely \(\tau\)-injective. Moreover, \(\beta-\alpha\) induces an
+\(R\)-homomorphism \(I/H\to M\), since \(\beta|_H=\alpha|_H\). The module
+\(I/H\) is a homomorphic image of the \(\tau\)-torsion module \(R/H\), so
+it is \(\tau\)-torsion. The module \(M\) is \(\tau\)-torsionfree. Hence
+\(\beta-\alpha=0\) on \(I/H\), and \(\alpha\) is the restriction of
+\(\beta\) to \(I\). Thus \(M\) is \(\tau\)-injective. Since \(M\) is also
+\(\tau\)-torsionfree, it is absolutely \(\tau\)-pure.
+\end{proof}
+
+\begin{proposition}[{\cite[Proposition 42.9]{Golan1986}}]\label{prop:42.10}
+For a torsion theory \(\tau\) on \(R\)-\(\mathbf{Mod}\), the following
+conditions are equivalent.
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \(\tau\) is of finite type.
+  \item \(T_\tau(-)\) commutes with direct limits.
+  \item A directed union of absolutely \(\tau\)-pure submodules of a left
+        \(R\)-module is absolutely \(\tau\)-pure.
+  \item If \(\{I_j\mid j\in\Omega\}\) is a set of left ideals of \(R\) such
+        that \(\sum_{j\in\Omega}I_j\) is \(\tau\)-dense in \(R\), then there
+        is a finite subset \(\Lambda\subseteq\Omega\) such that
+        \(\sum_{j\in\Lambda}I_j\) is \(\tau\)-dense in \(R\).
+  \item A directed union of \(\tau\)-pure submodules of a left \(R\)-module is
+        \(\tau\)-pure.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\((1)\Rightarrow(2)\). Let \(\{M_i\mid i\in\Omega\}\) be a directed system
+of left \(R\)-modules. The inclusion maps \(T_\tau(M_i)\to M_i\) induce an
+\(R\)-monomorphism
+\[
+  \varinjlim T_\tau(M_i)\longrightarrow \varinjlim M_i.
+\]
+The class \(\mathcal{T}_\tau\) is closed under direct sums and homomorphic
+images, and hence under direct limits. Thus
+\(\varinjlim T_\tau(M_i)\subseteq T_\tau(\varinjlim M_i)\). Conversely,
+suppose that \(m\in T_\tau(\varinjlim M_i)\). By (1), there is a finitely
+generated left ideal \(H\) of \(R\) with \(Hm=0\). Since \(H\) is finitely
+generated, \(m\) is represented by an element \(\langle m_i\rangle\) of
+\(\bigoplus_{i\in\Omega}M_i\) such that \(Hm_i=0\) for all \(i\). Then
+\(m_i\in T_\tau(M_i)\) for all \(i\), and \(m\in\varinjlim T_\tau(M_i)\).
+
+\((2)\Rightarrow(1)\). Let \(I\) be a \(\tau\)-dense left ideal of \(R\), and
+let \(\{I_j\}\) be the set of all finitely generated left ideals of \(R\)
+contained in \(I\). Then \(R/I\cong\varinjlim R/I_j\). By (2),
+\[
+  R/I\cong \varinjlim T_\tau(R/I_j).
+\]
+Choose an index \(k\) and an element \(a+I_k\in T_\tau(R/I_k)\) such that
+\((a+I_k)\alpha'_k=1+I\), where \(\alpha'_k\colon T_\tau(R/I_k)\to R/I\)
+is the map coming from the direct limit. Then \(1-a\in I\), so
+\(1-a\in I_j\) for some \(j\). Replacing \(j\) and \(k\) by \(\sup\{j,k\}\),
+we may assume that \(1-a\in I_k\). The left ideal \(H=(1:a)\) is also
+\(\tau\)-dense in \(R\), and \((Ha)\alpha'_k=0\), so \(Ha\subseteq I_k\).
+Since \(1-a\in I_k\), we also have \(H(1-a)\subseteq I_k\). Hence
+\(H\subseteq I_k\). Thus \(I_k\) is \(\tau\)-dense in \(R\), proving (1).
+
+\((1)\Rightarrow(3)\). Let \(\{N_i\mid i\in\Omega\}\) be a directed family
+of absolutely \(\tau\)-pure submodules of a left \(R\)-module \(M\), and
+put \(N=\bigcup_{i\in\Omega}N_i\). Then \(N\) is \(\tau\)-torsionfree. We
+show that \(N\) is \(\tau\)-injective. By Proposition~\ref{prop:42.9}, it
+suffices to show that \(N\) is finitely \(\tau\)-injective. Let \(M'\) be a
+finitely generated \(\tau\)-dense submodule of a left \(R\)-module \(M\),
+and let \(\alpha'\colon M'\to N\) be an \(R\)-homomorphism. Since \(M'\) is
+finitely generated, \(M'\alpha'\subseteq N_i\) for some index \(i\).
+Because \(N_i\) is \(\tau\)-injective, \(\alpha'\) extends to an
+\(R\)-homomorphism \(M\to N_i\subseteq N\). Thus \(N\) is finitely
+\(\tau\)-injective, and hence absolutely \(\tau\)-pure.
+
+\((3)\Rightarrow(1)\). Let \(I\) be a \(\tau\)-dense left ideal of \(R\), and
+let \(\{I_j\}\) be the family of finitely generated left ideals of \(R\)
+contained in \(I\). Then \(I=\bigcup I_j\) is a directed union. By (3) and
+\cite[Proposition 26.7]{Golan1986}, we have
+\[
+  Q_\tau(R)\cong Q_\tau(I)=Q_\tau\Bigl(\bigcup I_j\Bigr)
+  \cong\bigcup Q_\tau(I_j).
+\]
+Let \(\theta\) be the isomorphism from \(Q_\tau(R)\) to
+\(\bigcup Q_\tau(I_j)\). Then \(1\lambda^\tau_R\in Q_\tau(I_k)\) for some
+index \(k\). Let \(L\colon I_k\to R\) be the inclusion, and let
+\(\eta\colon Q_\tau(I_k)\to\bigcup Q_\tau(I_j)\) be the canonical
+inclusion. Then \(\eta=Q_\tau(L)\theta\), so \(Q_\tau(L)\) is an
+\(R\)-monomorphism. Moreover, \(R\lambda^\tau_R\theta\subseteq Q_\tau(I_k)\),
+so there is an induced \(R\)-monomorphism
+\[
+  \beta=\lambda^\tau_R\theta\eta^{-1}\colon Q_\tau(R)\to Q_\tau(I_k).
+\]
+Then \(\beta Q_\tau(L)\theta=\beta\eta=\lambda^\tau_R\theta\), so
+\(\beta Q_\tau(L)=\lambda^\tau_R\). Hence
+\(\operatorname{im}(Q_\tau(L))\cong Q_\tau(I_k)\) is an absolutely
+\(\tau\)-pure submodule of \(Q_\tau(R)\) containing the image of
+\(\lambda^\tau_R\), so it must equal \(Q_\tau(R)\). Thus \(Q_\tau(L)\) is
+an isomorphism. By \cite[Proposition 26.7]{Golan1986}, this shows that
+\(I_k\) is \(\tau\)-dense in \(R\).
+
+\((1)\Rightarrow(4)\). Let \(\{I_j\mid j\in\Omega\}\) be a set of left
+ideals of \(R\) such that \(I=\sum_{j\in\Omega}I_j\) is \(\tau\)-dense in
+\(R\). By (1), there is a finitely generated \(\tau\)-dense left ideal
+\(H\subseteq I\). Each generator of \(H\) is a finite sum of elements from
+the \(I_j\). Hence there is a finite subset \(\Lambda\subseteq\Omega\) with
+\(H\subseteq\sum_{j\in\Lambda}I_j\). Thus
+\(\sum_{j\in\Lambda}I_j\) is \(\tau\)-dense in \(R\).
+
+\((4)\Rightarrow(1)\). If \(I\) is a \(\tau\)-dense left ideal of \(R\), then
+\[
+  I=\sum_{a\in I}Ra.
+\]
+By (4), there is a finite subset \(\{a_1,\ldots,a_n\}\subseteq I\) such that
+\(Ra_1+\cdots+Ra_n\) is \(\tau\)-dense in \(R\). This proves (1).
+
+\((1)\Rightarrow(5)\). Let \(\{N_i\mid i\in\Omega\}\) be a directed family
+of \(\tau\)-pure submodules of a left \(R\)-module \(M\), and put
+\(N=\bigcup N_i\). If \(x\) lies in the \(\tau\)-purification of \(N\) in
+\(M\), then by (1) there is a finitely generated \(\tau\)-dense left ideal
+\(Ra_1+\cdots+Ra_k\) of \(R\) such that \(\sum_j Ra_jx\subseteq N\). For
+each \(1\le j\le k\), choose \(i(j)\in\Omega\) with \(a_j\in N_{i(j)}\).
+Since \(\Omega\) is directed, there is \(h\in\Omega\) with
+\(\sum_j Ra_jx\subseteq N_h\). The module \(N_h\) is \(\tau\)-pure in
+\(M\), and \(\sum_j Ra_j\) is \(\tau\)-dense in \(R\). Thus \(x\in N_h\).
+Hence \(N\) is \(\tau\)-pure in \(M\).
+
+\((5)\Rightarrow(1)\). Let \(I\) be a \(\tau\)-dense left ideal of \(R\), and
+let \(\{H_i\mid i\in\Omega\}\) be the directed family of finitely
+generated left ideals of \(R\) contained in \(I\). Then
+\(I=\bigcup_{i\in\Omega}H_i\). For each \(i\in\Omega\), let \(K_i\) be the
+\(\tau\)-purification of \(H_i\) in \(R\). By (5), \(\bigcup K_i\) is
+\(\tau\)-pure in \(R\) and contains \(I\). Thus it contains the
+\(\tau\)-purification of \(I\) in \(R\), which is \(R\). Hence there is
+\(j\in\Omega\) with \(K_j=R\). This implies that \(H_j\) is \(\tau\)-dense
+in \(R\), proving (1).
+\end{proof}
+
+The finite-subfamily condition (4) is the form of finite type that is
+easiest to use in computations.
+
+\lean{TorsionBook.Chapter42.finiteType_iff_finite_union}
+\leancaption{Lean proof of Proposition 42.10 (finite-type condition)}
+\begin{leancode}
+-- Lean proof of Proposition 42.10 (finite-type condition)
+import Mathlib
+
+namespace TorsionBook.Chapter42
+
+universe u
+
+structure GabrielFilter (R : Type u) [Ring R] where
+  dense : Submodule R R → Prop
+  top_dense : dense ⊤
+  upward : ∀ {I J : Submodule R R}, I ≤ J → dense I → dense J
+  inter : ∀ {I J : Submodule R R}, dense I → dense J → dense (I ⊓ J)
+
+/-- A torsion theory is of finite type if every dense left ideal has a
+finitely generated dense subideal. -/
+def IsFiniteType {R : Type u} [Ring R] (F : GabrielFilter R) : Prop :=
+  ∀ I : Submodule R R, F.dense I →
+    ∃ s : Finset R, Submodule.span R (s : Set R) ≤ I ∧
+      F.dense (Submodule.span R (s : Set R))
+
+/-- The finite-subfamily property for dense unions of left ideals
+(Proposition 42.9(4)). -/
+def HasFiniteUnionProperty {R : Type u} [Ring R] (F : GabrielFilter R) : Prop :=
+  ∀ {ι : Type u} (J : ι → Submodule R R), F.dense (⨆ i, J i) →
+    ∃ s : Finset ι, F.dense (⨆ i ∈ s, J i)
+
+/-- Finiteness of type is equivalent to the finite-subfamily property for
+dense sums of left ideals (part of Proposition 42.9). -/
+theorem finiteType_iff_finite_union {R : Type u} [Ring R]
+    (F : GabrielFilter R) :
+    IsFiniteType F ↔ HasFiniteUnionProperty F := by
+  constructor
+  · intro h ι J hdense
+    classical
+    obtain ⟨s, hs_le, hs_dense⟩ := h (⨆ i, J i) hdense
+    let t : {x // x ∈ s} → Finset ι := fun x =>
+      (Submodule.mem_iSup_iff_exists_finset.mp
+        (hs_le (Submodule.subset_span (Finset.mem_coe.mpr x.2)))).choose
+    have ht : ∀ x : {x // x ∈ s}, (x : R) ∈ ⨆ i ∈ t x, J i := fun x =>
+      (Submodule.mem_iSup_iff_exists_finset.mp
+        (hs_le (Submodule.subset_span (Finset.mem_coe.mpr x.2)))).choose_spec
+    let T : Finset ι := s.attach.biUnion t
+    have hsub : ∀ x : {x // x ∈ s}, t x ⊆ T := by
+      intro x i hi
+      exact Finset.mem_biUnion.mpr ⟨x, Finset.mem_attach _ x, hi⟩
+    have hle : ∀ x : {x // x ∈ s},
+        (⨆ i ∈ t x, J i) ≤ (⨆ i ∈ T, J i) := by
+      intro x
+      refine iSup_le fun i => iSup_le fun hi => ?_
+      exact le_iSup₂_of_le i (hsub x hi) le_rfl
+    have hspan_le : Submodule.span R (s : Set R) ≤ ⨆ i ∈ T, J i := by
+      refine Submodule.span_le.mpr ?_
+      intro x hx
+      have hxmem : x ∈ ⨆ i ∈ T, J i := by
+        have hx' : x ∈ s := Finset.mem_coe.mp hx
+        have hxT := ht ⟨x, hx'⟩
+        exact hle ⟨x, hx'⟩ hxT
+      exact hxmem
+    exact ⟨T, F.upward hspan_le hs_dense⟩
+  · intro h I hI
+    classical
+    let J : I → Submodule R R := fun x =>
+      Submodule.span R ({(x : R)} : Set R)
+    have hsup : (⨆ x : I, J x) = I := by
+      apply le_antisymm
+      · refine iSup_le fun x => ?_
+        exact (Submodule.span_singleton_le_iff_mem (x : R) I).mpr x.2
+      · intro y hy
+        have hyJ : y ∈ J ⟨y, hy⟩ := Submodule.subset_span (by simp)
+        exact le_iSup J ⟨y, hy⟩ hyJ
+    have hdense : F.dense (⨆ x : I, J x) := by
+      rw [hsup]
+      exact hI
+    obtain ⟨s, hs⟩ := h J hdense
+    let s' : Finset R := s.image (fun x : I => (x : R))
+    have hspan_eq : Submodule.span R (s' : Set R) = ⨆ x ∈ s, J x := by
+      apply le_antisymm
+      · refine Submodule.span_le.mpr ?_
+        intro y hy
+        rw [Finset.mem_coe, Finset.mem_image] at hy
+        obtain ⟨x, hx, rfl⟩ := hy
+        have hxJ : (x : R) ∈ J x := Submodule.subset_span (by simp)
+        have hJle : J x ≤ ⨆ i ∈ s, J i :=
+          le_iSup₂_of_le (f := fun i (_ : i ∈ s) => J i) x hx le_rfl
+        exact hJle hxJ
+      · refine iSup_le fun x => iSup_le fun hx => ?_
+        refine Submodule.span_le.mpr ?_
+        intro y hy
+        have hyeq : y = (x : R) := by
+          simpa using hy
+        rw [hyeq]
+        exact Submodule.subset_span (Finset.mem_coe.mpr
+          (Finset.mem_image.mpr ⟨x, hx, rfl⟩))
+    refine ⟨s', ?_, ?_⟩
+    · refine Submodule.span_le.mpr ?_
+      intro y hy
+      rw [Finset.mem_coe, Finset.mem_image] at hy
+      obtain ⟨x, hx, rfl⟩ := hy
+      exact x.2
+    · rw [hspan_eq]
+      exact hs
+
+end TorsionBook.Chapter42
+\end{leancode}
+
+\begin{proposition}[{\cite[Proposition 42.10]{Golan1986}}]\label{prop:42.11}
+Let \(\tau\) be a torsion theory on \(R\)-\(\mathbf{Mod}\) and let
+\(k\) be a natural number. Set
+\[
+  S_k(\tau)=\{\,(a_1,\ldots,a_k)\in R^k\mid
+  Ra_1+\cdots+Ra_k\text{ is }\tau\text{-dense in }R\,\},
+\]
+and put \(S_\infty(\tau)=\bigcup_{k\ge1}S_k(\tau)\). Then the map
+\(\tau\mapsto S_\infty(\tau)\) gives a bijection between
+\(R\text{-}\mathrm{fin}\) and the family of all subsets
+\(S\subseteq\bigcup_{k\ge1}R^k\) that satisfy the following conditions.
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \((1)\in S\).
+  \item If \((a_1,\ldots,a_m)\in S\) and \((b_1,\ldots,b_n)\in S\), then
+        \[
+          (a_1b_1,a_1b_2,\ldots,a_mb_n)\in S.
+        \]
+  \item If \((a_1,\ldots,a_m)\in R^m\) and \((b_1,\ldots,b_n)\in S\),
+        then there exist an integer \(k\) and matrices
+        \(C\in R^{k\times m}\) and \(D\in R^{k\times n}\) such that
+        \[
+          C(a_1,\ldots,a_m)^T=D(b_1,\ldots,b_n)^T
+        \]
+        and \(C(g_1,\ldots,g_m)^T\in S\) for all
+        \((g_1,\ldots,g_m)\in S\).
+  \item If \(A\in R^{k\times m}\) and \((c_1,\ldots,c_m)\in R^m\)
+        satisfies \(A(c_1,\ldots,c_m)^T\in S\), then
+        \((c_1,\ldots,c_m)\in S\).
+\end{enumerate}
+Here \(A^T\) denotes the transpose of a matrix \(A\), and \(R^{k\times n}\)
+is the set of all \(k\times n\) matrices over \(R\).
+\end{proposition}
+
+\begin{proof}
+Let \(\tau\in R\text{-}\mathrm{fin}\). Then \((1)\in S_\infty(\tau)\),
+because \(R\cdot1=R\) is dense. Thus \(S_\infty(\tau)\) satisfies (1).
+Suppose that \((a_1,\ldots,a_m)\) and \((b_1,\ldots,b_n)\) belong to
+\(S_\infty(\tau)\). By \cite[Proposition 4.1]{Golan1986},
+\[
+  \Bigl(\sum_{i,j}Ra_ib_j:u\Bigr)\supseteq
+  \bigcap_j\Bigl(\sum_i Ra_i:r_j\Bigr)
+\]
+whenever \(u=\sum_j r_jb_j\in\sum_j Rb_j\). Since
+\(\sum_i Ra_i\) and \(\sum_j Rb_j\) are dense, the intersection is dense,
+and hence \(\sum_{i,j}Ra_ib_j\) is dense. Thus
+\((a_1b_1,a_1b_2,\ldots,a_mb_n)\in S_\infty(\tau)\), proving (2).
+
+Now suppose that \((a_1,\ldots,a_m)\in R^m\) and
+\((b_1,\ldots,b_n)\in S_\infty(\tau)\). Then
+\(\bigcap_j(\sum_i Rb_i:a_j)\) is dense in \(R\), so there exists
+\((e_1,\ldots,e_t)\in S_\infty(\tau)\) such that
+\(e_ha_j\in\sum_i Rb_i\) for all \(1\le h\le t\) and \(1\le j\le m\).
+Choose elements \(d_{h,j,i}\in R\) with
+\[
+  e_ha_j=\sum_i d_{h,j,i}b_i
+\]
+for all \(1\le h\le t\) and \(1\le j\le m\). Let \(D\in R^{tm\times n}\)
+be the matrix whose row indexed by \((h,j)\) is
+\((d_{h,j,1},\ldots,d_{h,j,n})\). Let \(C\in R^{tm\times m}\) be the
+block matrix obtained by stacking the \(t\) blocks \(e_hI_m\), where
+\(I_m\) is the \(m\times m\) identity matrix. Then
+\[
+  C(a_1,\ldots,a_m)^T=D(b_1,\ldots,b_n)^T,
+\]
+and by (2) we have \(C(g_1,\ldots,g_m)^T\in S_\infty(\tau)\) for all
+\((g_1,\ldots,g_m)\in S_\infty(\tau)\). Thus \(S_\infty(\tau)\) satisfies
+(3). It satisfies (4) by \cite[Proposition 4.2(1)]{Golan1986}.
+
+Conversely, let \(S\subseteq\bigcup_{k\ge1}R^k\) satisfy (1)--(4). Let
+\(\mathcal{L}_S\) be the set of all left ideals \(I\) of \(R\) such that
+there is an element \((b_1,\ldots,b_n)\in S\) with
+\(Rb_1+\cdots+Rb_n\subseteq I\). We claim that there is a unique
+\(\tau\in R\text{-}\mathrm{fin}\) with \(\mathcal{L}_\tau=\mathcal{L}_S\).
+
+First, let \(I\in\mathcal{L}_S\) and \(a\in R\). We show that
+\((I:a)\in\mathcal{L}_S\). Choose \((b_1,\ldots,b_n)\in S\) with
+\(\sum_i Rb_i\subseteq I\). Then
+\((I:a)\supseteq(\sum_i Rb_i:a)\). By (3), there exist an integer \(k\),
+\((c_1,\ldots,c_k)\in S\), and a matrix \(D\in R^{k\times n}\) such that
+\[
+  (c_1a,\ldots,c_ka)=D(b_1,\ldots,b_n)^T.
+\]
+Since \(\sum_h Rc_h\subseteq(\sum_i Rb_i:a)\) and
+\(\sum_h Rc_h\in\mathcal{L}_S\), we get \((I:a)\in\mathcal{L}_S\).
+
+Next, let \(H\) be a left ideal of \(R\), and assume that there is
+\(I\in\mathcal{L}_S\) such that \((H:a)\in\mathcal{L}_S\) for every
+\(a\in I\). We show that \(H\in\mathcal{L}_S\). Since
+\(I\in\mathcal{L}_S\), choose \((b_1,\ldots,b_n)\in S\) with
+\(\sum_i Rb_i\subseteq I\). For each \(1\le i\le n\), we have
+\((H:b_i)\in\mathcal{L}_S\), so there is
+\((b_{i,1},\ldots,b_{i,m(i)})\in S\) with
+\[
+  Rb_{i,1}+\cdots+Rb_{i,m(i)}\subseteq(H:b_i).
+\]
+By repeated application of (3), there are matrices \(C(i)\in
+R^{k\times m(i)}\) such that
+\[
+  (u_1,\ldots,u_k)^T=C(i)(b_{i,1},\ldots,b_{i,m(i)})^T\in S
+\]
+and \(u_hb_i\in H\) for all \(h\) and \(i\). Hence
+\(\sum_{h,i}Ru_hb_i\subseteq H\). By (2), this implies
+\(H\in\mathcal{L}_S\).
+
+By \cite[Proposition 4.6]{Golan1986}, there is a torsion theory \(\tau\)
+on \(R\)-\(\mathbf{Mod}\) with \(\mathcal{L}_\tau=\mathcal{L}_S\). By
+definition, \(\tau\) is of finite type. Condition (4) shows that
+\(S=S_\infty(\tau)\). Hence \(\tau\mapsto S_\infty(\tau)\) is bijective.
+\end{proof}
+
+Following Fahy and Zelmanowitz, one can use
+Proposition~\ref{prop:42.11} to build the localization of a module at a
+torsion theory of finite type explicitly. Let \(\tau\) be of finite type on
+\(R\)-\(\mathbf{Mod}\). For a left \(R\)-module \(M\) and a positive integer
+\(k\), set
+\[
+  G_k(\tau,M)=\Bigl\{\,(m_1,\ldots,m_k;a_1,\ldots,a_k)\in M^k\times
+  S_k(\tau)\ \Bigm|\ \sum_i b_ia_i=0\text{ implies }\sum_i b_im_i\in
+  T_\tau(M)\,\Bigr\},
+\]
+and put \(G_\infty(\tau,M)=\bigcup_{k>0}G_k(\tau,M)\). Define a relation on
+\(G_\infty(\tau,M)\) by
+\[
+  (m_1,\ldots,m_k;a_1,\ldots,a_k)\sim
+  (x_1,\ldots,x_h;b_1,\ldots,b_h)
+\]
+when there are matrices \(C\) and \(D\) over \(R\) such that
+\[
+  C(a_1,\ldots,a_k)^T=D(b_1,\ldots,b_h)^T,\qquad
+  C(m_1,\ldots,m_k)^T=D(x_1,\ldots,x_h)^T.
+\]
+Denote the class of \((m_1,\ldots,m_k;a_1,\ldots,a_k)\) by
+\((m_1,\ldots,m_k)/(a_1,\ldots,a_k)\), and let
+\(S_\infty(\tau)^{-1}M\) be the set of such classes. One defines addition
+by
+\[
+  (m_1,\ldots,m_k)/(a_1,\ldots,a_k)+
+  (x_1,\ldots,x_h)/(b_1,\ldots,b_h)
+  =C(m_1,\ldots,m_k)^T/\bigl(C(a_1,\ldots,a_k)^T\bigr),
+\]
+where \(C,D\) are chosen with
+\(C(a_1,\ldots,a_k)^T=D(b_1,\ldots,b_h)^T\). Scalar multiplication is
+defined by
+\[
+  (r_1,\ldots,r_k)/(b_1,\ldots,b_k)\cdot
+  (m_1,\ldots,m_k)/(a_1,\ldots,a_k)
+  =C(m_1,\ldots,m_k)/D(b_1,\ldots,b_k),
+\]
+where \(C,D\) are chosen so that
+\(D(r_1,\ldots,r_k)^T=C(a_1,\ldots,a_k)^T\) and \(D(u_1,\ldots,u_k)^T\in
+S_\infty(\tau)\) for all \((u_1,\ldots,u_k)\in S_k(\tau)\). These
+operations make \(S_\infty(\tau)^{-1}M\) a left \(R\)-module, and
+\(S_\infty(\tau)^{-1}M\cong Q_\tau(M)\).
+
+\begin{proposition}[{\cite[Proposition 42.11]{Golan1986}}]\label{prop:42.12}
+Let \(\tau\) be a torsion theory of finite type on \(R\)-\(\mathbf{Mod}\).
+Then \(\tau\)-\(\operatorname{soc}(M)=
+\tau\)-\(\operatorname{ssoc}(M)\) for every \(\tau\)-torsionfree left
+\(R\)-module \(M\).
+\end{proposition}
+
+\begin{proof}
+If \(\tau\)-\(\operatorname{ssoc}(M)=(0)\), then
+\(\tau\)-\(\operatorname{soc}(M)=(0)\), and we are done. Thus assume that
+both submodules are nonzero. Let \(x\) be a nonzero element of
+\(\tau\)-\(\operatorname{soc}(M)\). Then there is a \(\tau\)-dense left
+ideal \(I\) of \(R\) with
+\(Ix\subseteq\tau\)-\(\operatorname{presoc}(M)\). Since \(\tau\) is of
+finite type, we may take \(I\) finitely generated. Hence there exist
+\(\tau\)-cocritical submodules \(N_1,\ldots,N_t\) of \(M\) with
+\(Ix\subseteq N=\sum_jN_j\). Since \(M\) is \(\tau\)-torsionfree,
+\(Ix\neq(0)\). By \cite[Proposition 16.8]{Golan1986}, the module \(N\) is
+\(\tau\)-semicocritical, and \(Rx\cap N\) is nonzero and
+\(\tau\)-semicocritical. The canonical map
+\[
+  R/I\to R/[Rx\cap N],\qquad r+I\mapsto rx+[Rx\cap N],
+\]
+is an \(R\)-epimorphism, so \(Rx\cap N\) is \(\tau\)-dense in \(Rx\). Since
+\(Rx\) has finite uniform dimension, \cite[Proposition 16.7]{Golan1986}
+shows that \(Rx\) is \(\tau\)-semicocritical. Hence
+\(x\in\tau\)-\(\operatorname{ssoc}(M)\).
+
+Conversely, let \(x\neq0\) belong to
+\(\tau\)-\(\operatorname{ssoc}(M)\). Then \(Rx\) is
+\(\tau\)-semicocritical. By \cite[Corollary 16.5]{Golan1986}, \(Rx\) has a
+large (and hence \(\tau\)-dense) submodule \(N=N_1\oplus\cdots\oplus N_t\),
+where each \(N_j\) is \(\tau\)-cocritical. In particular,
+\(I=(N:x)\) is a \(\tau\)-dense left ideal of \(R\) and
+\(Ix\subseteq\tau\)-\(\operatorname{presoc}(M)\). Thus \(x\) belongs to
+the \(\tau\)-purification of \(\tau\)-\(\operatorname{presoc}(M)\) in
+\(M\), which is \(\tau\)-\(\operatorname{soc}(M)\).
+\end{proof}
+
+We can now state a converse to \cite[Proposition 24.3]{Golan1986}.
+
+\begin{proposition}[{\cite[Proposition 42.12]{Golan1986}}]\label{prop:42.13}
+If \(\tau\) is a torsion theory of finite type on \(R\)-\(\mathbf{Mod}\),
+then for every left \(R\)-module \(M\) the module
+\(\tau\)-\(\operatorname{rad}(M)\) is the sum of all \(\tau\)-small
+submodules of \(M\).
+\end{proposition}
+
+\begin{proof}
+A submodule \(N\) of \(M\) is \(\tau\)-small in \(M\) if and only if its
+\(\tau\)-purification in \(M\) is \(\tau\)-small in \(M\). Hence it suffices
+to show that \(\tau\)-\(\operatorname{rad}(M)\) is the sum of all
+\(\tau\)-small \(\tau\)-pure submodules of \(M\).
+
+Let \(N\) be a \(\tau\)-small \(\tau\)-pure submodule of \(M\). If \(N\) is
+not contained in \(\tau\)-\(\operatorname{rad}(M)\), then there is a
+submodule \(W\) of \(M\) such that \(M/W\) is \(\tau\)-cocritical but \(N\)
+is not contained in \(W\). Then \(M/(N+W)\) is a proper homomorphic image
+of \(M/W\), hence \(\tau\)-torsion. This contradicts the assumption that
+\(N\) is \(\tau\)-small in \(M\).
+
+Conversely, let \(x\in\tau\)-\(\operatorname{rad}(M)\), and let \(W\) be
+the \(\tau\)-purification of \(Rx\) in \(M\). Suppose that \(W\) is not
+\(\tau\)-small in \(M\). Then there exists a proper \(\tau\)-pure submodule
+\(N\) of \(M\) such that \(W+N\) is \(\tau\)-dense in \(M\). In particular,
+the set of all \(\tau\)-pure submodules \(N'\) of \(M\) that contain \(N\)
+but do not contain \(x\) is nonempty. By \cite[Proposition
+6.18]{Golan1986}, it has a maximal element \(N''\). If \(N'\subsetneq M\)
+is a \(\tau\)-pure submodule properly containing \(N''\), then \(x\in N'\),
+so \(W+N\subseteq N'\). Therefore \(M/N'\) is a homomorphic image of
+\(W/(W+N)\), and hence is \(\tau\)-torsion. This is impossible unless
+\(N'=M\). Thus no proper submodule of \(M\) properly containing \(N''\) is
+\(\tau\)-pure in \(M\), so \(M/N''\) is \(\tau\)-cocritical. Since
+\(x\in\tau\)-\(\operatorname{rad}(M)\), this implies \(x\in N''\), a
+contradiction. Thus \(Rx\) is \(\tau\)-small in \(M\).
+\end{proof}
+
+\begin{proposition}[{\cite[Proposition 42.13]{Golan1986}}]\label{prop:42.14}
+If \(\tau\) is a torsion theory of finite type on \(R\)-\(\mathbf{Mod}\)
+and \(M\) is a left \(R\)-module, then \(\tau\)-\(\operatorname{soc}(M)\)
+is the intersection of all \(\tau\)-large submodules of \(M\).
+\end{proposition}
+
+\begin{proof}
+Let \(M_0\) be the intersection of all \(\tau\)-large submodules of \(M\).
+Then \(M_0\) is \(\tau\)-pure in \(M\) by \cite[Proposition
+6.3]{Golan1986}. It suffices to show that
+\(\tau\)-\(\operatorname{soc}(M)/T_\tau(M)=M_0/T_\tau(M)\) in \(U_\tau(M)\).
+Thus we may assume that \(M\) is \(\tau\)-torsionfree. For a submodule
+\(N\subseteq M\), write \(N'\) for its \(\tau\)-purification in \(M\).
+
+Let \(N\) be a \(\tau\)-large submodule of \(M\), and let \(W\) be a
+\(\tau\)-simple submodule of \(M\). Since \(M\) is \(\tau\)-torsionfree,
+\(W\) is \(\tau\)-cocritical. Moreover, \(W\cap N\neq(0)\), so
+\(W/[W\cap N]\) is \(\tau\)-torsion. But \(W/[W\cap N]\) is isomorphic to
+\([W+N]/N\), and this is \(\tau\)-torsionfree because \(N\) is \(\tau\)-pure
+in \(M\). Thus \(W=W\cap N\), so \(W\subseteq N\). Therefore
+\(\tau\)-\(\operatorname{presoc}(M)\subseteq M_0\). Since \(M_0\) is
+\(\tau\)-pure in \(M\), we get
+\(\tau\)-\(\operatorname{soc}(M)\subseteq M_0\).
+
+For the reverse inclusion, it suffices to show that \(M_0\) is socular.
+Let \(N_1\) be a nonzero \(\tau\)-pure submodule of \(M_0\). Since \(\tau\)
+is of finite type, it is pure-inductive by \cite[Proposition
+6.18]{Golan1986}. Hence there is a \(\tau\)-pure submodule \(N_2\) of
+\(M\) maximal with respect to \(N_1\cap N_2=(0)\). We claim that
+\([N_1\oplus N_2]'\) is \(\tau\)-large in \(M\). Let \(Y\) be a
+\(\tau\)-pure submodule of \(M\) with \(Y\cap[N_1\oplus N_2]'=(0)\). By
+\cite[Proposition 6.11]{Golan1986},
+\[
+  N_1\cap[N_2+Y]'\subseteq[N_1\oplus N_2]'\cap[N_2+Y]'
+  =[N_2+([N_1\oplus N_2]'\cap Y)]'=N_2'=N_2,
+\]
+so \(N_1\cap(N_2+Y)'\subseteq N_1\cap N_2=(0)\). By the maximality of
+\(N_2\), this gives \((N_2+Y)'=N_2\), hence \(Y\subseteq N_2\).
+Therefore \(Y=Y\cap N_2\subseteq Y\cap[N_1\oplus N_2]'=(0)\), so
+\(Y=(0)\). This proves the claim.
+
+Thus \(N_1\subseteq M_0\subseteq[N_1\oplus N_2]'\), and so
+\[
+  M_0=M_0\cap[N_1\oplus N_2]'=[N_1\oplus(M_0\cap N_2)]'.
+\]
+By \cite[Proposition 25.9]{Golan1986}, \(M_0\) is socular. This proves the
+reverse inclusion.
+\end{proof}
+
+\begin{proposition}[{\cite[Proposition 42.14]{Golan1986}}]\label{prop:42.15}
+If \(\tau\) is a torsion theory of finite type on \(R\)-\(\mathbf{Mod}\)
+and \(M\) is a \(\tau\)-finitely generated left \(R\)-module, then
+\(\tau\)-\(\operatorname{rad}(M)\) is the unique maximal \(\tau\)-small
+\(\tau\)-pure submodule of \(M\).
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:42.13}, \(\tau\)-\(\operatorname{rad}(M)\)
+contains every \(\tau\)-small submodule of \(M\). It is also
+\(\tau\)-pure in \(M\). By Proposition~\ref{prop:42.8},
+\(\tau\)-\(\operatorname{rad}(M)\) is a proper submodule of \(M\). It
+remains to show that it is \(\tau\)-small in \(M\).
+
+Let \(M'\) be a \(\tau\)-pure proper submodule of \(M\) such that
+\(\tau\)-\(\operatorname{rad}(M)+M'\) is \(\tau\)-dense in \(M\). As in the
+proof of Proposition~\ref{prop:42.8}, \(M'\) is contained in a maximal
+\(\tau\)-pure proper submodule \(M''\) of \(M\). Then \(M/M''\) is
+\(\tau\)-cocritical, and so \(M''\supseteq
+\tau\)-\(\operatorname{rad}(M)\). Hence
+\(\tau\)-\(\operatorname{rad}(M)+M'\subseteq M''\), and \(M/M''\) is
+\(\tau\)-torsion, a contradiction. Thus no such \(M'\) exists, and
+\(\tau\)-\(\operatorname{rad}(M)\) is \(\tau\)-small in \(M\).
+\end{proof}
+
+\begin{proposition}[{\cite[Proposition 42.15]{Golan1986}}]\label{prop:42.16}
+Let \(\tau\) be a torsion theory of finite type on \(R\)-\(\mathbf{Mod}\).
+For a left ideal \(I\) of \(R\), the following conditions are equivalent.
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \(I\subseteq\tau\)-\(\operatorname{rad}(R)\).
+  \item If \(M\) is a \(\tau\)-finitely generated left \(R\)-module and
+        \(IM\) is \(\tau\)-dense in \(M\), then \(M\) is \(\tau\)-torsion.
+  \item If \(M\) is a \(\tau\)-finitely generated left \(R\)-module with a
+        submodule \(N\) such that \(IM+N\) is \(\tau\)-dense in \(M\), then
+        \(N\) is \(\tau\)-dense in \(M\).
+  \item If \(M\) is a \(\tau\)-finitely generated left \(R\)-module, then
+        \(IM\) is \(\tau\)-small in \(M\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\((1)\Rightarrow(2)\). Suppose that \(IM\) is \(\tau\)-dense in \(M\). By
+(1), the module \(\tau\)-\(\operatorname{rad}(R)M\) is \(\tau\)-dense in
+\(M\). By \cite[Proposition 24.8]{Golan1986},
+\(\tau\)-\(\operatorname{rad}(M)\) is \(\tau\)-dense in \(M\). But
+\(\tau\)-\(\operatorname{rad}(M)\) is also \(\tau\)-pure in \(M\), so
+\(\tau\)-\(\operatorname{rad}(M)=M\). This contradicts
+Proposition~\ref{prop:42.8} unless \(M\) is \(\tau\)-torsion.
+
+\((2)\Rightarrow(3)\). Note that \(M/N\) is also \(\tau\)-finitely
+generated, and \([IM+N]/N=I(M/N)\) is \(\tau\)-dense in \(M/N\). By (2),
+\(M/N\) is \(\tau\)-torsion, and so \(N\) is \(\tau\)-dense in \(M\).
+
+\((3)\Rightarrow(4)\). Let \(M'\) be the \(\tau\)-purification of \(IM\) in
+\(M\). Suppose that \(N\) is a \(\tau\)-pure submodule of \(M\) such that
+\(M'+N\) is \(\tau\)-dense in \(M\). Then \(IM+N\) is \(\tau\)-dense in
+\(M'+N\), and hence in \(M\). By (3), \(N\) is \(\tau\)-dense in \(M\), so
+\(N=M\). Thus \(IM\) is \(\tau\)-small in \(M\).
+
+\((4)\Rightarrow(1)\). The ring \(R\) is \(\tau\)-finitely generated as a
+left module over itself. By (4), \(I=IR\) is \(\tau\)-small in \(R\). By
+Proposition~\ref{prop:42.13}, \(I\subseteq
+\tau\)-\(\operatorname{rad}(R)\).
+\end{proof}
+
+\begin{proposition}[{\cite[Proposition 42.16]{Golan1986}}]\label{prop:42.17}
+Let \(\tau\) be a torsion theory of finite type on \(R\)-\(\mathbf{Mod}\).
+For a left \(R\)-module \(M\), the following conditions are equivalent.
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \(M=\tau\)-\(\operatorname{rad}(M)\).
+  \item \(M\) has no \(\tau\)-cocritical homomorphic images.
+  \item \(M\) has no \(\tau\)-simple homomorphic images.
+  \item Every \(\tau\)-finitely generated homomorphic image of \(M\) is
+        \(\tau\)-torsion.
+  \item Every \(\tau\)-noetherian homomorphic image of \(M\) is
+        \(\tau\)-torsion.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\((1)\Leftrightarrow(2)\). This is an immediate consequence of the
+definition of \(\tau\)-\(\operatorname{rad}(M)\).
+
+\((2)\Rightarrow(3)\). If \(M/N\) is a \(\tau\)-simple homomorphic image of
+\(M\), then \(N\) is not \(\tau\)-dense in \(M\). If \(N'\) is the
+\(\tau\)-purification of \(N\) in \(M\), then \(M/N'\) is \(\tau\)-cocritical,
+contradicting (2).
+
+\((3)\Rightarrow(4)\). If \(M/N\) is a \(\tau\)-finitely generated
+homomorphic image of \(M\) that is not \(\tau\)-torsion, then
+Proposition~\ref{prop:42.8} shows that \(M/N\) has a \(\tau\)-cocritical
+homomorphic image, contradicting (3).
+
+\((4)\Rightarrow(5)\). If \(M/N\) is a \(\tau\)-noetherian homomorphic image
+of \(M\) that is not \(\tau\)-torsion, then it is \(\tau\)-finitely generated
+by \cite[Proposition 20.1]{Golan1986}, contradicting (4).
+
+\((5)\Rightarrow(2)\). If \(M/N\) is a \(\tau\)-cocritical homomorphic image
+of \(M\), then it is \(\tau\)-noetherian and not \(\tau\)-torsion,
+contradicting (5).
+\end{proof}
+
+\begin{proposition}[{\cite[Proposition 42.17]{Golan1986}}]\label{prop:42.18}
+For a torsion theory \(\tau\) on \(R\)-\(\mathbf{Mod}\), the following
+conditions are equivalent.
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \(R_\tau\) is completely reducible.
+  \item \(R\) is \(\tau\)-noetherian, and every absolutely \(\tau\)-pure
+        left \(R\)-module is injective.
+  \item \(\tau\) is of finite type, and every absolutely \(\tau\)-pure left
+        \(R\)-module is injective.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\((1)\Rightarrow(2)\). Let \(\gamma\colon R\to S=U_\tau(R)\) be the
+canonical ring surjection. Let \(I\) be a \(\tau\)-pure left ideal of
+\(R\), and let \(I'=\gamma(I)\). Then
+\[
+  I\subseteq\gamma^{-1}(R_\tau I'\cap S).
+\]
+Conversely, if \(a\in\gamma^{-1}(R_\tau I'\cap S)\), then
+\((I:a)=(I':\gamma(a))\) is \(\tau\)-dense in \(R\). Since \(R/I\) is
+\(\tau\)-torsionfree, this implies \(a\in I\). Hence
+\(I=\gamma^{-1}(R_\tau I'\cap S)\). Because \(R_\tau\) is completely
+reducible, the set of all \(\tau\)-pure left ideals of \(R\) satisfies the
+ascending chain condition, so \(R\) is \(\tau\)-noetherian.
+
+Now let \(M\) be a \(\tau\)-torsionfree left \(R\)-module. Then
+\(E_\tau(M)\) is a left \(R_\tau\)-module, as is \(E(M)\). By (1),
+\(E_\tau(M)\) is a direct summand of \(E(M)\), which implies
+\(E_\tau(M)=E(M)\). Thus \(M\) is \(\tau\)-dense in \(E(M)\). By
+\cite[Proposition 10.16]{Golan1986}, every absolutely \(\tau\)-pure
+module is injective.
+
+\((2)\Rightarrow(3)\). This follows from \cite[Proposition
+20.19]{Golan1986}.
+
+\((3)\Rightarrow(1)\). Let \(x\in R\), and let
+\(H=\{\,q\in R_\tau\mid qx=0\,\}\). Then
+\[
+  0\to H\to R_\tau\to R_\tau x\to 0
+\]
+is exact in \(R_\tau\)-\(\mathbf{Mod}\). The module \(R_\tau\) is
+\(\tau\)-torsionfree as a left \(R\)-module. Hence \(_RH\) is
+\(\tau\)-injective by \cite[Proposition 8.4]{Golan1986}. Therefore \(_RH\)
+is absolutely \(\tau\)-pure and, by (3) and
+\cite[Proposition 10.16]{Golan1986}, injective. Similarly, \(R_\tau\) is
+injective as a left \(R\)-module, and so \(R_\tau x\) is injective as a
+left \(R\)-module.
+
+Now let \(x_1,\ldots,x_n\in R_\tau\), and consider the canonical
+\(R\)-epimorphism
+\[
+  \bigoplus_{j=1}^n R_\tau x_j\longrightarrow\sum_{j=1}^nR_\tau x_j
+\]
+with kernel \(K\). As above, \(K\) is \(\tau\)-pure in
+\(\bigoplus_jR_\tau x_j\). Moreover, \(\bigoplus_jR_\tau x_j\) is
+injective, so \(K\) is absolutely \(\tau\)-pure by \cite[Proposition
+8.4]{Golan1986}. By (3) and \cite[Proposition 10.16]{Golan1986}, the
+epimorphism splits. Thus \(\sum_jR_\tau x_j\) is an injective left
+\(R\)-module. We have shown that every finitely generated left ideal of
+\(R_\tau\) is injective as a left \(R\)-module.
+
+Now let \(I\) be a \(\tau\)-dense left ideal of \(R\). Since \(\tau\) is of
+finite type, there is a finitely generated \(\tau\)-dense left ideal
+\(Ra_1+\cdots+Ra_k\subseteq I\). Let \(\gamma\colon R\to U_\tau(R)\) be
+the canonical epimorphism, and let \(I'=\gamma(I)\). Then
+\[
+  \sum_jR_\tau\gamma(a_j)\subseteq R_\tau I'\subseteq R_\tau.
+\]
+Moreover, \(\sum_jR_\tau\gamma(a_j)\) is an injective left \(R\)-module
+that is \(\tau\)-dense in \(R_\tau\). By \cite[Proposition 5.7]{Golan1986},
+this module is large in \(R_\tau\), so
+\[
+  \sum_jR_\tau\gamma(a_j)=R_\tau I'=R_\tau.
+\]
+Thus every left \(R_\tau\)-module is \(\tau\)-torsionfree as a left
+\(R\)-module. Indeed, if \(x\) lies in a left \(R_\tau\)-module and
+\(Ix=(0)\) for a \(\tau\)-dense left ideal \(I\), then
+\(R_\tau x=R_\tau Ix=(0)\), so \(x=0\). In particular, every left ideal of
+\(R_\tau\) is \(\tau\)-pure and hence absolutely \(\tau\)-pure. By
+hypothesis, every left ideal of \(R_\tau\) is injective as a left
+\(R\)-module and hence as a left \(R_\tau\)-module. Thus \(R_\tau\) is
+completely reducible.
+\end{proof}
+
+\begin{corollary}[{\cite[Corollary 42.18]{Golan1986}}]\label{cor:42.19}
+For a generalization \(\tau\) of the Goldie torsion theory on
+\(R\)-\(\mathbf{Mod}\), the following conditions are equivalent.
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \(R\) is \(\tau\)-noetherian.
+  \item Every \(\tau\)-dense left ideal of \(R\) is \(\tau\)-finitely
+        generated.
+  \item \(R_\tau\) is completely reducible.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+The equivalence of (1) and (2) follows from \cite[Proposition
+20.19]{Golan1986}. The equivalence of (1) and (3) follows from
+\cite[Proposition 10.14, Proposition 10.16, and Proposition
+42.17]{Golan1986}.
+\end{proof}
+
+The condition that every \(\tau\)-dense left ideal of \(R\) is finitely
+generated is stronger than the condition that \(\tau\) be of finite type.
+The following result describes this stronger condition.
+
+\begin{proposition}[{\cite[Proposition 42.19]{Golan1986}}]\label{prop:42.20}
+For a torsion theory \(\tau\) on \(R\)-\(\mathbf{Mod}\), the following
+conditions are equivalent.
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item Every \(\tau\)-dense left ideal of \(R\) is finitely generated.
+  \item A directed union of \(\tau\)-injective submodules of a left
+        \(R\)-module is \(\tau\)-injective.
+  \item (i) \(\tau\) is noetherian; (ii) \(R\) satisfies the ascending chain
+        condition on \(\tau\)-dense left ideals; and (iii) \(\mathcal{L}_\tau\)
+        has a cofinal subset of left ideals of the form \(\bigoplus H_j\),
+        where each \(H_j\) is countably generated.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\((1)\Rightarrow(2)\). Let \(\{N_j\mid j\in\Omega\}\) be a directed set of
+\(\tau\)-injective submodules of a left \(R\)-module \(M\), directed by
+inclusion, and put \(N=\bigcup_{j\in\Omega}N_j\). Let \(I\) be a
+\(\tau\)-dense left ideal of \(R\), and let \(\alpha\colon I\to N\) be an
+\(R\)-homomorphism. By (1), \(I\alpha\subseteq N_k\) for some index \(k\).
+Thus \(\alpha\) can be extended to an \(R\)-homomorphism \(\beta\colon
+R\to N_k\). Composing \(\beta\) with the inclusion \(N_k\hookrightarrow N\)
+extends \(\alpha\). Hence \(N\) is \(\tau\)-injective.
+
+\((2)\Rightarrow(3)\). This follows from \cite[Proposition 41.10 and
+Proposition 42.9]{Golan1986}.
+
+\((3)\Rightarrow(1)\). Let \(I\) be a \(\tau\)-dense left ideal of \(R\).
+By (3)(iii), there is a \(\tau\)-dense left ideal \(H\subseteq I\) of the
+form
+\[
+  H=\bigoplus_{i\in\Omega}H_i,
+\]
+where each \(H_i\) is a nonzero countably generated left ideal of \(R\). If
+\(\Omega\) is infinite, we may assume that \(\Omega\supseteq\mathbb{N}\). Then
+\(H\) is the union of the strictly ascending chain of left ideals
+\[
+  L_k=\bigoplus\{\,H_i\mid i\in(\Omega\setminus\mathbb{N})\cup
+  \{1,\ldots,k\}\,\}.
+\]
+By (3)(i), there is a positive integer \(n\) such that \(L_n\) is
+\(\tau\)-dense in \(R\). But \(L_n\subsetneq L_{n+1}\subsetneq\cdots\) is
+then a strictly ascending chain of \(\tau\)-dense left ideals of \(R\),
+contradicting (3)(ii). Thus \(\Omega\) is finite, and \(H\) is countably
+generated.
+
+Let \(\{x_1,x_2,\ldots\}\) be a generating set for \(H\), and set
+\(I_n=Rx_1+\cdots+Rx_n\) for each positive integer \(n\). The \(I_n\) form
+a strictly ascending chain of left ideals of \(R\) whose union is \(H\),
+which is \(\tau\)-dense in \(R\). By (3)(i), there is a positive integer
+\(k\) such that \(I_k\) is \(\tau\)-dense in \(R\). For any sequence
+\(\langle a_i\rangle\) of elements of \(I\), the chain
+\[
+  I_k\subseteq I_k+Ra_1\subseteq\cdots
+\]
+must terminate after finitely many steps by (3)(ii). Hence for a suitable
+choice of the \(a_i\) we have
+\[
+  I=I_k+Ra_1+\cdots+Ra_m
+\]
+for some positive integer \(m\). This proves that \(I\) is finitely
+generated.
+\end{proof}
+
+\section{Exercises}\label{sec:42.1}
+
+\begin{exercise}[{\cite[E42.1]{Golan1986}, due to Garcia}]\label{exe:42.1}
+If \(\tau\) is a torsion theory of finite type, show that \(R\) is
+\(\tau\)-local if and only if
+\(\tau\)-\(\operatorname{rad}(R)=\{\,a\in R\mid Ra\notin\mathcal{L}_\tau\,\}\).
+\end{exercise}
+
+\begin{exercise}[{\cite[E42.2]{Golan1986}, due to Burgess}]\label{exe:42.2}
+If \(\tau\) is a torsion theory on \(R\)-\(\mathbf{Mod}\), define a
+torsion theory \(\sigma\) on \(R[X]\)-\(\mathbf{Mod}\) by the condition
+that a left ideal \(H\) of \(R[X]\) is \(\sigma\)-dense in \(R[X]\) if and
+only if it contains a left ideal of the form \(I[X]\), where \(I\) is
+\(\tau\)-dense in \(R\). If \(\tau\) is of finite type, show that
+\(Q_\sigma(M[X])\cong Q_\tau(M)[X]\) in
+\(R[X]_\sigma\)-\(\mathbf{Mod}\) for every left \(R\)-module \(M\).
+Moreover, show that \(R[X]_\sigma\) and \(R_\tau[X]\) are isomorphic as
+rings.
+\end{exercise}
+
+\begin{exercise}[{\cite[E42.3]{Golan1986}, due to Menini and Orsatti}]
+\label{exe:42.3}
+Let \(R\) be a commutative ring and let \(\tau\) be a faithful torsion
+theory on \(R\)-\(\mathbf{Mod}\) such that \(\mathcal{L}_\tau\) has a
+cofinal subset of finitely generated projective left ideals. For each
+\(\tau\)-dense left ideal \(I\) of \(R\), set
+\[
+  I^{-1}=\{\,q\in R_\tau\mid Iq\subseteq R\,\}.
+\]
+Show that \(R\neq R_\tau\) and that
+\[
+  R_\tau/R\cong\varinjlim\{\,I^{-1}/R\mid I\in\mathcal{L}_\tau\,\}.
+\]
+\end{exercise}
+
+\begin{exercise}[{\cite[E42.4]{Golan1986}, due to Campbell}]\label{exe:42.4}
+Let \(\tau\) be a torsion theory of finite type on \(R\)-\(\mathbf{Mod}\)
+such that every finitely generated left \(R\)-module is \(\tau\)-finitely
+presented. Show that the class of all flat right \(R\)-modules \(N\)
+satisfying \(NI=N\) for every \(\tau\)-dense left ideal \(I\) of \(R\) is
+closed under direct products.
+\end{exercise}
+
+\begin{exercise}[{\cite[E42.5]{Golan1986}, due to Fenrick}]\label{exe:42.5}
+Let \(R=R_1\times\cdots\times R_n\). Show that every torsion theory on
+\(R\)-\(\mathbf{Mod}\) is of finite type if and only if, for each
+\(1\le h\le n\), every torsion theory on \(R_h\)-\(\mathbf{Mod}\) is of
+finite type.
+\end{exercise}
+
+\begin{exercise}[{\cite[E42.6]{Golan1986}, due to Ion}]\label{exe:42.6}
+Let \(\tau\) be a torsion theory on \(R\)-\(\mathbf{Mod}\) such that direct
+limits of \(\tau\)-neat homomorphisms are \(\tau\)-neat. Show that every
+\(\tau\)-dense left ideal of \(R\) is finitely generated.
+\end{exercise}
+
+\begin{exercise}[{\cite[E42.7]{Golan1986}, due to Garcia}]\label{exe:42.7}
+Let \(\tau\) be a torsion theory of finite type on \(R\)-\(\mathbf{Mod}\).
+Show that a left \(R\)-module \(M\) is \(\tau\)-finitely generated if and
+only if the following two conditions hold:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \(M/\tau\)-\(\operatorname{rad}(M)\) is \(\tau\)-finitely
+        generated;
+  \item \(\tau\)-\(\operatorname{rad}(M)\) is \(\tau\)-small in \(M\).
+\end{enumerate}
+\end{exercise}
+
+\subsection*{Answers to selected exercises}
+\addcontentsline{toc}{subsection}{Answers to selected exercises}
+
+\textbf{Exercise~\ref{exe:42.1}.}
+Assume that \(\tau\) is of finite type. The set on the right is
+\(\{a\in R\mid Ra\notin\mathcal{L}_\tau\}\). By
+Proposition~\ref{prop:42.13}, the ideal
+\(\tau\)-\(\operatorname{rad}(R)\) is the sum of all \(\tau\)-small left
+ideals of \(R\). A principal left ideal \(Ra\) is \(\tau\)-small in \(R\)
+exactly when it is not \(\tau\)-dense. A direct check with the definition
+of \(\tau\)-locality (see \cite[Chapter 15]{Golan1986}) then gives the
+equivalence.
+
+\textbf{Exercise~\ref{exe:42.2}.}
+Use the explicit construction of \(Q_\tau\) from
+Proposition~\ref{prop:42.11} and the matrix description of
+\(S_\infty(\tau)\). The map \(Q_\tau(M)[X]\to Q_\sigma(M[X])\) sends
+\(q\otimes f\) to \(q\otimes f(X)\). The finite-type condition allows one
+to clear denominators in one step.
+
+\textbf{Exercise~\ref{exe:42.7}.}
+If \(M\) is \(\tau\)-finitely generated, then (1) holds by
+\cite[Proposition 17.4]{Golan1986}, and (2) holds by
+Proposition~\ref{prop:42.15}. Conversely, assume (1) and (2). Choose a
+finitely generated submodule \(N'\subseteq M\) whose image in
+\(M/\tau\)-\(\operatorname{rad}(M)\) is dense. Then
+\(\tau\)-\(\operatorname{rad}(M)+N'\) is dense in \(M\). By (2) and
+Proposition~\ref{prop:42.15} plus condition (3) of
+Proposition~\ref{prop:42.16}, \(N'\) is dense in \(M\). Thus \(M\) is
+\(\tau\)-finitely generated.

@@ -1,0 +1,966 @@
+\chapter{Torsion theories defined}
+\label{chap:1}
+
+Torsion theories describe how a ring splits its modules into two classes. One
+class is the class of torsion modules. The other is the class of torsionfree
+modules. In the classical example over the integers, the torsion abelian
+groups form the torsion class and the groups with no nonzero elements of finite
+order form the torsionfree class. For a general ring $R$, we start from
+injective modules. An injective module gives a test that decides which modules
+belong to the torsion class. Two injective modules give the same test exactly
+when they are equivalent. A torsion theory is one such equivalence class. We
+follow Golan \cite[Chapter 1]{Golan1986}. The section on closure properties
+uses only the exactness of $\operatorname{Hom}_R(-,E)$ for an injective module
+$E$.
+
+Throughout, rings are associative and have a unit, and all modules are unital
+left modules unless we say otherwise. For a ring $R$, we write $R$-$\mathbf{Mod}$
+for the category of left $R$-modules.
+
+\section{Equivalence of injective modules}
+\label{sec:1.1}
+
+Let $E$ and $E'$ be injective left $R$-modules. We say that $E$ and $E'$ are
+\emph{equivalent} when $E$ embeds in a direct product of copies of $E'$, and
+$E'$ embeds in a direct product of copies of $E$. This relation is an
+equivalence relation on injective left $R$-modules.
+
+\begin{definition}[Equivalent injective modules]
+\label{def:1.1}
+Two injective left $R$-modules $E$ and $E'$ are \emph{equivalent} if each
+embeds in a direct product of copies of the other. More precisely, there are
+sets $I$ and $J$ and injective $R$-linear maps
+\[
+  E \longrightarrow \prod_{i\in I} E'
+  \qquad\text{and}\qquad
+  E' \longrightarrow \prod_{j\in J} E .
+\]
+\end{definition}
+
+The next proposition shows that the test $\operatorname{Hom}_R(M,E)=0$ depends
+only on the equivalence class of $E$.
+
+\begin{proposition}
+\label{prop:1.1}
+Injective left $R$-modules $E$ and $E'$ are equivalent if and only if the
+class of all left $R$-modules $M$ satisfying $\operatorname{Hom}_R(M,E)=(0)$
+coincides with the class of all left $R$-modules $M$ satisfying
+$\operatorname{Hom}_R(M,E')=(0)$.
+\end{proposition}
+
+\begin{proof}
+Suppose first that $E$ and $E'$ are equivalent. Let $M$ be a left
+$R$-module such that every $R$-homomorphism $M\to E'$ is zero. Let
+\[
+  \varphi \colon E \longrightarrow \prod_{i\in I} E'
+\]
+be an embedding. If $f \colon M \to E$ is an $R$-homomorphism, then $\varphi f$
+is an $R$-homomorphism from $M$ to $\prod_i E'$. For each $i\in I$, the
+composition of $\varphi f$ with the projection onto the $i$-th factor is an
+$R$-homomorphism $M \to E'$, so it is zero. Hence $\varphi f=0$. Since
+$\varphi$ is injective, $f=0$. Thus $\operatorname{Hom}_R(M,E)=(0)$. By
+symmetry, each class contains the other, so the two classes coincide.
+
+Conversely, assume that the two classes coincide. Let $Q=\operatorname{Hom}_R(E,E')$,
+and define an $R$-homomorphism
+\[
+  \psi \colon E \longrightarrow (E')^Q, \qquad
+  x \longmapsto (x\alpha)_{\alpha\in Q}.
+\]
+Let $K=\ker\psi$. We claim that $\operatorname{Hom}_R(K,E')=(0)$. Indeed, let
+$f \colon K \to E'$ be an $R$-homomorphism. Since $E'$ is injective, $f$
+extends to an $R$-homomorphism $g \colon E \to E'$. Thus $g\in Q$, and
+$K\subseteq\ker g$ by the definition of $K$. Therefore $f=g|_K=0$. By our
+assumption, $\operatorname{Hom}_R(K,E)=(0)$ as well. The inclusion $K\hookrightarrow E$
+is therefore zero, and so $K=(0)$. Hence $\psi$ embeds $E$ in a direct
+product of copies of $E'$. The same argument with $E$ and $E'$ interchanged
+shows that $E'$ embeds in a direct product of copies of $E$. Thus $E$ and
+$E'$ are equivalent.
+\end{proof}
+
+We need one finiteness condition for the next steps. A left $R$-module $M$ is
+\emph{finitely-cogenerating} when there exist elements $m_1,\dots,m_k$ of $M$
+with
+\[
+  (0:M)=\bigcap_{i=1}^k (0:m_i),
+\]
+where $(0:m)=\{r\in R\mid rm=0\}$. Equivalently, $M$ is finitely-cogenerating
+if and only if $R/(0:M)$ embeds in $M^n$ for some natural number $n$. Over a
+commutative ring every finitely-generated left $R$-module is
+finitely-cogenerating. The converse fails: the rationals $\mathbb{Q}$ form a
+finitely-cogenerating left $\mathbb{Z}$-module, because $(0:\mathbb{Q})=(0)=(0:1)$,
+but $\mathbb{Q}$ is not finitely generated as a $\mathbb{Z}$-module.
+
+\begin{definition}[Finitely-cogenerating module]
+\label{def:1.2}
+A left $R$-module $M$ is \emph{finitely-cogenerating} if there are elements
+$m_1,\dots,m_k\in M$ such that
+\[
+  (0:M)=\bigcap_{i=1}^k (0:m_i).
+\]
+\end{definition}
+
+\begin{proposition}
+\label{prop:1.2}
+An injective left $R$-module $E$ is finitely-cogenerating if and only if it is
+finitely generated as a right module over its ring of endomorphisms.
+\end{proposition}
+
+\begin{proof}
+Assume that $E$ is finitely-cogenerating, and put $R'=R/(0:E)$. Since $E$ is
+injective over $R$, it is also injective as a left $R'$-module. By Definition
+\ref{def:1.2}, there is an embedding $R'\to E^n$ for some positive integer
+$n$. Apply $\operatorname{Hom}_{R'}(-,E)$ to the exact sequence
+$0\to R'\to E^n$. Since $E$ is injective, the functor
+$\operatorname{Hom}_{R'}(-,E)$ is exact, so we obtain an exact sequence of
+abelian groups
+\[
+  \operatorname{Hom}_{R'}(E^n,E)
+  \longrightarrow \operatorname{Hom}_{R'}(R',E)
+  \longrightarrow 0 .
+\]
+Let $S=\operatorname{End}_R(E)$. Then $\operatorname{Hom}_{R'}(R',E)$ is
+isomorphic to $E$ as a right $S$-module, and $\operatorname{Hom}_{R'}(E^n,E)$
+is isomorphic to $S^n$. Hence there is an exact sequence of right $S$-modules
+\[
+  S^n \longrightarrow E \longrightarrow 0 .
+\]
+Therefore $E$ is finitely generated as a right $S$-module.
+
+Conversely, assume that $E$ is finitely generated as a right $S$-module. Then
+there is an exact sequence of right $S$-modules $S^n\to E\to 0$ for some
+positive integer $n$. Apply $\operatorname{Hom}_S(-,E)$ to get the exact
+sequence
+\[
+  0 \longrightarrow \operatorname{Hom}_S(E,E)
+  \longrightarrow \operatorname{Hom}_S(S^n,E).
+\]
+Now $\operatorname{Hom}_S(S^n,E)$ is canonically isomorphic to $E^n$. It
+remains to embed $R/(0:E)$ in $\operatorname{Hom}_S(E,E)$. For each $r\in R$,
+define an $S$-endomorphism $\theta_r$ of $E$ by $x\theta_r=rx$. The map
+$r\mapsto\theta_r$ is a homomorphism of left $R$-modules from $R$ to
+$\operatorname{Hom}_S(E,E)$. Its kernel is $(0:E)$. Thus $R/(0:E)$ embeds in
+$\operatorname{Hom}_S(E,E)$, and hence in $E^n$. By Definition \ref{def:1.2},
+$E$ is finitely-cogenerating.
+\end{proof}
+
+\begin{proposition}
+\label{prop:1.3}
+Each equivalence class of injective left $R$-modules contains a
+finitely-cogenerating member.
+\end{proposition}
+
+\begin{proof}
+Let $\tau$ be an equivalence class of injective left $R$-modules. Choose a
+complete set $\mathcal{A}$ of representatives of the isomorphism classes of
+cyclic submodules of members of $\tau$. Let $N$ be the direct sum of all
+members of $\mathcal{A}$. We show that $E(N)$ is a member of $\tau$.
+
+Let $M$ be a left $R$-module with $\operatorname{Hom}_R(M,E(N))\neq(0)$.
+Choose a nonzero $R$-homomorphism $\alpha\colon M\to E(N)$. Since $N$ is
+large in $E(N)$, the image $M\alpha$ meets $N$ in a nonzero submodule; choose
+$m\in M$ with $0\neq m\alpha\in N$. There is a projection $\nu\colon N\to Rx$
+onto one of the direct summands of $N$ with $m\alpha\nu\neq0$. Since $Rx$ is
+isomorphic to a submodule of some member $E'$ of $\tau$, the map
+$Rm\to Rx\to E'$ sending $rm$ to $r(m\alpha\nu)$ is a nonzero
+$R$-homomorphism. Because $E'$ is injective, it extends to a nonzero
+$R$-homomorphism from $M$ to $E'$. Thus $\operatorname{Hom}_R(M,E')\neq(0)$.
+
+Conversely, suppose that $\operatorname{Hom}_R(M,E)\neq(0)$ for some member
+$E$ of $\tau$. Then there are $m\in M$ and $\alpha\colon M\to E$ with
+$m\alpha\neq0$. The cyclic module $Rm\alpha$ is isomorphic to a cyclic
+submodule of $E$, hence to a direct summand of $N$. By injectivity of $E(N)$,
+the map $Rm\to Rm\alpha$ extends to a nonzero $R$-homomorphism from $M$ to
+$E(N)$. Thus $\operatorname{Hom}_R(M,E(N))\neq(0)$. By Proposition
+\ref{prop:1.1}, $E(N)$ is a member of $\tau$.
+
+Finally, put $I=\bigcap\{(0:x)\mid x\in E(N)\}$. There is a canonical
+embedding $\psi\colon R/I\to E(N)$. Let $x=(1+I)\psi$. For $r\in R$ we have
+$rx=0$ if and only if $r\in I$, because $\psi$ is injective. Hence
+$(0:x)=(0:E(N))$. Taking $k=1$ and $m_1=x$ in Definition \ref{def:1.2}, we
+see that $E(N)$ is finitely-cogenerating.
+\end{proof}
+
+\begin{definition}[Torsion theory]
+\label{def:1.3}
+An equivalence class of injective left $R$-modules is called a \emph{torsion
+theory} on $R$-$\mathbf{Mod}$.
+\end{definition}
+
+Some authors use the term ``torsion theory'' in a weaker sense due to Dickson.
+What we call a torsion theory here they would call a ``hereditary torsion
+theory.''
+
+\begin{example}[Improper torsion theory]
+\label{ex:1.4}
+The equivalence class of the zero module $(0)$ is called the \emph{improper
+torsion theory} on $R$-$\mathbf{Mod}$. We denote it by $\chi$.
+\end{example}
+
+\begin{example}[Trivial torsion theory]
+\label{ex:1.5}
+The equivalence class of all injective cogenerators of $R$-$\mathbf{Mod}$ is
+called the \emph{trivial torsion theory} on $R$-$\mathbf{Mod}$. We denote it
+by $\xi$.
+\end{example}
+
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. A left $R$-module $M$ is
+said to be \emph{$\tau$-torsion} if and only if
+$\operatorname{Hom}_R(M,E)=(0)$ for some (and hence every) member $E$ of
+$\tau$. The class of all $\tau$-torsion left $R$-modules is denoted by
+$\mathcal{T}_\tau$.
+
+\begin{definition}[$\tau$-torsion module]
+\label{def:1.4}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $E$ be a member
+of $\tau$. A left $R$-module $M$ is \emph{$\tau$-torsion} if
+$\operatorname{Hom}_R(M,E)=(0)$. The class of all $\tau$-torsion left
+$R$-modules is denoted by $\mathcal{T}_\tau$.
+\end{definition}
+\lean{TorsionBook.Chapter1.IsTorsion}
+\leancaption{Lean definition: $\tau$-torsion modules}
+\begin{leancode}
+-- Lean definition: tau-torsion modules for an injective module E.
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+
+noncomputable section
+
+namespace TorsionBook.Chapter1
+
+universe u
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion for the torsion theory of an injective module
+`E` when every `R`-linear map from `M` to `E` is zero. -/
+def IsTorsion (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    (M : Type u) [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+end TorsionBook.Chapter1
+\end{leancode}
+
+\begin{proposition}
+\label{prop:1.6}
+If $\tau$ and $\sigma$ are distinct torsion theories on $R$-$\mathbf{Mod}$,
+then $\mathcal{T}_\tau\neq\mathcal{T}_\sigma$.
+\end{proposition}
+
+\begin{proof}
+Let $\tau$ and $\sigma$ be distinct torsion theories on $R$-$\mathbf{Mod}$.
+Without loss of generality, there exist a member $E$ of $\tau$ and a member
+$E'$ of $\sigma$ such that $E$ cannot be embedded in a direct product of
+copies of $E'$. Let
+\[
+  K=\bigcap\{\ker(\alpha)\mid \alpha\in\operatorname{Hom}_R(E,E')\}.
+\]
+If $K=(0)$, then the map $E\to (E')^{\operatorname{Hom}_R(E,E')}$ given by
+$x\mapsto (x\alpha)$ is an embedding, a contradiction. Thus $K$ is a nonzero
+submodule of $E$.
+
+The inclusion $K\hookrightarrow E$ is a nonzero $R$-homomorphism from $K$ to
+$E$, so $K$ is not $\tau$-torsion. On the other hand, every $R$-homomorphism
+from $K$ to $E'$ extends to an $R$-homomorphism from $E$ to $E'$, because
+$E'$ is injective. Such an extension kills $K$ by the definition of $K$.
+Hence $\operatorname{Hom}_R(K,E')=(0)$, so $K\in\mathcal{T}_\sigma$.
+\end{proof}
+
+\begin{proposition}
+\label{prop:1.7}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$, then the class
+$\mathcal{T}_\tau$ of all $\tau$-torsion left $R$-modules is closed under
+taking submodules, homomorphic images, direct sums, and extensions.
+Conversely, if $\mathcal{A}$ is a nonempty class of left $R$-modules closed
+under taking submodules, homomorphic images, direct sums, and extensions,
+then there exists a unique torsion theory $\tau$ on $R$-$\mathbf{Mod}$
+satisfying $\mathcal{T}_\tau=\mathcal{A}$.
+\end{proposition}
+
+\begin{proof}
+Let $E$ be a member of $\tau$. The class $\mathcal{T}_\tau$ is the class of
+left $R$-modules $M$ with $\operatorname{Hom}_R(M,E)=(0)$. If $N$ is a
+submodule of $M\in\mathcal{T}_\tau$ and $f\colon N\to E$ is an
+$R$-homomorphism, then $f$ extends to $g\colon M\to E$ because $E$ is
+injective. Since $g=0$, we get $f=0$. Hence $N\in\mathcal{T}_\tau$. If
+$\alpha\colon M\to M'$ is a surjective $R$-homomorphism and $f\colon M'\to E$
+is an $R$-homomorphism, then $f\alpha=0$, so $f=0$ because $\alpha$ is
+surjective. Hence homomorphic images of members of $\mathcal{T}_\tau$ lie in
+$\mathcal{T}_\tau$. For a direct sum $\bigoplus_{i\in I}M_i$ of members of
+$\mathcal{T}_\tau$, the universal property of the direct sum shows that
+$\operatorname{Hom}_R(\bigoplus_i M_i,E)=0$. Finally, let
+\[
+  0\longrightarrow N'\longrightarrow N\longrightarrow N''\longrightarrow 0
+\]
+be a short exact sequence with $N',N''\in\mathcal{T}_\tau$. An
+$R$-homomorphism $f\colon N\to E$ restricts to zero on $N'$, so it factors
+through $N''$. Since $N''\in\mathcal{T}_\tau$, this factor is zero, and so
+$f=0$. Thus $N\in\mathcal{T}_\tau$.
+
+Conversely, let $\mathcal{A}$ be a nonempty class closed under submodules,
+homomorphic images, direct sums, and extensions. Let $\mathcal{B}$ be the
+class of all left $R$-modules $N$ such that
+$\operatorname{Hom}_R(M,E(N))=(0)$ for every $M\in\mathcal{A}$. Let
+$\mathcal{B}'$ be a complete set of representatives of the isomorphism
+classes of cyclic members of $\mathcal{B}$. Let $E$ be the direct product of
+the injective hulls $E(B)$ for $B\in\mathcal{B}'$. Let $\tau$ be the torsion
+theory which is the equivalence class of $E$.
+
+By construction, for every $M\in\mathcal{A}$ and every $B\in\mathcal{B}'$,
+\[
+  \operatorname{Hom}_R(M,E(B))=(0).
+\]
+Hence $\operatorname{Hom}_R(M,E)=(0)$ for every $M\in\mathcal{A}$, so every
+member of $\mathcal{A}$ is $\tau$-torsion.
+
+Conversely, let $N$ be a $\tau$-torsion left $R$-module. Let $W$ be the set
+of all elements $x\in N$ such that $Rx\in\mathcal{A}$. This set is nonempty
+because $0\in\mathcal{A}$. Put $N'=\sum_{x\in W}Rx$. Then $N'$ is a
+homomorphic image of $\bigoplus_{x\in W}Rx$, and each $Rx$ lies in
+$\mathcal{A}$. Since $\mathcal{A}$ is closed under direct sums and
+homomorphic images, $N'\in\mathcal{A}$.
+
+Suppose that $x\in N\setminus N'$ satisfies $[Rx+N']/N'\in\mathcal{A}$. From
+the exact sequence
+\[
+  0\longrightarrow N'\longrightarrow Rx+N'
+  \longrightarrow [Rx+N']/N'\longrightarrow 0
+\]
+and the closure of $\mathcal{A}$ under extensions, we get $Rx+N'\in\mathcal{A}$.
+This contradicts the definition of $N'$. Thus no nonzero submodule of $N/N'$
+belongs to $\mathcal{A}$.
+
+Since $N/N'$ is a large submodule of $E(N/N')$, no nonzero submodule of
+$E(N/N')$ belongs to $\mathcal{A}$. Because $\mathcal{A}$ is closed under
+homomorphic images, any nonzero $R$-homomorphism from a member of
+$\mathcal{A}$ to $E(N/N')$ has image in $\mathcal{A}$, which is impossible.
+Hence $\operatorname{Hom}_R(M,E(N/N'))=(0)$ for every $M\in\mathcal{A}$, so
+$N/N'\in\mathcal{B}$.
+
+Every cyclic submodule of $N/N'$ lies in $\mathcal{B}$. Thus $E(N/N')$
+embeds in a direct product of copies of $E$. Since
+$\operatorname{Hom}_R(N,E)=(0)$, this implies
+$\operatorname{Hom}_R(N,E(N/N'))=(0)$. On the other hand, if $N\neq N'$, then
+the composition of the quotient map $N\to N/N'$ with the embedding
+$N/N'\hookrightarrow E(N/N')$ is a nonzero homomorphism from $N$ to
+$E(N/N')$, a contradiction. Therefore $N=N'$, and so $N\in\mathcal{A}$. This
+proves $\mathcal{A}=\mathcal{T}_\tau$. The uniqueness of $\tau$ follows from
+Proposition \ref{prop:1.6}.
+\end{proof}
+
+Lemma \ref{lem:1.7} below collects the elementary part of the proof and
+records it for Lean.
+
+\begin{lemma}
+\label{lem:1.7}
+Let $E$ be an injective left $R$-module and let $M$ be a left $R$-module.
+If every map $M\to E$ is zero, then every submodule and every quotient of $M$
+is $\tau$-torsion for the torsion theory of $E$. If $N\subseteq M$ and both
+$N$ and $M/N$ are $\tau$-torsion, then $M$ is $\tau$-torsion.
+\end{lemma}
+\lean{TorsionBook.Chapter1.isTorsion_submodule}
+\lean{TorsionBook.Chapter1.isTorsion_quotient}
+\lean{TorsionBook.Chapter1.isTorsion_extension}
+\leancaption{Lean proof of Proposition~\ref{prop:1.7} (closure of the torsion class)}
+\begin{leancode}
+-- Lean proof of the closure properties of the torsion class.
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+
+noncomputable section
+
+namespace TorsionBook.Chapter1
+
+universe u
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion for the torsion theory of an injective module
+`E` when every `R`-linear map from `M` to `E` is zero. -/
+def IsTorsion (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    (M : Type u) [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A submodule of a τ-torsion module is τ-torsion. -/
+theorem isTorsion_submodule
+    {E M : Type u} [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] (hE : Module.Injective R E)
+    (h : IsTorsion R E M) (N : Submodule R M) :
+    IsTorsion R E N := by
+  intro f
+  obtain ⟨g, hg⟩ := hE.out N.subtype N.subtype_injective f
+  have hg0 : g = 0 := h g
+  apply LinearMap.ext
+  intro x
+  rw [← hg x, hg0]
+  rfl
+
+/-- A homomorphic image of a τ-torsion module is τ-torsion. -/
+theorem isTorsion_quotient
+    {E M : Type u} [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M]
+    (h : IsTorsion R E M) (N : Submodule R M) :
+    IsTorsion R E (M ⧸ N) := by
+  intro f
+  have hcomp : f.comp N.mkQ = 0 := h (f.comp N.mkQ)
+  apply LinearMap.ext
+  intro x
+  obtain ⟨m, rfl⟩ := N.mkQ_surjective x
+  have hm : (f.comp N.mkQ) m = 0 := LinearMap.congr_fun hcomp m
+  rw [LinearMap.comp_apply] at hm
+  exact hm
+
+/-- An extension of two τ-torsion modules is τ-torsion. -/
+theorem isTorsion_extension
+    {E M : Type u} [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] (N : Submodule R M)
+    (hN : IsTorsion R E N) (hQ : IsTorsion R E (M ⧸ N)) :
+    IsTorsion R E M := by
+  intro f
+  have hzeroN : N ≤ f.ker := by
+    intro x hx
+    have hres : f.comp N.subtype = 0 := hN (f.comp N.subtype)
+    have hx' : (f.comp N.subtype) ⟨x, hx⟩ = 0 :=
+      LinearMap.congr_fun hres ⟨x, hx⟩
+    rw [LinearMap.comp_apply] at hx'
+    exact hx'
+  let g : M ⧸ N →ₗ[R] E := N.liftQ f hzeroN
+  have hg0 : g = 0 := hQ g
+  apply LinearMap.ext
+  intro x
+  have hx : g (N.mkQ x) = 0 := LinearMap.congr_fun hg0 (N.mkQ x)
+  change (N.liftQ f hzeroN) (N.mkQ x) = 0 at hx
+  rw [Submodule.mkQ_apply, Submodule.liftQ_apply] at hx
+  exact hx
+
+end TorsionBook.Chapter1
+\end{leancode}
+
+\begin{example}
+\label{ex:1.8}
+The class of all divisible abelian groups is not $\mathcal{T}_\tau$ for any
+torsion theory $\tau$ on $\mathbb{Z}$-$\mathbf{Mod}$. Indeed, this class is
+not closed under taking subgroups: the group $\mathbb{Z}$ is a subgroup of
+the divisible group $\mathbb{Q}$ and is not divisible. Similarly, if $p$ is
+a prime integer, then the class of all divisible abelian $p$-groups is not
+$\mathcal{T}_\tau$ for any torsion theory $\tau$ on $\mathbb{Z}$-$\mathbf{Mod}$.
+\end{example}
+
+\begin{remark}
+\label{rem:1.8}
+By Proposition \ref{prop:1.7}, for a torsion theory $\tau$ the class
+$\mathcal{T}_\tau$ is a complete additive class in the sense of Walker and
+Walker. That is, it is closed under submodules, homomorphic images, and
+arbitrary direct sums. Fuller studied when such a class is equivalent to
+$S$-$\mathbf{Mod}$ for some ring $S$. He showed that this happens if and only
+if there exists a left $R$-module $U$ such that:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item $U$ is finitely generated, quasiprojective, and generates each of its
+  submodules;
+  \item $S\cong\operatorname{Hom}_R(U,U)$ canonically;
+  \item the given class consists of all homomorphic images of direct sums of
+  copies of $U$.
+\end{enumerate}
+\end{remark}
+
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$, then a left $R$-module
+$M$ is said to be \emph{$\tau$-torsionfree} if and only if there exists an
+$R$-monomorphism from $M$ to some member of $\tau$. The class of all
+$\tau$-torsionfree left $R$-modules is denoted by $\mathcal{F}_\tau$.
+
+\begin{definition}[$\tau$-torsionfree module]
+\label{def:1.5}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. A left $R$-module $M$
+is \emph{$\tau$-torsionfree} if there exists an injective $R$-linear map from
+$M$ to some member of $\tau$. The class of all $\tau$-torsionfree left
+$R$-modules is denoted by $\mathcal{F}_\tau$.
+\end{definition}
+\lean{TorsionBook.Chapter1.IsTorsionFree}
+\leancaption{Lean definition: $\tau$-torsionfree modules}
+\begin{leancode}
+-- Lean definition: tau-torsionfree modules as submodules of powers of E.
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+
+noncomputable section
+
+namespace TorsionBook.Chapter1
+
+universe u
+
+variable {R : Type u} [Ring R]
+
+/-- A module `N` is τ-torsionfree when it embeds in a direct product of
+copies of `E`. -/
+def IsTorsionFree (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    (N : Type u) [AddCommGroup N] [Module R N] : Prop :=
+  ∃ (ι : Type u) (f : N →ₗ[R] (ι → E)), Function.Injective f
+
+end TorsionBook.Chapter1
+\end{leancode}
+
+\begin{proposition}
+\label{prop:1.9}
+If $\tau$ and $\sigma$ are distinct torsion theories on $R$-$\mathbf{Mod}$,
+then $\mathcal{F}_\tau\neq\mathcal{F}_\sigma$.
+\end{proposition}
+
+\begin{proof}
+Let $\tau$ and $\sigma$ be distinct torsion theories. Without loss of
+generality, there exist a member $E$ of $\tau$ and a member $E'$ of $\sigma$
+such that $E$ cannot be embedded in a direct product of copies of $E'$. The
+identity map of $E$ shows that $E\in\mathcal{F}_\tau$. If $E$ belonged to
+$\mathcal{F}_\sigma$, then $E$ would embed in a member of $\sigma$, and hence
+in a direct product of copies of $E'$. This is impossible. Thus
+$E\notin\mathcal{F}_\sigma$.
+\end{proof}
+
+\begin{proposition}
+\label{prop:1.10}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$, then the class
+$\mathcal{F}_\tau$ of all $\tau$-torsionfree left $R$-modules is closed under
+taking submodules, injective hulls, direct products, and isomorphic copies.
+Conversely, if $\mathcal{A}$ is a nonempty class of left $R$-modules closed
+under taking submodules, injective hulls, direct products, and isomorphic
+copies, then there exists a unique torsion theory $\tau$ on $R$-$\mathbf{Mod}$
+satisfying $\mathcal{F}_\tau=\mathcal{A}$.
+\end{proposition}
+
+\begin{proof}
+The closure of $\mathcal{F}_\tau$ under submodules, injective hulls, direct
+products, and isomorphic copies follows directly from Definition
+\ref{def:1.5}. For example, a direct product of modules that embed in members
+of $\tau$ embeds in a direct product of those members, and direct products of
+injective modules are injective.
+
+Conversely, assume that $\mathcal{A}$ is nonempty and closed under
+submodules, injective hulls, direct products, and isomorphic copies. Let
+$\mathcal{A}'$ be a complete set of representatives of the isomorphism
+classes of cyclic members of $\mathcal{A}$. Let $E$ be the direct product of
+the injective hulls $E(A)$ for $A\in\mathcal{A}'$. Since each $E(A)$ lies in
+$\mathcal{A}$ and $\mathcal{A}$ is closed under direct products, $E\in\mathcal{A}$.
+
+If $M\in\mathcal{A}$, then $E(M)\in\mathcal{A}$. For each $x\in E(M)$,
+there is a submodule $N_x$ of $E(M)$ such that
+$E(M)=E(Rx)\oplus N_x$. Indeed, $E(Rx)$ is injective and embeds in $E(M)$,
+so it is a direct summand. We have $\bigcap_{x\in E(M)}N_x=(0)$: if
+$y\in N_x$ for all $x$, then $y\in N_y$, while $y\in Ry\subseteq E(Ry)$ and
+$E(M)=E(Ry)\oplus N_y$, so $y=0$. Hence there is a canonical embedding
+\[
+  E(M)\longrightarrow \prod_{x\in E(M)} E(Rx).
+\]
+Each $Rx$ is a cyclic member of $\mathcal{A}$, so $Rx$ is isomorphic to some
+member of $\mathcal{A}'$, and $E(Rx)$ is isomorphic to a factor of $E$. Thus
+$E(M)$, and hence $M$, embeds in a direct product of copies of $E$.
+
+Conversely, any left $R$-module embeddable in a direct product of copies of
+$E$ belongs to $\mathcal{A}$: such a module is a submodule of a direct
+product of modules isomorphic to members of $\mathcal{A}$, and $\mathcal{A}$
+is closed under direct products, isomorphic copies, and submodules. Therefore
+$\mathcal{A}=\mathcal{F}_\tau$, where $\tau$ is the torsion theory of which
+$E$ is a member. Uniqueness follows from Proposition \ref{prop:1.9}.
+\end{proof}
+
+\begin{proposition}
+\label{prop:1.11}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$, then:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item a left $R$-module $M$ is $\tau$-torsion if and only if
+  $\operatorname{Hom}_R(M,E(N))=(0)$ for every $\tau$-torsionfree left
+  $R$-module $N$;
+  \item a left $R$-module $N$ is $\tau$-torsionfree if and only if
+  $\operatorname{Hom}_R(M,E(N))=(0)$ for every $\tau$-torsion left
+  $R$-module $M$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Let $M$ be $\tau$-torsion and let $N$ be $\tau$-torsionfree. Then $N$
+embeds in some member $E'$ of $\tau$. By injectivity of $E'$, the injective
+hull $E(N)$ embeds in $E'$. If $f\colon M\to E(N)$ were nonzero, the
+composition of $f$ with the embedding $E(N)\hookrightarrow E'$ would be a
+nonzero homomorphism from $M$ to $E'$, which is impossible. Thus
+$\operatorname{Hom}_R(M,E(N))=(0)$.
+
+Conversely, assume that $\operatorname{Hom}_R(M,E(N))=(0)$ for every
+$\tau$-torsionfree left $R$-module $N$. The member $E$ of $\tau$ is
+$\tau$-torsionfree, and $E(E)\cong E$. Taking $N=E$ gives
+$\operatorname{Hom}_R(M,E)=(0)$, so $M$ is $\tau$-torsion.
+
+(2) If $N$ is $\tau$-torsionfree, then part (1) gives
+$\operatorname{Hom}_R(M,E(N))=(0)$ for every $\tau$-torsion module $M$.
+Conversely, let $N$ be a left $R$-module with
+$\operatorname{Hom}_R(M,E(N))=(0)$ for every $\tau$-torsion $M$. Let $E$ be a
+member of $\tau$ and put $Q=\operatorname{Hom}_R(E(N),E)$. There is a
+canonical $R$-homomorphism
+\[
+  \psi \colon E(N)\longrightarrow E^Q, \qquad
+  x\longmapsto (x\alpha)_{\alpha\in Q}.
+\]
+Let $K=\ker\psi$. Every $R$-homomorphism from $K$ to $E$ extends to an
+$R$-homomorphism from $E(N)$ to $E$, so it kills $K$ by the definition of
+$K$. Hence $\operatorname{Hom}_R(K,E)=(0)$, and $K$ is $\tau$-torsion. By
+our assumption, $\operatorname{Hom}_R(K,E(N))=(0)$. The inclusion
+$K\hookrightarrow E(N)$ is therefore zero, so $K=(0)$. Thus $\psi$ embeds
+$E(N)$ in $E^Q$, and hence $N$ embeds in $E^Q$. Therefore $N$ is
+$\tau$-torsionfree.
+\end{proof}
+\lean{TorsionBook.Chapter1.forall_torsionFree_hom_eq_zero}
+\lean{TorsionBook.Chapter1.isTorsionFree_self}
+\lean{TorsionBook.Chapter1.isTorsion_of_forall_torsionFree_hom}
+\leancaption{Lean proof of Proposition~\ref{prop:1.11} (part (1))}
+\begin{leancode}
+-- Lean proof of the Hom characterization of torsion modules.
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+
+noncomputable section
+
+namespace TorsionBook.Chapter1
+
+universe u
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion for the torsion theory of an injective module
+`E` when every `R`-linear map from `M` to `E` is zero. -/
+def IsTorsion (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    (M : Type u) [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A module `N` is τ-torsionfree when it embeds in a direct product of
+copies of `E`. -/
+def IsTorsionFree (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    (N : Type u) [AddCommGroup N] [Module R N] : Prop :=
+  ∃ (ι : Type u) (f : N →ₗ[R] (ι → E)), Function.Injective f
+
+/-- Every τ-torsionfree module receives only the zero map from a
+τ-torsion module (the Hom characterization of torsion modules). -/
+theorem forall_torsionFree_hom_eq_zero
+    {E M : Type u} [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M]
+    (h : IsTorsion R E M) :
+    ∀ (N : Type u) [AddCommGroup N] [Module R N],
+      IsTorsionFree R E N → ∀ f : M →ₗ[R] N, f = 0 := by
+  intro N _ _ hN f
+  obtain ⟨ι, e, he⟩ := hN
+  have hcoord : ∀ i : ι,
+      (LinearMap.proj (R := R) (φ := fun _ : ι => E) i).comp
+        (e.comp f) = 0 := by
+    intro i
+    exact h ((LinearMap.proj (R := R) (φ := fun _ : ι => E) i).comp
+      (e.comp f))
+  have hef : e.comp f = 0 := by
+    apply LinearMap.ext
+    intro m
+    funext i
+    exact LinearMap.congr_fun (hcoord i) m
+  apply LinearMap.ext
+  intro m
+  have h0 : e (f m) = 0 := LinearMap.congr_fun hef m
+  have heq : e (f m) = e 0 := by
+    rw [h0, map_zero]
+  exact he heq
+
+/-- `E` is τ-torsionfree for its own torsion theory. -/
+theorem isTorsionFree_self
+    {E : Type u} [AddCommGroup E] [Module R E] :
+    IsTorsionFree R E E := by
+  refine ⟨ULift.{u} Unit,
+    LinearMap.pi (fun _ : ULift.{u} Unit => LinearMap.id), ?_⟩
+  intro x y hxy
+  have hx := congrFun hxy (ULift.up ())
+  rw [LinearMap.pi_apply, LinearMap.pi_apply,
+    LinearMap.id_apply, LinearMap.id_apply] at hx
+  exact hx
+
+/-- If every τ-torsionfree module receives only the zero map from `M`,
+then `M` is τ-torsion (converse of the Hom characterization). -/
+theorem isTorsion_of_forall_torsionFree_hom
+    {E M : Type u} [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M]
+    (h : ∀ (N : Type u) [AddCommGroup N] [Module R N],
+      IsTorsionFree R E N → ∀ f : M →ₗ[R] N, f = 0) :
+    IsTorsion R E M := by
+  intro f
+  exact h E isTorsionFree_self f
+
+end TorsionBook.Chapter1
+\end{leancode}
+
+\begin{corollary}
+\label{cor:1.12}
+No nonzero left $R$-module can be both $\tau$-torsion and
+$\tau$-torsionfree with respect to a given torsion theory $\tau$.
+\end{corollary}
+
+\begin{proof}
+Let $M$ be both $\tau$-torsion and $\tau$-torsionfree, and let $E$ be a
+member of $\tau$. By Proposition \ref{prop:1.11}(1), applied to the
+$\tau$-torsionfree module $M$, we have
+$\operatorname{Hom}_R(M,E(M))=(0)$. The natural map $M\to E(M)$ is therefore
+zero. Since this map is injective, $M=(0)$.
+\end{proof}
+\lean{TorsionBook.Chapter1.eq_zero_of_isTorsion_of_isTorsionFree}
+\leancaption{Lean proof of Corollary~\ref{cor:1.12} (no nonzero module is both)}
+\begin{leancode}
+-- Lean proof that no nonzero module is both torsion and torsionfree.
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+
+noncomputable section
+
+namespace TorsionBook.Chapter1
+
+universe u
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion for the torsion theory of an injective module
+`E` when every `R`-linear map from `M` to `E` is zero. -/
+def IsTorsion (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    (M : Type u) [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A module `N` is τ-torsionfree when it embeds in a direct product of
+copies of `E`. -/
+def IsTorsionFree (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    (N : Type u) [AddCommGroup N] [Module R N] : Prop :=
+  ∃ (ι : Type u) (f : N →ₗ[R] (ι → E)), Function.Injective f
+
+/-- No nonzero module is both τ-torsion and τ-torsionfree. -/
+theorem eq_zero_of_isTorsion_of_isTorsionFree
+    {E M : Type u} [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M]
+    (hT : IsTorsion R E M) (hF : IsTorsionFree R E M) :
+    ∀ m : M, m = 0 := by
+  intro m
+  obtain ⟨ι, e, he⟩ := hF
+  have hcoord : ∀ i : ι,
+      (LinearMap.proj (R := R) (φ := fun _ : ι => E) i).comp e = 0 := by
+    intro i
+    exact hT _
+  have he0 : e = 0 := by
+    apply LinearMap.ext
+    intro x
+    funext i
+    exact LinearMap.congr_fun (hcoord i) x
+  have hx : e m = 0 := LinearMap.congr_fun he0 m
+  have heq : e m = e 0 := by
+    rw [hx, map_zero]
+  exact he heq
+
+end TorsionBook.Chapter1
+\end{leancode}
+
+\begin{proposition}
+\label{prop:1.13}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$, then the class
+$\mathcal{F}_\tau$ of all $\tau$-torsionfree left $R$-modules is closed under
+taking extensions.
+\end{proposition}
+
+\begin{proof}
+Let
+\[
+  0\longrightarrow N'\longrightarrow N\longrightarrow N''\longrightarrow 0
+\]
+be a short exact sequence of left $R$-modules in which $N'$ and $N''$ are
+$\tau$-torsionfree. Let $M$ be a $\tau$-torsion left $R$-module and suppose
+that there is a nonzero $R$-homomorphism $\alpha\colon M\to E(N)$. The image
+of $M\alpha\cap N$ in $N''$ is a submodule $W$ of $N''$. The module $W$ is
+$\tau$-torsion, because it is a homomorphic image of the submodule
+$M\alpha\cap N$ of the $\tau$-torsion module $M\alpha$. It is also
+$\tau$-torsionfree, because it is a submodule of $N''$. By Corollary
+\ref{cor:1.12}, $W=(0)$. Therefore $M\alpha\cap N\subseteq N'$.
+
+Hence $M\alpha\cap N=M\alpha\cap N'$. This module is a submodule of the
+$\tau$-torsion module $M\alpha$ and of the $\tau$-torsionfree module $N'$.
+By Corollary \ref{cor:1.12} again, $M\alpha\cap N=(0)$. Thus $M\alpha$ is a
+nonzero submodule of $E(N)$ that meets $N$ trivially. This is impossible,
+because $N$ is large in $E(N)$. Therefore $\alpha=0$. We have shown that
+$\operatorname{Hom}_R(M,E(N))=(0)$ for every $\tau$-torsion left $R$-module
+$M$. By Proposition \ref{prop:1.11}(2), $N$ is $\tau$-torsionfree.
+\end{proof}
+
+\section{Examples of torsion theories}
+\label{sec:1.2}
+
+Many torsion theories arise naturally in ring theory. We record the main
+examples from Golan \cite[Chapter 1]{Golan1986}. They motivate the definitions
+above and the results in later chapters.
+
+\begin{example}[Multiplicatively closed sets]
+\label{ex:1.13}
+Let $A$ be a multiplicatively closed subset of the ring $R$. A direct
+application of Proposition \ref{prop:1.7} shows that there exists a torsion
+theory $\mu(A)$ on $R$-$\mathbf{Mod}$ defined by the condition that a left
+$R$-module $M$ is $\mu(A)$-torsion if and only if $A\cap(0:m)\neq\varnothing$
+for every element $m$ of $M$. This construction is due to Goldie.
+
+If $P$ is a prime ideal of a left noetherian commutative ring $R$, then we
+can form the torsion theory $\mu(R\setminus P)$ on $R$-$\mathbf{Mod}$. It is
+easy to see that this torsion theory is the equivalence class of $E(R/P)$.
+For commutative rings, Akiba considered this construction.
+
+For a noncommutative ring $R$, a multiplicatively closed subset $A$ of $R$ is
+a \emph{left Ore set} if and only if $Ra\cap Ar\neq\varnothing$ for every
+$a\in A$ and every $r\in R$. This condition is equivalent to the condition
+that $R/Ra$ is $\mu(A)$-torsion for every $a\in A$. Chapter 43 gives more
+details.
+
+If $I$ is a proper left ideal of $R$, then $A=\{1-a\mid a\in I\}$ is a
+multiplicatively closed subset of $R$ containing $1$. Hence we can define the
+torsion theory $\mu(A)$ on $R$-$\mathbf{Mod}$. If this set is a left Ore
+set, then a cyclic left $R$-module $R/H$ is $\mu(A)$-torsion if and only if
+$I+H=R$. See Ikeyama for details, and Nastasescu for the special case where
+$I$ is semiprime. Jategaonkar and Bell give several methods for deciding
+whether a multiplicatively closed set is a left Ore set. If $R$ is the ring
+of all $2\times2$ matrices over $\mathbb{Q}$ and if $r$ is a nonzero element
+of $R$, then the set of all nonnegative powers of $r$ is multiplicatively
+closed. It is a left Ore set if and only if $r$ is nilpotent or has nonzero
+determinant, by a result of Gilman.
+
+A ring $R$ is a \emph{left Ore ring} if and only if the set $D$ of all regular
+elements of $R$ is a left Ore set. Here a regular element is an element that
+is not a zero divisor on either side. For example, the endomorphism ring of a
+finitely-generated projective module over a commutative ring is a left Ore
+ring, by Blair. For such rings, the torsion theory $\mu(D)$ is called the
+\emph{classical torsion theory} on $R$-$\mathbf{Mod}$. The ring of quotients
+of $R$ relative to this theory, defined in Chapter 26, is the classical ring
+of quotients of $R$.
+\end{example}
+
+\begin{definition}[Large submodule]
+\label{def:1.6}
+A submodule $N$ of a left $R$-module $M$ is \emph{large} in $M$ if and only
+if $N\cap N'\neq(0)$ for every nonzero submodule $N'$ of $M$.
+\end{definition}
+
+A left $R$-module $M$ is \emph{nonsingular} if for every nonzero $m\in M$
+the left ideal $(0:m)$ is not large in $R$.
+
+\begin{example}[Goldie torsion theory]
+\label{ex:1.14}
+Using Proposition \ref{prop:1.10}, we see that there exists a torsion theory
+$\tau_G$ on $R$-$\mathbf{Mod}$ defined by the condition that a left
+$R$-module $M$ is $\tau_G$-torsionfree if and only if $M$ is nonsingular.
+This torsion theory is called the \emph{Goldie torsion theory}. As an
+immediate consequence of the definition, if $N$ is a large submodule of a
+left $R$-module $M$, then $M/N$ is $\tau_G$-torsion.
+
+If $R$ is a commutative integral domain, then a left $R$-module $M$ is
+$\tau_G$-torsionfree if and only if $rm\neq0$ for every nonzero $r\in R$ and
+every nonzero $m\in M$. This is the original use of the notion of
+torsionfreeness, as it arose in the theory of abelian groups.
+
+An injective $\tau_G$-torsionfree left $R$-module belongs to $\tau_G$ if and
+only if it is faithful, by Cateforis. Necessary and sufficient conditions for
+the existence of a member of $\tau_G$ isomorphic to a submodule of every
+other member are also considered there. For more information on the Goldie
+torsion theory, see the papers of Alin and Dickson, Cheatham, Gentile, Goldie,
+Goodearl, Lemonnier, Manocha, and Teply.
+\end{example}
+
+\begin{example}[Lambek torsion theory]
+\label{ex:1.15}
+The equivalence class of $E(R)$, denoted by $\chi(R)$, is a torsion theory on
+$R$-$\mathbf{Mod}$ called the \emph{Lambek torsion theory}. The ring of
+quotients with respect to this torsion theory is the maximal ring of quotients
+of $R$.
+
+A left $R$-module $M$ is \emph{torsionless} if and only if it embeds in a
+direct product of copies of $R$. Every torsionless left $R$-module is clearly
+$\chi(R)$-torsionfree. Moreover, the class of all torsionless left
+$R$-modules is closed under taking submodules and direct products. If $E(R)$
+is torsionless, then this class is also closed under taking injective hulls,
+by Kato. In that case it is the class of $\tau$-torsionfree left
+$R$-modules for some torsion theory $\tau$ on $R$-$\mathbf{Mod}$. Indeed,
+this torsion theory must be $\chi(R)$.
+
+A ring $R$ is a \emph{left $S$-ring} if and only if every proper right ideal
+of $R$ has a nonzero left annihilator. Equivalently, $R$ is a left $S$-ring
+if and only if $\chi(R)=\xi$. Such rings have been studied by Armendariz and
+McDonald, Djabali, Jans, Kasch, Kato, Masaike, Morita, Nita, and others.
+Oshiro studied the behavior of $\chi(R)$ for commutative von Neumann regular
+rings. If $R$ is left nonsingular, then $\chi(R)=\tau_G$.
+\end{example}
+
+\section{Exercises}
+\label{sec:1.3}
+
+\begin{exercise}
+\label{exer:1.1}
+Let $E$ and $E'$ be injective left $R$-modules. Show that if $E$ embeds in a
+direct product of copies of $E'$, then every module $M$ with
+$\operatorname{Hom}_R(M,E')=(0)$ also satisfies
+$\operatorname{Hom}_R(M,E)=(0)$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:1.2}
+Show that the zero module is a member of every torsion class
+$\mathcal{T}_\tau$ and of every torsionfree class $\mathcal{F}_\tau$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:1.3}
+Show that $\mathbb{Q}$ is a finitely-cogenerating left $\mathbb{Z}$-module,
+but is not finitely generated as a $\mathbb{Z}$-module.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:1.4}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. Show that a left
+$R$-module $M$ is $\tau$-torsion if and only if every cyclic submodule of $M$
+is $\tau$-torsion.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:1.5}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $E$ be a member
+of $\tau$. Show that a left $R$-module $M$ is $\tau$-torsionfree if and only
+if $M$ embeds in a direct product of copies of $E$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:1.6}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $M$ be a left
+$R$-module. Show that if $M$ is $\tau$-torsionfree, then every submodule of
+$M$ is $\tau$-torsionfree. Give an example showing that a homomorphic image of
+a $\tau$-torsionfree module need not be $\tau$-torsionfree.
+\end{exercise}
+
+\section*{Selected answers}
+\addcontentsline{toc}{section}{Selected answers}
+
+\noindent\textbf{Exercise \ref{exer:1.1}.} Let $\varphi\colon E\to\prod_i E'$ be
+an embedding. If $f\colon M\to E$ is an $R$-homomorphism, then each
+coordinate of $\varphi f$ is a map $M\to E'$, hence zero. Thus
+$\varphi f=0$, and injectivity of $\varphi$ gives $f=0$.
+
+\noindent\textbf{Exercise \ref{exer:1.2}.} For every linear map $f$ from the
+zero module to $E$, we have $f=0$. For the zero module, the identity map
+shows it embeds in any member of $\tau$, so it is $\tau$-torsionfree.
+
+\noindent\textbf{Exercise \ref{exer:1.3}.} We have $(0:\mathbb{Q})=(0)=(0:1)$,
+so $\mathbb{Q}$ is finitely-cogenerating. If $q_1,\dots,q_n$ generated
+$\mathbb{Q}$ over $\mathbb{Z}$, then the denominators would divide a common
+integer, and $1/(N+1)$ would not be an integer combination of the $q_i$.
+
+\noindent\textbf{Exercise \ref{exer:1.4}.} If a cyclic submodule $Rx$ is
+$\tau$-torsion and $f\colon Rx\to E$ is a homomorphism, then $f=0$. The
+module $M$ is the sum of its cyclic submodules, so a map $M\to E$ is zero on
+each generator, hence zero. The converse follows from closure under
+submodules, Proposition \ref{prop:1.7}.
+
+\noindent\textbf{Exercise \ref{exer:1.5}.} If $M$ embeds in a product of
+copies of $E$, then this product is injective and belongs to the equivalence
+class of $E$, so $M$ is $\tau$-torsionfree. Conversely, if $M$ embeds in a
+member $E'$ of $\tau$, then $E'$ embeds in a product of copies of $E$ by
+Definition \ref{def:1.1}; compose the two embeddings.
+
+\noindent\textbf{Exercise \ref{exer:1.6}.} Closure under submodules is
+Proposition \ref{prop:1.10}. For the second part, over $\mathbb{Z}$ take the
+Goldie torsion theory $\tau_G$. The group $\mathbb{Z}$ is torsionfree, while
+its quotient $\mathbb{Z}/2\mathbb{Z}$ is torsion.

@@ -1,0 +1,651 @@
+\chapter{Coatoms of R-tors}
+\label{chap:35}
+
+A coatom of R-tors is a maximal proper torsion theory. This chapter relates
+coatoms to saturated torsion theories and to faithful injective modules. We
+follow Golan \cite[Chapter 35]{Golan1986}.
+
+For a torsion theory \(\tau\), let \(T_{\tau}(R)\) be the
+\(\tau\)-torsion submodule of \(R\), and put
+\[
+  U_{\tau}(R)=R/T_{\tau}(R).
+\]
+The theory \(\chi(U_{\tau}(R))\) always satisfies
+\[
+  \tau\leq\chi(U_{\tau}(R)).
+\]
+The theory \(\tau\) is \emph{saturated} when equality holds. Equivalently,
+\(\chi(U_{\tau}(R))\) is the unique maximal torsion theory \(\tau'\) with
+\(T_{\tau'}(R)=T_{\tau}(R)\). Every coatom of R-tors is saturated. We
+write \(\tau_G\) for the Goldie torsion theory and \(\chi(R)\) for the
+Lambek torsion theory (Chapter 5 of \cite{Golan1986}).
+
+A left \(R\)-module \(M\) is \emph{absolutely torsionfree} when it is
+\(\tau\)-torsionfree for every proper torsion theory \(\tau\) on \(R\)-mod.
+For a torsion theory \(\tau\) and a left \(R\)-module \(M\), \(R_\tau\)
+denotes the localization of \(R\) at \(\tau\), as in
+\cite[Chapter 26]{Golan1986}. A right ideal \(I\) of \(R\) is
+\emph{right T-nilpotent} when every sequence \(a_1,a_2,\ldots\) in \(I\)
+has some \(n\) with \(a_1a_2\cdots a_n=0\).
+
+\lean{TorsionBook.Chapter35.TorsionSetup}
+\lean{TorsionBook.Chapter35.chi}
+\lean{TorsionBook.Chapter35.IsCoatom}
+\lean{TorsionBook.Chapter35.AbsolutelyTorsionFree}
+\leancaption{Lean definitions: torsion setup, \(\chi(M)\), coatom, absolute torsionfreeness}
+\begin{leancode}
+-- Lean definitions: torsion setup, chi(M), coatom, absolute torsionfreeness.
+import Mathlib
+
+namespace TorsionBook.Chapter35
+
+universe u
+
+/-- Basic torsion-theory data over a ring `R`. -/
+structure TorsionSetup (R : Type u) [Ring R] where
+  Theory : Type u
+  [lattice : CompleteLattice Theory]
+  Torsion : Theory → ∀ (M : Type u) [AddCommGroup M] [Module R M], Prop
+  TorsionFree : Theory → ∀ (M : Type u) [AddCommGroup M] [Module R M], Prop
+  top_torsion : ∀ (M : Type u) [AddCommGroup M] [Module R M], Torsion ⊤ M
+  torsionfree_antitone : ∀ {τ σ : Theory} (M : Type u) [AddCommGroup M] [Module R M],
+    τ ≤ σ → TorsionFree σ M → TorsionFree τ M
+  not_both : ∀ {τ : Theory} (M : Type u) [AddCommGroup M] [Module R M] [Nontrivial M],
+    Torsion τ M → TorsionFree τ M → False
+  torsionfree_sSup_iff : ∀ (U : Set Theory) (M : Type u) [AddCommGroup M] [Module R M],
+    TorsionFree (sSup U) M ↔ ∀ τ ∈ U, TorsionFree τ M
+
+attribute [instance] TorsionSetup.lattice
+
+/-- The greatest torsion theory for which `M` is torsionfree. -/
+def chi {R : Type u} [Ring R] (D : TorsionSetup R)
+    (M : Type u) [AddCommGroup M] [Module R M] : D.Theory :=
+  sSup {τ | D.TorsionFree τ M}
+
+private theorem torsionfree_chi {R : Type u} [Ring R] (D : TorsionSetup R)
+    (M : Type u) [AddCommGroup M] [Module R M] : D.TorsionFree (chi D M) M :=
+  (D.torsionfree_sSup_iff {τ | D.TorsionFree τ M} M).mpr (fun τ hτ => hτ)
+
+private theorem le_chi_iff {R : Type u} [Ring R] (D : TorsionSetup R)
+    (M : Type u) [AddCommGroup M] [Module R M] (τ : D.Theory) :
+    τ ≤ chi D M ↔ D.TorsionFree τ M := by
+  constructor
+  · intro h
+    exact D.torsionfree_antitone M h (torsionfree_chi D M)
+  · intro h
+    exact le_sSup (show τ ∈ {σ | D.TorsionFree σ M} from h)
+
+/-- A maximal proper torsion theory. -/
+def IsCoatom {R : Type u} [Ring R] (D : TorsionSetup R) (τ : D.Theory) : Prop :=
+  τ ≠ ⊤ ∧ ∀ σ : D.Theory, τ < σ → σ = ⊤
+
+/-- A module that is torsionfree for every proper torsion theory. -/
+def AbsolutelyTorsionFree {R : Type u} [Ring R] (D : TorsionSetup R)
+    (M : Type u) [AddCommGroup M] [Module R M] : Prop :=
+  ∀ τ : D.Theory, τ ≠ ⊤ → D.TorsionFree τ M
+\end{leancode}
+
+\section{Saturated torsion theories and coatoms}
+\label{sec:35.1}
+
+\begin{proposition}[Golan 35.1]
+\label{prop:35.1}
+If \(R\) is a ring satisfying the ascending chain condition on ideals,
+then every proper torsion theory on \(R\)-mod is a specialization of a
+coatom of R-tors.
+\end{proposition}
+
+\begin{proof}
+Let \(\tau\) be a proper torsion theory on \(R\)-mod, and let
+\(\mathcal{A}\) be the set of all proper ideals of \(R\) which are
+\(\tau\)-pure in \(R\) as left ideals. This set is nonempty because it
+contains \(T_{\tau}(R)\). By hypothesis, \(\mathcal{A}\) has a maximal
+element \(I\). Then \(R/I\) is \(\tau\)-torsionfree, so
+\[
+  \chi(R/I)\geq\tau.
+\]
+Assume that \(\chi\) is strictly above a torsion theory \(\sigma\) and
+that \(\sigma\geq\chi(R/I)\). Then \(U_{\sigma}(R)\) is
+\(\tau\)-torsionfree, and so \(T_{\sigma}(R)\) is a \(\tau\)-pure ideal.
+By maximality of \(I\), we get \(T_{\sigma}(R)=I\). Hence \(R/I\) is
+\(\sigma\)-torsionfree, so \(\sigma\leq\chi(R/I)\). Thus
+\(\sigma=\chi(R/I)\). Therefore \(\chi(R/I)\) has no proper
+generalization different from itself. Since \(\chi(R/I)\) is a proper
+torsion theory, it is a coatom of R-tors, and \(\tau\) is a
+specialization of it.
+\end{proof}
+
+\begin{example}[Golan 35.2, Beachy 1975b]
+\label{ex:35.1}
+A ring \(R\) is left strongly semiprime if and only if every proper
+torsion theory on \(R\)-mod is a specialization of a coatom of R-tors,
+and there are only finitely many such coatoms.
+\end{example}
+
+\begin{proposition}[Golan 35.3]
+\label{prop:35.3}
+If \(\tau\geq\tau_G\), then \(\tau\) is saturated.
+\end{proposition}
+
+\begin{proof}
+Let \(\sigma=\chi(U_{\tau}(R))\). Clearly \(\sigma\geq\tau\). To prove
+equality, we must show that every \(\tau\)-torsionfree left \(R\)-module
+is also \(\sigma\)-torsionfree. It is enough to show that every cyclic
+\(\tau\)-torsionfree left \(R\)-module embeds into
+\(E=E(U_{\tau}(R))\).
+
+Let \(I\) be a proper \(\tau\)-pure left ideal of \(R\). Since
+\(\tau\geq\tau_G\), the ideal \(I\) is not large in \(R\). Hence there is
+a nonzero left ideal \(H\) of \(R\) such that
+\[
+  I\cap H=(0)
+  \qquad\text{and}\qquad
+  I\oplus H\text{ is large in }R.
+\]
+Let \(\alpha\) be the canonical embedding of \(H\) into \(R/I\). The
+module \(H\) is \(\tau\)-torsionfree, because \(I\) is \(\tau\)-pure in
+\(R\) and \(T_{\tau}(R)\cap H=(0)\). Hence there is another embedding
+\(\beta\) of \(H\) into \(U_{\tau}(R)\). Since \(E\) is injective,
+\(\beta\) extends to an \(R\)-homomorphism
+\[
+  \theta\colon R/I\longrightarrow E.
+\]
+The image \(\operatorname{im}\alpha\) is large in \(R/I\). If
+\(\theta\) had a nonzero kernel \(K\), then \(K\cap\operatorname{im}\alpha\)
+would be nonzero, contradicting the fact that \(\theta\) is monic on
+\(\operatorname{im}\alpha\). Thus \(\theta\) is monic, and \(R/I\)
+embeds into \(E\). Therefore \(R/I\) is \(\sigma\)-torsionfree. This
+proves that every cyclic \(\tau\)-torsionfree module is
+\(\sigma\)-torsionfree, and hence \(\tau=\sigma\).
+\end{proof}
+
+\begin{proposition}[Golan 35.4]
+\label{prop:35.4}
+Let \(\tau\) be a torsion theory on \(R\)-mod such that every
+\(\tau\)-torsionfree injective left \(R\)-module is \(\tau\)-codivisible.
+Then \(R\) is \(\tau\)-noetherian, and \(\tau\) is saturated.
+\end{proposition}
+
+\begin{proof}
+Let \(M\) be a \(\tau\)-torsionfree injective left \(R\)-module. By
+hypothesis, \(M\) is \(\tau\)-codivisible. By Proposition 13.6 of
+\cite[Chapter 13]{Golan1986}, \(M\) is projective as a left
+\(U_{\tau}(R)\)-module. Therefore \(M\) is a direct summand of a direct
+sum of copies of \(U_{\tau}(R)\). By a theorem of Kaplansky
+\cite[1958]{Golan1986}, \(M\) is a direct sum of countably generated
+modules. By Proposition 20.17 of \cite[Chapter 20]{Golan1986}, \(R\) is
+\(\tau\)-noetherian.
+
+Now let \(M\) be a \(\tau\)-torsionfree left \(R\)-module. By hypothesis,
+\(E(M)\) is \(\tau\)-codivisible, and so it embeds into a direct sum of
+copies of \(U_{\tau}(R)\). Put \(\tau'=\chi(U_{\tau}(R))\). Then
+\(E(M)\) is \(\tau'\)-torsionfree, and hence \(M\) is
+\(\tau'\)-torsionfree. Thus \(\tau'\leq\tau\). The reverse inequality is
+clear, so \(\tau=\tau'\), and \(\tau\) is saturated.
+\end{proof}
+
+\begin{proposition}[Golan 35.5]
+\label{prop:35.5}
+If \(\tau\) is a saturated torsion theory on \(R\)-mod, then
+\[
+  T_{\tau}(R)=(0:E(U_{\tau}(R))).
+\]
+\end{proposition}
+
+\begin{proof}
+Put \(E=E(U_{\tau}(R))\). Then \(E\in\tau\), meaning that \(E\) is
+\(\tau\)-torsionfree. Hence every \(r\in T_{\tau}(R)\) annihilates
+\(E\), so \(T_{\tau}(R)\subseteq(0:E)\).
+
+Conversely, \(\operatorname{Hom}_R((0:E),E)=(0)\), and therefore
+\((0:E)\) is \(\tau\)-torsion. Thus \((0:E)\subseteq T_{\tau}(R)\).
+This gives the equality.
+\end{proof}
+
+\begin{proposition}[Golan 35.6]
+\label{prop:35.6}
+Let \(\tau\) be a saturated proper torsion theory on \(R\)-mod. A
+sufficient condition for \(\tau\) to be a coatom of R-tors is that
+\(T_{\tau}(R)\) be a prime ideal of \(R\). If \(T_{\tau}(R)\) is
+semiprime, then this condition is also necessary.
+\end{proposition}
+
+\begin{proof}
+Let \(\tau\) be saturated and proper, and assume first that
+\(T_{\tau}(R)\) is prime. Let \(\sigma\) be a proper generalization of
+\(\tau\), and put \(I=T_{\sigma}(R)\). Then \(R/I\) is
+\(\tau\)-torsionfree, so there is a nonzero \(R\)-homomorphism
+\[
+  \alpha\colon R/I\longrightarrow E(U_{\tau}(R)).
+\]
+Since \(U_{\tau}(R)\) is large in \(E(U_{\tau}(R))\),
+\[
+  H/T_{\tau}(R)=\operatorname{im}\alpha\cap U_{\tau}(R)
+\]
+must be nonzero. Because \(I=(0:R/I)\), we have \(I(\operatorname{im}\alpha)
+=(0)\), and hence
+\[
+  IH\subseteq T_{\tau}(R).
+\]
+Since \(T_{\tau}(R)\) is prime and \(H\nsubseteq T_{\tau}(R)\), this
+gives \(I\subseteq T_{\tau}(R)\). But \(T_{\tau}(R)\subseteq I\) by
+\(\tau\leq\sigma\). Hence \(I=T_{\tau}(R)\). Thus no proper
+generalization of \(\tau\) gives a different \(\tau\)-purification of
+\(T_{\tau}(R)\). Therefore \(\tau\) is a coatom of R-tors.
+
+Conversely, assume that \(T_{\tau}(R)\) is semiprime and that \(\tau\)
+is a coatom of R-tors. Let \(I\) be a proper ideal of \(R\) containing
+\(T_{\tau}(R)\) which is \(\tau\)-pure as a left ideal of \(R\). Then
+\(\chi(R/I)\geq\tau\). We claim that \(I/T_{\tau}(R)\) is
+\(\chi(R/I)\)-torsion. Suppose that
+\[
+  \alpha\colon I/T_{\tau}(R)\longrightarrow E(R/I)
+\]
+is a nonzero \(R\)-homomorphism. Then \(\operatorname{im}\alpha\) is a
+\(\chi(U_{\tau}(R))\)-torsionfree left \(R\)-module. Since \(R/I\)? Wait,
+\(\operatorname{im}\alpha\) is a submodule of \(E(R/I)\), and it is
+\(\tau\)-torsionfree. Hence there is an \(R\)-homomorphism
+\(\beta\colon E(R/I)\to E(U_{\tau}(R))\) with
+\(\alpha\beta\neq0\).
+
+Thus there is a left ideal \(H\) of \(R\), properly containing
+\(T_{\tau}(R)\) and contained in \(I\), such that
+\[
+  [H/T_{\tau}(R)]\alpha\subseteq R/I,
+  \qquad
+  (0)\neq[H/T_{\tau}(R)]\alpha\beta\subseteq U_{\tau}(R).
+\]
+Put \(H'/T_{\tau}(R)=[H/T_{\tau}(R)]\alpha\beta\). Since \(H\subseteq I\),
+we have
+\[
+  H[H/T_{\tau}(R)]\alpha\subseteq H(R/I)=(0),
+\]
+and so \(HH'\subseteq T_{\tau}(R)\). Because \(T_{\tau}(R)\) is a
+semiprime ideal, we also have \(H'H\subseteq T_{\tau}(R)\). Hence
+\[
+  H'[H/T_{\tau}(R)]\alpha\beta
+  =[H'H/T_{\tau}(R)]\alpha\beta=(0).
+\]
+In particular, \((H')^2\subseteq T_{\tau}(R)\). Since \(T_{\tau}(R)\)
+is semiprime, this gives \(H'\subseteq T_{\tau}(R)\), a contradiction.
+Therefore
+\[
+  \operatorname{Hom}_R(I/T_{\tau}(R),E(R/I))=(0),
+\]
+and \(I/T_{\tau}(R)\) is \(\chi(R/I)\)-torsion.
+
+From the exact sequence
+\[
+  (0)\longrightarrow T_{\tau}(R)\longrightarrow I\longrightarrow
+  I/T_{\tau}(R)\longrightarrow(0)
+\]
+and the preceding remarks, we deduce that \(I\) is
+\(\chi(R/I)\)-torsion. Hence
+\(I\subseteq T_{\chi(R/I)}(R)\). Since \(\tau\) is a coatom of R-tors,
+we have \(T_{\chi(R/I)}(R)=T_{\tau}(R)\subseteq I\), and thus
+\[
+  I=T_{\tau}(R)=T_{\chi(R/I)}(R).
+\]
+Consequently, no proper ideal of \(R\) properly containing
+\(T_{\tau}(R)\) is \(\tau\)-pure as a left ideal of \(R\).
+
+Now let \(H\) and \(K\) be ideals of \(R\) with \(HK\subseteq T_{\tau}(R)\)
+and \(K\supsetneq T_{\tau}(R)\). Then
+\[
+  \chi(K/T_{\tau}(R))\geq\chi(U_{\tau}(R))=\tau,
+\]
+so \(K/T_{\tau}(R)\) is \(\tau\)-torsionfree. Hence
+\((0:K/T_{\tau}(R))\) is an ideal of \(R\) which is \(\tau\)-pure as a
+left ideal and contains \(T_{\tau}(R)\). By the preceding paragraph,
+\[
+  (0:K/T_{\tau}(R))=T_{\tau}(R).
+\]
+Since \(H\) annihilates \(K/T_{\tau}(R)\), we have \(H\subseteq
+T_{\tau}(R)\). Thus \(T_{\tau}(R)\) is prime.
+\end{proof}
+
+\begin{proposition}[Golan 35.7]
+\label{prop:35.7}
+The following conditions on a torsion theory \(\tau\) on \(R\)-mod are
+equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item \(\tau\) is a coatom of R-tors;
+  \item \begin{enumerate}[label=(\roman*)]
+          \item \(\tau\) is saturated; and
+          \item every nonzero injective left \(R_\tau\)-module that is
+                \(\tau\)-torsionfree as a left \(R\)-module is faithful
+                in \(R_\tau\)-mod;
+        \end{enumerate}
+  \item \begin{enumerate}[label=(\roman*)]
+          \item \(\tau\) is saturated; and
+          \item every nonzero injective left \(U_{\tau}(R)\)-module that
+                is \(\tau\)-torsionfree as a left \(R\)-module is faithful
+                in \(U_{\tau}(R)\)-mod.
+        \end{enumerate}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Put \(E=E(U_{\tau}(R))\). Then \(E\) is a \(\tau\)-torsionfree member of
+\(\tau\), so it is absolutely \(\tau\)-pure. Thus \(E\) is also a left
+\(R_\tau\)-module, and it is injective in \(R_\tau\)-mod by Proposition
+26.39 of \cite[Chapter 26]{Golan1986}. Moreover, \(E\) is an injective
+module in \(U_{\tau}(R)\)-mod.
+
+(1)\(\Rightarrow\)(2): We already know that (1) implies (2i). Let \(M\)
+be a nonzero injective left \(R_\tau\)-module that is
+\(\tau\)-torsionfree as a left \(R\)-module. Since \(M\) is
+\(\tau\)-torsionfree, it is isomorphic to a submodule, and hence a direct
+summand, of a direct product of copies of \(E\). Thus \(M\) is also
+injective as a left \(R\)-module. Moreover,
+\[
+  \chi>\chi(M)\geq\tau,
+\]
+and so by (1), \(\chi(M)=\tau\). In particular, \(R_\tau\) is
+\(\chi(M)\)-torsionfree and hence can be embedded in a direct product of
+copies of \(M\). This shows that \(M\) is faithful as a left
+\(R_\tau\)-module.
+
+(2)\(\Rightarrow\)(3): This follows because, by the above, \(M\) is also
+injective as a left \(U_{\tau}(R)\)-module.
+
+(3)\(\Rightarrow\)(1): If \(\sigma\) is a proper generalization of
+\(\tau\), then \(E'=E(U_{\sigma}(R))\) is injective and
+\(\tau\)-torsionfree, and so it is an injective left
+\(U_{\tau}(R)\)-module. By (3), \(E'\) is faithful. Thus
+\[
+  T_{\sigma}(R)=(0:E')=T_{\tau}(R),
+\]
+and \(\tau\) is a coatom of R-tors.
+\end{proof}
+
+\begin{corollary}[Golan 35.8]
+\label{cor:35.8}
+The Lambek torsion theory \(\chi(R)\) is a coatom of R-tors if and only if
+every \(\chi(R)\)-torsionfree injective left \(R\)-module is faithful.
+\end{corollary}
+
+\begin{proof}
+This is an immediate consequence of Proposition \ref{prop:35.7}.
+\end{proof}
+
+\begin{proposition}[Golan 35.9]
+\label{prop:35.9}
+A stable torsion theory \(\tau\) on \(R\)-mod is a coatom of R-tors if
+and only if, for every torsion theory \(\sigma\) on \(R\)-mod, either
+\(\sigma\leq\tau\) or \(\xi(U_{\sigma}(R))\leq\tau\).
+\end{proposition}
+
+\begin{proof}
+Assume that \(\tau\) is a coatom of R-tors, and let \(\sigma\) be a
+torsion theory on \(R\)-mod. If \(\sigma=\chi\), the stated condition
+holds. Thus we may assume that \(\sigma\) is proper. Suppose that
+\(\sigma\nleq\tau\). Then \(\tau\vee\sigma>\tau\), so
+\(\tau\vee\sigma=\chi\). Let \(I=T_{\sigma}(R)\). Then \(I\) is
+\(\sigma\)-pure in \(R\), and so it cannot be \(\tau\)-pure in \(R\):
+otherwise \(R/I\) would be both \(\sigma\)-torsionfree and
+\(\tau\)-torsionfree, hence \((\tau\vee\sigma)\)-torsionfree, which is
+impossible because \(\tau\vee\sigma=\chi\). Therefore \(R/I\) is not
+\(\tau\)-torsionfree.
+
+Since \(\tau\) is stable, we can write
+\[
+  E(R/I)=M\oplus N,
+\]
+where \(M\) is \(\tau\)-torsion and \(N\) is \(\tau\)-torsionfree. Then
+\((R/I)\cap N\) is both \(\sigma\)-torsionfree and
+\(\tau\)-torsionfree, which implies \((R/I)\cap N=(0)\). Since \(R/I\)
+is large in \(E(R/I)\), this forces \(N=(0)\), and so \(E(R/I)\) is
+\(\tau\)-torsion. Thus \(R/I\) is \(\tau\)-torsion, and therefore
+\[
+  \xi(U_{\sigma}(R))=\xi(R/I)\leq\tau.
+\]
+
+Conversely, assume that the stated condition holds. If \(\tau\) is not a
+coatom of R-tors, then there exists a torsion theory \(\sigma\) on
+\(R\)-mod with \(\tau<\sigma<\chi\). Then
+\(\sigma\leq\chi(U_{\sigma}(R))\) and \(\xi(U_{\sigma}(R))\leq\tau\).
+The latter says that \(U_{\sigma}(R)\) is \(\xi(U_{\sigma}(R))\)-torsion,
+hence \(\tau\)-torsion, hence \(\sigma\)-torsion, because
+\(\tau\leq\sigma\). This is impossible because \(U_{\sigma}(R)\) is
+\(\sigma\)-torsionfree and nonzero. Thus \(\tau\) is a coatom of R-tors.
+\end{proof}
+
+\begin{proposition}[Golan 35.10]
+\label{prop:35.10}
+If \(\tau\) is a torsion theory on \(R\)-mod such that \(R\) is
+\(\tau\)-cocritical, then \(\tau=\chi(R)\) and \(\tau\) is a coatom of
+R-tors.
+\end{proposition}
+
+\begin{proof}
+If \(\tau<\sigma\) in R-tors, then there is a \(\sigma\)-torsion left
+\(R\)-module \(M\) which is \(\tau\)-torsionfree. If \(0\neq m\in M\),
+then we have a canonical \(R\)-homomorphism \(R\to Rm\). This map is
+monic: its kernel cannot be nonzero, because \(R\) is \(\tau\)-cocritical
+and then \(R/\ker\) would be \(\tau\)-torsion, while its image \(Rm\) is
+\(\tau\)-torsionfree and nonzero. Thus \(R\cong Rm\) is
+\(\sigma\)-torsion, and so \(\sigma=\chi\). Hence \(\tau\) is a coatom of
+R-tors. Moreover, \(R\) is \(\tau\)-torsionfree, so
+\(\chi(R)\geq\tau\). Since \(\tau\) is a proper coatom and \(\chi(R)\)
+is proper, we have \(\chi(R)=\tau\).
+\end{proof}
+
+\begin{example}[Golan 35.11, Beachy 1973]
+\label{ex:35.2}
+Let \(V\) be a vector space of countably infinite dimension over a field
+\(F\), and let \(R\) be the ring of endomorphisms of \(V\). Let \(I\) be
+the ideal of \(R\) consisting of all endomorphisms of \(V\) of finite
+rank. Then \(I\) is prime, and it is the only proper nonzero ideal of
+\(R\). Moreover, both \(\chi(R)\) and \(\chi(R/I)\) are coatoms of
+R-tors.
+\end{example}
+
+\section{Absolutely torsionfree modules}
+\label{sec:35.2}
+
+\begin{proposition}[Golan 35.12]
+\label{prop:35.12}
+There exists a nonzero absolutely torsionfree left \(R\)-module if and
+only if R-tors has a unique coatom which is a generalization of every
+proper torsion theory on \(R\)-mod.
+\end{proposition}
+
+\begin{proof}
+If \(M\) is a nonzero absolutely torsionfree left \(R\)-module, then for
+every proper torsion theory \(\tau\) on \(R\)-mod we have
+\(\tau\leq\chi(M)\), and \(\chi(M)\neq\chi\). Thus \(\chi(M)\) is a
+coatom, and it is a generalization of every proper theory. It is unique:
+any other coatom is proper, so it is below \(\chi(M)\), and maximality
+gives equality.
+
+Conversely, if \(\tau\) is a coatom of R-tors which is a generalization
+of every proper torsion theory, then every member of \(\tau\), that is,
+every \(\tau\)-torsionfree module, is absolutely torsionfree. Since
+\(\tau\) is proper, such a nonzero module exists.
+\end{proof}
+
+\lean{TorsionBook.Chapter35.absolutely_torsionfree_iff_unique_coatom}
+\leancaption{Lean proof of Proposition~\ref{prop:35.12}}
+\begin{leancode}
+-- Lean proof of Proposition 35.12.
+import Mathlib
+
+namespace TorsionBook.Chapter35
+
+universe u
+
+/-- Basic torsion-theory data over a ring `R`. -/
+structure TorsionSetup (R : Type u) [Ring R] where
+  Theory : Type u
+  [lattice : CompleteLattice Theory]
+  Torsion : Theory → ∀ (M : Type u) [AddCommGroup M] [Module R M], Prop
+  TorsionFree : Theory → ∀ (M : Type u) [AddCommGroup M] [Module R M], Prop
+  top_torsion : ∀ (M : Type u) [AddCommGroup M] [Module R M], Torsion ⊤ M
+  torsionfree_antitone : ∀ {τ σ : Theory} (M : Type u) [AddCommGroup M] [Module R M],
+    τ ≤ σ → TorsionFree σ M → TorsionFree τ M
+  not_both : ∀ {τ : Theory} (M : Type u) [AddCommGroup M] [Module R M] [Nontrivial M],
+    Torsion τ M → TorsionFree τ M → False
+  torsionfree_sSup_iff : ∀ (U : Set Theory) (M : Type u) [AddCommGroup M] [Module R M],
+    TorsionFree (sSup U) M ↔ ∀ τ ∈ U, TorsionFree τ M
+
+attribute [instance] TorsionSetup.lattice
+
+/-- The greatest torsion theory for which `M` is torsionfree. -/
+def chi {R : Type u} [Ring R] (D : TorsionSetup R)
+    (M : Type u) [AddCommGroup M] [Module R M] : D.Theory :=
+  sSup {τ | D.TorsionFree τ M}
+
+private theorem torsionfree_chi {R : Type u} [Ring R] (D : TorsionSetup R)
+    (M : Type u) [AddCommGroup M] [Module R M] : D.TorsionFree (chi D M) M :=
+  (D.torsionfree_sSup_iff {τ | D.TorsionFree τ M} M).mpr (fun τ hτ => hτ)
+
+private theorem le_chi_iff {R : Type u} [Ring R] (D : TorsionSetup R)
+    (M : Type u) [AddCommGroup M] [Module R M] (τ : D.Theory) :
+    τ ≤ chi D M ↔ D.TorsionFree τ M := by
+  constructor
+  · intro h
+    exact D.torsionfree_antitone M h (torsionfree_chi D M)
+  · intro h
+    exact le_sSup (show τ ∈ {σ | D.TorsionFree σ M} from h)
+
+/-- A maximal proper torsion theory. -/
+def IsCoatom {R : Type u} [Ring R] (D : TorsionSetup R) (τ : D.Theory) : Prop :=
+  τ ≠ ⊤ ∧ ∀ σ : D.Theory, τ < σ → σ = ⊤
+
+/-- A module that is torsionfree for every proper torsion theory. -/
+def AbsolutelyTorsionFree {R : Type u} [Ring R] (D : TorsionSetup R)
+    (M : Type u) [AddCommGroup M] [Module R M] : Prop :=
+  ∀ τ : D.Theory, τ ≠ ⊤ → D.TorsionFree τ M
+
+/-- Proposition 35.12 in module-theoretic form: a nonzero absolutely
+torsionfree module exists if and only if R-tors has a unique coatom that
+lies above every proper torsion theory. -/
+theorem absolutely_torsionfree_iff_unique_coatom {R : Type u} [Ring R]
+    (D : TorsionSetup R)
+    (hfree : ∀ τ : D.Theory, τ ≠ ⊤ →
+      ∃ (M : Type u) (_ : AddCommGroup M) (_ : Module R M),
+        Nontrivial M ∧ D.TorsionFree τ M) :
+    (∃ (M : Type u) (_ : AddCommGroup M) (_ : Module R M),
+        Nontrivial M ∧ AbsolutelyTorsionFree D M) ↔
+      ∃ τ : D.Theory, IsCoatom D τ ∧ ∀ σ : D.Theory, σ ≠ ⊤ → σ ≤ τ := by
+  constructor
+  · rintro ⟨M, hAdd, hMod, hN, hAbs⟩
+    letI : AddCommGroup M := hAdd
+    letI : Module R M := hMod
+    refine ⟨chi D M, ?_, ?_⟩
+    · constructor
+      · intro htop
+        have hfreeTop : D.TorsionFree (chi D M) M := torsionfree_chi D M
+        rw [htop] at hfreeTop
+        exact D.not_both M (D.top_torsion M) hfreeTop
+      · intro σ hlt
+        by_contra hσ
+        have hσle : σ ≤ chi D M := by
+          apply (le_chi_iff D M σ).mpr
+          exact hAbs σ hσ
+        exact (not_lt_of_ge hσle) hlt
+    · intro σ hσ
+      exact (le_chi_iff D M σ).mpr (hAbs σ hσ)
+  · rintro ⟨τ, hcoatom, hmajor⟩
+    rcases hfree τ hcoatom.1 with ⟨M, hAdd, hMod, hN, hFree⟩
+    refine ⟨M, hAdd, hMod, hN, ?_⟩
+    intro σ hσ
+    exact D.torsionfree_antitone M (hmajor σ hσ) hFree
+
+end TorsionBook.Chapter35
+\end{leancode}
+
+\begin{proposition}[Golan 35.13]
+\label{prop:35.13}
+The following conditions on a ring \(R\) are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item R-tors has a unique coatom, which is a generalization of every
+        proper torsion theory on \(R\)-mod;
+  \item there exists a right T-nilpotent ideal \(I\) of \(R\) such that
+        \(R/I\) is a decisive left \(R\)-module.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)\(\Rightarrow\)(2): Let \(\tau\) be the given coatom, and let \(E\) be
+a nonzero \(\tau\)-torsionfree module. Set \(I=(0:E)\). Then
+\(\chi(R/I)\geq\tau\), and so \(\chi(R/I)=\tau\). Moreover,
+\(\xi(R/I)\nleq\chi(R/I)\), and hence by (1) we must have
+\(\xi(R/I)=\chi\). By Proposition 30.1 of \cite[Chapter 30]{Golan1986},
+\(I\) is right T-nilpotent.
+
+Let \(\sigma\) be a torsion theory on \(R\)-mod such that \(R/I\) is not
+\(\sigma\)-torsionfree. Then \(\sigma\nleq\tau\), and so by (1)
+\(\sigma=\chi\). Hence \(R/I\) is \(\sigma\)-torsion. Thus \(R/I\) is
+decisive.
+
+(2)\(\Rightarrow\)(1): Let \(\tau\) be a torsion theory on \(R\)-mod. If
+\(R/I\) is \(\tau\)-torsionfree, then \(\tau\leq\chi(R/I)\). Otherwise,
+by (2), \(R/I\) is \(\tau\)-torsion, and so
+\(\xi(R/I)\leq\tau\). But \(I\) is right T-nilpotent, and so by
+Proposition 30.1 of \cite[Chapter 30]{Golan1986},
+\(\xi(R/I)=\chi\). Thus \(\tau\) is not proper. Therefore every proper
+torsion theory lies below the proper theory \(\chi(R/I)\), which is
+therefore the unique coatom of R-tors.
+\end{proof}
+
+\section{Exercises}
+\label{sec:35.3}
+
+\begin{exercise}[Golan E35.1]
+\label{exr:35.1}
+Let \(\tau\) be a saturated torsion theory on \(R\)-mod. Show that the
+following conditions are equivalent for a \(\tau\)-torsionfree left
+\(R\)-module \(M\):
+\begin{enumerate}[label=(\arabic*)]
+  \item \(M\) is injective as a left \(R\)-module;
+  \item \(M\) is injective as a left \(R_\tau\)-module;
+  \item \(M\) is injective as a left \(U_{\tau}(R)\)-module.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Golan E35.2]
+\label{exr:35.2}
+If \(\tau\) is a torsion theory on \(R\)-mod such that \(U_{\tau}(R)\) is
+a left QF-3$'$ ring, show that \(\tau\) is saturated.
+\end{exercise}
+
+\begin{exercise}[Golan E35.3, Gomez 1985a]
+\label{exr:35.3}
+Show that for a torsion theory \(\tau\) on \(R\)-mod the following
+conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item \(\tau_G=\chi(U_{\tau}(R))\);
+  \item \(R_\tau\) is a left nonsingular ring.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Golan E35.4, Sim 1973]
+\label{exr:35.4}
+Let \(\tau\) be a torsion theory on \(R\)-mod such that \(R_\tau\) is a
+simple left artinian ring. Show that \(\tau\) is prime and saturated.
+\end{exercise}
+
+\begin{exercise}[Golan E35.5, Beachy 1975c]
+\label{exr:35.5}
+If \(R\) is a left noetherian left hereditary ring, show that a torsion
+theory \(\tau\) on \(R\)-mod is a coatom of R-tors if and only if
+\(R_\tau\) is a simple artinian ring.
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\textbf{Answer to Exercise \ref{exr:35.1}.}
+For a saturated torsion theory \(\tau\), the rings \(R_\tau\) and
+\(U_{\tau}(R)\) have the same category of \(\tau\)-torsionfree modules as
+the relevant localization of \(R\). The equivalence of injectivity in
+the three categories follows from Proposition 26.39 of
+\cite[Chapter 26]{Golan1986} and the definition of the localization.
+
+\textbf{Hint for Exercise \ref{exr:35.4}.}
+Use Proposition \ref{prop:35.7}. A simple artinian ring is a
+\(U_{\tau}(R)\)-module and every nonzero module over it is faithful, so
+the faithfulness condition in Proposition \ref{prop:35.7}(3) holds. The
+same proposition identifies \(\tau\) as a coatom, and one checks that a
+coatom of this form is prime and saturated.

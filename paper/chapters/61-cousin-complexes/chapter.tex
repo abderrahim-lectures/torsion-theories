@@ -1,0 +1,350 @@
+\chapter{Cousin complexes}
+\label{chap:61}
+
+The Cousin complex of a module generalizes the classical Cousin
+complex of a commutative ring.  It is built from localizations
+$Q_\pi$ at successive layers of the support.  Over a left effective
+ring, the exactness of the Cousin complex is detected by the vanishing
+of Ext groups against finitely-generated torsion modules.  We follow
+Golan \cite[Chapter 61]{Golan1986}.
+
+\section{The construction}
+\label{sec:61.1}
+
+Let $R$ be a left stable left noetherian ring and let $M$ be a left
+$R$-module.  In the following construction, a direct sum of an empty
+set of modules denotes $(0)$.  For a torsion theory $\tau$ and an ordinal $i$, let
+$\mathbb{V}_i(\tau)$ be the chain of subsets of $\mathbb{V}(\tau)$
+defined in \cite[Chapter 33]{Golan1986}.  Put $\mathbb{V}_0(\tau)$
+equal to the set of maximal elements of $\mathbb{V}(\tau)$.  If $i$ is
+not a limit ordinal, add to $\mathbb{V}_{i-1}(\tau)$ all
+$\pi\in\mathbb{V}(\tau)$ such that $\pi<\pi'\in\mathbb{V}(\tau)$
+implies $\pi'\in\mathbb{V}_{i-1}(\tau)$.  At a limit ordinal take the
+union.
+Then
+\[
+  \mathbb{V}_0(\tau)\subseteq\mathbb{V}_1(\tau)\subseteq\cdots
+  \subseteq\mathbb{V}(\tau).
+\]
+
+\emph{Step $-2$ and $-1$.}  Set $M_{-2}=(0)$ and $M_{-1}=M$.  Let
+$\rho_{-2}\colon M_{-2}\to M_{-1}$ be the zero map.  Then
+$\operatorname{coker}(\rho_{-2})=M$, and so
+\[
+  \operatorname{supp}(\operatorname{coker}\rho_{-2})
+  \subseteq\mathbb{V}_0(\xi(M)).
+\]
+
+\emph{Inductive step.}  Suppose that we have defined a chain of left
+$R$-modules and $R$-homomorphisms
+\[
+  \rho_{i-2}\colon M_{i-2}\longrightarrow M_{i-1}
+  \qquad(0\le i\le n)
+\]
+such that $\rho_{i-2}\rho_{i-1}=0$ and
+\[
+  \operatorname{supp}(\operatorname{coker}\rho_{i-2})
+  \subseteq\mathbb{V}_i(\xi(M))
+  \qquad(0\le i\le n).
+\]
+Put $K_{n-2}=\operatorname{coker}(\rho_{n-2})$ and
+\[
+  M_n=\bigoplus\big\{Q_\pi(K_{n-2})\mid
+  \pi\in\mathbb{V}_{n+1}(\xi(M))\setminus\mathbb{V}_n(\xi(M))\big\}.
+\]
+By the remarks after Proposition \ref{prop:56.28}, there exists an
+$R$-homomorphism
+\[
+  \alpha_n\colon K_{n-2}\longrightarrow M_n.
+\]
+Define $\rho_{n-1}\colon M_{n-1}\to M_n$ to be the composition of
+$\alpha_n$ with the canonical surjection
+$M_{n-1}\to K_{n-2}$.  Then $\rho_{n-2}\rho_{n-1}=0$, and
+\[
+  \operatorname{coker}(\rho_{n-1})
+  =\operatorname{coker}(\alpha_n).
+\]
+By Proposition \ref{prop:56.29},
+\[
+  \operatorname{supp}(\operatorname{coker}(\rho_{n-1}))
+  =\operatorname{supp}(\operatorname{coker}(\alpha_n))
+  \subseteq\mathbb{V}_{n+1}(\xi(M)).
+\]
+Thus we have defined a complex of left $R$-modules
+\[
+  0\longrightarrow M\longrightarrow M_0\longrightarrow M_1
+  \longrightarrow\cdots,
+\]
+called the \emph{Cousin complex} of $M$ and denoted by $\mathcal{C}(M)$.
+For $i\ge-1$, we denote the $i$th homology module of $\mathcal{C}(M)$
+by $H^i(M)$.  Thus
+\[
+  H^i(M)=\ker(\rho_i)/\operatorname{im}(\rho_{i-1}).
+\]
+By construction, $H^{i-1}(M)$ is a submodule of
+$\operatorname{coker}(\rho_{i-1})$, and so
+\[
+  \operatorname{supp}(H^{i-1}(M))
+  \subseteq\mathbb{V}_{i+1}(\xi(M)).
+\]
+Finally, if $M_k=(0)$ for some index $k\ge0$, then $M_i=(0)$ for all
+$i\ge k$.
+
+If $R$ is a left stable left noetherian ring and $M$ is a left
+$R$-module with $\xi\text{-}\mathrm{dim}(M)=n<\infty$ and Cousin
+complex $0\to M\to M_0\to M_1\to\cdots$, then $M_{n+1}=(0)$ and
+$M_{n+i}=(0)$ for all $i\ge1$.
+
+\begin{proposition}\label{prop:61.1}
+If $R$ is a left effective ring and $M$ is a left $R$-module with
+Cousin complex $\mathcal{C}(M)$, then for nonnegative integers $i$ and
+$t$ and for every finitely-generated left $R$-module $N$ that is
+\[
+  \bigwedge\big[\mathbb{V}_t(\xi(M))\setminus
+  \mathbb{V}_{t-1}(\xi(M))\big]\text{-torsion},
+\]
+we have $\operatorname{Ext}^i(N,M_t)=0$.
+\end{proposition}
+
+\begin{proof}
+Put
+\[
+  U=\mathbb{V}_t(\xi(M))\setminus\mathbb{V}_{t-1}(\xi(M))
+\]
+and let $K_{t-2}$ be the cokernel of
+$\rho_{t-2}\colon M_{t-2}\to M_{t-1}$.  Recall that
+\[
+  M_t=\bigoplus_{\pi\in U}Q_\pi(K_{t-2}).
+\]
+Since $N$ is finitely generated,
+\[
+  \operatorname{Ext}^i(N,M_t)
+  \cong\bigoplus_{\pi\in U}
+  \operatorname{Ext}^i(N,Q_\pi(K_{t-2}))
+\]
+[Sharp, 1969, p.~350].  Since $R$ is left effective, every
+$\pi\in U$ is perfect.  Let
+\[
+  0\to Q_\pi(K_{t-2})\to E_0\to E_1\to\cdots
+\]
+be a minimal injective resolution of $Q_\pi(K_{t-2})$.  By repeated
+application of \cite[Proposition 44.1]{Golan1986}, each $E_j$ is
+$\pi$-torsionfree.  By hypothesis, $N$ is $\pi$-torsion.  Hence
+$\operatorname{Hom}_R(N,E_j)=0$ for all $j\ge0$, and so
+\[
+  \operatorname{Ext}^i(N,Q_\pi(K_{t-2}))=0
+\]
+for every $\pi\in U$ and every $i\ge0$.  Therefore
+$\operatorname{Ext}^i(N,M_t)=0$ for all $i\ge0$.
+\end{proof}
+
+\begin{proposition}\label{prop:61.2}
+Let $R$ be a left effective ring and let $M$ be a left $R$-module with
+a Cousin complex $\mathcal{C}(M)$ that is exact at $M,M_0,\dots,M_{n-2}$
+for some positive integer $n$.  Let $N$ be a finitely-generated
+$\bigwedge\mathbb{V}_n(\xi(M))$-torsion left $R$-module.  Then:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\operatorname{Ext}^i(N,M)=0$ for all $i\le n-1$;
+  \item $\operatorname{Ext}^n(N,M)\cong
+  \operatorname{Hom}_R(N,K_{n-2})$, where $K_{n-2}$ is the cokernel of
+  the map $\pi_{n-2}\colon M_{n-2}\to M_{n-1}$;
+  \item $\operatorname{Ext}^k(N,M)\cong
+  \operatorname{Ext}^{k-n}(N,K_{n-2})$ whenever $k>n$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For each $i\ge-1$, let $K_i$ be the cokernel of
+$\pi_i\colon M_i\to M_{i+1}$.  From the exactness of
+\[
+  0\to M\to M_0\to\cdots\to M_{n-2}\to M_{n-1}
+\]
+we obtain short exact sequences
+\[
+  0\to M\to M_0\to K_{-1}\to0
+\]
+and
+\[
+  0\to K_{h-1}\to M_{h+1}\to K_h\to0
+  \qquad(0\le h\le n-2).
+\]
+By Proposition \ref{prop:61.1}, $\operatorname{Ext}^i(N,M_t)=0$ for
+all $i\ge0$ and all $0\le t\le n-1$: indeed, $N$ is
+$\bigwedge\mathbb{V}_n(\xi(M))$-torsion and hence
+$\bigwedge[\mathbb{V}_t(\xi(M))\setminus\mathbb{V}_{t-1}(\xi(M))]$-torsion
+for each $t\le n$.  Applying the long exact sequence of Ext to the
+short exact sequences above gives
+\[
+  \operatorname{Hom}_R(N,M)=0,
+  \qquad
+  \operatorname{Ext}^i(N,M)\cong
+  \operatorname{Ext}^{i-1}(N,K_{-1})\quad(i>0),
+\]
+and then
+\[
+  \operatorname{Hom}_R(N,K_{-1})=0,
+  \qquad
+  \operatorname{Ext}^i(N,K_{-1})\cong
+  \operatorname{Ext}^{i-1}(N,K_0)\quad(i>0),
+\]
+and continuing,
+\[
+  \operatorname{Hom}_R(N,K_{n-3})=0,
+  \qquad
+  \operatorname{Ext}^i(N,K_{n-3})\cong
+  \operatorname{Ext}^{i-1}(N,K_{n-2})\quad(i>0).
+\]
+The stated isomorphisms follow directly.
+\end{proof}
+
+\begin{proposition}\label{prop:61.3}
+Let $R$ be a left effective ring and let $M$ be a left $R$-module
+with Cousin complex $\mathcal{C}(M)$.  Then the following conditions
+are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\mathcal{C}(M)$ is exact;
+  \item if $n\ge0$ and $N$ is a finitely-generated left $R$-module
+  that is $\bigwedge\mathbb{V}_n(\xi(M))$-torsion, then
+  $\operatorname{Ext}^i(N,M)=0$ for all $i\le n$;
+  \item if $n\ge0$ and $I$ is a
+  $\bigwedge\mathbb{V}_n(\xi(M))$-dense left ideal of $R$, then
+  $\operatorname{Ext}^i(R/I,M)=0$ for all $i\le n$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+That (1) implies (2) follows from Proposition \ref{prop:61.2}, and
+clearly (2) implies (3).  Assume (3) and suppose that $\mathcal{C}(M)$
+is not exact.  Let $n$ be the least integer for which $H^{n-1}(M)$ is
+nonzero.  Then
+\[
+  H^{n-1}(M)\subseteq\operatorname{coker}(\pi_{n-2})
+\]
+and $\operatorname{supp}(H^{n-1}(M))\subseteq\mathbb{V}_{n+1}(\xi(M))$.
+In particular, $H^{n-1}(M)$ is
+$\bigwedge\mathbb{V}_n(\xi(M))$-torsion.  Pick a nonzero element
+$y\in H^{n-1}(M)$ and put $I=(0:y)$.  Then $I$ is
+$\bigwedge\mathbb{V}_n(\xi(M))$-dense in $R$, so by (3),
+\[
+  \operatorname{Ext}^n(R/I,M)=0.
+\]
+By Proposition \ref{prop:61.2},
+\[
+  \begin{gathered}
+  \operatorname{Ext}^n(R/I,M)\\
+  \cong\operatorname{Hom}_R\big(R/I,
+  \operatorname{coker}(\pi_{n-2})\big).
+  \end{gathered}
+\]
+But $R/I$ is isomorphic to $Ry$, which is a nonzero submodule of
+$\operatorname{coker}(\pi_{n-2})$.  Hence the Hom group on the right
+is nonzero, a contradiction.  Therefore (1) holds.
+\end{proof}
+
+\lean{TorsionBook.Chapter61.range_comp_eq_of_surjective}
+\lean{TorsionBook.Chapter61.exists_injective_cyclic_quotient}
+\leancaption{Lean proofs: the cokernel of a composition with a surjection, and the cyclic quotient through a nonzero element used in Proposition~\ref{prop:61.3}}
+\begin{leancode}
+-- Lean proofs: range of a composition with a surjection, and the cyclic quotient through a nonzero element used in Proposition 61.3.
+import Mathlib.Algebra.Module.Submodule.Basic
+import Mathlib.LinearAlgebra.Quotient.Basic
+
+/-! # Chapter 61
+
+Two module lemmas used in the construction of the Cousin complex and in
+the proof of Proposition 61.3: the cokernel of a composition with a
+surjection, and the embedding of a cyclic quotient through a nonzero
+element.
+-/
+
+universe u v
+
+namespace TorsionBook.Chapter61
+
+variable {R : Type u} [Ring R]
+
+/-- A homomorphism composed with a surjection has the same range. -/
+theorem range_comp_eq_of_surjective {A B C : Type v} [AddCommGroup A]
+    [AddCommGroup B] [AddCommGroup C] [Module R A] [Module R B] [Module R C]
+    (q : A →ₗ[R] B) (hq : Function.Surjective q) (f : B →ₗ[R] C) :
+    LinearMap.range (f.comp q) = LinearMap.range f := by
+  ext x
+  constructor
+  · rintro ⟨a, rfl⟩
+    exact ⟨q a, rfl⟩
+  · rintro ⟨b, rfl⟩
+    rcases hq b with ⟨a, rfl⟩
+    exact ⟨a, rfl⟩
+
+/-- A nonzero element of a module gives an injective linear map from a
+cyclic quotient `R ⧸ (0:y)` into the module. -/
+theorem exists_injective_cyclic_quotient {M : Type v} [AddCommGroup M]
+    [Module R M] (y : M) (hy : y ≠ 0) :
+    ∃ I : Submodule R R, I ≠ ⊤ ∧ ∃ f : (R ⧸ I) →ₗ[R] M,
+      Function.Injective f ∧ f (Submodule.Quotient.mk 1) = y := by
+  let g : R →ₗ[R] M :=
+    { toFun := fun r => r • y
+      map_add' := fun r s => add_smul r s y
+      map_smul' := fun r s => by
+        change ((r * s) • y) = r • (s • y)
+        rw [mul_smul] }
+  let I : Submodule R R := LinearMap.ker g
+  have hI : I ≤ LinearMap.ker g := le_rfl
+  let f : (R ⧸ I) →ₗ[R] M := Submodule.liftQ I g hI
+  have hf_inj : Function.Injective f := by
+    rw [← LinearMap.ker_eq_bot]
+    exact Submodule.ker_liftQ_eq_bot I g hI le_rfl
+  have hIne : I ≠ ⊤ := by
+    intro htop
+    have hmem : (1 : R) ∈ LinearMap.ker g := by
+      change (1 : R) ∈ I
+      rw [htop]
+      exact Submodule.mem_top
+    have hzero : g 1 = 0 := hmem
+    rw [show g 1 = y by simp [g]] at hzero
+    exact hy hzero
+  refine ⟨I, hIne, f, hf_inj, ?_⟩
+  change g 1 = y
+  simp [g]
+
+end TorsionBook.Chapter61
+\end{leancode}
+
+
+In the statement of Proposition \ref{prop:61.3}(3), the source
+\cite[Proposition 61.3]{Golan1986} prints
+$\operatorname{Ext}^i(M,N)$ in place of
+$\operatorname{Ext}^i(R/I,M)$; the proof uses the latter expression.
+
+\section{Exercise}
+\label{sec:61.2}
+
+\begin{exercise}
+\label{exer:61.1}
+Let $R$ be a left effective ring and let $M$ be a left $R$-module with
+a Cousin complex $0\to M\to M_0\to M_1\to\cdots$.  Show that this
+sequence is exact if and only if
+\[
+  \bigwedge\big[R\text{-sp}\setminus
+  \mathbb{V}_{n+1}(\xi(M))\big]\le\chi_n(M)
+\]
+for all $n\ge0$.
+\end{exercise}
+
+\subsection*{Selected answer}
+
+\paragraph{Exercise \ref{exer:61.1}.}
+If the sequence is exact, then by Proposition \ref{prop:61.3}(2),
+$\operatorname{Ext}^i(N,M)=0$ for every finitely-generated
+$\bigwedge\mathbb{V}_n(\xi(M))$-torsion module $N$ and every
+$i\le n$.  By Proposition \ref{prop:60.6}, this gives
+$\mathrm{R}^iT_\tau(M)=0$ for all $i\le n$ and all torsion theories
+$\tau$ containing the meet of the sets
+$\mathbb{V}_v(\xi(M))\setminus\mathbb{V}_{v-1}(\xi(M))$ for
+$v\le n$.  That meet is
+$\bigwedge[R\text{-sp}\setminus\mathbb{V}_{n+1}(\xi(M))]$.  The
+equivalence with the inequalities
+$\bigwedge[R\text{-sp}\setminus\mathbb{V}_{n+1}(\xi(M))]
+\le\chi_n(M)$ follows from Proposition \ref{prop:60.10}, because
+$\chi_n(M)$ is the largest torsion theory with respect to which the
+first $n$ derived functors vanish on $M$.

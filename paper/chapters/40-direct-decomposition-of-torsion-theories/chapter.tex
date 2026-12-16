@@ -1,0 +1,889 @@
+\chapter{Direct decomposition of torsion theories}
+\label{chap:40}
+
+Let $R$ be a ring with identity and let $R$-mod be the category of unitary
+left $R$-modules. We write $T_{\tau}(M)$ for the $\tau$-torsion submodule
+of a left $R$-module $M$, and $L_{\tau}(R)$ for the intersection of all
+$\tau$-dense left ideals of $R$. We follow
+\cite[Chapter 40]{Golan1986}.
+
+\begin{definition}[Direct decomposition]
+\label{def:40.direct}
+Let $\tau$ be a torsion theory on $R$-mod and let $U$ be a nonempty subset
+of $R$-tors not containing $\tau$. We say that $U$ \emph{directly
+decomposes} $\tau$, and write $\tau=\bigoplus U$, if and only if
+\[
+  T_{\tau}(M)=\bigoplus\{T_{\sigma}(M)\mid \sigma\in U\}
+\]
+for every left $R$-module $M$.
+\end{definition}
+
+A torsion theory $\tau$ on $R$-mod has an \emph{atomic direct
+decomposition} if and only if $\tau=\bigoplus U$, where $U$ is a nonempty
+set of atoms of $R$-tors. Equivalently, every element of $U$ has the form
+$\xi(M)$ for some simple left $R$-module $M$. It is easy to see that
+$\tau$ has an atomic direct decomposition if and only if
+$\tau=\bigoplus U$, where $U$ is the set of all $\tau$-torsion elements of
+$R$-simp.
+
+\section{Complements and first properties}
+\label{sec:40.1}
+
+\begin{proposition}[Golan 40.1]
+\label{prop:40.1}
+A torsion theory $\tau$ on $R$-mod is centrally splitting if and only if
+there exists a torsion theory $\sigma$ on $R$-mod such that
+$\chi=\tau\oplus\sigma$.
+\end{proposition}
+
+\begin{proof}
+If $\tau$ is centrally splitting, then by Proposition \ref{prop:39.3} we
+have $\chi=\tau\oplus\tau^{\perp}$. Conversely, assume that there exists a
+torsion theory $\sigma$ on $R$-mod such that $\chi=\tau\oplus\sigma$. Then
+for any $\tau$-torsionfree left $R$-module $M$ we have
+\[
+  M=T_{\chi}(M)=T_{\tau}(M)\oplus T_{\sigma}(M)=T_{\sigma}(M),
+\]
+and so every $\tau$-torsionfree left $R$-module is $\sigma$-torsion.
+Conversely, for any $\sigma$-torsion left $R$-module $M$ we have
+\[
+  M=T_{\tau}(M)\oplus T_{\sigma}(M)=T_{\tau}(M)\oplus M.
+\]
+Thus $T_{\tau}(M)=(0)$ and so $M$ is $\tau$-torsionfree. Therefore
+$\mathcal{F}_{\tau}=\mathcal{T}_{\sigma}$. A similar argument shows that
+$\mathcal{T}_{\tau}=\mathcal{F}_{\sigma}$. By Proposition \ref{prop:38.2},
+Proposition 7.18 and Corollary 29.15 of \cite{Golan1986}, we see that
+$\tau$ is centrally splitting.
+\end{proof}
+
+\begin{proposition}[Golan 40.2]
+\label{prop:40.2}
+If $\tau=\sigma\oplus\sigma'$ in $R$-tors, then
+\[
+  \sigma'=\tau\wedge\sigma^{\perp}.
+\]
+\end{proposition}
+
+\begin{proof}
+Clearly $\sigma'\leq\tau$. Moreover, $\xi=\sigma\wedge\sigma'$, so
+$\sigma'\leq\sigma^{\perp}$. Thus $\sigma'\leq\tau\wedge\sigma^{\perp}$.
+Assume that this inequality is strict. Then there exists a nonzero left
+$R$-module $M$ which is $\sigma'$-torsionfree and
+$(\tau\wedge\sigma^{\perp})$-torsion. Thus
+\[
+  M=T_{\tau}(M)=T_{\sigma}(M)\oplus T_{\sigma'}(M)=T_{\sigma}(M),
+\]
+and so $M$ is both $\sigma$-torsion and $\sigma^{\perp}$-torsion, yielding
+a contradiction.
+\end{proof}
+
+\begin{proposition}[Golan 40.3]
+\label{prop:40.3}
+If $\tau$ is a jansian torsion theory on $R$-mod, then
+$\tau=\tau'\oplus\tau''$ in $R$-tors if and only if there exists a
+nontrivial proper centrally-splitting torsion theory on
+$R/L_{\tau}(R)$-mod.
+\end{proposition}
+
+\begin{proof}
+Let $S=R/L_{\tau}(R)$. If $\tau=\tau'\oplus\tau''$ in $R$-tors, then we
+can define torsion theories $\sigma'$ and $\sigma''$ on $S$-mod such that
+a left $S$-module is $\sigma'$-torsion (respectively, $\sigma''$-torsion)
+if and only if it is $\tau'$-torsion (respectively, $\tau''$-torsion) as
+a left $R$-module. Since every left $S$-module is a homomorphic image of a
+direct sum of copies of $S$, all such modules are $\tau$-torsion as left
+$R$-modules and so are of the form $N'\oplus N''$, where $N'$ is
+$\sigma'$-torsion and $N''$ is $\sigma''$-torsion. Thus
+$\chi=\sigma'\oplus\sigma''$ in $S$-mod, and so, by Proposition
+\ref{prop:40.1}, there exists a nontrivial proper centrally-splitting
+torsion theory on $S$-mod.
+
+Conversely, suppose that there exists a nontrivial proper centrally
+splitting torsion theory $\sigma'$ on $S$-mod. Then, by Proposition
+\ref{prop:40.1}, there exists a torsion theory $\sigma''$ on $S$-mod such
+that every left $S$-module $N$ can be written as
+$T_{\sigma'}(N)\oplus T_{\sigma''}(N)$. In particular, $\sigma''$ is also
+centrally splitting. Let $H'=L_{\sigma'}(S)$ and $H''=L_{\sigma''}(S)$.
+Then $S=H'/L_{\tau}(R)\oplus H''/L_{\tau}(R)$. Furthermore, $R/H'$ and
+$R/H''$ are flat as right $R$-modules by Proposition \ref{prop:38.2}, and
+a left $S$-module is $\sigma'$-torsion (respectively, $\sigma''$-torsion)
+if and only if it is a left $(R/H')$-module (respectively, a left
+$(R/H'')$-module).
+
+One can then define torsion theories $\tau'$ and $\tau''$ on $R$-mod by
+the conditions that a left $R$-module $M$ is $\tau'$-torsion
+(respectively, $\tau''$-torsion) if and only if $H'M=(0)$ (respectively,
+$H''M=(0)$). If $M$ is a $\tau$-torsion left $R$-module, then
+\[
+  M=RM=[H'+H'']M\subseteq H'M+H''M.
+\]
+Since $H'H''+H''H'\subseteq H'\cap H''=L_{\tau}(R)$ and since
+$L_{\tau}(R)M=(0)$, we see that $H'M$ is $\tau''$-torsion and $H''M$ is
+$\tau'$-torsion. Thus $M=T_{\tau'}(M)+T_{\tau''}(M)$, and this sum is in
+fact direct: if $N$ is a $(\tau'\wedge\tau'')$-torsion left $R$-module,
+then $H'N=(0)=H''N$, so $(0)=[H'+H'']N=RN+N$. Thus
+$\tau=\tau'\oplus\tau''$.
+\end{proof}
+
+\begin{proposition}[Golan 40.4]
+\label{prop:40.4}
+Let $\tau$ and $\sigma$ be disjoint torsion theories on $R$-mod, and let
+$\tau^{*}=\tau\vee\sigma$. Let $\nu$ be the canonical natural
+transformation from the identity endofunctor on $R$-mod to the functor
+$U_{\tau}()$, and let $\psi$ be the corresponding natural transformation
+from the identity endofunctor on $R$-mod to $U_{\sigma}()$. Then the
+following conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\tau^{*}=\tau\oplus\sigma$;
+  \item If $M$ is a left $R$-module, then
+    \[
+      \{m\in M\mid Rm\nu_M \text{ is } \sigma\text{-torsion}\}
+        =T_{\tau}(M)\oplus T_{\sigma}(M)
+        =\{m\in M\mid Rm\psi_M \text{ is } \tau\text{-torsion}\};
+    \]
+  \item For any left $R$-module $M$, $T_{\tau}(M)\oplus T_{\sigma}(M)$ is
+    $\tau^{*}$-pure in $M$;
+  \item For any left $R$-module $M$, $M\nu_M$ is $\sigma$-torsion if and
+    only if $M$ is $\tau^{*}$-torsion if and only if $M\psi_M$ is
+    $\tau$-torsion.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2). Let $M$ be a left $R$-module and put
+\[
+  N=\{m\in M\mid Rm\nu_M \text{ is } \sigma\text{-torsion}\}.
+\]
+Clearly $T_{\tau}(M)\oplus T_{\sigma}(M)\subseteq N$. Conversely, by
+Proposition 3.13 of \cite{Golan1986}, $N$ is $\tau^{*}$-torsion and so,
+by (1), $N\subseteq T_{\tau^{*}}(M)=T_{\tau}(M)\oplus T_{\sigma}(M)$.
+This proves the first equality; the second one follows in a similar
+manner.
+
+(2)$\Rightarrow$(3). Let $M$ be a left $R$-module and let
+$N=T_{\tau}(M)\oplus T_{\sigma}(M)$. For each element $m+N$ of
+$T_{\tau^{*}}(M/N)$ we have an exact sequence
+\[
+  (0)\to N\psi_M\to[Rm+N]\psi_M\to[Rm+N]/N\to(0)
+\]
+in $R$-mod. Both $N\psi_M$ and $[Rm+N]/N$ are $\tau$-torsion, and so
+$[Rm+N]\psi_M$ is $\tau$-torsion. By (2), this implies that
+$Rm+N\subseteq N$, and so $m\in N$. Therefore $N$ is $\tau$-pure in $M$.
+Similarly, $N$ is $\sigma$-pure in $M$, and so $M/N$ is
+$\tau^{*}$-torsionfree.
+
+(3)$\Rightarrow$(1). By Propositions 3.12 and 6.1 of \cite{Golan1986},
+\[
+  T_{\tau^{*}}(M)=T_{\tau}(M)\oplus T_{\sigma}(M)
+\]
+for every left $R$-module $M$, proving (1).
+
+(2)$\Leftrightarrow$(4). This follows from the equivalence of (1) and (2)
+applied to quotient modules.
+\end{proof}
+
+\begin{example}[Bronowitz, 1972a; Golan 40.5]
+\label{ex:40.5}
+Let $R=K^{\mathbb{N}}$, where $K$ is a field. Set
+\[
+  I_1=\{\langle a_i\rangle\in R\mid a_{2i+1}=0 \text{ for all } i\in\mathbb{N}\},
+\]
+\[
+  I_2=\{\langle a_i\rangle\in R\mid a_{2i}=0 \text{ for all } i\in\mathbb{N}
+  \text{ not a power of } 2\}.
+\]
+Set $I=I_1\cap I_2$. Then $I$, $I_1$ and $I_2$ are all idempotent ideals
+of $R$, and so define jansian torsion theories $\tau$, $\tau_1$ and
+$\tau_2$ on $R$-mod respectively. Moreover, $\tau=\tau_1\oplus\tau_2$.
+\end{example}
+
+\section{General direct decompositions}
+\label{sec:40.2}
+
+\begin{proposition}[Golan 40.6]
+\label{prop:40.6}
+If $\tau=\tau'\oplus\tau''$ in $R$-tors and $M$ is a $\tau''$-torsion
+left $R$-module, then $Q_{\tau'}(M)=M$.
+\end{proposition}
+
+\begin{proof}
+By construction, any $\tau''$-torsion left $R$-module is
+$\tau'$-torsionfree, and so, in particular, $M\subseteq Q_{\tau'}(M)$.
+Moreover, $M$ and $Q_{\tau'}(M)/M$ are both $\tau$-torsion left
+$R$-modules, and hence so is $Q_{\tau'}(M)$. Therefore
+\[
+  Q_{\tau'}(M)=T_{\tau'}(Q_{\tau'}(M))\oplus T_{\tau''}(Q_{\tau'}(M))
+    =T_{\tau''}(Q_{\tau'}(M)).
+\]
+This implies that $Q_{\tau'}(M)$ is $\tau''$-torsion, and hence so is
+$Q_{\tau'}(M)/M$. But $Q_{\tau'}(M)/M$ is also $\tau'$-torsion, and so we
+must have $Q_{\tau'}(M)=M$.
+\end{proof}
+
+Recall that a nonempty set $U$ of torsion theories on $R$-mod is
+\emph{separated} if and only if
+\[
+  \tau_i\wedge\Bigl[\bigvee(U\setminus\{\tau_i\})\Bigr]=\xi
+\]
+for each element $\tau_i$ of $U$ \cite[Chapter 29]{Golan1986}.
+
+\begin{proposition}[Golan 40.7]
+\label{prop:40.7}
+Let $U$ be a separated set of torsion theories on $R$-mod, and let
+$U=\bigcup_j U_j$ be a partition of $U$. Set $\tau=\bigvee U$ and, for
+each $j$, set $\tau_j=\bigvee U_j$. Then the following are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\tau=\bigoplus_j\tau_j$;
+  \item For each $j$, $\tau=\tau_j\oplus\bigl[\bigvee_{i\neq j}\tau_i\bigr]$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2). Condition (1) implies that $\tau$ is a specialization
+of $\tau_j\oplus[\bigvee_{i\neq j}\tau_i]$. The reverse inequality is
+trivial, and so we have equality.
+
+(2)$\Rightarrow$(1). Let $M$ be a left $R$-module, let $M_j$ be the
+$\tau_j$-torsion submodule of $M$, and let
+\[
+  F(M)=\bigoplus_j M_j.
+\]
+By Proposition 29.9 of \cite{Golan1986}, $\bigvee U=\xi(\mathcal{A})$,
+where $\mathcal{A}$ is the class of all left $R$-modules $M$ satisfying
+$F(M)=M$. Now assume that $M$ is a $\tau$-torsion left $R$-module and let
+$m$ be an element of $M$ satisfying $m+F(M)\in F(M/F(M))$. If
+$m\notin F(M)$, then, without loss of generality, we may assume that
+$[Rm+F(M)]/F(M)$ is $\tau_j$-torsion for some index $j$. Therefore there
+exists a $\tau_j$-dense left ideal $I$ of $R$ satisfying $Im\subseteq F(M)$.
+By hypothesis, we can write $m=m_1+m_2$, where $Rm_1$ is $\tau_j$-torsion
+and $Rm_2$ is $[\bigvee_{i\neq j}\tau_i]$-torsion. Replacing $I$ by
+$I\cap(0:m_1)$ if necessary, we may assume that $I\subseteq(0:m_1)$, and so
+$Im=Im_2\subseteq F(M)$. By Proposition 29.5 of \cite{Golan1986},
+$I+(0:m_2)=R$. Consequently $m_2\in F(M)$. Since $m_1$ is also an element
+of $F(M)$, we deduce that $m\in F(M)$, which is a contradiction. Thus
+$F(M/F(M))=(0)$. By Proposition 23.1 of \cite{Golan1986}, this suffices
+to show that $F()=T_{\tau}()$, proving (1).
+\end{proof}
+
+\begin{proposition}[Golan 40.8]
+\label{prop:40.8}
+Let $\tau$ be a torsion theory on $R$-mod and let
+$\{\tau_i\mid i\in\Omega\}$ be a set of torsion theories on $R$-mod. For
+each $i\in\Omega$, let $\sigma_i=\bigvee_{j\neq i}\tau_j$. Then the
+following conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\tau=\bigoplus_{i\in\Omega}\tau_i$;
+  \item Every $\tau$-dense left ideal of $R$ has a unique representation
+    of the form $I=\bigcap_{j\in\Omega}I_j$, where each $I_j$ is a
+    $\tau_j$-dense left ideal of $R$ and $I_j=R$ for all but finitely many
+    indices $j$;
+  \item If $j$ is an element of $\Omega$, then a left $R$-module is
+    $\sigma_j$-torsion if and only if it is $\tau$-torsion and
+    $\tau_j$-torsionfree;
+  \item If $j$ is an element of $\Omega$, then a left ideal $I$ of $R$ is
+    $\sigma_j$-dense in $R$ if and only if it is $\tau$-dense and
+    $\tau_j$-pure in $R$;
+  \item[(5)] \begin{enumerate}[label=(\roman*)]
+    \item $\{\tau_i\}$ is separated,
+    \item $\tau=\bigvee\tau_i$, and
+    \item For each $i\in\Omega$ we have
+      $\operatorname{Ext}_R^1(M'',M')=(0)$ whenever $M'$ and $M''$ are
+      $\tau$-torsion left $R$-modules with $M'$ $\tau_i$-torsionfree and
+      $M''$ $\tau_i$-torsion.
+  \end{enumerate}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2). Let $I$ be a $\tau$-dense left ideal of $R$. For each
+$j\in\Omega$, let $H_j$ be the $\tau_j$-purification of $I$ in $R$, and
+let $I_j$ be the $\sigma_j$-purification of $I$ in $R$. By Proposition
+\ref{prop:40.7}, $\tau=\tau_j\oplus\sigma_j$. Since $I_j$ is
+$\sigma_j$-pure in $R$, it is $\tau_j$-dense in $R$. Also,
+\[
+  R/I=T_{\tau}(R/I)=\bigoplus_{j\in\Omega}H_j/I,
+\]
+so $H_j=I$ for all but finitely many $j$. The quotient $N=\bigcap_j H_j/I$
+is $\tau_j$-torsionfree for every $j$, hence $\tau$-torsionfree. On the
+other hand, $N$ is a submodule of $R/I$, which is $\tau$-torsion. Thus
+$N=(0)$, and so $I=\bigcap_j H_j$. This gives a representation as in (2);
+one checks uniqueness by comparing the colon ideals $(I:r)$.
+
+(2)$\Rightarrow$(4). Let $I$ be a $\tau$-dense left ideal of $R$ and write
+$I=I_1\cap\cdots\cap I_n$, where each $I_j$ is $\tau_j$-dense and
+$I_j=R$ for all other indices. The canonical map
+\[
+  \alpha\colon R/I\to R/I_1\oplus\cdots\oplus R/I_n,
+  \qquad r+I\mapsto(r+I_1,\dots,r+I_n)
+\]
+is an $R$-monomorphism. It is also an epimorphism: if $H_j$ is the
+$\tau_j$-purification of $I$, then $R/I=\bigoplus_{j=1}^n H_j/I$, and one
+chooses $e_j\in H_j$ with $1+I=\sum(e_j+I)$. This shows that $\alpha$ is
+an isomorphism. Therefore the left ideal $I$ is $\tau_j$-pure in $R$ if
+and only if $I_j=R$, and this holds if and only if $R/I$ is
+$\tau_j$-torsion. This implies (4).
+
+(4)$\Rightarrow$(3). This implication is immediate.
+
+(3)$\Rightarrow$(5). By (3), no proper left ideal of $R$ can be both
+$\tau_j$-dense and $\sigma_j$-dense in $R$ for any $j\in\Omega$, and so
+we have (5)(i). Moreover, if $\tau>\bigvee\tau_i$, then there exists a
+left ideal $I$ of $R$ which is $\tau$-dense in $R$ but
+$(\bigvee\tau_i)$-pure there. That is to say, $I$ is $\tau_i$-pure in $R$
+for every $i\in\Omega$. This contradicts (3), and so
+$\tau=\bigvee\tau_i$. Finally, let $i\in\Omega$ and consider an exact
+sequence
+\[
+  (0)\to M'\to M\to M''\to(0)
+\]
+in which $M'$ and $M''$ are $\tau$-torsion left $R$-modules with $M'$
+$\tau_i$-torsionfree and $M''$ $\tau_i$-torsion. Let $N_i$ be the
+$\tau_i$-torsion submodule of $M$. Then $M'\cap N_i=(0)$. Moreover,
+$M/[M'+N_i]$ is isomorphic to a homomorphic image of $M''$, and so is
+$\tau_i$-torsion. On the other hand, it is a homomorphic image of $M/N_i$.
+Since $M/N_i$ is $\tau$-torsion and $\tau_i$-torsionfree, it is
+$\sigma_i$-torsion by (3), and hence so is $M/[M'+N_i]$. Thus
+$M/[M'+N_i]$ is also $\tau_i$-torsionfree, proving that $M=M'+N_i$.
+Hence $M=M'\oplus N_i$, and our exact sequence splits, proving (5)(iii).
+
+(5)$\Rightarrow$(1). Let $M$ be a left $R$-module and, for each
+$i\in\Omega$, let $N_i$ be the $\tau_i$-torsion submodule of $M$. By
+(5)(i) it suffices to show that $T_{\tau}(M)=\sum_{i\in\Omega}N_i$.
+Indeed, let $Y=T_{\tau}(M)/\sum_{i\in\Omega}N_i$. If we show that $Y$ is
+$\tau_j$-torsionfree for each $j\in\Omega$, then, by (5)(ii), it is
+$\tau$-torsionfree and so it must equal $(0)$.
+
+For each $j\in\Omega$, let $\nu_j$ be the canonical projection from
+$T_{\tau}(M)/N_j$ to $Y$, let $Y_j$ be the $\tau_j$-torsion submodule of
+$Y$, and let $W_j=Y_j\nu_j^{-1}$. Then we have an exact sequence
+\[
+  (0)\to\ker(\nu_j)\cap W_j\to W_j\to Y_j\to(0),
+\]
+in which $\ker(\nu_j)\cap W_j$ is $\tau_j$-torsionfree and $Y_j$ is
+$\tau_j$-torsion. By (5)(iii), this sequence splits, and so $Y_j$ is
+isomorphic to a direct summand of $W_j$. But $W_j$ is a submodule of
+$T_{\tau}(M)/N_j$, and so it is $\tau_j$-torsionfree. Therefore
+$Y_j=(0)$, which is what we wanted to prove.
+\end{proof}
+
+\section{Noetherian rings and decompositions}
+\label{sec:40.3}
+
+We write $R$-sp for the set of all prime torsion theories in $R$-tors
+\cite[Chapter 33]{Golan1986}. Recall that a nonzero left $R$-module $M$ is
+decisive when it is either $\tau$-torsion or $\tau$-torsionfree for every
+$\tau\in R$-tors \cite[Chapter 31]{Golan1986}.
+
+\begin{proposition}[Golan 40.9]
+\label{prop:40.9}
+Let $R$ be a left noetherian ring and let $U$ be a nonempty subset of
+$R$-sp satisfying the condition that for every element $\pi$ of $U$ there
+exists a decisive $\pi$-cocritical left $R$-module. Set
+\[
+  \tau=\bigvee\{\pi^{\perp}\mid \pi\in U\}.
+\]
+Let $\sim$ be an equivalence relation defined on $U$ which satisfies the
+following conditions:
+\begin{enumerate}[label=(\arabic*)]
+  \item If $\pi_1$ and $\pi_2$ are nonequivalent elements of $U$ and if
+    $M_i$ is a decisive $\pi_i$-cocritical left $R$-module for $i=1,2$,
+    then $\operatorname{Ext}^1(M_1,M_2)=(0)$;
+  \item If $\pi_1$ and $\pi_2$ are nonequivalent elements of $U$, then
+    $\pi_1^{\perp}\wedge\pi_2^{\perp}=\xi$.
+\end{enumerate}
+Let $\{U_k\mid k\in Q\}$ be the set of equivalence classes of $U$
+determined by this relation, and, for each $k\in Q$, let
+\[
+  \sigma_k=\bigvee\{\pi^{\perp}\mid \pi\in U_k\}.
+\]
+Then $\tau=\bigoplus_{k\in Q}\sigma_k$.
+\end{proposition}
+
+\begin{proof}
+If $\pi\in U$ and $M$ is a decisive $\pi$-cocritical left $R$-module,
+then $\pi^{\perp}=\xi(M)$ by Proposition 31.9 of \cite{Golan1986}. For
+each $k\in Q$, set $\tau_k=\bigvee_{j\neq k}\sigma_j$. By Proposition
+\ref{prop:40.8}, it suffices to show that a left $R$-module is
+$\tau_k$-torsion if and only if it is $\tau$-torsion and
+$\sigma_k$-torsionfree.
+
+Clearly every $\tau_k$-torsion left $R$-module is $\tau$-torsion.
+Moreover, if $\pi$ is a member of $U_k$, then, by (2),
+\[
+  \pi^{\perp}\wedge\tau_k
+    =\pi^{\perp}\wedge\Bigl(\bigvee\{\pi'^{\perp}\mid \pi' \text{ is
+    not equivalent to }\pi\}\Bigr)
+    =\xi,
+\]
+and hence
+\[
+  \sigma_k\wedge\tau_k
+    =\Bigl(\bigvee\{\pi^{\perp}\mid \pi\in U_k\}\Bigr)\wedge\tau_k
+    =\xi.
+\]
+Thus every $\tau_k$-torsion left $R$-module is $\sigma_k$-torsionfree.
+
+Conversely, assume that $M$ is a nonzero left $R$-module which is
+$\tau$-torsion and $\sigma_k$-torsionfree. We construct a transfinite
+chain $\{N_j\}$ of submodules of $M$ as follows. Set $N_0=(0)$. Assume
+inductively that $i>0$ is an ordinal and that for each $j<i$ we have
+already constructed a submodule $N_j$ of $M$ satisfying:
+\begin{enumerate}[label=(\roman*)]
+  \item $N_h\subseteq N_j$ if and only if $h\leq j$;
+  \item Each $N_j$ is $\tau_k$-torsion;
+  \item $\operatorname{Ext}^1(M',N_j)=(0)$ for any decisive cocritical
+    left $R$-module $M'$ satisfying $\chi(M')\in U_k$.
+\end{enumerate}
+If $i$ is a limit ordinal, set $N_i=\bigcup_{j<i}N_j$. Then $N_i$ is
+again $\tau_k$-torsion, so (i) and (ii) hold. Moreover, since $R$ is left
+noetherian, the functor $\operatorname{Ext}^1(M',)$ commutes with direct
+unions, and so if $M'$ is a decisive left $R$-module satisfying
+$\chi(M')\in U_k$, then $\operatorname{Ext}^1(M',N_i)=(0)$. Thus (iii)
+also holds.
+
+If $i$ is not a limit ordinal, consider $N_{i-1}$. If $N_{i-1}=M$, then
+$M$ is $\tau_k$-torsion and we are done. Otherwise, $M/N_{i-1}$ has a
+decisive cocritical submodule $N/N_{i-1}$. We claim that
+$\chi(N/N_{i-1})\notin U_k$. Indeed, if $\chi(N/N_{i-1})\in U_k$, then,
+by (iii), $\operatorname{Ext}^1(N/N_{i-1},N_{i-1})=(0)$, and so the exact
+sequence
+\[
+  (0)\to N_{i-1}\to N\to N/N_{i-1}\to(0)
+\]
+splits. Therefore $N$ has a decisive cocritical submodule $W_i$
+isomorphic to $N/N_{i-1}$. This implies that $W_i$ is
+$\sigma_k$-torsionfree. Thus our claim holds. By decisiveness, this
+implies that $N/N_{i-1}$ is $\tau_k$-torsion. Moreover, if $M'$ is a
+decisive cocritical left $R$-module satisfying $\chi(M')\in U_k$, then
+from the above short exact sequence we obtain the exact sequence
+\[
+  \operatorname{Ext}^1(M',N_{i-1})\to\operatorname{Ext}^1(M',N)
+    \to\operatorname{Ext}^1(M',N/N_{i-1}).
+\]
+Here $\operatorname{Ext}^1(M',N/N_{i-1})=(0)$ by (1), since
+$\chi(M')\in U_k$ and $\chi(N/N_{i-1})\notin U_k$ are nonequivalent,
+while $\operatorname{Ext}^1(M',N_{i-1})=(0)$ by the construction of
+$N_{i-1}$. Therefore $\operatorname{Ext}^1(M',N)=(0)$, and $N$ can serve
+as $N_i$.
+
+Since there must exist an ordinal $h$ for which $N_h=M$, we see that $M$
+must be $\tau_k$-torsion, which is what we wanted to show.
+\end{proof}
+
+\begin{proposition}[Golan 40.10]
+\label{prop:40.10}
+Let $R$ be a left noetherian ring and let $\tau=\bigoplus U$ be a direct
+decomposition of a torsion theory on $R$-mod. Then $\tau$ is stable if
+and only if each element of $U$ is stable.
+\end{proposition}
+
+\begin{proof}
+Assume that $\tau$ is stable, and let $\sigma$ be an element of $U$. Let
+$M$ be a $\sigma$-torsion left $R$-module. Since $M$ is large in $E(M)$,
+we see that $E(M)$ is $\sigma'$-torsionfree for any element $\sigma'$ of
+$U\setminus\{\sigma\}$. On the other hand, $M$ is $\tau$-torsion and
+hence so is $E(M)$. Thus
+\[
+  E(M)=\bigoplus\{T_{\sigma'}(E(M))\mid \sigma'\in U\}
+    =T_{\sigma}(E(M)),
+\]
+proving that $E(M)$ is $\sigma$-torsion. Thus $\sigma$ is stable.
+
+Conversely, assume that each element $\sigma$ of $U$ is stable, and let
+$M$ be a $\tau$-torsion left $R$-module. Since the ring $R$ is left
+noetherian, we have
+\[
+  E(M)=\bigoplus_{\sigma\in U}E(T_{\sigma}(M))
+    =\bigoplus_{\sigma\in U}T_{\sigma}(E(M)),
+\]
+and so $E(M)$ is $\tau$-torsion. Thus $\tau$ is stable.
+\end{proof}
+
+\section{Atomic direct decompositions}
+\label{sec:40.4}
+
+\begin{proposition}[Golan 40.11]
+\label{prop:40.11}
+The following conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\xi(R\text{-}\mathrm{simp})$ has an atomic direct decomposition;
+  \item If $M\in R\text{-}\mathrm{simp}$, then
+    \[
+      \xi(R\text{-}\mathrm{simp})
+        =\xi(M)\oplus\xi(R\text{-}\mathrm{simp}\setminus\{M\});
+    \]
+  \item If $Rx$ is a cyclic $\xi(R\text{-}\mathrm{simp})$-torsion left
+    $R$-module having a simple homomorphic image $M$, then $M$ is
+    isomorphic to a submodule of $Rx$;
+  \item If $M$ is a simple left $R$-module and $N$ is a
+    $\xi(R\text{-}\mathrm{simp}\setminus\{M\})$-torsion left $R$-module,
+    then every exact sequence on $R$-mod of the form
+    \[
+      (0)\to N\to N'\to M\to(0)
+    \]
+    splits;
+  \item Any $\xi(R\text{-}\mathrm{simp})$-dense left ideal $I$ of $R$
+    can be written as $I=I_1\cap\cdots\cap I_n$, where:
+    \begin{enumerate}[label=(\roman*)]
+      \item Each $I_j$ is $\xi(M_j)$-dense in $R$ for some
+        $M_j\in R\text{-}\mathrm{simp}$,
+      \item $1\leq j\neq h\leq n$ implies that $M_j\neq M_h$, and
+      \item If $1\leq j\leq n$, then
+        $\bigcap_{h\neq j}I_h\nsubseteq I_j$.
+    \end{enumerate}
+    Moreover, this decomposition is unique in the sense that if we have
+    another such decomposition $I=H_1\cap\cdots\cap H_m$, where each
+    $H_j$ is $\xi(N_j)$-dense in $R$ for some $N_j\in R\text{-}\mathrm{simp}$,
+    then $n=m$ and $\{M_1,\dots,M_n\}=\{N_1,\dots,N_n\}$;
+  \item A left ideal $I$ of $R$ is $\xi(R\text{-}\mathrm{simp})$-dense in
+    $R$ if and only if there exist elements $M_1,\dots,M_n$ of
+    $R$-simp and $\xi(M_j)$-dense left ideals $I_j$ of $R$ for each
+    $1\leq j\leq n$ such that $\bigcap I_j\subseteq I$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Leftrightarrow$(2). This is a direct consequence of Proposition
+\ref{prop:40.7}.
+
+(1)$\Rightarrow$(3). Let $Rx$ be a cyclic
+$\xi(R\text{-}\mathrm{simp})$-torsion left $R$-module and let
+$\alpha\colon Rx\to M$ be an $R$-epimorphism from $Rx$ to an element $M$
+of $R$-simp. By (1),
+\[
+  Rx=\bigoplus\{T_{\xi(M')}(Rx)\mid M'\in R\text{-}\mathrm{simp}\},
+\]
+and the restriction of $\alpha$ to $T_{\xi(M')}(Rx)$ must be the zero map
+for any $M'\in R\text{-}\mathrm{simp}\setminus\{M\}$. Thus
+$T_{\xi(M)}(Rx)$ is nonzero, and so it (and hence $Rx$) has a submodule
+isomorphic to $M$.
+
+(3)$\Rightarrow$(4). Consider an exact sequence
+\[
+  (0)\to N\to N'\to M\to(0)
+\]
+in which $M$ is simple and $N$ is
+$\xi(R\text{-}\mathrm{simp}\setminus\{M\})$-torsion. If $\alpha$ is the
+surjection $N'\to M$ in this sequence, select an element
+$x\in N'\setminus\ker(\alpha)$. Then, by the simplicity of $M$,
+$Rx\alpha=M$, and so, by (3), $Rx$ has a submodule $M'$ isomorphic to
+$M$. Moreover $\ker(\alpha)\cap M'=(0)$, and so the sequence splits.
+
+(4)$\Rightarrow$(1). We need to show that
+\[
+  T_{\xi(R\text{-}\mathrm{simp})}(N)
+    =\bigoplus\{T_{\xi(M)}(N)\mid M\in R\text{-}\mathrm{simp}\}
+\]
+for every left $R$-module $N$. We prove this by transfinite induction on
+the Loewy length $k(N)$ of $N$. If $k(N)=1$, there is nothing to prove.
+Assume that $k(N)=i>1$ and that the desired condition holds for all left
+$R$-modules having Loewy length less than $i$. If $i$ is not a limit
+ordinal and $\langle F_j()\rangle$ is the Loewy sequence on $R$-mod, then
+$k(F_{i-1}(N))=i-1$ and so
+\[
+  F_{i-1}(N)=\bigoplus\{T_{\xi(M)}(F_{i-1}(N))\mid M\in R\text{-}\mathrm{simp}\}.
+\]
+Since $N/F_{i-1}(N)$ is the sum of simple modules, it suffices to show
+that each submodule $N''/F_{i-1}(N)$ of $N$ with $N''/F_{i-1}(N)$ simple
+has the corresponding direct decomposition. This follows from the fact
+that, by (4), the sequence
+\[
+  (0)\to F_{i-1}(N)\to N''\to N''/F_{i-1}(N)\to(0)
+\]
+splits. Finally, assume that $i$ is a limit ordinal. If
+$x\in T_{\xi(R\text{-}\mathrm{simp})}(N)$, then for some $j<i$ we have
+\[
+  x\in F_j(N)\cap T_{\xi(R\text{-}\mathrm{simp})}(N)
+    =\bigoplus\{T_{\xi(M)}(F_j(N))\mid M\in R\text{-}\mathrm{simp}\}
+    \subseteq\bigoplus\{T_{\xi(M)}(N)\mid M\in R\text{-}\mathrm{simp}\}.
+\]
+The reverse containment is trivial, so we have equality.
+
+(1)$\Rightarrow$(5). Let $I$ be a $\xi(R\text{-}\mathrm{simp})$-dense left
+ideal of $R$. By (1),
+\[
+  R/I=\bigoplus\{T_{\xi(M)}(R/I)\mid M\in R\text{-}\mathrm{simp}\}.
+\]
+Since $R/I$ is cyclic, only a finite number of summands in this
+decomposition are nonzero, say those corresponding to the nonisomorphic
+simple left $R$-modules $M_1,\dots,M_n$. For each $1\leq i\leq n$, let
+$K_i$ be the $\xi(M_i)$-purification of $I$ in $R$. Then
+$R/I=\bigoplus(K_i/I)$. For $1\leq i\leq n$, set
+$I_i=\bigcap_{j\neq i}K_j$. Then these $I_i$ satisfy conditions (i)--(iii)
+of (5).
+
+Now suppose that $I=H_1\cap\cdots\cap H_m$, where each $H_i$ is
+$\xi(N_i)$-dense in $R$ for some element $N_i$ of $R$-simp, and that
+conditions (i)--(iii) are satisfied for the $N_i$. Since $I\subseteq H_i$
+for each $i$ and since $R/H_i$ is $\xi(N_i)$-torsion, $R/I$ has a simple
+homomorphic image isomorphic to $N_i$ for each $i$, and so, by (3), it has
+a submodule isomorphic to $N_i$ for each $i$. Therefore $R/I$ is not
+$\xi(N_i)$-torsionfree for all $i$, proving that
+$\{N_1,\dots,N_m\}\subseteq\{M_1,\dots,M_n\}$. If this containment is
+strict, then there exists a $j$ such that $R/H_j$ is not
+$\xi(M_j)$-dense in $R$ for all $1\leq i\leq m$. Let
+$[Rx+I]/I$ be a nonzero cyclic $\xi(M_j)$-torsion submodule of $R/I$.
+Then $x\notin H_i$ for some $1\leq i\leq m$, and so $[Rx+H_i]/H_i$ is a
+homomorphic image of $[Rx+I]/I$ and is therefore $\xi(N_i)$-torsion. But
+$N_i=M_k$ for some $k\neq j$, and hence
+$\xi(M_j)\wedge\xi(M_k)\neq\xi$, which is a contradiction. Therefore
+$m=n$.
+
+(5)$\Rightarrow$(6). Let $\mathcal{A}$ be the set of those left ideals
+$I$ of $R$ such that there exist elements $M_1,\dots,M_n$ of $R$-simp
+and a $\xi(M_j)$-dense left ideal $I_j$ of $R$ for each $1\leq j\leq n$
+such that $\bigcap I_j\subseteq I$. By (5), every
+$\xi(R\text{-}\mathrm{simp})$-dense left ideal of $R$ belongs to
+$\mathcal{A}$. Conversely, assume that $I\in\mathcal{A}$ is not
+$\xi(R\text{-}\mathrm{simp})$-dense in $R$. Replacing $I$ by its
+$\xi(R\text{-}\mathrm{simp})$-purification if necessary, we can assume
+that it is $\xi(R\text{-}\mathrm{simp})$-pure in $R$. Then $I$ is
+$\xi(M)$-pure in $R$ for every simple left $R$-module $M$. Since
+$I\in\mathcal{A}$, there exist elements $M_1,\dots,M_n$ of $R$-simp and
+left ideals $I_1,\dots,I_n$ of $R$ such that each $I_j$ is
+$\xi(M_j)$-dense in $R$ and $\bigcap I_j\subseteq I$. Let
+\[
+  \lambda\colon R/[\bigcap I_j]\to\bigoplus R/I_j
+\]
+be the canonical $R$-monomorphism, and let
+\[
+  \nu\colon R/[\bigcap I_j]\to R/I
+\]
+be the canonical $R$-epimorphism. By injectivity, there exists an
+$R$-homomorphism $\beta\colon\bigoplus R/I_j\to E(R/I)$ which extends
+$\nu$. Since $\nu$ is not the zero map, neither is $\beta$, and so there
+exists an index $j$ such that $(R/I_j)\beta\neq(0)$. But $R/I_j$ is
+$\xi(M_j)$-torsion and $E(R/I)$ is $\xi(M_j)$-torsionfree since $R/I$ is.
+This contradiction proves (6).
+
+(6)$\Rightarrow$(3). Let $I$ be a
+$\xi(R\text{-}\mathrm{simp})$-dense left ideal of $R$. By (6), there
+exist elements $M_1,\dots,M_n$ of $R$-simp and left ideals
+$I_1,\dots,I_n$ of $R$ such that each $I_j$ is $\xi(M_j)$-dense in $R$
+and such that $\bigcap I_j\subseteq I$. Without loss of generality, we
+may assume that $n$ is minimal with this property.
+
+Let $M$ be an element of $R$-simp and assume that
+$\alpha\colon R/I\to M$ is an $R$-epimorphism. We must show that $R/I$
+has a submodule isomorphic to $M$. Put $x=(1+I)\alpha$. If $I_1x=(0)$,
+then $M$ is $\xi(M_1)$-torsion, and so $M\cong M_1$. Since $R/I$ is not
+$\xi(M_1)$-torsionfree, it has a submodule isomorphic to $M_1$, and hence
+to $M$. Assume therefore that $I_1x\neq(0)$. In particular, there exists
+an element $r_1\in I_1$ such that $r_1x\neq0$. If $(I_2:r_1)r_1x=(0)$,
+then $M$ is $\xi(M_2)$-torsion, and as before we are done. Therefore
+assume that $(I_2:r_1)r_1x\neq(0)$. Continuing in this manner, if none of
+$M_1,\dots,M_{n-1}$ is isomorphic to $M$, then we obtain elements
+$r_1,\dots,r_{n-1}\in R$ satisfying
+$r_i\in(I_i:r_{i-1}\cdots r_1)$ and
+$r_ir_{i-1}\cdots r_1x\neq0$. Then
+$(I_n:r_{n-1}\cdots r_1)$ is $\xi(M_n)$-dense in $R$ and
+\[
+  H=(I_n:r_{n-1}\cdots r_1)r_{n-1}\cdots r_1
+    \subseteq\bigcap I_j\subseteq I.
+\]
+Therefore $Hx=(0)$ and so $M\cong M_n$. Since $R/I$ is not
+$\xi(M_n)$-torsion, this implies that $R/I$ has a submodule isomorphic to
+$M$, and we are done.
+\end{proof}
+
+Direct decompositions of $\xi(R\text{-}\mathrm{simp})$ in the case where
+$R$ is a left noetherian prime ring of left Krull dimension $1$ are
+discussed in detail in \cite[Richards, 1979]{Golan1986}.
+
+\begin{example}[Shores, 1973; Golan 40.12]
+\label{ex:40.12}
+Shores \cite[Shores, 1973]{Golan1986} showed that if $R$ is a left duo ring (that is,
+if every left ideal of $R$ is an ideal), then $\xi(R\text{-}\mathrm{simp})$
+has an atomic direct decomposition if and only if, for every
+$\xi(R\text{-}\mathrm{simp})$-dense left ideal $I$ of $R$, the module
+$R/I$ is completely reducible whenever it is semiprime. This is
+equivalent to the condition that for any set $\{H_j\}$ of maximal left
+ideals of $R$, the ideal
+\[
+  \{r\in R\mid r\in H_j \text{ for all but finitely-many indices } j\}
+\]
+is not maximal.
+\end{example}
+
+A torsion theory $\tau$ in $R$-tors is \emph{completely reducible} if and
+only if for each specialization $\tau'$ of $\tau$ there exists a
+specialization $\tau''$ of $\tau$ satisfying $\tau=\tau'\oplus\tau''$.
+
+\begin{proposition}[Golan 40.13]
+\label{prop:40.13}
+For a torsion theory $\tau$ on $R$-mod the following conditions are
+equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\tau$ is completely reducible;
+  \item $\tau$ is semisimple and has an atomic direct decomposition.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2). Let $\sigma=\xi(R\text{-}\mathrm{simp}\cap
+\mathcal{T}_{\tau})$. Then $\sigma\leq\tau$. By (1), there exists a
+torsion theory $\tau''$ such that $\tau=\sigma\oplus\tau''$. If
+$\tau''\neq\xi$, then, by Proposition 2.10 of \cite{Golan1986}, there
+exists a simple left $R$-module $M'$ with $\xi(M')\leq\tau''$, whence $M'$
+is $\tau$-torsion. But in this case $M'$ is also $\sigma$-torsion by the
+definition of $\sigma$. This is a contradiction, and so we must have
+$\tau''=\xi$. Thus $\tau=\sigma$, proving that $\tau$ is semisimple.
+
+Now let $M$ be a $\tau$-torsion simple left $R$-module. By hypothesis,
+there exists a specialization $\tau''$ of $\tau$ satisfying
+$\tau=\xi(M)\oplus\tau''$. Since $\tau=\xi(R\text{-}\mathrm{simp}\cap
+\mathcal{T}_{\tau})$, we must have
+\[
+  \tau''=\xi([R\text{-}\mathrm{simp}\cap\mathcal{T}_{\tau}]\setminus\{M\}).
+\]
+By Proposition \ref{prop:40.7}, we then have
+\[
+  \tau=\bigoplus\{\xi(M)\mid M\in R\text{-}\mathrm{simp}\cap
+  \mathcal{T}_{\tau}\},
+\]
+proving (2).
+
+(2)$\Rightarrow$(1). Let $\sigma$ be a specialization of $\tau$ and let
+\[
+  \tau''=\bigvee\{\xi(M)\mid M\in R\text{-}\mathrm{simp}\cap
+  [\mathcal{T}_{\tau}\setminus\mathcal{T}_{\sigma}]\}.
+\]
+Then, by (2), $\tau=\sigma\oplus\tau''$.
+\end{proof}
+
+\section{Exercises}
+\label{sec:40.5}
+
+\begin{exercise}[Golan E40.1]
+\label{exr:40.1}
+A torsion theory $\tau$ on $R$-mod is \emph{indecomposable} if and only if
+$\tau=\tau'\oplus\tau''$ implies that $\tau'=\xi$ or $\tau''=\xi$. Let
+$M$ be a uniform left $R$-module and let $\{M_i\mid i\in\Omega\}$ be a
+set of uniform left $R$-modules satisfying
+$\operatorname{Ext}^1(M,M_i)\neq(0)$ for all $i\in\Omega$. Show that the
+torsion theory
+\[
+  \xi(M)\vee\Bigl[\bigvee_{i\in\Omega}\xi(M_i)\Bigr]
+\]
+is indecomposable.
+\end{exercise}
+
+\begin{exercise}[Golan E40.2; Richards, 1979]
+\label{exr:40.2}
+Let $\tau$ be a faithful torsion theory on $R$-mod and let $U$ be a
+nonempty set of torsion theories on $R$-mod satisfying $\tau=\bigoplus U$.
+Show that $\tau$ is perfect if and only if each element of $U$ is
+perfect.
+\end{exercise}
+
+\begin{exercise}[Golan E40.3; Dlab, 1970b]
+\label{exr:40.3}
+Show that every element of $R$-tors is centrally splitting if and only if
+$R$ is a right perfect ring having the property that the set of all of the
+idempotent ideals of $R$ is a sublattice of the lattice of left ideals of
+$R$.
+\end{exercise}
+
+\begin{exercise}[Golan E40.4; Call \& Shores, 1981]
+\label{exr:40.4}
+Let $R$ be a commutative ring and let $\tau'$, $\tau''$ be
+specializations of a torsion theory $\tau$ on $R$-mod. Show that
+$\tau=\tau'\oplus\tau''$ if and only if the following conditions are
+satisfied:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\tau'\wedge\tau''=\xi$; and
+  \item Any $\tau$-dense ideal $I$ of $R$ can be written as
+    $H'\cap H''$, where $H'$ is $\tau'$-dense in $R$ and $H''$ is
+    $\tau''$-dense in $R$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Golan E40.5; Albu, 1971]
+\label{exr:40.5}
+For any left $R$-module $M$, let
+\[
+  S(M)=\{N\in R\text{-}\mathrm{simp}\mid M \text{ is not }
+  \xi(N)\text{-torsionfree}\}.
+\]
+Show that $\xi(R\text{-}\mathrm{simp})$ has an atomic direct
+decomposition if and only if for every exact sequence
+\[
+  (0)\to M'\to M\to M''\to(0)
+\]
+in $R$-mod we have $S(M)=S(M')\cup S(M'')$.
+\end{exercise}
+
+\section*{Selected answers}
+\addcontentsline{toc}{section}{Selected answers}
+
+\begin{description}[leftmargin=3em, style=nextline]
+  \item[Exercise \ref{exr:40.4}.]
+    If $\tau=\tau'\oplus\tau''$, then $\tau'$ and $\tau''$ are disjoint
+    by condition (1). A $\tau$-dense ideal is an intersection
+    $H'\cap H''$ by Proposition \ref{prop:40.8}(2), with $H'$
+    $\tau'$-dense and $H''$ $\tau''$-dense. Conversely, use the
+    representation of dense ideals to check the criterion of Proposition
+    \ref{prop:40.8}(2) for the two-element family
+    $\{\tau',\tau''\}$.
+  \item[Exercise \ref{exr:40.5}.]
+    A simple module $N$ belongs to $S(M)$ precisely when $M$ has a
+    nonzero quotient of the form $N$ in the appropriate sense. The
+    inclusion $S(M')\cup S(M'')\subseteq S(M)$ comes from the exact
+    sequence. The reverse inclusion is equivalent to the splitting
+    property in Proposition \ref{prop:40.11}(4), and hence to the atomic
+    direct decomposition in Proposition \ref{prop:40.11}.
+  \item[Exercise \ref{exr:40.2}.]
+    Localization at a direct join is the direct product of the
+    localizations at the summands. A torsion theory is perfect when
+    localization is exact; exactness of the product functor is
+    equivalent to exactness of each factor, hence to perfection of each
+    element of $U$.
+\end{description}
+
+\lean{TorsionBook.Chapter40.IsDirectDecomposition}
+\lean{TorsionBook.Chapter40.eq_inf_compl_of_sup_eq}
+\lean{TorsionBook.Chapter40.eq_inf_compl_of_directDecomposition}
+\leancaption{Lean definitions and proof: the lattice content of Proposition~\ref{prop:40.2}}
+\begin{leancode}
+-- Lean definitions and proof: direct decompositions and pseudocomplements.
+import Mathlib.Order.Heyting.Basic
+import Mathlib.Tactic
+
+noncomputable section
+
+namespace TorsionBook.Chapter40
+
+variable {α : Type*} [HeytingAlgebra α]
+
+/-- A direct decomposition `τ = σ ⊕ σ'` in a lattice: the join is `τ` and
+the two summands are disjoint. -/
+def IsDirectDecomposition (τ σ σ' : α) : Prop :=
+  τ = σ ⊔ σ' ∧ σ ⊓ σ' = ⊥
+
+/-- If `τ = σ ⊔ σ'` and `σ` and `σ'` are disjoint, then `σ' = τ ⊓ σᶜ`.
+This is the lattice content of Proposition 40.2. -/
+theorem eq_inf_compl_of_sup_eq {τ σ σ' : α}
+    (hsup : τ = σ ⊔ σ') (hdisj : σ ⊓ σ' = ⊥) :
+    σ' = τ ⊓ σᶜ := by
+  apply le_antisymm
+  · refine le_inf ?_ ?_
+    · rw [hsup]
+      exact le_sup_right
+    · rw [le_compl_iff_disjoint_right]
+      rw [disjoint_iff_inf_le, inf_comm, hdisj]
+  · calc
+      τ ⊓ σᶜ = (σ ⊔ σ') ⊓ σᶜ := by rw [hsup]
+      _ = (σ ⊓ σᶜ) ⊔ (σ' ⊓ σᶜ) := by rw [inf_sup_right]
+      _ = σ' ⊓ σᶜ := by rw [inf_compl_eq_bot, bot_sup_eq]
+      _ ≤ σ' := inf_le_left
+
+/-- Proposition 40.2: in a direct decomposition, the second summand is the
+meet of `τ` with the pseudocomplement of the first summand. -/
+theorem eq_inf_compl_of_directDecomposition {τ σ σ' : α}
+    (h : IsDirectDecomposition τ σ σ') : σ' = τ ⊓ σᶜ :=
+  eq_inf_compl_of_sup_eq h.1 h.2
+
+end TorsionBook.Chapter40
+
+end
+\end{leancode}

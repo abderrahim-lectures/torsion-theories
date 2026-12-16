@@ -1,0 +1,454 @@
+\chapter{Relatively finitely generated modules}\label{chap:17}
+
+\makeatletter
+\@ifundefined{definitionstar}{\theoremstyle{definition}\newtheorem*{definitionstar}{Definition}}{}
+\@ifundefined{examplestar}{\theoremstyle{definition}\newtheorem*{examplestar}{Example}}{}
+\@ifundefined{remarkstar}{\theoremstyle{remark}\newtheorem*{remarkstar}{Remark}}{}
+\makeatother
+
+Finitely generated modules are fundamental in module theory. For a torsion
+theory $\tau$, we can weaken the notion by allowing a generating set to work
+only modulo $\tau$-torsion. This gives the $\tau$-finitely generated modules.
+The class is closed under extensions and quotients, and it is tied to
+torsionfree quotients, injective hulls, pullbacks, direct sums and tensor
+products. We follow Golan \cite[Chapter 17]{Golan1986}.
+
+Throughout, $R$ is an associative ring with $1$, all modules are unital left
+$R$-modules, and $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$. We write
+$T_\tau(M)$ for the $\tau$-torsion submodule of $M$ and
+$U_\tau(M)=M/T_\tau(M)$. We also write $E_\tau(M)$ for the $\tau$-injective
+hull of $M$ \cite[Chapter 8]{Golan1986}. Recall from
+\cite[Chapters 1, 5, 6, 10, and 15]{Golan1986} that a submodule $N$ of $M$ is
+$\tau$-dense in $M$ when $M/N$ is $\tau$-torsion, that $N$ is $\tau$-pure in
+$M$ when $M/N$ is $\tau$-torsionfree, and that a module is absolutely
+$\tau$-pure when it is both $\tau$-torsionfree and $\tau$-injective.
+The two extreme torsion theories are $\chi$, the improper torsion theory of
+\cite[Example 1.4]{Golan1986}, and $\xi$, the trivial torsion theory of
+\cite[Example 1.5]{Golan1986}. For $\chi$ every module is $\chi$-torsion.
+For $\xi$ the only $\xi$-torsion module is $0$.
+
+\section{Finitely generated relative to a torsion theory}\label{sec:17.1}
+
+\begin{definitionstar}
+\label{def:17.1}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. A left $R$-module $M$
+is \emph{$\tau$-finitely generated} when $M$ has a finitely generated
+$\tau$-dense submodule.
+\end{definitionstar}
+
+A submodule $N$ of $M$ is $\tau$-dense in $M$ exactly when $M/N$ is
+$\tau$-torsion. The following examples show how the definition behaves for
+the extreme torsion theories and for the Goldie torsion theory.
+
+\begin{example}\label{ex:17.1}
+Every left $R$-module is $\chi$-finitely generated; only finitely generated
+left $R$-modules are $\xi$-finitely generated.
+\end{example}
+
+\begin{proof}
+For $\chi$, every module is $\chi$-torsion. Hence every submodule of a module
+is $\chi$-dense, and in particular the zero submodule is a finitely generated
+$\chi$-dense submodule. For $\xi$, the only $\xi$-torsion module is $0$. Thus
+a submodule $N$ of $M$ is $\xi$-dense in $M$ exactly when $M/N=0$, that is,
+when $N=M$. Therefore $M$ is $\xi$-finitely generated exactly when $M$ is
+finitely generated.
+\end{proof}
+
+\begin{example}[Goodearl, 1976]\label{ex:17.2}
+A left $R$-module $M$ is \emph{essentially finitely generated} when $M$ has a
+finitely generated large submodule. Essentially finitely generated left
+$R$-modules are $\tau_G$-finitely generated. The converse is false unless the
+ring $R$ is left nonsingular.
+\end{example}
+
+Indeed, a $\tau_G$-torsionfree module has large submodules equal to its
+$\tau_G$-dense submodules by Proposition~5.7 of \cite{Golan1986}. Goodearl
+[1976] proved the stated relation with essential finite generation; see
+\cite[Chapter 17]{Golan1986} for the reference.
+
+\begin{example}[Osofsky, 1966; Martinez, 1982]\label{ex:17.3}
+Let $p$ be a prime integer, let $G=\mathbf{Z}(p^\infty)$ be the Pr\"ufer
+$p$-group, and let $S=\operatorname{End}(G)$ be the ring of $p$-adic
+integers. Let $R$ be the trivial extension of $S$ by $G$. Then the ideal
+$(0)\times G$ of $R$ is not finitely generated, but it is $\tau$-finitely
+generated for every nontrivial torsion theory $\tau$ on $R$-$\mathbf{Mod}$.
+\end{example}
+
+The trivial extension is the ring $R=S\oplus G$ with multiplication
+\[
+  (s,g)(s',g')=(ss',sg'+gs').
+\]
+The ideal $(0)\times G$ has square zero. It is not finitely generated as an
+$R$-module, because $G$ is not finitely generated over $S$. The cited papers
+show that it becomes $\tau$-finitely generated for every nontrivial torsion
+theory on $R$-$\mathbf{Mod}$; see \cite[Chapter 17]{Golan1986}.
+
+We now prove the main closure properties of $\tau$-finitely generated
+modules.
+
+\begin{proposition}\label{prop:17.4}
+Let $\tau$ be a torsion theory defined on $R$-$\mathbf{Mod}$ and let $N$ be a
+submodule of a left $R$-module $M$.
+\begin{enumerate}[label=(\arabic*)]
+  \item If $N$ and $M/N$ are both $\tau$-finitely generated, so is $M$.
+  \item If $M$ is $\tau$-finitely generated, so is $M/N$.
+  \item $M$ is $\tau$-finitely generated if and only if $U_\tau(M)$ is.
+  \item If $M$ is $\tau$-finitely generated, so is
+  $E_\tau(U_\tau(M))$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Choose elements $x_1,\ldots,x_n\in N$ and $m_1,\ldots,m_k\in M$ such
+that
+\[
+  N'=\sum_{i=1}^{n}Rx_i
+  \quad\text{and}\quad
+  M'/N=\sum_{j=1}^{k}R(m_j+N)
+\]
+are $\tau$-dense submodules of $N$ and $M/N$, respectively. Here $M'$ is the
+preimage of $M'/N$ in $M$. Put
+\[
+  M''=N'+\sum_{j=1}^{k}Rm_j.
+\]
+Then $M''$ is a finitely generated submodule of $M$, and $M''\subseteq M'$.
+The quotient $M'/M''$ is a homomorphic image of $N/N'$ under the map
+$n+N'\mapsto n+M''$. Since $N/N'$ is $\tau$-torsion, the quotient $M'/M''$
+is $\tau$-torsion. The quotient $M/M'\cong (M/N)/(M'/N)$ is also
+$\tau$-torsion. From the exact sequence
+\[
+  0\longrightarrow M'/M''\longrightarrow M/M''\longrightarrow M/M'
+  \longrightarrow 0
+\]
+and the closure of $\tau$-torsion modules under extensions
+\cite[Proposition 1.7]{Golan1986}, we see that $M/M''$ is $\tau$-torsion.
+Thus $M''$ is a finitely generated $\tau$-dense submodule of $M$, and $M$ is
+$\tau$-finitely generated.
+
+(2) Let $M'$ be a finitely generated $\tau$-dense submodule of $M$, and let
+$v\colon M\to M/N$ be the canonical surjection. Then $M'v$ is a finitely
+generated submodule of $M/N$. Also
+\[
+  (M/N)/M'v\cong M/(M'+N),
+\]
+which is a quotient of the $\tau$-torsion module $M/M'$. Hence $M'v$ is
+$\tau$-dense in $M/N$, and $M/N$ is $\tau$-finitely generated.
+
+(3) Consider the exact sequence
+\[
+  0\longrightarrow T_\tau(M)\longrightarrow M\longrightarrow U_\tau(M)
+  \longrightarrow 0.
+\]
+The module $T_\tau(M)$ is always $\tau$-finitely generated: its zero
+submodule is finitely generated and $\tau$-dense, because $T_\tau(M)$ is
+$\tau$-torsion. Hence (1) and (2) show that $M$ is $\tau$-finitely
+generated if and only if $U_\tau(M)$ is.
+
+(4) By (3), it suffices to assume that $M$ is $\tau$-torsionfree. In this
+case $U_\tau(M)=M$, and we have an exact sequence
+\[
+  0\longrightarrow M\longrightarrow E_\tau(M)\longrightarrow E_\tau(M)/M
+  \longrightarrow 0.
+\]
+By definition of the $\tau$-injective hull, $M$ is $\tau$-dense in
+$E_\tau(M)$. Thus $E_\tau(M)/M$ is $\tau$-torsion, and hence is always
+$\tau$-finitely generated. If $M$ is $\tau$-finitely generated, then (1)
+shows that $E_\tau(M)$ is $\tau$-finitely generated.
+\end{proof}
+
+\lean{TorsionBook.Chapter17.finite_of_finite_submodule_quotient}
+\leancaption{Lean proof of Proposition~\ref{prop:17.4}(1) for the trivial torsion theory}
+\begin{leancode}
+-- Lean proof of Proposition 17.4(1) for the trivial torsion theory.
+import Mathlib.Algebra.Module.Submodule.Lattice
+import Mathlib.Algebra.Module.Submodule.Map
+import Mathlib.Algebra.Module.Submodule.Ker
+import Mathlib.Algebra.Module.LinearMap.Basic
+import Mathlib.RingTheory.Finiteness.Basic
+import Mathlib.RingTheory.Finiteness.Finsupp
+
+namespace TorsionBook.Chapter17
+
+variable {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
+
+/-- If a submodule `N` and the quotient `M ⧸ N` are finitely generated, then
+`M` is finitely generated. This is the case `τ = ξ` of Proposition 17.4(1). -/
+theorem finite_of_finite_submodule_quotient (N : Submodule R M)
+    [Module.Finite R N] [Module.Finite R (M ⧸ N)] :
+    Module.Finite R M :=
+  Module.Finite.of_submodule_quotient N
+
+end TorsionBook.Chapter17
+\end{leancode}
+
+\lean{TorsionBook.Chapter17.finite_quotient}
+\leancaption{Lean proof of Proposition~\ref{prop:17.4}(2) for the trivial torsion theory}
+\begin{leancode}
+-- Lean proof of Proposition 17.4(2) for the trivial torsion theory.
+import Mathlib.Algebra.Module.Submodule.Lattice
+import Mathlib.Algebra.Module.Submodule.Map
+import Mathlib.Algebra.Module.Submodule.Ker
+import Mathlib.Algebra.Module.LinearMap.Basic
+import Mathlib.RingTheory.Finiteness.Basic
+
+namespace TorsionBook.Chapter17
+
+variable {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
+
+/-- A quotient of a finitely generated module is finitely generated. This is
+the case `τ = ξ` of Proposition 17.4(2). -/
+theorem finite_quotient (N : Submodule R M) [Module.Finite R M] :
+    Module.Finite R (M ⧸ N) :=
+  Module.Finite.of_surjective (Submodule.mkQ N) (Submodule.mkQ_surjective N)
+
+end TorsionBook.Chapter17
+\end{leancode}
+
+\begin{proposition}\label{prop:17.5}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. Let $R$ be a left
+noetherian ring and consider a pullback diagram in $R$-$\mathbf{Mod}$:
+\[
+  \begin{tikzcd}
+    M \arrow[r, "\beta_1"] \arrow[d, "\beta_2"'] & M_1 \arrow[d, "\alpha_1"] \\
+    M_2 \arrow[r, "\alpha_2"'] & W
+  \end{tikzcd}
+\]
+If $M_1$ and $M_2$ are both $\tau$-finitely generated, then so is $M$.
+\end{proposition}
+
+\begin{proof}
+We may assume that
+\[
+  M=\{(m_1,m_2)\in M_1\oplus M_2\mid m_1\alpha_1=m_2\alpha_2\}
+\]
+and that $\beta_1$ and $\beta_2$ are the canonical projections. For $i=1,2$,
+let $N_i$ be a finitely generated $\tau$-dense submodule of $M_i$. Then
+$N_1\oplus N_2$ is finitely generated. Since $R$ is left noetherian and
+$N_1\oplus N_2$ is finitely generated, its submodule
+\[
+  N=(N_1\oplus N_2)\cap M
+\]
+is also finitely generated.
+
+We show that $N$ is $\tau$-dense in $M$. Take an element
+$(m_1,m_2)\in M$ and put
+\[
+  I=(N_1:m_1)\cap(N_2:m_2).
+\]
+For $i=1,2$, the left ideal $(N_i:m_i)$ is $\tau$-dense in $R$, because
+$N_i$ is $\tau$-dense in $M_i$. The intersection of two $\tau$-dense left
+ideals is again $\tau$-dense; this is a basic property of the Gabriel
+filter of $\tau$-dense left ideals \cite[Chapter 4]{Golan1986}. Thus $I$ is
+a $\tau$-dense left ideal of $R$. If $a\in I$, then $am_1\in N_1$ and
+$am_2\in N_2$. Also
+\[
+  (am_1)\alpha_1=a(m_1\alpha_1)=a(m_2\alpha_2)=(am_2)\alpha_2,
+\]
+so $(am_1,am_2)\in M\cap(N_1\oplus N_2)=N$. Hence
+$I(m_1,m_2)\subseteq N$. This means that the image of $I$ in $M/N$ is zero,
+so $M/N$ is a quotient of $R/I$. Since $R/I$ is $\tau$-torsion and the
+$\tau$-torsion class is closed under quotients, $M/N$ is $\tau$-torsion.
+Thus $N$ is $\tau$-dense in $M$, and $M$ is $\tau$-finitely generated.
+\end{proof}
+
+\lean{TorsionBook.Chapter17.ker_fg_of_finite}
+\leancaption{Lean proof of the finite-generation step in Proposition~\ref{prop:17.5} for the trivial torsion theory}
+\begin{leancode}
+-- Lean proof of the finite-generation step in Proposition 17.5 for the
+-- trivial torsion theory.
+import Mathlib.Algebra.Module.Submodule.Ker
+import Mathlib.Algebra.Module.LinearMap.Basic
+import Mathlib.RingTheory.Finiteness.Basic
+import Mathlib.RingTheory.Noetherian.Basic
+
+namespace TorsionBook.Chapter17
+
+variable {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
+
+/-- The kernel of a linear map from a finitely generated module over a left
+noetherian ring is finitely generated. -/
+theorem ker_fg_of_finite {W : Type*} [AddCommGroup W] [Module R W]
+    [IsNoetherianRing R] [Module.Finite R M] (f : M →ₗ[R] W) :
+    (LinearMap.ker f).FG := by
+  exact (isNoetherian_def.mp inferInstance) (LinearMap.ker f)
+
+end TorsionBook.Chapter17
+\end{leancode}
+
+\begin{proposition}\label{prop:17.6}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $M$ be a
+$\tau$-finitely generated left $R$-module. If $\{N_i\mid i\in\Omega\}$ is a
+set of absolutely $\tau$-pure left $R$-modules, then the canonical map
+\[
+  \psi\colon\bigoplus_{i\in\Omega}\operatorname{Hom}_R(M,N_i)
+  \longrightarrow\operatorname{Hom}_R\Bigl(M,\bigoplus_{i\in\Omega}N_i\Bigr)
+\]
+is an isomorphism.
+\end{proposition}
+
+\begin{proof}
+Set $N=\bigoplus_{i\in\Omega}N_i$. The map $\psi$ sends a finite family
+$\langle\alpha_i\rangle$ to the homomorphism
+\[
+  m\longmapsto \sum_i m\alpha_i.
+\]
+Since $M$ is $\tau$-finitely generated, it has a finitely generated
+$\tau$-dense submodule $M'$. Let $\lambda\colon M'\to M$ be the inclusion.
+Then we have a commutative diagram
+\[
+  \begin{tikzcd}
+    \bigoplus_{i\in\Omega}\operatorname{Hom}_R(M,N_i)
+      \arrow[r, "\psi"] \arrow[d, "{\bigoplus_i\operatorname{Hom}(\lambda,N_i)}"']
+    & \operatorname{Hom}_R(M,N)
+      \arrow[d, "{\operatorname{Hom}(\lambda,N)}"] \\
+    \bigoplus_{i\in\Omega}\operatorname{Hom}_R(M',N_i)
+      \arrow[r, "\psi'"']
+    & \operatorname{Hom}_R(M',N).
+  \end{tikzcd}
+\]
+Since $M'$ is $\tau$-dense in $M$ and each $N_i$ is absolutely
+$\tau$-pure, the map $\operatorname{Hom}_R(\lambda,N_i)$ is an isomorphism
+for each $i$; see \cite[Chapter 10]{Golan1986}. Hence the left vertical map
+is an isomorphism. Since $N$ is a direct sum of absolutely $\tau$-pure
+modules, $N$ is $\tau$-torsionfree. The map $\operatorname{Hom}_R(\lambda,N)$
+is a monomorphism: a homomorphism from $M$ to $N$ that vanishes on the
+$\tau$-dense submodule $M'$ factors through the $\tau$-torsion module $M/M'$,
+and therefore is zero because $N$ is $\tau$-torsionfree.
+
+The module $M'$ is finitely generated. For a map from a finitely generated
+module into a direct sum, the image lies in a finite sub-sum, and a map into
+a finite direct sum is a finite family of maps into the summands. Thus $\psi'$
+is an isomorphism. Now let $f\in\operatorname{Hom}_R(M,N)$. Then
+$f\operatorname{Hom}(\lambda,N)$ lies in
+$\operatorname{Hom}_R(M',N)$. Since $\psi'$ is onto, it is the image under
+$\psi'$ of some element $g'\in\bigoplus_i\operatorname{Hom}_R(M',N_i)$.
+Because the left vertical map is an isomorphism, $g'$ is the image of some
+$g\in\bigoplus_i\operatorname{Hom}_R(M,N_i)$. By commutativity,
+$\psi(g)$ and $f$ have the same restriction to $M'$. Since
+$\operatorname{Hom}(\lambda,N)$ is injective, $\psi(g)=f$. Thus $\psi$ is
+onto. The same diagram shows that $\psi$ is injective. Hence $\psi$ is an
+isomorphism.
+\end{proof}
+
+\begin{proposition}\label{prop:17.7}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $M$ be a
+$\tau$-torsionfree left $R$-module which is an object of
+$R$-$\mathbf{Mod}$-$S$ for some ring $S$. If $W$ is an injective right
+$S$-module, then every $\tau$-finitely generated left $R$-module $N$ defines
+an epimorphism of abelian groups
+\[
+  \varphi_N\colon\operatorname{Hom}_S(M,W)\otimes_R N
+  \longrightarrow\operatorname{Hom}_S(\operatorname{Hom}_R(N,M),W)
+\]
+given by
+\[
+  \varphi_N(\alpha\otimes n)(\beta)=\alpha(n\beta).
+\]
+\end{proposition}
+
+\begin{proof}
+If $Y$ is a right $S$-module, write $Y^*=\operatorname{Hom}_S(Y,W)$. Let
+$N$ be a $\tau$-finitely generated left $R$-module. Choose a finitely
+generated $\tau$-dense submodule $N'$ of $N$, and an $R$-epimorphism
+$\psi\colon F\to N'$ from a finitely generated free left $R$-module $F$.
+
+The inclusion $\lambda\colon N'\to N$ induces a homomorphism
+\[
+  \lambda^*\colon\operatorname{Hom}_R(N,M)\longrightarrow
+  \operatorname{Hom}_R(N',M)
+\]
+by restriction. This map is injective: if a homomorphism $N\to M$ vanishes
+on $N'$, then it factors through the $\tau$-torsion module $N/N'$; since $M$
+is $\tau$-torsionfree, the homomorphism is zero. Dualizing and using that
+$W$ is injective as a right $S$-module, we get an epimorphism of abelian
+groups
+\[
+  \theta\colon\operatorname{Hom}_R(N',M)^*
+  \longrightarrow\operatorname{Hom}_R(N,M)^*.
+\]
+Because $F$ is a finitely generated free $R$-module, $\varphi_F$ is an
+isomorphism by the tensor-hom adjunction. We have a commutative diagram
+with exact rows:
+\[
+  \begin{tikzcd}
+    M^*\otimes_R F \arrow[r] \arrow[d, "{\varphi_F}"']
+    & M^*\otimes_R N' \arrow[r] \arrow[d, "{\varphi_{N'}}"']
+    & 0 \\
+    \operatorname{Hom}_R(F,M)^* \arrow[r]
+    & \operatorname{Hom}_R(N',M)^* \arrow[r]
+    & 0
+  \end{tikzcd}
+\]
+Here $M^*=\operatorname{Hom}_S(M,W)$. The top row is right exact because
+tensor product is right exact. The bottom row is exact: applying
+$\operatorname{Hom}_S(-,W)$ to the inclusion
+$\operatorname{Hom}_R(N',M)\to\operatorname{Hom}_R(N,M)$ gives a
+surjection by injectivity of $W$. Since $\varphi_F$ is an isomorphism, the
+diagram shows that $\varphi_{N'}$ is an epimorphism.
+
+Finally, the identity
+\[
+  \varphi_N\circ(M^*\otimes\lambda)=\theta\circ\varphi_{N'}
+\]
+holds on simple tensors. The maps $\theta$ and $\varphi_{N'}$ are
+epimorphisms, and $M^*\otimes\lambda$ is the image map under tensoring the
+inclusion $\lambda$. Therefore $\varphi_N$ is an epimorphism. The formula
+$\varphi_N(\alpha\otimes n)(\beta)=\alpha(n\beta)$ gives the stated map.
+\end{proof}
+
+\subsection*{Exercises}
+
+\begin{exercise}[Van Oystaeyen \& Verschoren, 1983a]\label{ex:17.101}
+Let $R$ be a commutative noetherian ring and let $\tau$ be a torsion theory
+on $R$-$\mathbf{Mod}$. Let $A$ be a $\tau$-torsionfree central $R$-algebra.
+Show that $A$ is $\tau$-finitely generated if and only if it is finitely
+generated.
+\end{exercise}
+
+\begin{exercise}[Manocha, 1973]\label{ex:17.102}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $M$ be a
+projective left $R$-module. Show that $M=T_\tau(M)+N$, where $N$ is a
+finitely generated submodule of $M$.
+\end{exercise}
+
+\begin{exercise}[Manocha, 1973]\label{ex:17.103}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $N$ be a
+submodule of a left $R$-module $M$. If there exists an element $m$ of $M$
+such that $N+Rm$ and $(N:m)$ are both $\tau$-finitely generated, show that
+$N$ is $\tau$-finitely generated.
+\end{exercise}
+
+\begin{exercise}[Manocha, 1973]\label{ex:17.104}
+Let $R$ be a commutative ring and let $\tau$ be a torsion theory on
+$R$-$\mathbf{Mod}$. Show that any ideal of $R$ which is maximal among all
+ideals which are not $\tau$-finitely generated is prime.
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\begin{itemize}
+  \item \ref{ex:17.101}: Let $N$ be a finitely generated $\tau$-dense
+  $R$-submodule of $A$. Since $A$ is a central $R$-algebra, $A=AN$. Use the
+  finite generating set of $N$ and the finite set of algebra generators of
+  $A$ over $R$ to get a finite generating set of $A$ as an $R$-module. The
+  converse is Example~\ref{ex:17.1}.
+  \item \ref{ex:17.102}: Choose a finitely generated $\tau$-dense submodule
+  $N$ of $M$. Since $M$ is projective, the surjection $M\to M/T_\tau(M)$
+  splits on the submodule image of $N$, so $M$ is the sum of $T_\tau(M)$ and
+  a finitely generated submodule.
+  \item \ref{ex:17.103}: Apply Proposition~\ref{prop:17.4}(1) to the exact
+  sequence
+  \[
+    0\longrightarrow N\cap Rm\longrightarrow N+Rm\longrightarrow R/(N:m)
+    \longrightarrow 0.
+  \]
+  The module $N\cap Rm$ is a submodule of the cyclic module $Rm$; use
+  $(N:m)$ to show that $N\cap Rm$ is $\tau$-finitely generated. Then apply
+  Proposition~\ref{prop:17.4}(1) again.
+  \item \ref{ex:17.104}: Let $I$ be maximal among ideals that are not
+  $\tau$-finitely generated. If $I$ is not prime, choose $a,b\in R$ with
+  $ab\in I$ and $a,b\notin I$. The ideals $I+Ra$ and $I+Rb$ are strictly
+  larger than $I$, hence $\tau$-finitely generated. Use the exact sequence
+  relating $I$ to $(I:a)$ and the preceding exercise, as in the proof that a
+  maximal non-finitely-generated ideal is prime.
+\end{itemize}

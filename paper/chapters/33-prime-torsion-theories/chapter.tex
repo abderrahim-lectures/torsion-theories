@@ -1,0 +1,1044 @@
+\chapter{Prime torsion theories}
+\label{chap:33}
+
+Prime torsion theories play the role of points in the topology of R-tors.
+We define them, construct a canonical module for each prime, and study their
+order. We follow Golan \cite[Chapter 33]{Golan1986}.
+
+Recall from Chapter 14 of \cite{Golan1986} that a nonzero module \(M\) is
+\emph{cocritical} when it is \(\tau\)-cocritical for some torsion theory
+\(\tau\). Thus \(M\) is \(\tau\)-torsionfree, and every nonzero submodule
+of \(M\) is \(\tau\)-dense. Equivalently, every proper quotient of \(M\) is
+\(\tau\)-torsion. A torsion theory is \emph{simple} when it has the form
+\(\xi(M)\) with \(M\) simple. We write \(\pi^{\perp}=(\xi:\pi)\) for the
+pseudocomplement of \(\pi\) in R-tors. Thus \(\pi^{\perp}\) is the largest
+torsion theory disjoint from \(\pi\).
+
+\begin{definition}[Prime torsion theory]
+\label{def:33.1}
+A torsion theory \(\pi\) on \(R\)-mod is \emph{prime} if
+\[
+  \pi=\chi(M)
+\]
+for some cocritical left \(R\)-module \(M\). The set of all prime elements of
+R-tors is called the \emph{left spectrum} of \(R\), and is denoted by
+\(\mathrm{R\text{-}sp}\).
+\end{definition}
+
+Since cocritical modules are uniform, Proposition \ref{prop:32.2} shows
+that every prime torsion theory is irreducible. For every simple module
+\(M\), the theory \(\chi(M)\) is prime.
+
+A left \(R\)-module \(M\) is \emph{lower distinguished} if
+\(\chi(M)=\xi\), the least element of R-tors. By Proposition 2.12 of
+\cite[Chapter 2]{Golan1986}, this happens exactly when every simple left
+\(R\)-module embeds into \(M\). A simple module is lower distinguished if
+and only if all simple left \(R\)-modules are isomorphic to it. A ring
+\(R\) is \emph{left local} when all simple left \(R\)-modules are
+isomorphic.
+
+\section{Prime theories and local rings}
+\label{sec:33.1}
+
+\begin{proposition}[Golan 33.1]
+\label{prop:33.1}
+A ring \(R\) is left local if and only if \(\xi\) is a prime torsion
+theory.
+\end{proposition}
+
+\begin{proof}
+Assume that \(R\) is left local, and let \(M\) be a simple left
+\(R\)-module. Then every simple module is isomorphic to \(M\), so \(M\) is
+lower distinguished and \(\chi(M)=\xi\). Since \(M\) is cocritical,
+\(\xi\) is prime.
+
+Conversely, assume that \(\xi\) is prime, and let \(M\) be
+\(\xi\)-cocritical. Then \(\chi(M)=\xi\) by Proposition \ref{prop:33.4},
+so \(M\) is simple. If \(N\) is a simple module not isomorphic to \(M\),
+then Proposition 2.11 of \cite[Chapter 2]{Golan1986} gives
+\[
+  \xi(N)<\chi(M)=\xi,
+\]
+which is impossible. Thus all simple left \(R\)-modules are isomorphic,
+and \(R\) is left local.
+\end{proof}
+
+\begin{example}[Golan 33.2]
+\label{ex:33.1}
+If \(R\) is a commutative local ring, then the full ring of \(n\times n\)
+matrices over \(R\) is left local for every \(n\geq1\).
+\end{example}
+
+\begin{example}[Golan 33.3, Cozzens 1970]
+\label{ex:33.2}
+Let \(F\) be the algebraic closure of the field \(\mathbb{Z}/2\mathbb{Z}\),
+and let \(\theta\) be the Frobenius automorphism of \(F\). Let
+\(S=F[t,\theta]\) be the ring of twisted polynomials in an indeterminate
+\(t\) over \(F\), and let \(A\) be the multiplicative set of all
+nonnegative powers of \(t\). Then one can define a ring structure on
+\[
+  R=\{s/a\mid s\in S,\ a\in A\}.
+\]
+The ring \(R\) is a left local principal left and right ideal domain, and
+it is not a division ring.
+\end{example}
+
+\begin{proposition}[Golan 33.4]
+\label{prop:33.4}
+If \(\pi\) is a prime torsion theory on \(R\)-mod, then a cocritical left
+\(R\)-module \(M\) is \(\pi\)-cocritical if and only if \(\pi=\chi(M)\).
+\end{proposition}
+
+\begin{proof}
+Since \(\pi\) is prime, we have \(\pi=\chi(M')\) for some cocritical
+module \(M'\). Assume that \(M\) is \(\pi\)-cocritical. Then \(M\) is
+\(\pi\)-torsionfree, so there is a nonzero \(R\)-homomorphism
+\(\alpha\colon M\to E(M')\). This map is monic because \(M\) is
+\(\pi\)-cocritical and \(E(M')\) is \(\pi\)-torsionfree. Since
+\(E(M')\) is indecomposable, this gives \(E(M)\cong E(M')\), and hence
+\(\pi=\chi(M)\). Conversely, if \(\pi=\chi(M)\), then \(M\) is
+\(\pi\)-cocritical by Proposition 14.25 of \cite[Chapter 14]{Golan1986}.
+\end{proof}
+
+\begin{proposition}[Golan 33.5]
+\label{prop:33.5}
+If \(\pi\) is a prime torsion theory on \(R\)-mod, then there exists a
+left \(R\)-module \(C(\pi)\), unique up to isomorphism, such that:
+\begin{enumerate}[label=(\arabic*)]
+  \item \(C(\pi)\) is \(\pi\)-cocritical; and
+  \item every \(\pi\)-cocritical left \(R\)-module is isomorphic to a
+        submodule of \(C(\pi)\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let \(N\) be a \(\pi\)-cocritical left \(R\)-module. By Proposition 14.12
+of \cite[Chapter 14]{Golan1986}, \(E(N)\) has a unique maximal
+\(\pi\)-cocritical submodule \(C(\pi)\). This is the sum of all
+\(\pi\)-cocritical submodules of \(E(N)\).
+
+Let \(N'\) be another \(\pi\)-cocritical module. Then
+\(\operatorname{Hom}_R(N',E(N))\neq(0)\). Any nonzero
+\(R\)-homomorphism \(N'\to E(N)\) is monic, because \(E(N)\) is
+\(\pi\)-torsionfree. Hence \(N'\) is isomorphic to a submodule of
+\(C(\pi)\). Uniqueness up to isomorphism follows by applying condition
+(2) to two solutions.
+\end{proof}
+
+\begin{example}[Golan 33.6]
+\label{ex:33.3}
+If \(R\) is left local, then \(C(\xi)\) is simple. Let \(N\) be a simple
+left \(R\)-module. Then \(N\) is isomorphic to a submodule \(N'\) of
+\(C(\xi)\). Moreover, \(C(\xi)/N'\) is \(\xi\)-torsion and hence must be
+zero. Thus \(N'=C(\xi)\), and \(C(\xi)\) is simple.
+\end{example}
+
+\begin{example}[Golan 33.7, Shapiro 1985]
+\label{ex:33.4}
+If \(R\) is left noetherian and \(\pi\) is a prime torsion theory, then
+\(C(\pi)\) is a uniform left \(R\)-module of Krull dimension. Hence it has
+a nonzero \(k\)-critical submodule for some ordinal \(k\). Moreover, all
+critical submodules of \(C(\pi)\) have the same Krull dimension. We use
+Example 14.24 of \cite[Chapter 14]{Golan1986}.
+
+Suppose that \(\pi\) is stable. We claim that \(C(\pi)\) is itself
+\(k\)-critical, where \(k\) is the Krull dimension of \(C(\pi)\). Assume
+that this fails. Then \(C(\pi)\) has a submodule \(N\) maximal with
+respect to the property that \(C(\pi)/N\) has Krull dimension \(k\). In
+particular, \(C(\pi)/N\) is \(k\)-critical. Since \(C(\pi)\) has a
+submodule of smaller critical dimension, there is an \(h\)-critical
+submodule \(M\) of \(C(\pi)\) with \(h<k\) \cite[Gordon \& Robson,
+1973]{Golan1986}. Because \(\pi\) is stable, there is a nonzero
+\(R\)-homomorphism \(\alpha\) from a nonzero submodule \(M'\) of
+\(C(\pi)\) to \(C(\pi)/N\). If \(\alpha\) is not monic, then its image
+has Krull dimension less than \(k\). This contradicts the
+\(k\)-criticality of \(C(\pi)/N\). Thus \(\alpha\) is monic, and
+\(C(\pi)/N\) contains a submodule isomorphic to a nonzero submodule of
+\(C(\pi)\). This is impossible because \(C(\pi)\) is
+\(\pi\)-cocritical. Therefore \(C(\pi)\), and every nonzero submodule of
+it, is \(k\)-critical. By Proposition \ref{prop:33.5}(2), every
+\(\pi\)-cocritical module is \(k\)-critical. Hence, for left noetherian
+\(R\) and stable prime \(\pi\), all \(\pi\)-cocritical modules have the
+same Krull dimension.
+\end{example}
+
+\section{The canonical module and the canonical injective}
+\label{sec:33.2}
+
+\begin{proposition}[Golan 33.8]
+\label{prop:33.8}
+If \(\pi\) is a prime torsion theory on \(R\)-mod, then:
+\begin{enumerate}[label=(\arabic*)]
+  \item \(C(\pi)\) is \(\pi\)-injective, and no proper nonzero submodule
+        of \(C(\pi)\) is \(\pi\)-injective;
+  \item any absolutely \(\pi\)-pure \(\pi\)-cocritical left \(R\)-module
+        is isomorphic to \(C(\pi)\);
+  \item the endomorphism ring of \(C(\pi)\) is a division ring;
+  \item \((0:C(\pi))=\pi\text{-rad}(R)\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) By Corollary 14.5 of \cite[Chapter 14]{Golan1986},
+\(E_{\pi}(C(\pi))\) is also a \(\pi\)-cocritical submodule of
+\(E(C(\pi))\). By the construction of \(C(\pi)\), this gives
+\(C(\pi)=E_{\pi}(C(\pi))\), so \(C(\pi)\) is \(\pi\)-injective.
+Suppose that \(N\) is a proper nonzero \(\pi\)-injective submodule of
+\(C(\pi)\). Since \(N\) is \(\pi\)-injective, it is \(\pi\)-pure in
+\(C(\pi)\). The identity map on \(N\) extends to an
+\(R\)-homomorphism \(\alpha\colon C(\pi)\to N\). This makes \(N\) a direct
+summand of \(C(\pi)\), contradicting the fact that \(C(\pi)\) is uniform.
+
+(2) Let \(N\) be absolutely \(\pi\)-pure and \(\pi\)-cocritical. By
+Proposition \ref{prop:33.5}, \(N\) is isomorphic to a submodule \(N'\) of
+\(C(\pi)\). By Proposition 10.1 of \cite[Chapter 10]{Golan1986}, \(N'\)
+is \(\pi\)-pure in \(C(\pi)\). Since \(C(\pi)\) is \(\pi\)-cocritical,
+this implies \(N'=C(\pi)\). Hence \(N\cong C(\pi)\).
+
+(3) By the proof of Proposition 14.26 of \cite[Chapter 14]{Golan1986},
+there is a submodule \(M'\) of \(E_{\pi}(C(\pi))\) containing \(C(\pi)\)
+whose endomorphism ring is a division ring. By (1),
+\(C(\pi)=E_{\pi}(C(\pi))\), so this is the endomorphism ring of
+\(C(\pi)\).
+
+(4) This follows from (2) and Proposition 24.5 of \cite[Chapter
+24]{Golan1986}.
+\end{proof}
+
+For a prime torsion theory \(\pi\), every \(\pi\)-cocritical module has
+injective hull isomorphic to \(E(C(\pi))\). We write
+\[
+  E(\pi)=E(C(\pi))
+\]
+and call it the \emph{canonical member} of \(\pi\). It is an
+indecomposable injective module, unique up to isomorphism.
+
+\begin{proposition}[Golan 33.9]
+\label{prop:33.9}
+If \(R\) is a left stable ring and \(\pi,\pi'\) are prime torsion
+theories on \(R\)-mod, then
+\[
+  Q_{\pi'}(E(\pi))=
+  \begin{cases}
+    E(\pi), & \pi\geq\pi',\\
+    (0), & \text{otherwise}.
+  \end{cases}
+\]
+\end{proposition}
+
+\begin{proof}
+If \(\pi\geq\pi'\), then \(E(\pi)\) is \(\pi\)-torsionfree and hence
+\(\pi'\)-torsionfree. Therefore \(Q_{\pi'}(E(\pi))\) is the
+\(\pi'\)-injective hull of \(E(\pi)\), and so equals \(E(\pi)\). If
+\(\pi\ngeq\pi'\), then \(E(\pi)\) is not \(\pi'\)-torsionfree. Since
+\(\pi'\) is stable, \(E(\pi)\) is \(\pi'\)-torsion, and hence
+\(Q_{\pi'}(E(\pi))=(0)\).
+\end{proof}
+
+The set \(\mathrm{R\text{-}sp}\) is only partially ordered in general. It
+is not always a sublattice of R-tors.
+
+\section{Minimal primes and simple modules}
+\label{sec:33.3}
+
+\begin{proposition}[Golan 33.10]
+\label{prop:33.10}
+If \(\pi\in\mathrm{R\text{-}sp}\) satisfies \(\pi^{\perp}>\xi\), then
+\(\pi\) is a minimal element of \(\mathrm{R\text{-}sp}\).
+\end{proposition}
+
+\begin{proof}
+Suppose that there is a prime torsion theory \(\sigma\) with
+\(\sigma<\pi\). Then
+\[
+  \pi\wedge\pi^{\perp}=\xi<\sigma.
+\]
+Since \(\pi\) is irreducible and \(\pi\nleq\sigma\), Proposition
+\ref{prop:32.1} gives \(\pi^{\perp}\leq\sigma\). As \(\sigma\leq\pi\), we
+deduce \(\pi^{\perp}=\pi^{\perp}\wedge\pi=\xi\), contrary to
+\(\pi^{\perp}>\xi\). Thus \(\pi\) is minimal in
+\(\mathrm{R\text{-}sp}\).
+\end{proof}
+
+\begin{corollary}[Golan 33.11]
+\label{cor:33.11}
+The following conditions are equivalent for a prime torsion theory
+\(\pi\) on \(R\)-mod:
+\begin{enumerate}[label=(\arabic*)]
+  \item \(\pi=\chi(M)\) for some simple left \(R\)-module \(M\);
+  \item \(\pi\) is a minimal element of \(\mathrm{R\text{-}sp}\), and
+        there is a decisive \(\pi\)-cocritical left \(R\)-module.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1)\(\Rightarrow\)(2): Let \(M\) be simple and \(\pi=\chi(M)\). Then
+\(\pi\wedge\xi(M)=\xi\), so
+\[
+  \xi<\xi(M)\leq\chi(M)^{\perp}.
+\]
+By Proposition \ref{prop:33.10}, \(\pi\) is minimal in
+\(\mathrm{R\text{-}sp}\). Also \(M\) is a decisive
+\(\pi\)-cocritical module, because simple modules are decisive and
+\(\pi=\chi(M)\).
+
+(2)\(\Rightarrow\)(1): Let \(N\) be a decisive \(\pi\)-cocritical module.
+Choose \(0\neq x\in N\), and let \(I=(0:x)\). Let \(H\) be a maximal left
+ideal of \(R\) containing \(I\). Then \(N\) is not
+\(\chi(R/H)\)-torsion: the map \(Rx\to R/H\) sending \(x\) to \(1+H\) is
+well defined and nonzero, while \(R/H\) is torsionfree for its own
+\(\chi\)-theory. By decisiveness, \(N\) is \(\chi(R/H)\)-torsionfree, and
+hence \(\pi=\chi(N)\geq\chi(R/H)\). But \(\chi(R/H)\) is prime because
+\(R/H\) is simple. Minimality of \(\pi\) gives \(\pi=\chi(R/H)\), and
+(1) follows.
+\end{proof}
+
+As a consequence of Proposition 14.8 of \cite[Chapter 14]{Golan1986}, if
+\(\tau\) is a prime jansian torsion theory on \(R\)-mod, then
+\(\tau=\chi(M)\) for a simple left \(R\)-module \(M\). Thus
+\(\mathrm{R\text{-}sp}\cap\mathrm{R\text{-}jans}\) is contained in the
+set of minimal elements of \(\mathrm{R\text{-}sp}\).
+
+\begin{proposition}[Golan 33.12]
+\label{prop:33.12}
+Let \(\pi\) be a prime torsion theory on \(R\)-mod and let \(I\) be a left
+ideal of \(R\). Then \(I\) is not \(\pi\)-dense in \(R\) if and only if
+there exists \(a\in R\setminus I\) such that \([Ra+I]/I\) has a
+\(\pi\)-cocritical homomorphic image.
+\end{proposition}
+
+\begin{proof}
+Assume that \(I\) is not \(\pi\)-dense in \(R\), and let \(M\) be a
+\(\pi\)-cocritical module. Then there is a nonzero \(R\)-homomorphism
+\[
+  \alpha\colon R/I\longrightarrow E(M).
+\]
+Because \(M\) is large in \(E(M)\), there is \(a\in R\setminus I\) such
+that \(0\neq(a+I)\alpha\in M\). Then \(Ra\alpha\) is a nonzero
+submodule of \(M\), and hence is \(\pi\)-cocritical. It is a homomorphic
+image of \([Ra+I]/I\).
+
+Conversely, assume that \(I\) is \(\pi\)-dense in \(R\). Then \(R/I\) is
+\(\pi\)-torsion. For every \(a\in R\), the module \([Ra+I]/I\) is a
+submodule of \(R/I\), hence is \(\pi\)-torsion. Every homomorphic image of
+a \(\pi\)-torsion module is \(\pi\)-torsion, so no such image can be
+\(\pi\)-cocritical.
+\end{proof}
+
+\begin{proposition}[Golan 33.13]
+\label{prop:33.13}
+The following conditions are equivalent for prime torsion theories
+\(\pi\) and \(\pi'\) on \(R\)-mod:
+\begin{enumerate}[label=(\arabic*)]
+  \item \(\pi\geq\pi'\);
+  \item any \(\pi\)-cocritical left \(R\)-module \(M\) has a nonzero
+        submodule having a \(\pi'\)-cocritical homomorphic image.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)\(\Rightarrow\)(2): Let \(M\) be \(\pi\)-cocritical and let \(M'\)
+be \(\pi'\)-cocritical. Since \(\pi\geq\pi'\), \(M\) is
+\(\pi'\)-torsionfree. Hence there is a nonzero \(R\)-homomorphism
+\(\alpha\colon M\to E(M')\). Put \(N=M'\alpha^{-1}\). Then \(N\) is a
+nonzero submodule of \(M\), so \(N\) is \(\pi\)-cocritical. Moreover,
+\(N\alpha\) is a nonzero submodule of \(M'\), so it is
+\(\pi'\)-cocritical.
+
+(2)\(\Rightarrow\)(1): Let \(M\) be \(\pi\)-cocritical. If \(M\) were not
+\(\pi'\)-torsionfree, then \(T_{\pi'}(M)\neq(0)\). Let \(N\) be a nonzero
+submodule of \(T_{\pi'}(M)\). Then \(N\) is a nonzero submodule of \(M\),
+so \(N\) is \(\pi\)-cocritical. By (2), \(N\) has a nonzero submodule
+with a \(\pi'\)-cocritical homomorphic image. This is impossible, because
+\(N\) is \(\pi'\)-torsion and every homomorphic image of \(N\) is
+\(\pi'\)-torsion. Therefore \(M\) is \(\pi'\)-torsionfree, and
+\(\pi=\chi(M)\geq\pi'\).
+\end{proof}
+
+\begin{corollary}[Golan 33.14]
+\label{cor:33.14}
+If \(\pi\) and \(\pi'\) are distinct prime torsion theories on \(R\)-mod,
+then \(\pi>\pi'\) implies that there exist prime torsion theories
+\(\pi_0,\ldots,\pi_n\) on \(R\)-mod such that:
+\begin{enumerate}[label=(\arabic*)]
+  \item \(\pi_0=\pi\) and \(\pi_n=\pi'\);
+  \item for each \(1\leq i\leq n\), there is a left \(R\)-module \(M_i\)
+        having a large \(\pi_{i-1}\)-cocritical submodule \(N_i\) such that
+        \(M_i/N_i\) is \(\pi_i\)-cocritical.
+\end{enumerate}
+The converse holds if the torsion theories \(\pi_0,\ldots,\pi_n\) are all
+stable.
+\end{corollary}
+
+\begin{proof}
+For the forward implication, Proposition \ref{prop:33.13} gives a nonzero
+submodule \(N\) of a \(\pi\)-cocritical module \(M\) and a quotient
+\(N/K\) which is \(\pi'\)-cocritical. If \(K=0\), then \(N\) is both
+\(\pi\)-cocritical and \(\pi'\)-cocritical, so \(\pi=\pi'\) by
+Proposition \ref{prop:33.4}, contrary to the hypothesis. Hence \(K\neq0\).
+Then \(N\) and \(K\) are \(\pi\)-cocritical. Also \(K\) is large in
+\(N\), because \(N\) is uniform. Taking \(M_1=N\), \(N_1=K\), and
+\(n=1\) gives the result. For higher \(n\), join such steps.
+
+Conversely, assume that there is a set
+\(\{\pi_0,\ldots,\pi_n\}\) of stable prime torsion theories satisfying
+(1) and (2). We prove by induction on \(n\) that \(\pi_0>\pi_n\). For
+\(n=1\), there is a module \(M\) with a large \(\pi\)-cocritical
+submodule \(N\) such that \(M/N\) is \(\pi'\)-cocritical. Since \(N\) is
+large in \(M\), we have \(E(N)=E(M)\). The canonical projection
+\(M\to M/N\) extends to a nonzero \(R\)-homomorphism
+\[
+  E(N)\longrightarrow E(M/N).
+\]
+Thus \(E(N)\) is not \(\pi'\)-torsion. By stability of \(\pi'\), the
+module \(E(N)\) is \(\pi'\)-torsionfree. Since \(E(N)\) is
+\(\pi\)-cocritical and \(\pi'\) is prime, Proposition \ref{prop:33.4}
+gives \(\pi\geq\pi'\), and distinctness gives \(\pi>\pi'\).
+
+For \(n>1\), the induction hypothesis applied to
+\(\pi_0,\ldots,\pi_{n-1}\) gives \(\pi_0>\pi_{n-1}\). The case \(n=1\)
+gives \(\pi_{n-1}>\pi_n\). Transitivity gives \(\pi_0>\pi_n\).
+\end{proof}
+
+\section{Finite final subsets over left noetherian rings}
+\label{sec:33.4}
+
+Recall that a subset \(U\subseteq\mathrm{R\text{-}sp}\) is \emph{final}
+when every element of \(\mathrm{R\text{-}sp}\) is below some element of
+\(U\).
+
+\begin{proposition}[Golan 33.15]
+\label{prop:33.15}
+If \(R\) is a left noetherian ring, then \(\mathrm{R\text{-}sp}\) has a
+finite final subset.
+\end{proposition}
+
+\begin{proof}
+Since \(R\) is left noetherian, it has a maximal nilpotent ideal \(I\).
+By Example 4.10 of \cite[Chapter 4]{Golan1986}, \(I\) is not
+\(\tau\)-dense in \(R\) for any proper torsion theory \(\tau\). There is
+a finite set \(\{H_1,\ldots,H_n\}\) of ideals of \(R\) such that none of
+the \(H_j\) is the intersection of two properly larger ideals and
+\[
+  I=\bigcap_{j=1}^{n}H_j
+\]
+is reduced. Then \(R/I\) embeds canonically into
+\(\bigoplus_{j=1}^{n}R/H_j\). Thus, for every proper torsion theory
+\(\tau\), there is an index \(j\) such that \(R/H_j\) is not
+\(\tau\)-torsion.
+
+Put \(S_j=R/H_j\). We first claim that \(S_j\) has no nonzero nilpotent
+ideal. Suppose that \(S_j\) has a nilpotent ideal. Then it has an ideal
+\(H/H_j\) with \(H^2\subseteq H_j\). Set
+\[
+  K/I=(H/I)\Big[\Big(\bigcap_{k\neq j}H_k\Big)/I\Big]
+\]
+in \(R/I\). Then \(K^2\subseteq H_k\) for every \(k\), and hence
+\(K^2\subseteq I\). Thus \(K\) is a nilpotent ideal of \(R\), so
+maximality of \(I\) gives \(K=I\). Then
+\[
+  H\cap\Big(H_j+\bigcap_{k\neq j}H_k\Big)=H_j+K=H_j.
+\]
+Since \(H_j\) is not the intersection of two properly larger ideals, this
+means that either \(\bigcap_{k\neq j}H_k\subseteq H_j\) or \(H=H_j\).
+The first case is impossible by the choice of the \(H_k\). Hence
+\(H=H_j\), and \((0)\) is the only nilpotent ideal of \(S_j\).
+
+Let \(\mathfrak{L}_j\) be the set of left ideals \(L\) of \(R\) such that
+\(H_j\subseteq L\) and \(L/H_j\) is large in \(S_j\). We need two
+facts.
+
+First, if \(L\in\mathfrak{L}_j\) and \(a\in R\), then
+\((L:a)\in\mathfrak{L}_j\). If \(a\in L\), then \((L:a)=R\), and the
+claim is clear. If \(a\notin L\), then \(H_ja\subseteq H_j\subseteq L\),
+so \(H_j\subseteq(L:a)\). Let \(b\in R\setminus(L:a)\). Then
+\(ba\notin H_j\). Since \(L/H_j\) is large in \(S_j\), there is
+\(r\in R\) such that \(rba+H_j\) is a nonzero element of \(L/H_j\).
+Then \(rb+H_j\) is a nonzero element of \((L:a)/H_j\). Hence
+\((L:a)/H_j\) is large in \(S_j\).
+
+Second, if \(L\in\mathfrak{L}_j\), then \(La\not\subseteq H_j\) for
+every \(a\in R\setminus H_j\). Suppose not. Choose such an \(L\) maximal
+with some \(a\in R\setminus H_j\) satisfying \(La\subseteq H_j\). Let
+\[
+  A=\{x\in R\mid Lx\subseteq H_j\}.
+\]
+Then \(H_j\subsetneq A\), and \(A/H_j\) is a right ideal of \(S_j\).
+The ideal \(A\) is not nilpotent, so \(A^2\neq H_j\). Thus there is
+\(a\in A\) with \(aA\neq H_j\). Because \(L/H_j\) is large in \(S_j\),
+there is \(r\in R\) such that \(ra+H_j\) is a nonzero element of
+\(L/H_j\). Then \(r\notin L\), since \(La\subseteq H_j\). But
+\(L+Rr\) properly contains \(L\), and \((L+Rr)a\subseteq H_j\). This
+contradicts maximality of \(L\). Thus the second fact holds.
+
+For each \(j\), let \(\pi_j=\chi(R/H_j)\). We show that every
+\(\pi_j\) is prime and that every proper torsion theory is a
+specialization of some \(\pi_j\).
+
+First, every \(L\in\mathfrak{L}_j\) is \(\pi_j\)-dense in \(R\).
+Indeed, suppose that \(\alpha\colon R/L\to E(R/H_j)\) is a nonzero
+\(R\)-homomorphism. Then there is \(r\in R\) such that
+\(0\neq(r+L)\alpha\in R/H_j\). Write \((r+L)\alpha=a+H_j\). Then
+\((L:r)\in\mathfrak{L}_j\) and \((L:r)a\subseteq H_j\), contradicting
+the second fact. Hence \(R/L\) is \(\pi_j\)-torsion.
+
+Let \(\tau\) be a proper torsion theory, and let \(K\) be the
+\(\tau\)-purification of \(H_j\) in \(R\). We claim that either
+\(K=H_j\) or \(K\in\mathfrak{L}_j\). If \(K\neq H_j\), then \(K\) is an
+ideal properly containing \(H_j\). Suppose that \(K'/H_j\) is a left
+ideal of \(S_j\) with \(K\cap K'=H_j\). Then \(KK'=H_j\), and so
+\(K(K'R)=H_j\). Thus \([K\cap(K'R)]^2=H_j\). Since \(S_j\) has no
+nonzero nilpotent ideal, \(K\cap K'R=H_j\). Because \(H_j\) is not the
+intersection of two properly larger ideals, this gives \(K'R=H_j\), and
+hence \(K'/H_j=(0)\). Thus \(K\in\mathfrak{L}_j\).
+
+Now let \(\pi_j<\pi\in\mathrm{R\text{-}sp}\). Then \(R/H_j\) is not
+\(\pi\)-torsionfree. If \(K\) is the \(\pi\)-purification of \(H_j\) in
+\(R\), then \(R/K\) is \(\pi_j\)-torsion. But \(R/K\) is
+\(\pi\)-torsionfree and hence \(\pi_j\)-torsionfree. Therefore
+\(R/H_j\) is \(\pi\)-torsion for every \(\pi>\pi_j\). Every nonzero
+left \(R\)-module has a cocritical submodule (Example 14.36 of
+\cite[Chapter 14]{Golan1986}). Hence a member \(E\) of \(\pi_j\) has a
+large submodule \(\sum N_h\) with each \(N_h\) cocritical. By
+Proposition 2.13 of \cite[Chapter 2]{Golan1986},
+\[
+  \pi_j=\bigwedge_h\chi(N_h).
+\]
+Each \(\chi(N_h)\) is prime, so
+\[
+  \pi_j=\bigwedge\{\pi\in\mathrm{R\text{-}sp}\mid \pi\geq\pi_j\}.
+\]
+Thus no prime generalization of \(\pi_j\) can be properly larger than
+\(\pi_j\). This proves that \(\pi_j\) is prime for every \(j\).
+
+If \(M_j\) is \(\pi_j\)-cocritical, then there is an \(R\)-monomorphism
+from \(M_j\) into \(E(R/H_j)\). Hence \(R/H_j\) has a
+\(\pi_j\)-cocritical submodule. Moreover, if \(N\) is a cocritical
+submodule of \(R/H_j\), then \(\chi(N)\geq\pi_j\), and the argument
+above forces \(\chi(N)=\pi_j\).
+
+We claim that \(R/H_j\) is decisive for every \(j\). Let \(\tau\) be a
+torsion theory, and assume that \(R/H_j\) is not \(\tau\)-torsionfree.
+Let \(K\) be the \(\tau\)-purification of \(H_j\) in \(R\). We have shown
+that \(K\in\mathfrak{L}_j\). Moreover, \(K/H_j\) has a
+\(\pi_j\)-cocritical submodule \(L_1/H_j\). Since \(R\) is left
+noetherian, there are \(\pi_j\)-cocritical submodules \(L_i/H_j\) with
+\(1\leq i\leq m\) such that
+\[
+  \bigoplus_{i=1}^{m}L_i/H_j
+\]
+is large in \(K/H_j\), and hence large in \(S_j\). Thus
+\(\sum_i L_i\in\mathfrak{L}_j\).
+
+Pick \(a_1\in L_1\setminus H_j\). Then \(H_j\subseteq(0:a_1)\). If
+equality holds, stop. Otherwise
+\[
+  (0:a_1)L_2\neq H_j.
+\]
+Indeed, if \((0:a_1)L_2=H_j\), then
+\([(0:a_1)R\cap L_2]^2=H_j\), and hence
+\((0:a_1)R\cap L_2=H_j\). This contradicts the fact that \(H_j\) is not
+the intersection of two properly larger ideals. Thus there is
+\(a_2\in L_2\) such that \((0:a_1)a_2\neq0\). Moreover,
+\[
+  (0:a_1)\cap(0:a_2)=(0:a_1+a_2),
+\]
+because the sum \(L_1/H_j+L_2/H_j\) is direct. Continuing in this way, we
+build a descending chain
+\[
+  (0:a_1)\supsetneq(0:a_1+a_2)\supsetneq\cdots
+\]
+which terminates at some \(b=a_1+\cdots+a_k\) with \((0:b)=H_j\). Since
+\(b\in K\), the left ideal \((0:b)\) is \(\tau\)-dense in \(R\).
+Therefore \(H_j\) is \(\tau\)-dense in \(R\), and so \(R/H_j\) is
+\(\tau\)-torsion. Thus \(R/H_j\) is decisive.
+
+Finally, let \(\pi\in\mathrm{R\text{-}sp}\). By the embedding
+\(R/I\hookrightarrow\bigoplus_j R/H_j\), there is an index \(j\) such
+that \(R/H_j\) is not \(\pi\)-torsion. Since \(R/H_j\) is decisive, it is
+\(\pi\)-torsionfree. Hence \(\pi_j=\chi(R/H_j)\geq\pi\). Therefore
+\(\{\pi_1,\ldots,\pi_n\}\) contains all maximal elements of
+\(\mathrm{R\text{-}sp}\).
+\end{proof}
+
+\section{Support, assassin, and the function \texorpdfstring{\(\mathbb{V}\)}{V}}
+\label{sec:33.5}
+
+For a left \(R\)-module \(M\), the \emph{support} of \(M\) is
+\[
+  \operatorname{supp}(M)
+  =\{\pi\in\mathrm{R\text{-}sp}\mid M\text{ is not }\pi\text{-torsion}\}.
+\]
+The \emph{assassin} of \(M\) is
+\[
+  \operatorname{ass}(M)
+  =\{\pi\in\mathrm{R\text{-}sp}\mid M\text{ has a }\pi\text{-cocritical submodule}\}.
+\]
+Clearly \(\operatorname{ass}(M)\subseteq\operatorname{supp}(M)\). If
+\(M\) is \(\pi\)-cocritical, then every nonzero submodule \(N\) of \(M\)
+satisfies \(\operatorname{ass}(N)=\{\pi\}\).
+
+For \(\tau\in\mathrm{R\text{-}tors}\), put
+\[
+  \mathbb{P}(\tau)=\{\pi\in\mathrm{R\text{-}sp}\mid \pi\geq\tau\},
+  \qquad
+  \mathbb{V}(\tau)=\mathrm{R\text{-}sp\setminus\mathbb{P}(\tau)}.
+\]
+Equivalently,
+\[
+  \mathbb{P}(\tau)=\{\chi(M)\mid M\text{ cocritical and }\tau\text{-torsionfree}\},
+\]
+and
+\[
+  \mathbb{V}(\tau)=\{\chi(M)\mid M\text{ cocritical and }\tau\text{-torsion}\}.
+\]
+Thus every torsion theory partitions \(\mathrm{R\text{-}sp}\) into the
+two disjoint pieces \(\mathbb{P}(\tau)\) and \(\mathbb{V}(\tau)\).
+
+\begin{proposition}[Golan 33.16]
+\label{prop:33.16}
+The function \(\mathbb{V}\colon\mathrm{R\text{-}tors}\to\mathcal{P}(\mathrm{R\text{-}sp})\)
+commutes with arbitrary joins and finite meets.
+\end{proposition}
+
+\begin{proof}
+Let \(U\) be a nonempty subset of R-tors. Then
+\[
+  \mathbb{P}\Big(\bigvee U\Big)
+  =\{\pi\in\mathrm{R\text{-}sp}\mid \pi\geq\tau
+    \text{ for every }\tau\in U\}
+  =\bigcap_{\tau\in U}\mathbb{P}(\tau).
+\]
+Taking complements gives
+\[
+  \mathbb{V}\Big(\bigvee U\Big)
+  =\bigcup_{\tau\in U}\mathbb{V}(\tau).
+\]
+
+Let \(\tau,\sigma\in\mathrm{R\text{-}tors}\). Since \(\tau\wedge\sigma\)
+is below both \(\tau\) and \(\sigma\), we have
+\[
+  \mathbb{P}(\tau\wedge\sigma)\supseteq
+  \mathbb{P}(\tau)\cup\mathbb{P}(\sigma).
+\]
+The reverse inclusion follows from the irreducibility of prime torsion
+theories. Indeed, if \(\pi\in\mathbb{P}(\tau\wedge\sigma)\), then
+\(\tau\wedge\sigma\leq\pi\), so \(\tau\leq\pi\) or \(\sigma\leq\pi\).
+Thus \(\mathbb{P}(\tau\wedge\sigma)
+=\mathbb{P}(\tau)\cup\mathbb{P}(\sigma)\). Taking complements gives
+\[
+  \mathbb{V}(\tau\wedge\sigma)
+  =\mathbb{V}(\tau)\cap\mathbb{V}(\sigma).
+\]
+\end{proof}
+
+\lean{TorsionBook.Chapter33.PrimeSpectrum}
+\lean{TorsionBook.Chapter33.V}
+\leancaption{Lean definitions: prime spectrum and the closed set \(\mathbb{V}(\tau)\)}
+\begin{leancode}
+-- Lean definitions: prime spectrum and the closed set V(tau).
+import Mathlib
+
+namespace TorsionBook.Chapter33
+
+universe u
+
+/-- A subset of a complete lattice whose members are meet-prime. -/
+structure PrimeSpectrum (L : Type u) [CompleteLattice L] where
+  carrier : Set L
+  isMeetPrime : ∀ {π τ σ : L},
+    π ∈ carrier → τ ⊓ σ ≤ π → τ ≤ π ∨ σ ≤ π
+
+/-- The closed set `V(τ)` of primes in the spectrum that are not above `τ`. -/
+def V {L : Type u} [CompleteLattice L] (H : PrimeSpectrum L) (τ : L) : Set L :=
+  {π | π ∈ H.carrier ∧ ¬ τ ≤ π}
+\end{leancode}
+
+\lean{TorsionBook.Chapter33.V_sSup_and_inf}
+\leancaption{Lean proof of Proposition~\ref{prop:33.16}}
+\begin{leancode}
+-- Lean proof of Proposition 33.16.
+import Mathlib
+
+namespace TorsionBook.Chapter33
+
+universe u
+
+/-- A subset of a complete lattice whose members are meet-prime. -/
+structure PrimeSpectrum (L : Type u) [CompleteLattice L] where
+  carrier : Set L
+  isMeetPrime : ∀ {π τ σ : L},
+    π ∈ carrier → τ ⊓ σ ≤ π → τ ≤ π ∨ σ ≤ π
+
+/-- The closed set `V(τ)` of primes in the spectrum that are not above `τ`. -/
+def V {L : Type u} [CompleteLattice L] (H : PrimeSpectrum L) (τ : L) : Set L :=
+  {π | π ∈ H.carrier ∧ ¬ τ ≤ π}
+
+/-- Proposition 33.16: the function `τ ↦ V(τ)` commutes with arbitrary
+joins and with finite meets. -/
+theorem V_sSup_and_inf {L : Type u} [CompleteLattice L] (H : PrimeSpectrum L) :
+    (∀ U : Set L, V H (sSup U) = ⋃ τ ∈ U, V H τ) ∧
+      (∀ τ σ : L, V H (τ ⊓ σ) = V H τ ∩ V H σ) := by
+  constructor
+  · intro U
+    ext π
+    constructor
+    · intro hπ
+      have hex : ∃ τ ∈ U, ¬ τ ≤ π := by
+        by_contra hnone
+        apply hπ.2
+        apply sSup_le
+        intro τ hτ
+        by_contra hτπ
+        exact hnone ⟨τ, hτ, hτπ⟩
+      rcases hex with ⟨τ, hτU, hτπ⟩
+      exact Set.mem_iUnion₂.mpr ⟨τ, hτU, ⟨hπ.1, hτπ⟩⟩
+    · intro hπ
+      rcases Set.mem_iUnion₂.mp hπ with ⟨τ, hτU, hπV⟩
+      refine ⟨hπV.1, ?_⟩
+      intro hs
+      exact hπV.2 ((le_sSup hτU).trans hs)
+  · intro τ σ
+    ext π
+    constructor
+    · intro hπ
+      have hτ : ¬ τ ≤ π := fun hτπ =>
+        hπ.2 (inf_le_left.trans hτπ)
+      have hσ : ¬ σ ≤ π := fun hσπ =>
+        hπ.2 (inf_le_right.trans hσπ)
+      exact ⟨⟨hπ.1, hτ⟩, ⟨hπ.1, hσ⟩⟩
+    · intro hπ
+      rcases hπ with ⟨hτ, hσ⟩
+      refine ⟨hτ.1, ?_⟩
+      intro hmeet
+      rcases H.isMeetPrime hτ.1 hmeet with h | h
+      · exact hτ.2 h
+      · exact hσ.2 h
+
+end TorsionBook.Chapter33
+\end{leancode}
+
+In general, \(\mathbb{V}\) does not commute with arbitrary meets.
+
+\begin{proposition}[Golan 33.17]
+\label{prop:33.17}
+The following conditions on a ring \(R\) are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item \(\mathbb{V}\) commutes with arbitrary meets;
+  \item every prime torsion theory on \(R\)-mod is strongly irreducible;
+  \item \(\pi\in\mathbb{V}(\pi^{\nabla})\) for every
+        \(\pi\in\mathrm{R\text{-}sp}\);
+  \item for every \(\pi\in\mathrm{R\text{-}sp}\), there exists a
+        decisive \(\pi\)-cocritical left \(R\)-module;
+  \item every cocritical left \(R\)-module has a nonzero decisive
+        submodule.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)\(\Leftrightarrow\)(2): If \(U\) is a nonempty subset of R-tors, then
+\[
+  \mathbb{V}\Big(\bigwedge U\Big)
+  =\bigcap_{\tau\in U}\mathbb{V}(\tau)
+\]
+for all \(U\) if and only if
+\[
+  \pi\geq\bigwedge U
+  \quad\Longrightarrow\quad
+  \pi\geq\tau\text{ for some }\tau\in U
+\]
+for every \(\pi\in\mathrm{R\text{-}sp}\). This is precisely strong
+irreducibility of every prime torsion theory.
+
+(2)\(\Leftrightarrow\)(3): By Proposition \ref{prop:32.7}, \(\pi\) is
+strongly irreducible if and only if \(\pi^{\nabla}\nleq\pi\). Since
+\[
+  \mathbb{V}(\pi^{\nabla})
+  =\{\sigma\in\mathrm{R\text{-}sp}\mid\pi^{\nabla}\nleq\sigma\},
+\]
+the condition \(\pi^{\nabla}\nleq\pi\) is the same as
+\(\pi\in\mathbb{V}(\pi^{\nabla})\).
+
+(3)\(\Rightarrow\)(4): Let \(\pi\in\mathrm{R\text{-}sp}\). Since
+\(\pi\in\mathbb{V}(\pi^{\nabla})\), there is a
+\(\pi^{\nabla}\)-torsion cocritical module \(M\) with \(\chi(M)=\pi\).
+Thus \(M\) is \(\pi^{\nabla}\)-torsion and \(\pi\)-torsionfree. If
+\(N\neq(0)\) is a submodule of \(M\), then \(N\) is
+\(\pi^{\nabla}\)-torsion, so \(\xi(N)\leq\pi^{\nabla}\). Also \(N\) is
+\(\pi\)-torsionfree, so \(\xi(N)\nleq\pi\). By the definition of
+\(\pi^{\nabla}\), this gives \(\pi^{\nabla}\leq\xi(N)\). Hence
+\[
+  \xi(N)=\pi^{\nabla}=\xi(M)
+\]
+for every nonzero submodule \(N\) of \(M\). Proposition
+\ref{prop:31.2} shows that \(M\) is decisive, proving (4).
+
+(4)\(\Rightarrow\)(3): Let \(\pi\in\mathrm{R\text{-}sp}\), and let \(M\)
+be decisive and \(\pi\)-cocritical. Then \(\chi(M)=\pi\) by Proposition
+\ref{prop:33.4}, and \(\pi^{\nabla}\nleq\pi\) by Proposition
+\ref{prop:32.7}. If \(M\) were \(\pi^{\nabla}\)-torsionfree, then
+\(\pi^{\nabla}\leq\chi(M)=\pi\), a contradiction. Since \(M\) is
+decisive, \(M\) is \(\pi^{\nabla}\)-torsion. Thus
+\(\pi=\chi(M)\in\mathbb{V}(\pi^{\nabla})\).
+
+(4)\(\Rightarrow\)(5): Let \(M\) be any cocritical module. By (4), there
+is a decisive \(\chi(M)\)-cocritical module \(N\). By Proposition
+\ref{prop:33.5}, \(M\) is isomorphic to a submodule \(M'\) of
+\(C(\chi(M))\), and \(N\) is isomorphic to a submodule \(N'\) of
+\(C(\chi(M))\). Since \(C(\chi(M))\) is uniform,
+\(M'\cap N'\neq(0)\). Thus \(M\) has a submodule isomorphic to
+\(N'\cap M'\). Being a submodule of the decisive module \(N'\), it is
+decisive by Proposition \ref{prop:31.3}.
+
+(5)\(\Rightarrow\)(4): Let \(\pi\in\mathrm{R\text{-}sp}\) and let
+\(M\) be \(\pi\)-cocritical. By (5), \(M\) has a nonzero decisive
+submodule \(N\). Every nonzero submodule of a \(\pi\)-cocritical module is
+\(\pi\)-cocritical, so \(N\) is the required module.
+\end{proof}
+
+\begin{proposition}[Golan 33.18]
+\label{prop:33.18}
+If \(\mathbb{V}\) commutes with arbitrary meets, then the function
+\[
+  \mathrm{R\text{-}sp}\longrightarrow\mathrm{R\text{-}tors},
+  \qquad \pi\longmapsto\pi^{\nabla},
+\]
+is injective and increasing. Moreover, \(\pi^{\nabla}\) is basic for
+every \(\pi\in\mathrm{R\text{-}sp}\).
+\end{proposition}
+
+\begin{proof}
+Suppose that \(\pi,\pi'\in\mathrm{R\text{-}sp}\) satisfy
+\(\pi^{\nabla}=(\pi')^{\nabla}=\tau\). By Proposition
+\ref{prop:33.17}(3), we have
+\[
+  \pi\in\mathbb{V}(\tau),\qquad \pi'\in\mathbb{V}(\tau).
+\]
+Thus \(\tau\nleq\pi\) and \(\tau\nleq\pi'\). If \(\pi\nleq\pi'\), then
+\(\pi'\) belongs to the set defining \(\pi^{\nabla}\), so
+\[
+  \tau=\pi^{\nabla}\leq\pi'.
+\]
+But \(\tau=(\pi')^{\nabla}\nleq\pi'\) by Proposition \ref{prop:32.7},
+a contradiction. Hence \(\pi\leq\pi'\). Reversing the roles gives
+\(\pi'\leq\pi\), so \(\pi=\pi'\). Thus the map is injective. It is
+increasing by the remarks after Proposition \ref{prop:31.8}.
+
+Now let \(\pi\in\mathrm{R\text{-}sp}\). By Proposition
+\ref{prop:33.17}, there is a decisive \(\pi\)-cocritical module \(M\).
+We may take \(M\) cyclic, because a nonzero cyclic submodule of \(M\) is
+still \(\pi\)-cocritical and decisive by Proposition \ref{prop:31.3}.
+Since \(\chi(M)=\pi\), Proposition \ref{prop:31.9} gives
+\[
+  \pi^{\nabla}=\chi(M)^{\nabla}=\xi(M).
+\]
+The theory \(\xi(M)\) is basic because \(M\cong R/I\) for a left ideal
+\(I\). Hence \(\pi^{\nabla}\) is basic.
+\end{proof}
+
+\section{Layers of \texorpdfstring{\(\mathbb{P}(\tau)\)}{P(tau)} and clear theories}
+\label{sec:33.6}
+
+Let \(\tau\) be a proper torsion theory on \(R\)-mod. We define an
+increasing chain
+\[
+  \mathbb{P}_0(\tau)\subseteq\mathbb{P}_1(\tau)\subseteq\cdots
+\]
+of subsets of \(\mathbb{P}(\tau)\) as follows:
+\begin{enumerate}[label=(\arabic*)]
+  \item \(\mathbb{P}_0(\tau)\) is the set of minimal elements of
+        \(\mathbb{P}(\tau)\);
+  \item if \(i\) is not a limit ordinal, then
+        \[
+          \mathbb{P}_i(\tau)=\mathbb{P}_{i-1}(\tau)\cup
+          \{\pi\in\mathbb{P}(\tau)\mid
+            \pi>\pi'\in\mathbb{P}(\tau)
+            \text{ implies }\pi'\in\mathbb{P}_{i-1}(\tau)\};
+        \]
+  \item if \(i\) is a limit ordinal, then
+        \(\mathbb{P}_i(\tau)=\bigcup_{j<i}\mathbb{P}_j(\tau)\).
+\end{enumerate}
+Since \(\mathbb{P}(\tau)\) is a set, there is a least ordinal \(k\) such
+that \(\mathbb{P}_k(\tau)=\mathbb{P}_{k+1}(\tau)=\cdots\). We call
+\(k\) the stabilization ordinal of the chain.
+
+\begin{proposition}[Golan 33.19]
+\label{prop:33.19}
+If \(\tau\) is a torsion theory on \(R\)-mod and \(i\) is an ordinal, then
+\(\mathbb{P}_i(\tau)\) satisfies the minimum condition.
+\end{proposition}
+
+\begin{proof}
+Let \(W\) be a nonempty subset of \(\mathbb{P}_i(\tau)\), and suppose
+that \(W\) has no minimal element. Choose \(\pi_1\in W\). The set of
+ordinals \(h\leq i\) with \(\pi_1\in\mathbb{P}_h(\tau)\) has a least
+element \(i_1\).
+
+Since \(W\) has no minimal element, there is \(\pi_2\in W\) with
+\(\pi_2<\pi_1\). Let \(i_2<i_1\) be the least ordinal with
+\(\pi_2\in\mathbb{P}_{i_2}(\tau)\). Such an ordinal is smaller than
+\(i_1\): if \(i_1=0\), then \(\pi_1\) is minimal and no such
+\(\pi_2\) exists; if \(i_1\) is a limit ordinal, then
+\(\pi_1\in\mathbb{P}_{j}(\tau)\) for some \(j<i_1\), contradicting
+minimality of \(i_1\); if \(i_1=h+1\), then the definition of
+\(\mathbb{P}_{h+1}(\tau)\) and \(\pi_2<\pi_1\) force
+\(\pi_2\in\mathbb{P}_h(\tau)\).
+
+Continuing, we obtain an infinite strictly descending chain
+\[
+  i_1>i_2>i_3>\cdots
+\]
+of ordinals, which is impossible. Hence \(W\) has a minimal element.
+\end{proof}
+
+\begin{proposition}[Golan 33.20]
+\label{prop:33.20}
+If \(\tau\) is a torsion theory on \(R\)-mod, then a necessary condition
+for \(\mathbb{P}_k(\tau)\) to equal \(\mathbb{P}(\tau)\) is that
+\(\mathbb{P}(\tau)\) satisfy the minimum condition. Conversely, this
+condition is sufficient.
+\end{proposition}
+
+\begin{proof}
+If \(\mathbb{P}(\tau)=\mathbb{P}_k(\tau)\), then
+\(\mathbb{P}(\tau)\) satisfies the minimum condition by Proposition
+\ref{prop:33.19}. Conversely, assume that \(\mathbb{P}(\tau)\) satisfies
+the minimum condition. If \(\mathbb{P}(\tau)\setminus\mathbb{P}_k(\tau)\)
+is nonempty, it has a minimal element \(\pi\). Every
+\(\pi'\in\mathbb{P}(\tau)\) with \(\pi'<\pi\) belongs to
+\(\mathbb{P}_k(\tau)\) by minimality of \(\pi\). By the definition of
+\(\mathbb{P}_{k+1}(\tau)\), this gives
+\[
+  \pi\in\mathbb{P}_{k+1}(\tau)=\mathbb{P}_k(\tau),
+\]
+a contradiction. Thus \(\mathbb{P}_k(\tau)=\mathbb{P}(\tau)\).
+\end{proof}
+
+Proposition \ref{prop:33.10} gives a sufficient condition for an element
+of \(\mathrm{R\text{-}sp}\) to lie in \(\mathbb{P}_0(\xi)\).
+
+\begin{proposition}[Golan 33.21]
+\label{prop:33.21}
+If \(\tau\) is a proper torsion theory on \(R\)-mod and \(M\) is a
+\(\tau\)-cocritical left \(R\)-module, then
+\(\chi(M)\in\mathbb{P}_0(\tau)\).
+\end{proposition}
+
+\begin{proof}
+Let \(\pi\in\mathbb{P}(\tau)\) satisfy \(\pi\leq\chi(M)\). Then \(M\)
+is \(\pi\)-torsionfree. On the other hand, if \(N\) is a nonzero
+submodule of \(M\), then \(M/N\) is \(\tau\)-torsion and hence
+\(\pi\)-torsion, because \(\pi\geq\tau\). Thus \(M\) is
+\(\pi\)-cocritical, and Proposition \ref{prop:33.4} gives
+\(\pi=\chi(M)\). Therefore \(\chi(M)\) is minimal in
+\(\mathbb{P}(\tau)\).
+\end{proof}
+
+The converse of Proposition \ref{prop:33.21} fails in general. A torsion
+theory \(\tau\) is \emph{clear} when every element of
+\(\mathbb{P}_0(\tau)\) has the form \(\chi(M)\) for some
+\(\tau\)-cocritical left \(R\)-module \(M\).
+
+\begin{proposition}[Golan 33.22]
+\label{prop:33.22}
+Let \(\tau\) be a torsion theory on \(R\)-mod. Put
+\[
+  U=\{\chi(M)\mid M\text{ is }\tau\text{-cocritical}\}
+\]
+and
+\[
+  \tau'=\bigvee\{\xi(M)\mid M\text{ is }\tau\text{-cocritical}\}.
+\]
+If \(\sigma=\tau\vee\tau'\), then
+\[
+  \mathbb{P}(\tau)=\mathbb{P}(\sigma)\cup U,
+\]
+and this union is disjoint.
+\end{proposition}
+
+\begin{proof}
+Clearly \(\mathbb{P}(\sigma)\cup U\subseteq\mathbb{P}(\tau)\). Let
+\(\pi\in\mathbb{P}(\tau)\setminus\mathbb{P}(\sigma)\), and let \(N\)
+be a \(\pi\)-cocritical module. Then \(N\) is not
+\(\sigma\)-torsionfree, and so \(N\) has a nonzero \(\sigma\)-torsion
+submodule \(N'\). Since \(\pi\in\mathbb{P}(\tau)\) and \(\pi\geq\tau\),
+the module \(N'\) is a submodule of \(N\), so it is \(\tau\)-torsionfree.
+But \(N'\) is \(\sigma\)-torsion, and \(\sigma\) is the join of
+\(\xi(M)\) over all \(\tau\)-cocritical \(M\). Hence \(N'\) has a
+\(\tau\)-cocritical submodule \(N''\). Then \(N''\) is a nonzero
+submodule of the \(\pi\)-cocritical module \(N\), so \(N''\) is
+\(\pi\)-cocritical as well. Therefore
+\[
+  \pi=\chi(N'')=\chi(N)\in U.
+\]
+This proves the equality.
+
+The union is disjoint. Indeed, suppose that \(\pi\in U\cap
+\mathbb{P}(\sigma)\). Write \(\pi=\chi(M)\) with \(M\)
+\(\tau\)-cocritical. Then \(\pi\geq\sigma\geq\tau'\), and so
+\(\xi(M)\leq\tau'\leq\sigma\leq\pi=\chi(M)\). Hence \(M\) is
+\(\xi(M)\)-torsion and \(\chi(M)\)-torsionfree with
+\(\xi(M)\leq\chi(M)\). Then \(M\) is \(\chi(M)\)-torsion, a
+contradiction.
+\end{proof}
+
+In a similar way, for a torsion theory \(\tau\) on \(R\)-mod, one defines
+an ascending chain
+\[
+  \mathbb{V}_0(\tau)\subseteq\mathbb{V}_1(\tau)\subseteq\cdots
+\]
+of subsets of \(\mathbb{V}(\tau)\):
+\begin{enumerate}[label=(\arabic*)]
+  \item \(\mathbb{V}_0(\tau)\) is the set of maximal elements of
+        \(\mathbb{V}(\tau)\);
+  \item if \(i\) is not a limit ordinal, then
+        \[
+          \mathbb{V}_i(\tau)=\mathbb{V}_{i-1}(\tau)\cup
+          \{\pi\in\mathbb{V}(\tau)\mid
+            \pi<\pi'\in\mathbb{V}(\tau)
+            \text{ implies }\pi'\in\mathbb{V}_{i-1}(\tau)\};
+        \]
+  \item if \(i\) is a limit ordinal, then
+        \(\mathbb{V}_i(\tau)=\bigcup_{j<i}\mathbb{V}_j(\tau)\).
+\end{enumerate}
+Again, there is a least ordinal \(k\) such that
+\(\mathbb{V}_k(\tau)=\mathbb{V}_{k+1}(\tau)=\cdots\).
+
+\section{Exercises}
+\label{sec:33.7}
+
+\begin{exercise}[Golan E33.1]
+\label{exr:33.1}
+Show that a left noetherian ring \(R\) is a left V-ring if and only if
+\(E(M)\) is a decisive cocritical left \(R\)-module for every simple left
+\(R\)-module \(M\).
+\end{exercise}
+
+\begin{exercise}[Golan E33.2]
+\label{exr:33.2}
+Let \(U\) be a nonempty set of prime torsion theories on \(R\)-mod. Show
+that \(\bigwedge U\) is prime if and only if it is a member of \(U\).
+\end{exercise}
+
+\begin{exercise}[Golan E33.3]
+\label{exr:33.3}
+Suppose that \(R\) satisfies the condition that \(\mathbb{V}\) commutes
+with arbitrary meets. Show that a sufficient condition for a torsion
+theory \(\tau\) on \(R\)-mod to be clear is that every cyclic left
+\(R\)-module which is not \(\tau\)-torsion has a \(\tau\)-cocritical
+homomorphic image.
+\end{exercise}
+
+\begin{exercise}[Golan E33.4]
+\label{exr:33.4}
+Let \(R\) satisfy the condition that \(\mathbb{V}\) commutes with
+arbitrary meets. Let \(\tau\) be a torsion theory on \(R\)-mod such that
+\(R\) is \(\tau\)-noetherian. Show that \(\tau\) is clear.
+\end{exercise}
+
+\subsection*{Selected answer and hint}
+
+\textbf{Hint for Exercise \ref{exr:33.4}.}
+Use Proposition \ref{prop:33.15} to get a finite final subset of
+\(\mathrm{R\text{-}sp}\), and then apply Exercise \ref{exr:33.3} to the
+cyclic modules appearing in the construction of clear theories.

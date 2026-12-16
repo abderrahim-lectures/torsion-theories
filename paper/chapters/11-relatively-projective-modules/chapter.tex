@@ -1,0 +1,2009 @@
+\chapter{Relatively projective modules}
+\label{chap:11}
+
+In this chapter we fix a ring $R$ with identity and a torsion theory
+$\tau$ on the category $R$-$\mathbf{Mod}$ of left $R$-modules. We follow
+Golan \cite[Chapter 11]{Golan1986}. We write composition of maps in the
+usual order: $(f\circ g)(x)=f(g(x))$.
+
+Recall that a left $R$-module $M$ is \emph{$\tau$-torsion} when
+$\operatorname{Hom}_R(M,E)=0$ for a member $E$ of $\tau$. It is
+\emph{$\tau$-torsionfree} when it embeds in a direct product of copies of
+$E$, or equivalently when every nonzero element of $M$ is moved by some
+map $M\to E$. For every $M$ there is a largest $\tau$-torsion submodule
+$T_\tau(M)$, and $U_\tau(M)=M/T_\tau(M)$. A submodule $N$ of $M$ is
+\emph{$\tau$-dense} when $M/N$ is $\tau$-torsion, and it is
+\emph{$\tau$-pure} when $M/N$ is $\tau$-torsionfree. The module $M$ is
+\emph{$\tau$-cotorsionfree} when every map from $M$ to a $\tau$-torsion
+module is zero. We write $C_\tau(M)$ for the largest
+$\tau$-cotorsionfree submodule of $M$, and $L_\tau(M)$ for the
+intersection of all $\tau$-dense submodules of $M$. A torsion theory
+$\tau$ is \emph{jansian} when its torsion modules are closed under direct
+products, and \emph{stable} when its torsion modules are closed under
+injective hulls. If $\tau$ is jansian, then $L_\tau(R)=C_\tau(R)$ is an
+idempotent two-sided ideal of $R$.
+
+Two boundary cases explain the definitions below. For the greatest
+torsion theory $\chi$, every module is $\chi$-torsion, and a module is
+$\chi$-projective exactly when it is projective in the usual sense. For
+the least torsion theory $\xi$, the only $\xi$-torsion module is the zero
+module, and every module is $\xi$-projective.
+
+\section{\texorpdfstring{$\tau$}{tau}-projectivity and the relative Schanuel lemma}
+\label{sec:11.1}
+
+\begin{definition}[$\tau$-projective module]
+\label{def:11.1}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. A left $R$-module
+$M$ is \emph{$\tau$-projective} if, for every $R$-epimorphism
+$\alpha\colon P\to Q$ whose kernel is $\tau$-torsion, every
+$R$-homomorphism $\beta\colon M\to Q$ lifts to an $R$-homomorphism
+$\gamma\colon M\to P$. That is,
+\[
+  \alpha\circ\gamma=\beta .
+\]
+In other words, $M$ is projective with respect to every epimorphism whose
+kernel is $\tau$-torsion.
+\end{definition}
+
+Direct sums of $\tau$-projective modules are $\tau$-projective: lift a map
+from a direct sum by lifting each component separately. Direct summands
+of $\tau$-projective modules are also $\tau$-projective, because a
+retraction lets us compose a lift with the inclusion of the summand.
+
+\lean{TorsionBook.Chapter11.IsTauTorsion}
+\leancaption{Lean definition: $\tau$-torsion module}
+\begin{leancode}
+-- Lean definition of a tau-torsion module
+import Mathlib.Algebra.Module.Injective
+import Mathlib.Algebra.Module.Projective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 11 of the torsion-theories rewrite: relatively projective
+modules.  A torsion theory is represented by an injective module `E`;
+`M` is τ-torsion when every linear map `M → E` is zero. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter11
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+end TorsionBook.Chapter11
+\end{leancode}
+\lean{TorsionBook.Chapter11.IsTauTorsionFree}
+\leancaption{Lean definition: $\tau$-torsionfree module}
+\begin{leancode}
+-- Lean definition of a tau-torsionfree module
+import Mathlib.Algebra.Module.Injective
+import Mathlib.Algebra.Module.Projective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 11 of the torsion-theories rewrite: relatively projective
+modules.  A torsion theory is represented by an injective module `E`;
+`M` is τ-torsion when every linear map `M → E` is zero. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter11
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A module `M` is τ-torsionfree when nonzero elements of `M` are
+separated by maps to `E`.  This is equivalent to embedding `M` in a direct
+product of copies of `E`. -/
+def IsTauTorsionFree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ∃ f : M →ₗ[R] E, f m ≠ 0
+
+end TorsionBook.Chapter11
+\end{leancode}
+\lean{TorsionBook.Chapter11.IsTauProjective}
+\leancaption{Lean definition: $\tau$-projective module}
+\begin{leancode}
+-- Lean definition of a tau-projective module
+import Mathlib.Algebra.Module.Injective
+import Mathlib.Algebra.Module.Projective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 11 of the torsion-theories rewrite: relatively projective
+modules.  A torsion theory is represented by an injective module `E`;
+`M` is τ-torsion when every linear map `M → E` is zero. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter11
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A module `M` is τ-torsionfree when nonzero elements of `M` are
+separated by maps to `E`.  This is equivalent to embedding `M` in a direct
+product of copies of `E`. -/
+def IsTauTorsionFree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ∃ f : M →ₗ[R] E, f m ≠ 0
+
+/-- `M` is τ-projective when it has the lifting property for every
+surjection whose kernel is τ-torsion. -/
+def IsTauProjective (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ {P Q : Type u} [AddCommGroup P] [Module R P] [AddCommGroup Q] [Module R Q]
+    (α : P →ₗ[R] Q), Function.Surjective α →
+    IsTauTorsion R E (LinearMap.ker α) →
+    ∀ (β : M →ₗ[R] Q), ∃ γ : M →ₗ[R] P, α.comp γ = β
+
+end TorsionBook.Chapter11
+\end{leancode}
+\lean{TorsionBook.Chapter11.isTauProjective_of_projective}
+\leancaption{Lean proof that every projective module is $\tau$-projective}
+\begin{leancode}
+-- Lean proof that projective modules are tau-projective
+import Mathlib.Algebra.Module.Injective
+import Mathlib.Algebra.Module.Projective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 11 of the torsion-theories rewrite: relatively projective
+modules.  A torsion theory is represented by an injective module `E`;
+`M` is τ-torsion when every linear map `M → E` is zero. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter11
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A module `M` is τ-torsionfree when nonzero elements of `M` are
+separated by maps to `E`.  This is equivalent to embedding `M` in a direct
+product of copies of `E`. -/
+def IsTauTorsionFree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ∃ f : M →ₗ[R] E, f m ≠ 0
+
+/-- `M` is τ-projective when it has the lifting property for every
+surjection whose kernel is τ-torsion. -/
+def IsTauProjective (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ {P Q : Type u} [AddCommGroup P] [Module R P] [AddCommGroup Q] [Module R Q]
+    (α : P →ₗ[R] Q), Function.Surjective α →
+    IsTauTorsion R E (LinearMap.ker α) →
+    ∀ (β : M →ₗ[R] Q), ∃ γ : M →ₗ[R] P, α.comp γ = β
+
+/-- `M` is τ-cotorsionfree when every linear map from `M` to a
+τ-torsion module is zero. -/
+def IsTauCotorsionfree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ (W : Type u) [AddCommGroup W] [Module R W],
+    IsTauTorsion R E W → ∀ f : M →ₗ[R] W, f = 0
+
+/-- Every projective module is τ-projective. -/
+theorem isTauProjective_of_projective (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] [Module.Projective R M] :
+    IsTauProjective R E M := by
+  intro P Q _ _ _ _ α hα hτ β
+  exact Module.projective_lifting_property α β hα
+
+end TorsionBook.Chapter11
+\end{leancode}
+\lean{TorsionBook.Chapter11.isTauProjective_of_retract}
+\leancaption{Lean proof that a retract of a $\tau$-projective module is $\tau$-projective}
+\begin{leancode}
+-- Lean proof that retracts of tau-projective modules are tau-projective
+import Mathlib.Algebra.Module.Injective
+import Mathlib.Algebra.Module.Projective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 11 of the torsion-theories rewrite: relatively projective
+modules.  A torsion theory is represented by an injective module `E`;
+`M` is τ-torsion when every linear map `M → E` is zero. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter11
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A module `M` is τ-torsionfree when nonzero elements of `M` are
+separated by maps to `E`.  This is equivalent to embedding `M` in a direct
+product of copies of `E`. -/
+def IsTauTorsionFree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ∃ f : M →ₗ[R] E, f m ≠ 0
+
+/-- `M` is τ-projective when it has the lifting property for every
+surjection whose kernel is τ-torsion. -/
+def IsTauProjective (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ {P Q : Type u} [AddCommGroup P] [Module R P] [AddCommGroup Q] [Module R Q]
+    (α : P →ₗ[R] Q), Function.Surjective α →
+    IsTauTorsion R E (LinearMap.ker α) →
+    ∀ (β : M →ₗ[R] Q), ∃ γ : M →ₗ[R] P, α.comp γ = β
+
+/-- `M` is τ-cotorsionfree when every linear map from `M` to a
+τ-torsion module is zero. -/
+def IsTauCotorsionfree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ (W : Type u) [AddCommGroup W] [Module R W],
+    IsTauTorsion R E W → ∀ f : M →ₗ[R] W, f = 0
+
+/-- Every projective module is τ-projective. -/
+theorem isTauProjective_of_projective (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] [Module.Projective R M] :
+    IsTauProjective R E M := by
+  intro P Q _ _ _ _ α hα hτ β
+  exact Module.projective_lifting_property α β hα
+
+/-- A retract of a τ-projective module is τ-projective. -/
+theorem isTauProjective_of_retract (E P M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup P] [Module R P] [AddCommGroup M] [Module R M]
+    (hP : IsTauProjective R E P) (s : M →ₗ[R] P) (r : P →ₗ[R] M)
+    (hrs : r.comp s = LinearMap.id) : IsTauProjective R E M := by
+  intro N Q _ _ _ _ α hα hτ β
+  obtain ⟨γ, hγ⟩ := hP α hα hτ (β.comp r)
+  refine ⟨γ.comp s, ?_⟩
+  apply LinearMap.ext
+  intro x
+  have h := LinearMap.congr_fun hγ (s x)
+  have h2 := LinearMap.congr_fun hrs x
+  rw [LinearMap.comp_apply, LinearMap.comp_apply] at h ⊢
+  rw [h]
+  exact congrArg β h2
+
+end TorsionBook.Chapter11
+\end{leancode}
+
+The first result is the relative form of Schanuel's lemma. It compares two
+projective presentations of the same module. The obstruction to
+replacing one projective middle term by another is measured by the
+kernels. When those kernels are $\tau$-torsion, $\tau$-projectivity
+gives a splitting.
+
+\begin{proposition}[Golan 11.1, relativized Schanuel lemma]
+\label{prop:11.1}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. For $i=1,2$, let
+\[
+  (0)\longrightarrow K_i\xrightarrow{\ \lambda_i\ } P_i
+  \xrightarrow{\ \pi_i\ } M\longrightarrow (0)
+\]
+be an exact sequence of left $R$-modules, where each $P_i$ is
+$\tau$-projective and each $K_i$ is $\tau$-torsion. Then $K_1\oplus P_2$
+is canonically isomorphic to $P_1\oplus K_2$.
+\end{proposition}
+
+\begin{proof}
+For $i=1,2$, let $\lambda_i\colon K_i\to P_i$ be the monomorphism and
+let $\pi_i\colon P_i\to M$ be the epimorphism. Since $P_1$ is
+$\tau$-projective and $\ker\pi_2=\operatorname{im}\lambda_2$ is
+$\tau$-torsion, we can lift $\pi_1$ along $\pi_2$. Thus there is an
+$R$-homomorphism $\beta\colon P_1\to P_2$ with
+$\pi_2\circ\beta=\pi_1$.
+
+Let $x\in K_1$. Then
+\[
+  \pi_2\bigl(\beta(\lambda_1(x))\bigr)
+  =\pi_1(\lambda_1(x))=0.
+\]
+Hence $\beta(\lambda_1(x))\in\ker\pi_2=\operatorname{im}\lambda_2$. The
+map $\lambda_2$ is monic, so there is a unique $y\in K_2$ with
+$\lambda_2(y)=\beta(\lambda_1(x))$. Define $\alpha\colon K_1\to K_2$
+by $\alpha(x)=y$. Then $\alpha$ is $R$-linear and
+\[
+  \lambda_2\circ\alpha=\lambda_1\circ\beta .
+\]
+
+Now consider the sequence
+\[
+  (0)\longrightarrow K_1\xrightarrow{\ \mu\ } P_1\oplus K_2
+  \xrightarrow{\ \varepsilon\ } P_2\longrightarrow (0),
+\]
+where
+\[
+  \mu(x)=(\lambda_1(x),\alpha(x)),\qquad
+  \varepsilon(p,y)=\beta(p)-\lambda_2(y).
+\]
+This sequence is exact. Indeed, $\mu$ is injective because $\lambda_1$ is
+injective. Also $\varepsilon\circ\mu=0$ because
+$\beta(\lambda_1(x))=\lambda_2(\alpha(x))$. If
+$\varepsilon(p,y)=0$, then $\beta(p)=\lambda_2(y)$ and
+$\pi_2(\beta(p))=\pi_1(p)=0$, so $p=\lambda_1(x)$ for some $x\in K_1$;
+then $\lambda_2(y)=\beta(\lambda_1(x))=\lambda_2(\alpha(x))$, and
+$\lambda_2$ monic gives $y=\alpha(x)$. Thus
+$(p,y)=\mu(x)$. Finally, $\varepsilon$ is surjective because $\beta$ is
+a lift of $\pi_1$: if $z\in P_2$, then $\pi_2(z)\in M$, so
+$\pi_2(z)=\pi_1(p)$ for some $p\in P_1$, and
+$z-\beta(p)\in\ker\pi_2=\operatorname{im}\lambda_2$. So
+$z=\beta(p)+\lambda_2(y)$ for some $y$, and
+$\varepsilon(p,-y)=z$.
+
+The kernel of $\varepsilon$ is isomorphic to $K_1$, which is
+$\tau$-torsion. Since $P_2$ is $\tau$-projective, the sequence splits.
+Let $s\colon P_2\to P_1\oplus K_2$ be a section of $\varepsilon$,
+so $\varepsilon\circ s=\mathrm{id}_{P_2}$. Then
+\[
+  P_1\oplus K_2=\operatorname{im}\mu\oplus\operatorname{im}s
+  \cong K_1\oplus P_2 .
+\]
+This proves the proposition.
+\end{proof}
+
+Recall from Chapter 3 that a left $R$-module $P$ is
+\emph{pseudoprojective} when every map $P\to N''$ lifts through an
+epimorphism $N\to N''$ after composing with a nonzero endomorphism of
+$P$. In that case there is a jansian torsion theory $\eta(P)$ on
+$R$-$\mathbf{Mod}$ defined by
+\[
+  N\text{ is }\eta(P)\text{-torsion}\iff
+  \operatorname{Hom}_R(P,N)=0 .
+\]
+If $P$ is projective, then $\eta(P)$ is a jansian torsion theory as
+well.
+
+\begin{proposition}[Golan 11.2]
+\label{prop:11.2}
+Let $P$ be a projective left $R$-module with endomorphism ring
+$S=\operatorname{End}_R(P)$, and let $W$ be a left $S$-module. Then
+$P\otimes_S W$ is an $\eta(P)$-projective left $R$-module.
+\end{proposition}
+
+\begin{proof}
+Let $\alpha\colon N\to N''$ be an $R$-epimorphism whose kernel is
+$\eta(P)$-torsion, and let $\beta\colon P\otimes_S W\to N''$ be a
+nonzero $R$-homomorphism. For each $w\in W$, define an $R$-homomorphism
+\[
+  \beta_w\colon P\to N'',\qquad p\mapsto (p\otimes w)\beta .
+\]
+Since $P$ is projective, there is an $R$-homomorphism
+$\psi_w\colon P\to N$ with $\psi_w\circ\alpha=\beta_w$.
+
+Define $\psi\colon P\times W\to N$ by $\psi(p,w)=\psi_w(p)$. For
+$s\in S$, $w\in W$ and $p\in P$, we have $p s\in P$ and
+\[
+  (p\otimes sw)\beta=(ps\otimes w)\beta=\beta_w(ps).
+\]
+Also $\beta_{sw}(p)=\psi_{sw}(p)\alpha$, while
+$\beta_w(ps)=\psi_w(ps)\alpha$. Thus
+\[
+  \bigl(\psi_{sw}(p)-\psi_w(ps)\bigr)\alpha=0.
+\]
+The module $\ker\alpha$ is $\eta(P)$-torsion, so
+$\operatorname{Hom}_R(P,\ker\alpha)=0$. Because $P$ is projective, the
+group $\operatorname{Hom}_R(P,\ker\alpha)$ is the kernel of the map
+$\operatorname{Hom}_R(P,N)\to\operatorname{Hom}_R(P,N'')$ induced by
+$\alpha$. Therefore this map is injective, and
+\[
+  \psi_{sw}(p)=\psi_w(ps).
+\]
+This is exactly the balance condition for a map on the tensor product.
+Hence there is an $R$-homomorphism
+$\psi'\colon P\otimes_S W\to N$ such that
+$\psi'(p\otimes w)=\psi_w(p)$ for all $p$ and $w$. Finally,
+\[
+  \psi'(p\otimes w)\alpha=\psi_w(p)\alpha=\beta_w(p)=(p\otimes w)\beta,
+\]
+so $\psi'\circ\alpha=\beta$. Thus $P\otimes_S W$ is
+$\eta(P)$-projective.
+\end{proof}
+
+\begin{proposition}[Golan 11.3]
+\label{prop:11.3}
+If $\tau$ is a stable torsion theory on $R$-$\mathbf{Mod}$, then the
+following conditions on a left $R$-module $M$ are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $M$ is $\tau$-projective;
+  \item $M$ is projective with respect to every $R$-epimorphism whose
+  domain is a $\tau$-torsion left $R$-module.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2). Let $N$ be a $\tau$-torsion left $R$-module and
+let $\alpha\colon N\to N''$ be an $R$-epimorphism. Every submodule of a
+$\tau$-torsion module is $\tau$-torsion, so $\ker\alpha$ is
+$\tau$-torsion. Condition (1) now gives the lifting property for
+$\alpha$.
+
+(2)$\Rightarrow$(1). Since $\tau$ is stable, the injective hull $E(N)$
+of a $\tau$-torsion module $N$ is again $\tau$-torsion. For every
+$\tau$-torsion module $N$ there is an exact sequence
+\[
+  \operatorname{Hom}_R(M,E(N))\longrightarrow
+  \operatorname{Hom}_R(M,E(N)/N)\longrightarrow
+  \operatorname{Ext}^1(M,N)\longrightarrow
+  \operatorname{Ext}^1(M,E(N))=0.
+\]
+The leftmost map is an epimorphism by (2), because $E(N)$ is
+$\tau$-torsion. Hence $\operatorname{Ext}^1(M,N)=0$ for every
+$\tau$-torsion $N$. A module $M$ is $\tau$-projective exactly when
+$\operatorname{Ext}^1(M,N)=0$ for every $\tau$-torsion $N$; thus (1)
+holds.
+\end{proof}
+
+\begin{proposition}[Golan 11.4]
+\label{prop:11.4}
+The following conditions on a torsion theory $\tau$ on $R$-$\mathbf{Mod}$
+are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item Every left $R$-module is $\tau$-projective.
+  \item Every $\tau$-torsion left $R$-module is injective.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2). Let $M$ be a $\tau$-torsion left $R$-module and
+let $\alpha\colon E(M)\to E(M)/M$ be the canonical quotient map. Its
+kernel $M$ is $\tau$-torsion. By (1), the module $E(M)/M$ is
+$\tau$-projective, so the identity map of $E(M)/M$ lifts along $\alpha$.
+Thus there is an $R$-homomorphism $\beta\colon E(M)/M\to E(M)$ with
+$\alpha\circ\beta=\mathrm{id}$. Therefore $\alpha$ splits and $M$ is a
+direct summand of the injective module $E(M)$. Hence $M$ is injective.
+
+(2)$\Rightarrow$(1). Let
+\[
+  (0)\longrightarrow N'\longrightarrow N\longrightarrow N''
+  \longrightarrow (0)
+\]
+be an exact sequence with $N'$ $\tau$-torsion. By (2), $N'$ is
+injective, so the sequence splits. Hence every left $R$-module is
+$\tau$-projective.
+\end{proof}
+
+\lean{TorsionBook.Chapter11.tauProjective_of_all_torsion_injective}
+\leancaption{Lean proof of Proposition~\ref{prop:11.4}, (2) implies (1)}
+\begin{leancode}
+-- Lean proof of Proposition 11.4, (2) implies (1)
+import Mathlib.Algebra.Module.Injective
+import Mathlib.Algebra.Module.Projective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 11 of the torsion-theories rewrite: relatively projective
+modules.  A torsion theory is represented by an injective module `E`;
+`M` is τ-torsion when every linear map `M → E` is zero. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter11
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A module `M` is τ-torsionfree when nonzero elements of `M` are
+separated by maps to `E`.  This is equivalent to embedding `M` in a direct
+product of copies of `E`. -/
+def IsTauTorsionFree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ∃ f : M →ₗ[R] E, f m ≠ 0
+
+/-- `M` is τ-projective when it has the lifting property for every
+surjection whose kernel is τ-torsion. -/
+def IsTauProjective (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ {P Q : Type u} [AddCommGroup P] [Module R P] [AddCommGroup Q] [Module R Q]
+    (α : P →ₗ[R] Q), Function.Surjective α →
+    IsTauTorsion R E (LinearMap.ker α) →
+    ∀ (β : M →ₗ[R] Q), ∃ γ : M →ₗ[R] P, α.comp γ = β
+
+/-- `M` is τ-cotorsionfree when every linear map from `M` to a
+τ-torsion module is zero. -/
+def IsTauCotorsionfree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ (W : Type u) [AddCommGroup W] [Module R W],
+    IsTauTorsion R E W → ∀ f : M →ₗ[R] W, f = 0
+
+/-- Every projective module is τ-projective. -/
+theorem isTauProjective_of_projective (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] [Module.Projective R M] :
+    IsTauProjective R E M := by
+  intro P Q _ _ _ _ α hα hτ β
+  exact Module.projective_lifting_property α β hα
+
+/-- A retract of a τ-projective module is τ-projective. -/
+theorem isTauProjective_of_retract (E P M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup P] [Module R P] [AddCommGroup M] [Module R M]
+    (hP : IsTauProjective R E P) (s : M →ₗ[R] P) (r : P →ₗ[R] M)
+    (hrs : r.comp s = LinearMap.id) : IsTauProjective R E M := by
+  intro N Q _ _ _ _ α hα hτ β
+  obtain ⟨γ, hγ⟩ := hP α hα hτ (β.comp r)
+  refine ⟨γ.comp s, ?_⟩
+  apply LinearMap.ext
+  intro x
+  have h := LinearMap.congr_fun hγ (s x)
+  have h2 := LinearMap.congr_fun hrs x
+  rw [LinearMap.comp_apply, LinearMap.comp_apply] at h ⊢
+  rw [h]
+  exact congrArg β h2
+
+/-- Proposition 11.4, (2) implies (1): if every τ-torsion module is
+injective, then every module is τ-projective. -/
+theorem tauProjective_of_all_torsion_injective (E : Type u) [AddCommGroup E] [Module R E]
+    (hInj : ∀ (K : Type u) [AddCommGroup K] [Module R K],
+      IsTauTorsion R E K → Module.Injective R K)
+    (M : Type u) [AddCommGroup M] [Module R M] :
+    IsTauProjective R E M := by
+  intro P Q _ _ _ _ α hα hτ β
+  let K : Submodule R P := LinearMap.ker α
+  have hInjK : Module.Injective R K := hInj K hτ
+  letI : Module.Injective R K := hInjK
+  let i : K →ₗ[R] P := K.subtype
+  have hi : Function.Injective i := K.subtype_injective
+  obtain ⟨h, hh⟩ := Module.Injective.out i hi (LinearMap.id : K →ₗ[R] K)
+  let p : P →ₗ[R] P := LinearMap.id - i.comp h
+  have hpker : K ≤ LinearMap.ker p := by
+    intro x hx
+    rw [LinearMap.mem_ker]
+    have hx' : i ⟨x, hx⟩ = x := rfl
+    have hhx : h x = ⟨x, hx⟩ := by
+      have := hh ⟨x, hx⟩
+      rw [hx'] at this
+      exact this
+    change x - i (h x) = 0
+    rw [hhx]
+    exact sub_eq_zero.mpr hx'
+  let q : (P ⧸ K) →ₗ[R] P := K.liftQ p hpker
+  let e : (P ⧸ K) ≃ₗ[R] Q := α.quotKerEquivOfSurjective hα
+  have hαp : α.comp p = α := by
+    apply LinearMap.ext
+    intro x
+    change α (x - i (h x)) = α x
+    rw [map_sub]
+    have hmem : i (h x) ∈ K := (h x).2
+    have hk : α (i (h x)) = 0 := hmem
+    rw [hk, sub_zero]
+  have hαq : ∀ z : P ⧸ K, α (q z) = e z := by
+    intro z
+    refine Submodule.Quotient.induction_on K z ?_
+    intro x
+    change α ((K.liftQ p hpker) (Submodule.Quotient.mk x)) = e (Submodule.Quotient.mk x)
+    rw [Submodule.liftQ_apply]
+    have hpx : p x = x - i (h x) := rfl
+    rw [hpx]
+    have h1 := LinearMap.congr_fun hαp x
+    rw [LinearMap.comp_apply] at h1
+    rw [hpx] at h1
+    rw [h1]
+    exact (LinearMap.quotKerEquivOfSurjective_apply_mk α hα x).symm
+  let s : Q →ₗ[R] P := q.comp e.symm.toLinearMap
+  have hs : α.comp s = LinearMap.id := by
+    apply LinearMap.ext
+    intro y
+    change α (q (e.symm y)) = y
+    rw [hαq (e.symm y)]
+    exact e.apply_symm_apply y
+  refine ⟨s.comp β, ?_⟩
+  apply LinearMap.ext
+  intro x
+  change α (s (β x)) = β x
+  have := LinearMap.congr_fun hs (β x)
+  rw [LinearMap.comp_apply] at this
+  exact this
+
+end TorsionBook.Chapter11
+\end{leancode}
+
+\begin{proposition}[Golan 11.5]
+\label{prop:11.5}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ such that the
+class of all $\tau$-cotorsionfree left $R$-modules is closed under
+taking submodules. A sufficient condition for a left $R$-module $M$ to
+be $\tau$-projective is that $C_\tau(R)M=M$.
+\end{proposition}
+
+\begin{proof}
+Let $\alpha\colon N\to N''$ be an $R$-epimorphism whose kernel is
+$\tau$-torsion, and let $\beta\colon M\to N''$ be an
+$R$-homomorphism. Set
+\[
+  N'=\alpha^{-1}(M\beta)
+  =\{n\in N\mid n\alpha\in M\beta\}
+\]
+and let $\alpha'\colon N'\to N''$ be the restriction of $\alpha$ to
+$N'$. Since $C_\tau(R)M=M$, we have
+\[
+  \bigl[C_\tau(R)N'\bigr]\alpha'
+  =C_\tau(R)[N'\alpha']
+  =C_\tau(R)(M\beta)
+  =[C_\tau(R)M]\beta
+  =M\beta .
+\]
+Thus $N'=C_\tau(R)N'+\ker\alpha'$. Note that
+$(C_\tau(R)N')\cap\ker\alpha'$ is contained in $\ker\alpha$. It is a
+submodule of the $\tau$-cotorsionfree module $C_\tau(R)N'$, so it is
+$\tau$-cotorsionfree by hypothesis. It is also a submodule of the
+$\tau$-torsion module $\ker\alpha$, so it is $\tau$-torsion. A module
+that is both $\tau$-torsion and $\tau$-cotorsionfree is zero. Hence
+\[
+  N'=C_\tau(R)N'\oplus\ker\alpha' .
+\]
+Therefore the restriction of $\alpha'$ to $C_\tau(R)N'$ is an
+isomorphism onto $M\beta$. Composing its inverse with $\beta$ gives an
+$R$-homomorphism $M\to C_\tau(R)N'\subseteq N$ that lifts $\beta$.
+Thus $M$ is $\tau$-projective.
+\end{proof}
+
+\begin{proposition}[Golan 11.6]
+\label{prop:11.6}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $M$ be a
+$\tau$-projective left $R$-module. For a submodule $N$ of $M$ the
+following conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $M/N$ is $\tau$-projective;
+  \item Every $R$-homomorphism from $N$ to a $\tau$-torsion left
+  $R$-module $W$ can be extended to an $R$-homomorphism from $M$ to $W$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $\lambda\colon N\to M$ be the inclusion and let $W$ be a
+$\tau$-torsion left $R$-module. Applying $\operatorname{Hom}_R(-,W)$
+to the exact sequence
+\[
+  (0)\longrightarrow N\longrightarrow M\longrightarrow M/N\longrightarrow (0)
+\]
+gives the exact sequence of abelian groups
+\[
+  \operatorname{Hom}_R(M,W)\xrightarrow{\ \lambda^*\ }
+  \operatorname{Hom}_R(N,W)\longrightarrow
+  \operatorname{Ext}^1(M/N,W)\longrightarrow
+  \operatorname{Ext}^1(M,W)=0.
+\]
+The left-hand map $\lambda^*$ is surjective exactly when
+$\operatorname{Ext}^1(M/N,W)=0$. Since this holds for every
+$\tau$-torsion $W$, this is equivalent to $M/N$ being
+$\tau$-projective.
+\end{proof}
+
+\begin{corollary}[Golan 11.7]
+\label{cor:11.7}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. If $N$ is a
+$\tau$-cotorsionfree submodule of a $\tau$-projective left $R$-module
+$M$, then $M/N$ is $\tau$-projective.
+\end{corollary}
+
+\begin{proof}
+Let $W$ be a $\tau$-torsion left $R$-module and let $f\colon N\to W$
+be an $R$-homomorphism. Since $N$ is $\tau$-cotorsionfree, $f=0$. The
+zero map $M\to W$ extends $f$. Proposition \ref{prop:11.6} now shows
+that $M/N$ is $\tau$-projective.
+\end{proof}
+
+\lean{TorsionBook.Chapter11.IsTauCotorsionfree}
+\leancaption{Lean definition: $\tau$-cotorsionfree module}
+\begin{leancode}
+-- Lean definition of a tau-cotorsionfree module
+import Mathlib.Algebra.Module.Injective
+import Mathlib.Algebra.Module.Projective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 11 of the torsion-theories rewrite: relatively projective
+modules.  A torsion theory is represented by an injective module `E`;
+`M` is τ-torsion when every linear map `M → E` is zero. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter11
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A module `M` is τ-torsionfree when nonzero elements of `M` are
+separated by maps to `E`.  This is equivalent to embedding `M` in a direct
+product of copies of `E`. -/
+def IsTauTorsionFree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ∃ f : M →ₗ[R] E, f m ≠ 0
+
+/-- `M` is τ-projective when it has the lifting property for every
+surjection whose kernel is τ-torsion. -/
+def IsTauProjective (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ {P Q : Type u} [AddCommGroup P] [Module R P] [AddCommGroup Q] [Module R Q]
+    (α : P →ₗ[R] Q), Function.Surjective α →
+    IsTauTorsion R E (LinearMap.ker α) →
+    ∀ (β : M →ₗ[R] Q), ∃ γ : M →ₗ[R] P, α.comp γ = β
+
+/-- `M` is τ-cotorsionfree when every linear map from `M` to a
+τ-torsion module is zero. -/
+def IsTauCotorsionfree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ (W : Type u) [AddCommGroup W] [Module R W],
+    IsTauTorsion R E W → ∀ f : M →ₗ[R] W, f = 0
+
+end TorsionBook.Chapter11
+\end{leancode}
+\lean{TorsionBook.Chapter11.tauProjective_quotient_of_tauCotorsionfree}
+\leancaption{Lean proof of Corollary~\ref{cor:11.7}}
+\begin{leancode}
+-- Lean proof of Corollary 11.7
+import Mathlib.Algebra.Module.Injective
+import Mathlib.Algebra.Module.Projective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 11 of the torsion-theories rewrite: relatively projective
+modules.  A torsion theory is represented by an injective module `E`;
+`M` is τ-torsion when every linear map `M → E` is zero. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter11
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A module `M` is τ-torsionfree when nonzero elements of `M` are
+separated by maps to `E`.  This is equivalent to embedding `M` in a direct
+product of copies of `E`. -/
+def IsTauTorsionFree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ∃ f : M →ₗ[R] E, f m ≠ 0
+
+/-- `M` is τ-projective when it has the lifting property for every
+surjection whose kernel is τ-torsion. -/
+def IsTauProjective (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ {P Q : Type u} [AddCommGroup P] [Module R P] [AddCommGroup Q] [Module R Q]
+    (α : P →ₗ[R] Q), Function.Surjective α →
+    IsTauTorsion R E (LinearMap.ker α) →
+    ∀ (β : M →ₗ[R] Q), ∃ γ : M →ₗ[R] P, α.comp γ = β
+
+/-- `M` is τ-cotorsionfree when every linear map from `M` to a
+τ-torsion module is zero. -/
+def IsTauCotorsionfree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ (W : Type u) [AddCommGroup W] [Module R W],
+    IsTauTorsion R E W → ∀ f : M →ₗ[R] W, f = 0
+
+/-- Every projective module is τ-projective. -/
+theorem isTauProjective_of_projective (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] [Module.Projective R M] :
+    IsTauProjective R E M := by
+  intro P Q _ _ _ _ α hα hτ β
+  exact Module.projective_lifting_property α β hα
+
+/-- A retract of a τ-projective module is τ-projective. -/
+theorem isTauProjective_of_retract (E P M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup P] [Module R P] [AddCommGroup M] [Module R M]
+    (hP : IsTauProjective R E P) (s : M →ₗ[R] P) (r : P →ₗ[R] M)
+    (hrs : r.comp s = LinearMap.id) : IsTauProjective R E M := by
+  intro N Q _ _ _ _ α hα hτ β
+  obtain ⟨γ, hγ⟩ := hP α hα hτ (β.comp r)
+  refine ⟨γ.comp s, ?_⟩
+  apply LinearMap.ext
+  intro x
+  have h := LinearMap.congr_fun hγ (s x)
+  have h2 := LinearMap.congr_fun hrs x
+  rw [LinearMap.comp_apply, LinearMap.comp_apply] at h ⊢
+  rw [h]
+  exact congrArg β h2
+
+/-- Proposition 11.4, (2) implies (1): if every τ-torsion module is
+injective, then every module is τ-projective. -/
+theorem tauProjective_of_all_torsion_injective (E : Type u) [AddCommGroup E] [Module R E]
+    (hInj : ∀ (K : Type u) [AddCommGroup K] [Module R K],
+      IsTauTorsion R E K → Module.Injective R K)
+    (M : Type u) [AddCommGroup M] [Module R M] :
+    IsTauProjective R E M := by
+  intro P Q _ _ _ _ α hα hτ β
+  let K : Submodule R P := LinearMap.ker α
+  have hInjK : Module.Injective R K := hInj K hτ
+  letI : Module.Injective R K := hInjK
+  let i : K →ₗ[R] P := K.subtype
+  have hi : Function.Injective i := K.subtype_injective
+  obtain ⟨h, hh⟩ := Module.Injective.out i hi (LinearMap.id : K →ₗ[R] K)
+  let p : P →ₗ[R] P := LinearMap.id - i.comp h
+  have hpker : K ≤ LinearMap.ker p := by
+    intro x hx
+    rw [LinearMap.mem_ker]
+    have hx' : i ⟨x, hx⟩ = x := rfl
+    have hhx : h x = ⟨x, hx⟩ := by
+      have := hh ⟨x, hx⟩
+      rw [hx'] at this
+      exact this
+    change x - i (h x) = 0
+    rw [hhx]
+    exact sub_eq_zero.mpr hx'
+  let q : (P ⧸ K) →ₗ[R] P := K.liftQ p hpker
+  let e : (P ⧸ K) ≃ₗ[R] Q := α.quotKerEquivOfSurjective hα
+  have hαp : α.comp p = α := by
+    apply LinearMap.ext
+    intro x
+    change α (x - i (h x)) = α x
+    rw [map_sub]
+    have hmem : i (h x) ∈ K := (h x).2
+    have hk : α (i (h x)) = 0 := hmem
+    rw [hk, sub_zero]
+  have hαq : ∀ z : P ⧸ K, α (q z) = e z := by
+    intro z
+    refine Submodule.Quotient.induction_on K z ?_
+    intro x
+    change α ((K.liftQ p hpker) (Submodule.Quotient.mk x)) = e (Submodule.Quotient.mk x)
+    rw [Submodule.liftQ_apply]
+    have hpx : p x = x - i (h x) := rfl
+    rw [hpx]
+    have h1 := LinearMap.congr_fun hαp x
+    rw [LinearMap.comp_apply] at h1
+    rw [hpx] at h1
+    rw [h1]
+    exact (LinearMap.quotKerEquivOfSurjective_apply_mk α hα x).symm
+  let s : Q →ₗ[R] P := q.comp e.symm.toLinearMap
+  have hs : α.comp s = LinearMap.id := by
+    apply LinearMap.ext
+    intro y
+    change α (q (e.symm y)) = y
+    rw [hαq (e.symm y)]
+    exact e.apply_symm_apply y
+  refine ⟨s.comp β, ?_⟩
+  apply LinearMap.ext
+  intro x
+  change α (s (β x)) = β x
+  have := LinearMap.congr_fun hs (β x)
+  rw [LinearMap.comp_apply] at this
+  exact this
+
+/-- Proposition 11.7: a quotient of a τ-projective module by a
+τ-cotorsionfree submodule is τ-projective. -/
+theorem tauProjective_quotient_of_tauCotorsionfree {E M : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup M] [Module R M]
+    (N : Submodule R M) (hM : IsTauProjective R E M)
+    (hN : IsTauCotorsionfree R E N) :
+    IsTauProjective R E (M ⧸ N) := by
+  intro P Q _ _ _ _ α hα hK β
+  obtain ⟨γ, hγ⟩ := hM α hα hK (β.comp N.mkQ)
+  have hNγ : N ≤ LinearMap.ker γ := by
+    intro x hx
+    rw [LinearMap.mem_ker]
+    let f : N →ₗ[R] LinearMap.ker α :=
+      LinearMap.codRestrict (LinearMap.ker α) (γ.comp N.subtype) (by
+        intro y
+        rw [LinearMap.mem_ker]
+        change α (γ (y : M)) = 0
+        have hy := LinearMap.congr_fun hγ y
+        rw [LinearMap.comp_apply, LinearMap.comp_apply] at hy
+        rw [hy]
+        change β (Submodule.Quotient.mk (y : M)) = 0
+        have hzero : (Submodule.Quotient.mk (y : M) : M ⧸ N) = 0 :=
+          (Submodule.Quotient.mk_eq_zero (p := N)).mpr y.2
+        rw [hzero, map_zero])
+    have hzero : f = 0 := hN (LinearMap.ker α) hK f
+    have hfx : f ⟨x, hx⟩ = 0 := LinearMap.congr_fun hzero ⟨x, hx⟩
+    have hval := congrArg (fun z : LinearMap.ker α => (z : P)) hfx
+    change γ x = 0
+    exact hval
+  let δ : (M ⧸ N) →ₗ[R] P := N.liftQ γ hNγ
+  refine ⟨δ, ?_⟩
+  apply LinearMap.ext
+  intro z
+  refine Submodule.Quotient.induction_on N z ?_
+  intro m
+  change α ((N.liftQ γ hNγ) (Submodule.Quotient.mk m)) =
+    β (Submodule.Quotient.mk m)
+  rw [Submodule.liftQ_apply]
+  have hm := LinearMap.congr_fun hγ m
+  rw [LinearMap.comp_apply, LinearMap.comp_apply] at hm
+  exact hm
+
+end TorsionBook.Chapter11
+\end{leancode}
+
+\begin{proposition}[Golan 11.8]
+\label{prop:11.8}
+Let $\tau$ be a jansian torsion theory on $R$-$\mathbf{Mod}$. A left
+$R$-module $M$ is $\tau$-projective if and only if $M$ is isomorphic to
+a direct summand of $P/N$, where $P$ is a projective left $R$-module
+and $N$ is a $\tau$-cotorsionfree submodule of $P$.
+\end{proposition}
+
+\begin{proof}
+Suppose that $P$ is projective and that $N$ is a $\tau$-cotorsionfree
+submodule of $P$. Then $P$ is $\tau$-projective by the lifting
+property, and Corollary \ref{cor:11.7} gives that $P/N$ is
+$\tau$-projective. A direct summand of a $\tau$-projective module is
+$\tau$-projective, so every direct summand of $P/N$ is
+$\tau$-projective.
+
+Conversely, assume that $M$ is $\tau$-projective and choose an exact
+sequence
+\[
+  (0)\longrightarrow N\longrightarrow P\longrightarrow M\longrightarrow (0)
+\]
+with $P$ projective. This sequence induces an exact sequence
+\[
+  (0)\longrightarrow N/C_\tau(N)\longrightarrow P/C_\tau(N)
+  \longrightarrow M\longrightarrow (0).
+\]
+Since $\tau$ is jansian, Proposition 7.10 of
+\cite[Chapter 7]{Golan1986} says that $N/C_\tau(N)$ is
+$\tau$-torsion. The sequence splits because $M$ is $\tau$-projective.
+Hence $M$ is isomorphic to a direct summand of $P/C_\tau(N)$, and
+$C_\tau(N)$ is a $\tau$-cotorsionfree submodule of $P$.
+\end{proof}
+
+\begin{corollary}[Golan 11.9]
+\label{cor:11.9}
+Let $\tau$ be a jansian torsion theory on $R$-$\mathbf{Mod}$ and let
+$M$ be a left $R$-module. Then there is an exact sequence
+\[
+  (0)\longrightarrow N'\longrightarrow N\longrightarrow M\longrightarrow (0)
+\]
+of left $R$-modules in which $N$ is $\tau$-projective and $N'$ is
+$\tau$-torsion.
+\end{corollary}
+
+\begin{proof}
+Choose an exact sequence
+\[
+  (0)\longrightarrow L\longrightarrow P\longrightarrow M\longrightarrow (0)
+\]
+with $P$ projective. Set $N=P/C_\tau(L)$ and
+$N'=L/C_\tau(L)$. Then $N$ is $\tau$-projective by Corollary
+\ref{cor:11.7}, and $N'$ is $\tau$-torsion by Proposition 7.10 of
+\cite[Chapter 7]{Golan1986}. The induced sequence has the required
+form.
+\end{proof}
+
+\begin{proposition}[Golan 11.10]
+\label{prop:11.10}
+Let $\tau$ be a jansian torsion theory on $R$-$\mathbf{Mod}$. For a
+submodule $N$ of a $\tau$-projective left $R$-module $M$ the following
+conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $M/N$ is $\tau$-projective;
+  \item $N/C_\tau(N)$ is a direct summand of $M/C_\tau(N)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2). By Proposition 7.10 of
+\cite[Chapter 7]{Golan1986}, the module $N/C_\tau(N)$ is
+$\tau$-torsion. Consider the exact sequence
+\[
+  (0)\longrightarrow N/C_\tau(N)\longrightarrow M/C_\tau(N)
+  \longrightarrow M/N\longrightarrow (0).
+\]
+Because $M/N$ is $\tau$-projective, we have
+$\operatorname{Ext}^1(M/N,N/C_\tau(N))=0$. Hence the sequence splits
+and (2) holds.
+
+(2)$\Rightarrow$(1). Let $N'$ be a $\tau$-torsion left $R$-module and
+let $f\colon N\to N'$ be an $R$-homomorphism. Since $C_\tau(N)$ is
+contained in every map from $N$ to a $\tau$-torsion module, the map $f$
+factors through an $R$-homomorphism
+$f'\colon N/C_\tau(N)\to N'$. By (2), $f'$ extends to an
+$R$-homomorphism $g'\colon M/C_\tau(N)\to N'$. If
+$v\colon M\to M/C_\tau(N)$ is the quotient map, then
+$g'\circ v\colon M\to N'$ extends $f$. Proposition \ref{prop:11.6}
+now shows that $M/N$ is $\tau$-projective.
+\end{proof}
+
+\section{The bimodule \texorpdfstring{$W(\tau)$}{W(tau)} and further characterizations}
+\label{sec:11.2}
+
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. For a jansian
+torsion theory, $L_\tau(R)=C_\tau(R)$ is an idempotent two-sided ideal
+of $R$. We write
+\[
+  W(\tau)=L_\tau(R)\otimes_R L_\tau(R),
+\]
+viewed as an $R$-module on the left and on the right. The canonical map
+$W(\tau)\to R$, $\sum a_i\otimes b_i\mapsto\sum a_i b_i$, has image
+$L_\tau(R)^2=L_\tau(R)$.
+
+\begin{proposition}[Golan 11.11]
+\label{prop:11.11}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. For a left
+$R$-module $M$ the following conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $M$ is $\tau$-projective and $\tau$-cotorsionfree;
+  \item If $N'$ is a $\tau$-torsion submodule of a left $R$-module
+  $M'$, then every $R$-homomorphism from $M$ to $M'/N'$ lifts in a
+  unique way to an $R$-homomorphism from $M$ to $M'$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2). Let $\alpha\colon M\to M'/N'$ be an
+$R$-homomorphism. By (1), $M$ is $\tau$-projective, so there is at
+least one lift $\beta\colon M\to M'$ with $\beta\circ\pi=\alpha$,
+where $\pi\colon M'\to M'/N'$ is the quotient map. If $\beta'$ is
+another lift, then $\beta-\beta'$ maps $M$ into $N'$. Since $M$ is
+$\tau$-cotorsionfree and $N'$ is $\tau$-torsion, this map is zero.
+Thus $\beta=\beta'$.
+
+(2)$\Rightarrow$(1). Condition (2) implies that $M$ is
+$\tau$-projective: take $M'=P$, $N'=\ker\alpha$ and use the
+isomorphism $P/\ker\alpha\cong Q$ induced by an epimorphism
+$\alpha\colon P\to Q$ with $\tau$-torsion kernel. For
+$\tau$-cotorsionfree, let $N$ be a $\tau$-torsion left $R$-module and
+let $f\colon M\to N$ be an $R$-homomorphism. Apply (2) with $M'=N$,
+$N'=N$ and the zero map $M\to N/N=0$. Both $f$ and the zero map
+$M\to N$ are lifts of the zero map. By uniqueness, $f=0$. Thus $M$ is
+$\tau$-cotorsionfree.
+\end{proof}
+
+\lean{TorsionBook.Chapter11.tauProjective_cotorsionfree_iff}
+\leancaption{Lean proof of Proposition~\ref{prop:11.11}}
+\begin{leancode}
+-- Lean proof of Proposition 11.11
+import Mathlib.Algebra.Module.Injective
+import Mathlib.Algebra.Module.Projective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 11 of the torsion-theories rewrite: relatively projective
+modules.  A torsion theory is represented by an injective module `E`;
+`M` is τ-torsion when every linear map `M → E` is zero. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter11
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A module `M` is τ-torsionfree when nonzero elements of `M` are
+separated by maps to `E`.  This is equivalent to embedding `M` in a direct
+product of copies of `E`. -/
+def IsTauTorsionFree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ∃ f : M →ₗ[R] E, f m ≠ 0
+
+/-- `M` is τ-projective when it has the lifting property for every
+surjection whose kernel is τ-torsion. -/
+def IsTauProjective (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ {P Q : Type u} [AddCommGroup P] [Module R P] [AddCommGroup Q] [Module R Q]
+    (α : P →ₗ[R] Q), Function.Surjective α →
+    IsTauTorsion R E (LinearMap.ker α) →
+    ∀ (β : M →ₗ[R] Q), ∃ γ : M →ₗ[R] P, α.comp γ = β
+
+/-- `M` is τ-cotorsionfree when every linear map from `M` to a
+τ-torsion module is zero. -/
+def IsTauCotorsionfree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ (W : Type u) [AddCommGroup W] [Module R W],
+    IsTauTorsion R E W → ∀ f : M →ₗ[R] W, f = 0
+
+/-- Every projective module is τ-projective. -/
+theorem isTauProjective_of_projective (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] [Module.Projective R M] :
+    IsTauProjective R E M := by
+  intro P Q _ _ _ _ α hα hτ β
+  exact Module.projective_lifting_property α β hα
+
+/-- A retract of a τ-projective module is τ-projective. -/
+theorem isTauProjective_of_retract (E P M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup P] [Module R P] [AddCommGroup M] [Module R M]
+    (hP : IsTauProjective R E P) (s : M →ₗ[R] P) (r : P →ₗ[R] M)
+    (hrs : r.comp s = LinearMap.id) : IsTauProjective R E M := by
+  intro N Q _ _ _ _ α hα hτ β
+  obtain ⟨γ, hγ⟩ := hP α hα hτ (β.comp r)
+  refine ⟨γ.comp s, ?_⟩
+  apply LinearMap.ext
+  intro x
+  have h := LinearMap.congr_fun hγ (s x)
+  have h2 := LinearMap.congr_fun hrs x
+  rw [LinearMap.comp_apply, LinearMap.comp_apply] at h ⊢
+  rw [h]
+  exact congrArg β h2
+
+/-- Proposition 11.4, (2) implies (1): if every τ-torsion module is
+injective, then every module is τ-projective. -/
+theorem tauProjective_of_all_torsion_injective (E : Type u) [AddCommGroup E] [Module R E]
+    (hInj : ∀ (K : Type u) [AddCommGroup K] [Module R K],
+      IsTauTorsion R E K → Module.Injective R K)
+    (M : Type u) [AddCommGroup M] [Module R M] :
+    IsTauProjective R E M := by
+  intro P Q _ _ _ _ α hα hτ β
+  let K : Submodule R P := LinearMap.ker α
+  have hInjK : Module.Injective R K := hInj K hτ
+  letI : Module.Injective R K := hInjK
+  let i : K →ₗ[R] P := K.subtype
+  have hi : Function.Injective i := K.subtype_injective
+  obtain ⟨h, hh⟩ := Module.Injective.out i hi (LinearMap.id : K →ₗ[R] K)
+  let p : P →ₗ[R] P := LinearMap.id - i.comp h
+  have hpker : K ≤ LinearMap.ker p := by
+    intro x hx
+    rw [LinearMap.mem_ker]
+    have hx' : i ⟨x, hx⟩ = x := rfl
+    have hhx : h x = ⟨x, hx⟩ := by
+      have := hh ⟨x, hx⟩
+      rw [hx'] at this
+      exact this
+    change x - i (h x) = 0
+    rw [hhx]
+    exact sub_eq_zero.mpr hx'
+  let q : (P ⧸ K) →ₗ[R] P := K.liftQ p hpker
+  let e : (P ⧸ K) ≃ₗ[R] Q := α.quotKerEquivOfSurjective hα
+  have hαp : α.comp p = α := by
+    apply LinearMap.ext
+    intro x
+    change α (x - i (h x)) = α x
+    rw [map_sub]
+    have hmem : i (h x) ∈ K := (h x).2
+    have hk : α (i (h x)) = 0 := hmem
+    rw [hk, sub_zero]
+  have hαq : ∀ z : P ⧸ K, α (q z) = e z := by
+    intro z
+    refine Submodule.Quotient.induction_on K z ?_
+    intro x
+    change α ((K.liftQ p hpker) (Submodule.Quotient.mk x)) = e (Submodule.Quotient.mk x)
+    rw [Submodule.liftQ_apply]
+    have hpx : p x = x - i (h x) := rfl
+    rw [hpx]
+    have h1 := LinearMap.congr_fun hαp x
+    rw [LinearMap.comp_apply] at h1
+    rw [hpx] at h1
+    rw [h1]
+    exact (LinearMap.quotKerEquivOfSurjective_apply_mk α hα x).symm
+  let s : Q →ₗ[R] P := q.comp e.symm.toLinearMap
+  have hs : α.comp s = LinearMap.id := by
+    apply LinearMap.ext
+    intro y
+    change α (q (e.symm y)) = y
+    rw [hαq (e.symm y)]
+    exact e.apply_symm_apply y
+  refine ⟨s.comp β, ?_⟩
+  apply LinearMap.ext
+  intro x
+  change α (s (β x)) = β x
+  have := LinearMap.congr_fun hs (β x)
+  rw [LinearMap.comp_apply] at this
+  exact this
+
+/-- Proposition 11.7: a quotient of a τ-projective module by a
+τ-cotorsionfree submodule is τ-projective. -/
+theorem tauProjective_quotient_of_tauCotorsionfree {E M : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup M] [Module R M]
+    (N : Submodule R M) (hM : IsTauProjective R E M)
+    (hN : IsTauCotorsionfree R E N) :
+    IsTauProjective R E (M ⧸ N) := by
+  intro P Q _ _ _ _ α hα hK β
+  obtain ⟨γ, hγ⟩ := hM α hα hK (β.comp N.mkQ)
+  have hNγ : N ≤ LinearMap.ker γ := by
+    intro x hx
+    rw [LinearMap.mem_ker]
+    let f : N →ₗ[R] LinearMap.ker α :=
+      LinearMap.codRestrict (LinearMap.ker α) (γ.comp N.subtype) (by
+        intro y
+        rw [LinearMap.mem_ker]
+        change α (γ (y : M)) = 0
+        have hy := LinearMap.congr_fun hγ y
+        rw [LinearMap.comp_apply, LinearMap.comp_apply] at hy
+        rw [hy]
+        change β (Submodule.Quotient.mk (y : M)) = 0
+        have hzero : (Submodule.Quotient.mk (y : M) : M ⧸ N) = 0 :=
+          (Submodule.Quotient.mk_eq_zero (p := N)).mpr y.2
+        rw [hzero, map_zero])
+    have hzero : f = 0 := hN (LinearMap.ker α) hK f
+    have hfx : f ⟨x, hx⟩ = 0 := LinearMap.congr_fun hzero ⟨x, hx⟩
+    have hval := congrArg (fun z : LinearMap.ker α => (z : P)) hfx
+    change γ x = 0
+    exact hval
+  let δ : (M ⧸ N) →ₗ[R] P := N.liftQ γ hNγ
+  refine ⟨δ, ?_⟩
+  apply LinearMap.ext
+  intro z
+  refine Submodule.Quotient.induction_on N z ?_
+  intro m
+  change α ((N.liftQ γ hNγ) (Submodule.Quotient.mk m)) =
+    β (Submodule.Quotient.mk m)
+  rw [Submodule.liftQ_apply]
+  have hm := LinearMap.congr_fun hγ m
+  rw [LinearMap.comp_apply, LinearMap.comp_apply] at hm
+  exact hm
+
+/-- Proposition 11.11: a module is τ-projective and τ-cotorsionfree if
+and only if maps from it lift uniquely along quotients by τ-torsion
+submodules. -/
+theorem tauProjective_cotorsionfree_iff {E M : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup M] [Module R M] :
+    (IsTauProjective R E M ∧ IsTauCotorsionfree R E M) ↔
+    ∀ {M' : Type u} [AddCommGroup M'] [Module R M'] (N' : Submodule R M'),
+      IsTauTorsion R E N' →
+      ∀ (β : M →ₗ[R] (M' ⧸ N')),
+        ∃! γ : M →ₗ[R] M', (N'.mkQ).comp γ = β := by
+  constructor
+  · rintro ⟨hproj, hcot⟩ M' _ _ N' hN' β
+    have hker : IsTauTorsion R E (LinearMap.ker N'.mkQ) := by
+      rw [Submodule.ker_mkQ]
+      exact hN'
+    obtain ⟨γ, hγ⟩ := hproj N'.mkQ (Submodule.mkQ_surjective N') hker β
+    refine ⟨γ, hγ, ?_⟩
+    intro γ' hγ'
+    have hdiff : N'.mkQ.comp (γ - γ') = 0 := by
+      apply LinearMap.ext
+      intro m
+      have h1 := LinearMap.congr_fun hγ m
+      have h2 := LinearMap.congr_fun hγ' m
+      rw [LinearMap.comp_apply] at h1 h2
+      change N'.mkQ (γ m - γ' m) = 0
+      rw [map_sub, h1, h2, sub_self]
+    let d : M →ₗ[R] N' :=
+      LinearMap.codRestrict N' (γ - γ') (by
+        intro m
+        rw [← Submodule.ker_mkQ N']
+        exact LinearMap.congr_fun hdiff m)
+    have hd : d = 0 := hcot N' hN' d
+    have hδ : γ - γ' = 0 := by
+      apply LinearMap.ext
+      intro m
+      have hm := LinearMap.congr_fun hd m
+      have hm' := congrArg (fun z : N' => (z : M')) hm
+      exact hm'
+    exact (sub_eq_zero.mp hδ).symm
+  · intro h
+    constructor
+    · intro P Q _ _ _ _ α hα hK β
+      let e : (P ⧸ LinearMap.ker α) ≃ₗ[R] Q :=
+        α.quotKerEquivOfSurjective hα
+      obtain ⟨γ, hγ, _⟩ := h (LinearMap.ker α) hK (e.symm.comp β)
+      refine ⟨γ, ?_⟩
+      apply LinearMap.ext
+      intro m
+      have hm := LinearMap.congr_fun hγ m
+      rw [LinearMap.comp_apply] at hm
+      have hthis : α (γ m) = β m := by
+        have hm' : (LinearMap.ker α).mkQ (γ m) = e.symm (β m) := hm
+        rw [Submodule.mkQ_apply] at hm'
+        have := congrArg (fun z => e z) hm'
+        change e (Submodule.Quotient.mk (γ m)) = e (e.symm (β m)) at this
+        rw [LinearMap.quotKerEquivOfSurjective_apply_mk α hα] at this
+        rw [LinearEquiv.apply_symm_apply] at this
+        exact this
+      rw [LinearMap.comp_apply, hthis]
+    · intro W _ _ hW f
+      let N' : Submodule R W := ⊤
+      have htop : IsTauTorsion R E N' := by
+        intro g
+        apply LinearMap.ext
+        intro x
+        have hcomp : g.comp
+            (Submodule.topEquiv (R := R) (M := W)).symm.toLinearMap = 0 :=
+          hW (g.comp (Submodule.topEquiv (R := R) (M := W)).symm.toLinearMap)
+        have h0 := LinearMap.congr_fun hcomp
+          (Submodule.topEquiv (R := R) (M := W) x)
+        change g ((Submodule.topEquiv (R := R) (M := W)).symm
+          (Submodule.topEquiv (R := R) (M := W) x)) = 0 at h0
+        rw [LinearEquiv.symm_apply_apply] at h0
+        exact h0
+      have hfzero : N'.mkQ.comp f = 0 := by
+        apply LinearMap.ext
+        intro m
+        change N'.mkQ (f m) = 0
+        rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
+        exact Submodule.mem_top
+      obtain ⟨γ, _, huniq⟩ := h N' htop (0 : M →ₗ[R] (W ⧸ N'))
+      have hzero : N'.mkQ.comp (0 : M →ₗ[R] W) = 0 := by
+        apply LinearMap.ext
+        intro m
+        rfl
+      have hf : f = γ := huniq f hfzero
+      have h0 : (0 : M →ₗ[R] W) = γ := huniq 0 hzero
+      rw [hf, ← h0]
+
+end TorsionBook.Chapter11
+\end{leancode}
+
+Recall that if $\tau$ is jansian, then $L_\tau(R)=C_\tau(R)$.
+
+\begin{proposition}[Golan 11.12]
+\label{prop:11.12}
+Let $\tau$ be a jansian torsion theory on $R$-$\mathbf{Mod}$ and let
+$M$ be any left $R$-module. Then:
+\begin{enumerate}[label=(\arabic*)]
+  \item $W(\tau)\otimes_R M$ is $\tau$-cotorsionfree and
+  $\tau$-projective;
+  \item $\operatorname{Hom}_R(W(\tau),M)$ is absolutely $\tau$-pure.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Let $\alpha\colon N'\to N''$ be an $R$-epimorphism with
+$\tau$-torsion kernel and let $\beta\colon W(\tau)\otimes_R M\to N''$
+be an $R$-homomorphism. If $b\in C_\tau(R)$ and
+$x\in C_\tau(R)\otimes_R M$, there exists $y(b,x)\in N'$ with
+$y(b,x)\alpha=(b\otimes x)\beta$. Since $C_\tau(R)$ is idempotent,
+every element of it is a finite sum $\sum a_i b_i$ with
+$a_i,b_i\in C_\tau(R)$.
+
+Suppose that $\sum a_i b_i=0$. For every $x\in C_\tau(R)\otimes_R M$
+we have
+\[
+  \Bigl(\sum a_i y(b_i,x)\Bigr)\alpha
+  =\sum a_i(b_i\otimes x)\beta
+  =\Bigl(\sum a_i b_i\otimes x\Bigr)\beta=0,
+\]
+so $\sum a_i y(b_i,x)\in\ker\alpha$. If this element were nonzero,
+then the formula
+$c\mapsto\sum c_i a_i y(b_i,x)$ would define a nonzero map
+$\bigoplus C_\tau(R)a_i\to\ker\alpha$. But
+$C_\tau(R)[\bigoplus C_\tau(R)a_i]=\bigoplus C_\tau(R)a_i$ by
+Proposition 7.8 of \cite[Chapter 7]{Golan1986}, so the direct sum is
+$\tau$-cotorsionfree. This contradicts the fact that $\ker\alpha$ is
+$\tau$-torsion. Hence $\sum a_i b_i=0$ implies
+$\sum a_i y(b_i,x)=0$.
+
+For fixed $x$, the formula $\varphi_x(\sum a_i b_i)=\sum a_i y(b_i,x)$
+therefore defines an $R$-homomorphism $C_\tau(R)\to N'$. Next define
+\[
+  \varphi'\colon C_\tau(R)\times\bigl(C_\tau(R)\otimes_R M\bigr)\to N',
+  \qquad (c,x)\mapsto c\varphi_x .
+\]
+The same calculation shows that $\varphi'$ is additive in each
+variable and respects the scalar action of $R$. Thus it induces an
+$R$-homomorphism
+\[
+  \varphi\colon W(\tau)\otimes_R M\to N'
+\]
+with $(c\otimes x)\varphi=c\varphi_x$ for all $c$ and $x$. For
+$c=\sum a_i b_i$ we obtain
+\[
+  (c\otimes x)\varphi\alpha
+  =c\varphi_x\alpha
+  =\sum a_i y(b_i,x)\alpha
+  =\sum a_i(b_i\otimes x)\beta
+  =(c\otimes x)\beta .
+\]
+Hence $\varphi\circ\alpha=\beta$, so $W(\tau)\otimes_R M$ is
+$\tau$-projective. It is $\tau$-cotorsionfree by Proposition 7.8 of
+\cite[Chapter 7]{Golan1986}.
+
+(2) Let $\psi\in T_\tau(\operatorname{Hom}_R(W(\tau),M))$. Then
+$c\psi=0$ for every $c\in L_\tau(R)$. Every element of $W(\tau)$ has
+the form $\sum a_j\otimes b_j$. Since $L_\tau(R)$ is idempotent, each
+$a_j$ can be written as $\sum c_{ij}d_{ij}$ with
+$c_{ij},d_{ij}\in L_\tau(R)$. Thus
+\[
+  \Bigl(\sum a_j\otimes b_j\Bigr)\psi
+  =\sum_{i,j}(c_{ij}\otimes d_{ij}b_j)\psi
+  =\sum_j\Bigl(\sum_i c_{ij}\otimes d_{ij}\Bigr)(b_j\psi)=0,
+\]
+so $\psi=0$. Hence $\operatorname{Hom}_R(W(\tau),M)$ is
+$\tau$-torsionfree.
+
+It remains to show that $\operatorname{Hom}_R(W(\tau),M)$ is
+$\tau$-injective. Let $\varphi\colon N'\to N$ be an $R$-monomorphism
+with $\tau$-torsion cokernel $N''$. We have an induced sequence
+\[
+  W(\tau)\otimes_R N'\longrightarrow W(\tau)\otimes_R N
+  \longrightarrow W(\tau)\otimes_R N'' .
+\]
+The right-hand module is zero. By Proposition 9.1 of
+\cite[Chapter 9]{Golan1986} it is $\tau$-cotorsionfree. The
+canonical map $W(\tau)\otimes_R N''\to N''$ sends
+$\sum(a_j\otimes b_j\otimes x_j)$ to $\sum a_j b_jx_j$. This map is
+zero because $N''$ is $\tau$-torsion. Hence
+$L_\tau(R)[W(\tau)\otimes_R N'']=0$. Also
+$W(\tau)\otimes_R N''$ is $\tau$-torsion, so it is zero.
+
+Thus $\varphi'\colon W(\tau)\otimes_R N'\to W(\tau)\otimes_R N$ is an
+epimorphism. We claim that $\ker\varphi'$ is $\tau$-torsion. If
+$\sum a_j\otimes b_j\otimes x_j\in\ker\varphi'$, then for every
+$c\in L_\tau(R)$ we have $\sum c a_j b_j x_j\varphi=0$. Since
+$\varphi$ is monic, $\sum c a_j b_j x_j=0$. Writing
+$c=\sum c_i e_i$ with $c_i,e_i\in L_\tau(R)$ shows that
+\[
+  c\Bigl(\sum a_j\otimes b_j\otimes x_j\Bigr)=0,
+\]
+so the element lies in $T_\tau(W(\tau)\otimes_R N')$.
+
+By (1), $W(\tau)\otimes_R N$ is $\tau$-projective. Hence the exact
+sequence
+\[
+  (0)\to\ker\varphi'\to W(\tau)\otimes_R N'
+  \xrightarrow{\ \varphi'\ } W(\tau)\otimes_R N\to (0)
+\]
+splits. Since $W(\tau)\otimes_R N'$ is $\tau$-cotorsionfree by (1),
+this gives $\ker\varphi'=0$, so $\varphi'$ is an isomorphism. The
+canonical isomorphisms
+\[
+\begin{gathered}
+  \operatorname{Hom}_R(N',\operatorname{Hom}_R(W(\tau),M))
+  \cong\operatorname{Hom}_R(W(\tau)\otimes_R N',M)\\
+  \cong\operatorname{Hom}_R(W(\tau)\otimes_R N,M)
+  \cong\operatorname{Hom}_R(N,\operatorname{Hom}_R(W(\tau),M))
+\end{gathered}
+\]
+now show that $\operatorname{Hom}_R(W(\tau),M)$ is $\tau$-injective.
+Being also $\tau$-torsionfree, it is absolutely $\tau$-pure.
+\end{proof}
+
+\begin{proposition}[Golan 11.13]
+\label{prop:11.13}
+For a jansian torsion theory $\tau$ on $R$-$\mathbf{Mod}$ the following
+conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item If $M$ is an injective left $R$-module, then $U_\tau(M)$ is
+  absolutely $\tau$-pure.
+  \item $L_\tau(R)$ is $\tau$-projective.
+  \item If $N$ is a $\tau$-projective left $R$-module, then so is
+  $L_\tau(R)N$.
+  \item If $P$ is a projective left $R$-module, then $L_\tau(R)P$ is
+  $\tau$-projective.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Leftrightarrow$(2). Let $M$ be a $\tau$-torsion left
+$R$-module. Then we have an exact sequence
+\[
+  (0)=\operatorname{Ext}^1(R,M)\longrightarrow
+  \operatorname{Ext}^1(L_\tau(R),M)\longrightarrow
+  \operatorname{Ext}^2(R/L_\tau(R),M)\longrightarrow
+  \operatorname{Ext}^2(R,M)=0,
+\]
+so $\operatorname{Ext}^1(L_\tau(R),M)\cong
+\operatorname{Ext}^2(R/L_\tau(R),M)$.
+
+Assume (1) and let $M$ be $\tau$-torsion. By Proposition 10.12 of
+\cite[Chapter 10]{Golan1986},
+\[
+  \operatorname{Ext}^2(R/L_\tau(R),E_\tau(M))=0.
+\]
+Hence $\operatorname{Ext}^1(L_\tau(R),E_\tau(M))=0$. Moreover, $M$ is
+$\tau$-dense in $E_\tau(M)$, so Proposition 4.20 of
+\cite[Chapter 4]{Golan1986} gives
+$\operatorname{Hom}_R(L_\tau(R),E_\tau(M)/M)=0$. The exact sequence
+\[
+  (0)=\operatorname{Hom}_R(L_\tau(R),E_\tau(M)/M)
+  \longrightarrow \operatorname{Ext}^1(L_\tau(R),M)
+  \longrightarrow \operatorname{Ext}^1(L_\tau(R),E_\tau(M))=0
+\]
+gives $\operatorname{Ext}^1(L_\tau(R),M)=0$. Thus (2) holds.
+
+Conversely, assume (2) and let $M$ be an injective left $R$-module.
+Then
+\[
+  (0)=\operatorname{Ext}^1(L_\tau(R),T_\tau(M))
+  =\operatorname{Ext}^2(R/L_\tau(R),T_\tau(M)),
+\]
+and the exact sequence
+\[
+  (0)=\operatorname{Ext}^1(R/L_\tau(R),M)\longrightarrow
+  \operatorname{Ext}^1(R/L_\tau(R),U_\tau(M))\longrightarrow
+  \operatorname{Ext}^2(R/L_\tau(R),T_\tau(M))=0
+\]
+shows that $\operatorname{Ext}^1(R/L_\tau(R),U_\tau(M))=0$. By
+Proposition 10.3 of \cite[Chapter 10]{Golan1986}, this implies that
+$U_\tau(M)$ is absolutely $\tau$-pure.
+
+(2)$\Rightarrow$(3). Let $N$ be a $\tau$-projective left
+$R$-module. By Proposition 4.17 of \cite[Chapter 4]{Golan1986}, a left
+$R$-module $M$ is $\tau$-torsion if and only if
+$\operatorname{Hom}_R(L_\tau(R),M)=0$. In particular,
+$\operatorname{Hom}_R(L_\tau(R)N,M)=0$ for every $\tau$-torsion $M$.
+Thus, for every $\tau$-torsion $M$,
+\[
+  (0)=\operatorname{Hom}_R(L_\tau(R)N,M)\longrightarrow
+  \operatorname{Ext}^1(N/L_\tau(R)N,M)\longrightarrow
+  \operatorname{Ext}^1(N,M)=0,
+\]
+and so $\operatorname{Ext}^1(N/L_\tau(R)N,M)=0$. Now
+$N/L_\tau(R)N$ is $\tau$-torsion because $\tau$ is jansian: for some
+index set $\Omega$ there is an epimorphism from
+$(R/L_\tau(R))^{(\Omega)}$ onto $N/L_\tau(R)N$. Also
+\[
+  \operatorname{Ext}^1(N/L_\tau(R)N,N/L_\tau(R)N)=0,
+\]
+so the sequence
+\[
+\begin{aligned}
+  (0)&\to\operatorname{Hom}_R(N/L_\tau(R)N,N/L_\tau(R)N)\\
+  &\to\operatorname{Hom}_R(N,N/L_\tau(R)N)
+  \to\operatorname{Hom}_R(L_\tau(R)N,N/L_\tau(R)N)\to (0)
+\end{aligned}
+\]
+is exact. Hence the epimorphism
+$(R/L_\tau(R))^{(\Omega)}\to N/L_\tau(R)N$ splits, and
+$N/L_\tau(R)N$ is isomorphic to a direct summand of
+$(R/L_\tau(R))^{(\Omega)}$.
+
+From (2) we also get, for every $\tau$-torsion $M$,
+\[
+  (0)=\operatorname{Ext}^1(L_\tau(R),M)\longrightarrow
+  \operatorname{Ext}^2(R/L_\tau(R),M)\longrightarrow
+  \operatorname{Ext}^2(R,M)=0,
+\]
+so $\operatorname{Ext}^2(R/L_\tau(R),M)=0$. Hence
+\[
+  \operatorname{Ext}^2((R/L_\tau(R))^{(\Omega)},M)=0,
+\]
+and therefore $\operatorname{Ext}^2(N/L_\tau(R)N,M)=0$. For every
+$\tau$-torsion $M$ we then have an exact sequence
+\[
+  (0)=\operatorname{Ext}^1(N,M)\longrightarrow
+  \operatorname{Ext}^1(L_\tau(R)N,M)\longrightarrow
+  \operatorname{Ext}^2(N/L_\tau(R)N,M)=0,
+\]
+which gives $\operatorname{Ext}^1(L_\tau(R)N,M)=0$. Thus
+$L_\tau(R)N$ is $\tau$-projective.
+
+(3)$\Rightarrow$(4) is immediate, and (4)$\Rightarrow$(2) follows from
+$L_\tau(R)R=L_\tau(R)$.
+\end{proof}
+
+\begin{proposition}[Golan 11.14]
+\label{prop:11.14}
+Let $\tau=\eta(P)$ for a pseudoprojective left $R$-module $P$. Then
+the following conditions on a left $R$-module $M$ are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $M$ is $\tau$-projective and $\tau$-cotorsionfree;
+  \item There is an exact sequence
+  $P^{(\Lambda)}\to P^{(\Omega)}\to M\to (0)$;
+  \item $M$ is $\tau$-cotorsionfree and, for every short exact
+  sequence $(0)\to N'\to N\to M\to (0)$, the module $N'$ is
+  $\tau$-cotorsionfree if and only if $N$ is $\tau$-cotorsionfree.
+\end{enumerate}
+If we assume in addition that $P$ is projective, then these conditions
+are also equivalent to:
+\begin{enumerate}[label=(\arabic*), start=4]
+  \item $R/L_\tau(R)\otimes_R M=\operatorname{Tor}_1(R/L_\tau(R),M)=0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2). Since $M$ is $\tau$-cotorsionfree and
+$\tau=\eta(P)$, Proposition 7.11 of \cite[Chapter 7]{Golan1986} gives
+an index set $\Omega$ and an exact sequence
+$(0)\to N\to P^{(\Omega)}\to M\to (0)$. This induces an exact
+sequence
+\[
+  (0)\longrightarrow N/C_\tau(N)\longrightarrow
+  P^{(\Omega)}/C_\tau(N)\longrightarrow M\longrightarrow (0).
+\]
+Now $N/C_\tau(N)$ is $\tau$-torsion by Proposition 7.10 of
+\cite[Chapter 7]{Golan1986}; since $M$ is $\tau$-projective, the
+sequence splits. Hence
+\[
+  P^{(\Omega)}/C_\tau(N)\cong [N/C_\tau(N)]\oplus M.
+\]
+The epimorphism $P^{(\Omega)}\to P^{(\Omega)}/C_\tau(N)$ maps onto
+the direct summand $N/C_\tau(N)$. Therefore $N/C_\tau(N)$ is
+$\tau$-cotorsionfree as a homomorphic image of $P^{(\Omega)}$. Since
+$N/C_\tau(N)$ is also $\tau$-torsion, it is zero; hence
+$N=C_\tau(N)$. Thus $N$ is $\tau$-cotorsionfree, and there is an
+epimorphism $P^{(\Lambda)}\to N$ for some index set $\Lambda$. This
+proves (2).
+
+(2)$\Rightarrow$(3). Consider an exact sequence
+$(0)\to N_2\to N_1\to M\to(0)$. If $N_2$ is $\tau$-cotorsionfree,
+then $N_1$ is $\tau$-cotorsionfree by Proposition 7.2 of
+\cite[Chapter 7]{Golan1986}. Conversely, assume that $N_1$ is
+$\tau$-cotorsionfree and consider the induced exact sequence
+\[
+  (*)\qquad (0)\to N_2/C_\tau(N_2)\to N_1/C_\tau(N_2)\to M\to (0).
+\]
+Then $N_1/C_\tau(N_2)$ is also $\tau$-cotorsionfree. By (2) we have an
+exact sequence
+\[
+  P^{(\Lambda)}\longrightarrow P^{(\Omega)}\longrightarrow
+  M\longrightarrow (0).
+\]
+Applying $\operatorname{Hom}_R(-,N_2/C_\tau(N_2))$ gives a
+commutative diagram
+\[
+\begin{tikzcd}[column sep=small, row sep=small]
+  & (0) \arrow[d] & (0) \arrow[d] & (0) \arrow[d] & \\
+  (0) \arrow[r] & \operatorname{Hom}_R(M,N_2/C_\tau(N_2)) \arrow[r] \arrow[d] &
+  \operatorname{Hom}_R(M,N_1/C_\tau(N_2)) \arrow[r] \arrow[d] &
+  \operatorname{Hom}_R(M,M) \arrow[d] & \\
+  (0) \arrow[r] &
+  \operatorname{Hom}_R(P^{(\Omega)},N_2/C_\tau(N_2)) \arrow[r] \arrow[d] &
+  \operatorname{Hom}_R(P^{(\Omega)},N_1/C_\tau(N_2)) \arrow[r] \arrow[d] &
+  \operatorname{Hom}_R(P^{(\Omega)},M) \arrow[r] \arrow[d] & (0)\\
+  (0) \arrow[r] &
+  \operatorname{Hom}_R(P^{(\Lambda)},N_2/C_\tau(N_2)) \arrow[r] &
+  \operatorname{Hom}_R(P^{(\Lambda)},N_1/C_\tau(N_2)) \arrow[r] &
+  \operatorname{Hom}_R(P^{(\Lambda)},M) \arrow[r] & (0)
+\end{tikzcd}
+\]
+in which the second and third rows are exact because
+$N_2/C_\tau(N_2)$ is $\tau$-torsion and $P$ is $\tau$-projective.
+Moreover, $M$ and $P$ are $\tau$-cotorsionfree, so
+\[
+  \operatorname{Hom}_R(P,N_2/C_\tau(N_2))
+  =\operatorname{Hom}_R(M,N_2/C_\tau(N_2))=0.
+\]
+A diagram chase now shows that the map
+$\operatorname{Hom}_R(M,N_1/C_\tau(N_2))\to
+\operatorname{Hom}_R(M,M)$ is an isomorphism. Hence $(*)$ splits and
+\[
+  N_1/C_\tau(N_2)\cong M\oplus [N_2/C_\tau(N_2)].
+\]
+The canonical epimorphism
+$N_1\to N_1/C_\tau(N_2)\to N_2/C_\tau(N_2)$ shows that the image
+$N_2/C_\tau(N_2)$ of the $\tau$-cotorsionfree module $N_1$ is
+$\tau$-cotorsionfree. It is also $\tau$-torsion by Proposition 7.10 of
+\cite[Chapter 7]{Golan1986}, so it is zero. Thus
+$N_2=C_\tau(N_2)$, and $N_2$ is $\tau$-cotorsionfree.
+
+(3)$\Rightarrow$(1). Since $M$ is $\tau$-cotorsionfree, there is a
+short exact sequence
+$(0)\to N\to P^{(\Omega)}\to M\to (0)$. The module
+$P^{(\Omega)}$ is $\tau$-cotorsionfree, so (3) gives that $N$ is
+$\tau$-cotorsionfree. Also $P^{(\Omega)}$ is $\tau$-projective, and
+Corollary \ref{cor:11.7} shows that $M$ is $\tau$-projective.
+
+Now suppose that $P$ is projective and that (1) holds. By Proposition
+7.8 of \cite[Chapter 7]{Golan1986}, $M=C_\tau(M)=C_\tau(R)M=
+L_\tau(R)M$, and hence $R/L_\tau(R)\otimes_R M=0$. By (2) there is an
+exact sequence
+\[
+  (0)\longrightarrow N\longrightarrow P^{(\Omega)}\longrightarrow
+  M\longrightarrow (0)
+\]
+in which $N$ is a homomorphic image of a direct sum of copies of $P$,
+hence is $\tau$-cotorsionfree. Thus
+\[
+  (0)=\operatorname{Tor}_1(R/L_\tau(R),P^{(\Omega)})
+  \longrightarrow \operatorname{Tor}_1(R/L_\tau(R),M)
+  \longrightarrow R/L_\tau(R)\otimes_R N=0,
+\]
+so $\operatorname{Tor}_1(R/L_\tau(R),M)=0$.
+
+Conversely, assume (4). Then $M=L_\tau(R)M=C_\tau(M)$, so $M$ is
+$\tau$-cotorsionfree. There are an index set $\Omega$ and an exact
+sequence
+\[
+  (0)=\operatorname{Tor}_1(R/L_\tau(R),M)
+  \longrightarrow R/L_\tau(R)\otimes_R N
+  \longrightarrow R/L_\tau(R)\otimes_R P^{(\Omega)}=0,
+\]
+so $R/L_\tau(R)\otimes_R N=0$. Therefore
+$N=L_\tau(R)N=C_\tau(N)$, and $N$ is $\tau$-cotorsionfree. Hence
+there is an epimorphism from a direct sum of copies of $P$ onto $N$,
+which gives (2) and then (1).
+\end{proof}
+
+\begin{proposition}[Golan 11.15]
+\label{prop:11.15}
+Let $P$ be a finitely generated projective left $R$-module with
+endomorphism ring $S$, and let $\tau=\eta(P)$. The following
+conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item If $M$ is a $\tau$-cotorsionfree $\tau$-projective left
+  $R$-module, then every $\tau$-cotorsionfree submodule of $M$ is
+  $\tau$-projective.
+  \item If $N$ is a $\tau$-cotorsionfree left $R$-module, then
+  $\operatorname{Tor}_1(L_\tau(R),N)=0$.
+  \item $P$ is flat as a right $S$-module.
+  \item $P\otimes_S\operatorname{Hom}_R(P,R)$ is flat as a right
+  $R$-module.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Leftrightarrow$(2). Assume (1). If $N$ is a
+$\tau$-cotorsionfree left $R$-module, then there is an epimorphism
+$\beta\colon P'\to N$, where $P'=P^{(\Omega)}$ for some index set
+$\Omega$. If $H=\ker\beta$, we have an exact sequence
+\[
+  (0)\longrightarrow H/L_\tau(R)H\longrightarrow
+  P'/L_\tau(R)H\longrightarrow N\longrightarrow (0).
+\]
+Moreover, $L_\tau(R)\otimes_R[H/L_\tau(R)H]=0$, so
+\[
+  \operatorname{Tor}_1(L_\tau(R),P'/L_\tau(R)H)
+  \cong \operatorname{Tor}_2(R/L_\tau(R),P'/L_\tau(R)H).
+\]
+Thus we have exact sequences
+\[
+  \operatorname{Tor}_1(L_\tau(R),P'/L_\tau(R)H)\to
+  \operatorname{Tor}_1(L_\tau(R),N)\to (0)
+\]
+and
+\[
+  (0)\to\operatorname{Tor}_2(R/L_\tau(R),P')\to
+  \operatorname{Tor}_2(R/L_\tau(R),P'/L_\tau(R)H)\to
+  \operatorname{Tor}_1(R/L_\tau(R),L_\tau(R)H),
+\]
+and it is enough to show that
+$\operatorname{Tor}_1(L_\tau(R),L_\tau(R)H)=0$. By (1),
+$L_\tau(R)H$ is a $\tau$-torsionfree submodule of $P'$ and so is
+$\tau$-projective; then (2) follows from Proposition \ref{prop:11.14}.
+
+Conversely, assume (2). Let $N$ be a $\tau$-cotorsionfree submodule of
+a $\tau$-cotorsionfree $\tau$-projective left $R$-module $M$. We have
+an exact sequence
+\[
+\begin{aligned}
+  &\operatorname{Tor}_2(R/L_\tau(R),M/N)\to
+  \operatorname{Tor}_1(R/L_\tau(R),N)\\
+  &\to\operatorname{Tor}_1(R/L_\tau(R),M)
+  \to\operatorname{Tor}_1(R/L_\tau(R),M/N)\\
+  &\to R/L_\tau(R)\otimes_R N.
+\end{aligned}
+\]
+Since $R/L_\tau(R)\otimes_R N=0$ and
+$\operatorname{Tor}_1(R/L_\tau(R),M)=0$, we get
+$\operatorname{Tor}_1(R/L_\tau(R),M/N)=0$. The module $M/N$
+is $\tau$-cotorsionfree by Proposition 7.2 of
+\cite[Chapter 7]{Golan1986}, so (2) gives
+$\operatorname{Tor}_1(L_\tau(R),M/N)=0$. Thus
+\[
+  (0)=\operatorname{Tor}_2(R,M/N)\to
+  \operatorname{Tor}_2(R/L_\tau(R),M/N)\to
+  \operatorname{Tor}_1(L_\tau(R),M/N)=0
+\]
+shows that $\operatorname{Tor}_2(R/L_\tau(R),M/N)=0$. The exact
+sequence above then gives
+\[
+  \operatorname{Tor}_1(R/L_\tau(R),N)=0.
+\]
+Proposition \ref{prop:11.14} now shows that $N$ is
+$\tau$-projective.
+
+(2)$\Rightarrow$(3). Let $\alpha\colon L_1\to L_2$ be a monomorphism
+of left $S$-modules. Then $1_P\otimes\alpha\colon
+P\otimes_S L_1\to P\otimes_S L_2$ is a homomorphism of left
+$R$-modules. Let $H$ be its kernel and $H'$ its image. Since $P$ is
+finitely generated and projective, $S\cong
+\operatorname{Hom}_R(P,R)\otimes_R P$ as right $S$-modules, and in
+particular $\operatorname{Hom}_R(P,R)\otimes_R H=0$. This implies
+$L_\tau(R)\otimes_R H=0$. The rows of the diagram
+\[
+\begin{tikzcd}[column sep=large]
+  (0)\arrow[r] & L_\tau(R)\otimes_R P\otimes_S L_1
+  \arrow[r]\arrow[d,equal] &
+  L_\tau(R)\otimes_R H'\arrow[r]\arrow[d,"\beta"] &(0)\\
+  L_\tau(R)\otimes_R P\otimes_S L_1
+  \arrow[r,"\varphi"] &
+  L_\tau(R)\otimes_R P\otimes_S L_2 & {} & {}
+\end{tikzcd}
+\]
+are exact, where $\varphi=1\otimes1\otimes\alpha$. Moreover,
+$(P\otimes_S L_2)/H'$ is $\tau$-cotorsionfree, so $\beta$ is monic.
+Therefore $\varphi$ is monic. Since
+$L_\tau(R)\otimes_R P\cong P$ in the category of right $S$-modules,
+this proves that $P$ is flat as a right $S$-module.
+
+(3)$\Rightarrow$(4). If $P$ is finitely generated and projective as a
+left $R$-module, then $\operatorname{Hom}_R(P,R)$ is finitely
+generated and projective as a right $R$-module, hence flat. Since $P$
+is flat as a right $S$-module, $P\otimes_S\operatorname{Hom}_R(P,R)$
+is flat as a right $R$-module.
+
+(4)$\Rightarrow$(2). We have a canonical exact sequence of right
+$R$-modules
+\[
+  (0)\longrightarrow H\longrightarrow
+  P\otimes_S\operatorname{Hom}_R(P,R)\longrightarrow
+  L_\tau(R)\longrightarrow (0).
+\]
+Moreover, $H\otimes_R P=0$. For any $\tau$-cotorsionfree left
+$R$-module $N$ we have
+\[
+  H\otimes_R N\cong H/L_\tau(R)H\otimes_R N
+  \cong H\otimes_R R/L_\tau(R)\otimes_R N=0.
+\]
+Since $P\otimes_S\operatorname{Hom}_R(P,R)$ is flat as a right
+$R$-module, the exact sequence
+\[
+  \operatorname{Tor}_1(P\otimes_S\operatorname{Hom}_R(P,R),N)
+  \longrightarrow \operatorname{Tor}_1(L_\tau(R),N)
+  \longrightarrow H\otimes_R N=0
+\]
+gives $\operatorname{Tor}_1(L_\tau(R),N)=0$.
+\end{proof}
+
+\section{\texorpdfstring{$\tau$}{tau}-projective covers}
+\label{sec:11.3}
+
+\begin{definition}[$\tau$-projective cover]
+\label{def:11.2}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. An
+$R$-epimorphism $\mu\colon W\to M$ is a \emph{$\tau$-projective cover}
+of $M$ if $W$ is $\tau$-projective and $\ker\mu$ is a small
+$\tau$-torsion submodule of $W$.
+\end{definition}
+
+\begin{proposition}[Golan 11.16]
+\label{prop:11.16}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. If a left
+$R$-module has a $\tau$-projective cover, then this cover is unique up
+to isomorphism.
+\end{proposition}
+
+\begin{proof}
+Let $\mu\colon W\to M$ and $\mu'\colon W'\to M$ be $\tau$-projective
+covers of $M$. Since $W$ is $\tau$-projective and $\ker\mu'$ is
+$\tau$-torsion, there is an $R$-homomorphism $\theta\colon W\to W'$
+with $\mu'\circ\theta=\mu$. Because $\mu$ is an epimorphism, we have
+\[
+  W'=\theta(W)+\ker\mu'=\theta(W),
+\]
+since $\ker\mu'$ is small in $W'$. Thus $\theta$ is an epimorphism.
+Also $\ker\theta\subseteq\ker\mu$, so $\ker\theta$ is small in $W$
+and $\tau$-torsion.
+
+Since $W'$ is $\tau$-projective, the identity map of $W'$ lifts along
+the epimorphism $\theta\colon W\to W'$. Thus there is an
+$R$-homomorphism $\psi\colon W'\to W$ with
+$\theta\circ\psi=\mathrm{id}_{W'}$. Therefore
+\[
+  W=\psi(W')\oplus\ker\theta .
+\]
+The submodule $\ker\theta$ is small in $W$. A small direct summand of
+a module is zero: if $\ker\theta\oplus\psi(W')=W$, smallness of
+$\ker\theta$ gives $\psi(W')=W$, and hence $\ker\theta=0$. Thus
+$\theta$ is an isomorphism.
+\end{proof}
+
+\begin{proposition}[Golan 11.17]
+\label{prop:11.17}
+If $P$ is a projective left $R$-module, then every
+$\eta(P)$-cotorsionfree left $R$-module has an $\eta(P)$-projective
+cover.
+\end{proposition}
+
+\begin{proof}
+Let $S$ be the endomorphism ring of $P$ and let $M$ be an
+$\eta(P)$-cotorsionfree left $R$-module. Set
+\[
+  Y=P\otimes_S\operatorname{Hom}_R(P,M)
+\]
+and define $\mu\colon Y\to M$ by
+\[
+  \mu\Bigl(\sum p_i\otimes\alpha_i\Bigr)=\sum p_i\alpha_i .
+\]
+By Proposition 7.11 of \cite[Chapter 7]{Golan1986}, $\mu$ is
+surjective, and by Proposition \ref{prop:11.2}, $Y$ is
+$\eta(P)$-projective.
+
+To see that $\ker\mu$ is $\eta(P)$-torsion, it is enough to show
+that $\operatorname{tr}(P)\ker\mu=0$, where
+$\operatorname{tr}(P)$ is the trace of $P$ in $R$. Let
+$\sum p_i\otimes\alpha_i\in\ker\mu$. For every $\beta\in
+\operatorname{Hom}_R(P,R)$ and every $p\in P$,
+\[
+  (p\beta)\Bigl(\sum p_i\otimes\alpha_i\Bigr)
+  =\sum (p\beta)p_i\otimes\alpha_i
+  =\sum p\otimes(\beta p_i)\alpha_i
+  =p\otimes\Bigl(\sum(\beta p_i)\alpha_i\Bigr).
+\]
+This is zero because for every $x\in P$,
+\[
+  x\Bigl(\sum(\beta p_i)\alpha_i\Bigr)
+  =\sum (x\beta p_i)\alpha_i
+  =(x\beta)\sum p_i\alpha_i=0.
+\]
+Hence $\operatorname{tr}(P)\ker\mu=0$, and Corollary 7.12(1) of
+\cite[Chapter 7]{Golan1986} shows that $\ker\mu$ is
+$\eta(P)$-torsion.
+
+Finally, $\ker\mu$ is small in $Y$. If $\ker\mu+Y'=Y$ for some
+submodule $Y'$ of $Y$, then Corollary 7.12(2) of
+\cite[Chapter 7]{Golan1986} gives
+\[
+  Y'\supseteq\operatorname{tr}(P)Y'
+  =\operatorname{tr}(P)[\ker\mu+Y']
+  =\operatorname{tr}(P)Y=Y,
+\]
+so $Y'=Y$.
+\end{proof}
+
+\begin{proposition}[Golan 11.18]
+\label{prop:11.18}
+If $\tau$ is a jansian torsion theory on $R$-$\mathbf{Mod}$, then any
+left $R$-module that has a projective cover has a $\tau$-projective
+cover.
+\end{proposition}
+
+\begin{proof}
+Let $\mu\colon P\to M$ be a projective cover of a left $R$-module $M$
+and let $N=\ker\mu$. Set $N'=C_\tau(N)$. Then $P/N'$ is
+$\tau$-projective by Corollary \ref{cor:11.7}. Moreover, $\mu$ induces
+an $R$-epimorphism $\mu'\colon P/N'\to M$ with kernel $N/N'$. Now
+$N/N'$ is small in $P/N'$: if $N/N'+Y/N'=P/N'$ for some submodule
+$Y$ containing $N'$, then $N+Y+N'=P$, hence $N+Y=P$, and smallness of
+$N$ in $P$ gives $Y=P$. Also $N/N'$ is $\tau$-torsion by Proposition
+7.10 of \cite[Chapter 7]{Golan1986}. Thus $\mu'$ is a
+$\tau$-projective cover of $M$.
+\end{proof}
+
+\begin{proposition}[Golan 11.19]
+\label{prop:11.19}
+If $\tau$ is a jansian torsion theory on $R$-$\mathbf{Mod}$, then the
+following conditions on an $R$-epimorphism $\mu\colon N\to M$ are
+equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\mu$ is a $\tau$-projective cover of $M$;
+  \item[(2)] (i) $N$ is $\tau$-projective, (ii) $\ker\mu$ is small in
+  $N$, and (iii) if $N'$ is a nonzero submodule of $\ker\mu$, then
+  $N/N'$ is not $\tau$-projective.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2). Conditions (2i) and (2ii) follow from the
+definition of a $\tau$-projective cover. If $N'$ is a nonzero
+submodule of $\ker\mu$ such that $N/N'$ is $\tau$-projective, then the
+exact sequence
+\[
+  (0)\longrightarrow N'\longrightarrow N\longrightarrow N/N'
+  \longrightarrow (0)
+\]
+splits, because $N'\subseteq\ker\mu$ is $\tau$-torsion and $N/N'$ is
+$\tau$-projective. This contradicts the fact that $N'$ is small in
+$N$.
+
+(2)$\Rightarrow$(1). We must show that $\ker\mu$ is $\tau$-torsion.
+Suppose not. By Proposition 7.10 of \cite[Chapter 7]{Golan1986},
+$N'=C_\tau(\ker\mu)\neq(0)$. By Corollary \ref{cor:11.7}, $N/N'$ is
+$\tau$-projective. This contradicts condition (2iii).
+\end{proof}
+
+\section{Exercises}
+\label{sec:11.4}
+
+\begin{exercise}[Golan E11.1, Bican, Jambor, Kepka \& Nemec 1979]
+\label{exr:11.1}
+Let $P$ be a pseudoprojective left $R$-module and let $N$ be an
+$\eta(P)$-cotorsionfree left $R$-module. Show that $P\oplus N$ is also
+pseudoprojective and that $\eta(P\oplus N)=\eta(P)$.
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\textbf{Answer to Exercise \ref{exr:11.1}.}
+Since $P$ is pseudoprojective, the torsion class of $\eta(P)$
+consists of the modules $M$ with $\operatorname{Hom}_R(P,M)=0$.
+The module $N$ is
+$\eta(P)$-cotorsionfree, so $\eta(P)$ is determined by the class of
+modules receiving nonzero maps from $P\oplus N$. One checks that
+$\eta(P)$ and $\eta(P\oplus N)$ have the same torsion class:
+for a left $R$-module $M$, $\operatorname{Hom}_R(P\oplus N,M)=0$ if
+and only if both $\operatorname{Hom}_R(P,M)=0$ and
+$\operatorname{Hom}_R(N,M)=0$. The second condition follows from the
+first when $N$ is $\eta(P)$-cotorsionfree and the torsion class is
+closed under submodules and direct sums. For pseudoprojectivity, lift a map from $P\oplus N$ along an
+epimorphism in two steps. First lift on the $P$ summand. For the $N$
+summand, use that $N$ is a homomorphic image of a direct sum of
+copies of $P$, as in Proposition 7.11 of
+\cite[Chapter 7]{Golan1986}.

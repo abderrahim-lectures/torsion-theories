@@ -1,0 +1,385 @@
+\chapter{The Colocalization Functor}\label{chap:28}
+
+Localization at a torsion theory always exists. The dual construction,
+colocalization, does not exist for every torsion theory. In this chapter we
+define colocalizations, prove that they exist exactly for jansian torsion
+theories, and describe the colocalization functor $K_\tau$. We follow Golan
+\cite[Chapter 28]{Golan1986}. Homomorphisms act on the right, as in
+Chapters~\ref{chap:26} and~\ref{chap:27}.
+
+\section{Colocalizations}\label{sec:28.1}
+
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $M$ be a left
+$R$-module. We seek a module $N$ that is both $\tau$-cotorsionfree and
+$\tau$-projective, together with a map $\alpha\colon N\to M$ whose kernel
+and cokernel are $\tau$-torsion. The next definition makes this precise.
+
+\begin{definition}[Colocalization]\label{def:28.1}
+Let $M$ be a left $R$-module and let $\tau$ be a torsion theory on
+$R$-$\mathbf{Mod}$. An $R$-homomorphism $\alpha\colon N\to M$ is a
+\emph{colocalization of $M$ at $\tau$} if and only if:
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em, itemsep=1pt]
+  \item $\ker(\alpha)$ and $\operatorname{coker}(\alpha)$ are
+        $\tau$-torsion; and
+  \item $N$ is $\tau$-cotorsionfree and $\tau$-projective.
+\end{enumerate}
+\end{definition}
+
+Compare these conditions with the conditions in
+Proposition~\ref{prop:26.9}. Recall that a module is $\tau$-cotorsionfree
+when it has no nonzero map to a $\tau$-torsion module, and that a module is
+$\tau$-projective when every map from it to a quotient by a $\tau$-torsion
+submodule lifts.
+
+\begin{proposition}\label{prop:28.1}
+If $\tau$ is a jansian torsion theory on $R$-$\mathbf{Mod}$, then a
+necessary and sufficient condition for the inclusion map
+$C_\tau(R)\hookrightarrow R$ to be a colocalization of $R$ at $\tau$ is
+that $C_\tau(R)$ be $\tau$-projective.
+\end{proposition}
+
+\begin{proof}
+Let $\alpha$ be the inclusion $C_\tau(R)\hookrightarrow R$. Since
+\[
+  C_\tau\bigl(R/C_\tau(R)\bigr)
+  =C_\tau(R)\bigl[R/C_\tau(R)\bigr]=0,
+\]
+we see from \cite[Proposition 7.10]{Golan1986} that
+$\operatorname{coker}(\alpha)=R/C_\tau(R)$ is $\tau$-torsion. The kernel of
+$\alpha$ is zero, hence $\tau$-torsion. Moreover, $C_\tau(R)$ is
+$\tau$-cotorsionfree by definition. Thus $\alpha$ is a colocalization
+exactly when $C_\tau(R)$ is $\tau$-projective.
+\end{proof}
+
+\begin{proposition}\label{prop:28.2}
+If $\alpha\colon N\to M$ is a colocalization of a left $R$-module $M$ at a
+jansian torsion theory $\tau$ on $R$-$\mathbf{Mod}$, then:
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em, itemsep=1pt]
+  \item $\operatorname{im}(\alpha)=C_\tau(M)$; and
+  \item $\ker(\alpha)$ is small in $N$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) The module $N\alpha$ is $\tau$-cotorsionfree, because it is a
+homomorphic image of $N$ and the class of $\tau$-cotorsionfree modules is
+closed under homomorphic images by \cite[Proposition 7.2]{Golan1986}. Hence
+$N\alpha\subseteq C_\tau(M)$. Moreover, $C_\tau(M)/N\alpha$ is a
+homomorphic image of $C_\tau(M)$ and so is $\tau$-cotorsionfree. It is also
+a submodule of the $\tau$-torsion module $M/N\alpha$, so it is
+$\tau$-torsion. Therefore $C_\tau(M)/N\alpha=0$, that is,
+$N\alpha=C_\tau(M)$.
+
+(2) By \cite[Propositions 7.8 and 7.10]{Golan1986}, we have
+$N=C_\tau(N)=C_\tau(R)N$. Also $C_\tau(R)\ker(\alpha)=0$, because
+$\ker(\alpha)$ is $\tau$-torsion. Suppose that $N'$ is a submodule of $N$
+satisfying $N'+\ker(\alpha)=N$. Then
+\[
+  N=C_\tau(R)N
+  =C_\tau(R)\bigl[N'+\ker(\alpha)\bigr]
+  =C_\tau(R)N'
+  \subseteq N'
+  \subseteq N.
+\]
+Hence $N'=N$. This shows that $\ker(\alpha)$ is small in $N$.
+\end{proof}
+
+\begin{proposition}\label{prop:28.3}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. Suppose that
+$\{M_i\mid i\in\Omega\}$ is a set of left $R$-modules and that
+$\alpha_i\colon N_i\to M_i$ is a colocalization of $M_i$ at $\tau$ for
+each index $i$. Then
+\[
+  \bigoplus_{i\in\Omega}\alpha_i\colon
+  \bigoplus_{i\in\Omega}N_i\longrightarrow
+  \bigoplus_{i\in\Omega}M_i
+\]
+is a colocalization of $\bigoplus_{i\in\Omega}M_i$ at $\tau$.
+\end{proposition}
+
+\begin{proof}
+\begin{sloppypar}
+Since each $N_i$ is $\tau$-cotorsionfree and $\tau$-projective, the direct
+sum of the $N_i$ is also $\tau$-cotorsionfree and $\tau$-projective.
+Moreover,
+\[
+  \ker\Bigl(\bigoplus_{i\in\Omega}\alpha_i\Bigr)
+  \cong\bigoplus_{i\in\Omega}\ker(\alpha_i),
+  \qquad
+  \operatorname{coker}\Bigl(\bigoplus_{i\in\Omega}\alpha_i\Bigr)
+  \cong\bigoplus_{i\in\Omega}\operatorname{coker}(\alpha_i),
+\]
+and both modules are $\tau$-torsion.
+\end{sloppypar}
+\end{proof}
+
+\begin{proposition}\label{prop:28.4}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and suppose that
+$\alpha\colon N\to M$ and $\alpha'\colon N'\to M'$ are colocalizations of
+left $R$-modules $M$ and $M'$ at $\tau$. If $\beta\colon M\to M'$ is an
+$R$-homomorphism, then there exists a unique $R$-homomorphism
+$\beta'\colon N\to N'$ satisfying $\beta'\alpha'=\alpha\beta$.
+\end{proposition}
+
+\begin{proof}
+The argument of Proposition~\ref{prop:28.2}(1) does not use that $\tau$ is
+jansian: if $\alpha'\colon N'\to M'$ is a colocalization, then
+$N'\alpha'=C_\tau(M')$ and $\alpha'\colon N'\to C_\tau(M')$ is an
+epimorphism with $\tau$-torsion kernel. Similarly, $\alpha\beta$ is an
+$R$-homomorphism from $N$ to $C_\tau(M')$. Since $N$ is $\tau$-projective
+and $\tau$-cotorsionfree, \cite[Proposition 11.11]{Golan1986} applies: it
+gives a unique $R$-homomorphism $\beta'\colon N\to N'$ such that
+$\beta'\alpha'=\alpha\beta$.
+\end{proof}
+
+\begin{corollary}\label{cor:28.5}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$ and
+$\alpha\colon N\to M$ and $\alpha'\colon N'\to M$ are colocalizations of a
+left $R$-module $M$ at $\tau$, then there exists a unique $R$-homomorphism
+$\delta\colon N\to N'$ satisfying $\delta\alpha'=\alpha$. In fact,
+$\delta$ is an isomorphism.
+\end{corollary}
+
+\begin{proof}
+The existence and uniqueness of $\delta$ follow from
+Proposition~\ref{prop:28.4} applied to $\beta=1_M$. Applying the same result
+with the roles of $\alpha$ and $\alpha'$ exchanged gives a unique
+$\delta'\colon N'\to N$ with $\delta'\alpha=\alpha'$. Then
+$(\delta\delta')\alpha=\alpha$ and also $1_N\alpha=\alpha$. The uniqueness
+part of Proposition~\ref{prop:28.4} yields $\delta\delta'=1_N$. Similarly
+$\delta'\delta=1_{N'}$. Hence $\delta$ is an isomorphism.
+\end{proof}
+
+We know that a left $R$-module has a localization at every torsion theory
+on $R$-$\mathbf{Mod}$. Colocalizations, however, do not exist universally.
+
+\begin{proposition}\label{prop:28.6}
+A torsion theory $\tau$ on $R$-$\mathbf{Mod}$ is jansian if and only if
+every left $R$-module has a colocalization at $\tau$.
+\end{proposition}
+
+\begin{proof}
+Suppose first that $\tau$ is a jansian torsion theory on $R$-$\mathbf{Mod}$
+and let $M$ be a left $R$-module. By \cite[Proposition 11.12]{Golan1986},
+the left $R$-module $W(\tau)\otimes_R M$ is $\tau$-cotorsionfree and
+$\tau$-projective. There is a canonical $R$-homomorphism
+\[
+  \alpha\colon W(\tau)\otimes_R M\to M,
+  \qquad
+  \sum_i(a_i\otimes b_i\otimes m_i)\longmapsto\sum_i a_ib_im_i.
+\]
+Its cokernel is $M/C_\tau(R)M$, which is $\tau$-torsion. Now suppose that
+$w=\sum_i(a_i\otimes b_i\otimes m_i)\in\ker(\alpha)$, so that
+$\sum_i a_ib_im_i=0$. If $c\in C_\tau(R)$, write $c=\sum_j d_je_j$ with
+$d_j,e_j\in C_\tau(R)$. Then
+\[
+  cw=\sum_j\Bigl[d_j\otimes e_j\otimes\Bigl(\sum_i a_ib_im_i\Bigr)\Bigr]=0.
+\]
+Thus $C_\tau(R)\ker(\alpha)=0$, and hence $\ker(\alpha)$ is also
+$\tau$-torsion. Therefore $\alpha$ is a colocalization of $M$ at $\tau$.
+
+Conversely, suppose that every left $R$-module has a colocalization at
+$\tau$. Then, in particular, $R$ has one. By Proposition~\ref{prop:28.2},
+if $\alpha\colon N\to M$ is a colocalization of a left $R$-module $M$ at
+$\tau$, then $N\alpha=C_\tau(M)$. Hence a necessary condition for the
+existence of a colocalization of $M$ at $\tau$ is that $M/C_\tau(M)$ be
+$\tau$-torsion. But if this holds for every $M$, then
+\cite[Proposition 7.10]{Golan1986} shows that $\tau$ is jansian.
+\end{proof}
+
+Combining Propositions~\ref{prop:28.4} and~\ref{prop:28.6}, we see that if
+$\tau$ is a jansian torsion theory on $R$-$\mathbf{Mod}$, then there exists
+an idempotent right exact endofunctor $K_\tau(\ )$ of $R$-$\mathbf{Mod}$ and
+a natural transformation $\kappa^\tau$ from $K_\tau(\ )$ to the identity
+endofunctor such that, for any left $R$-module $M$,
+\[
+  \kappa^\tau_M\colon K_\tau(M)\to M
+\]
+is a colocalization of $M$ at $\tau$. Indeed, from the proof of
+\cite[Proposition 11.12]{Golan1986}, one can take
+\[
+  K_\tau(\ )=W(\tau)\otimes_R(\ ),
+\]
+with $\kappa^\tau_M$ given by
+\[
+  \kappa^\tau_M\Bigl(\sum_i(a_i\otimes b_i\otimes m_i)\Bigr)
+  =\sum_i a_ib_im_i.
+\]
+\begin{sloppypar}
+This dualizes Proposition~\ref{prop:26.10}. Moreover, if $\tau$ is a
+jansian torsion theory on $R$-$\mathbf{Mod}$, then $(K_\tau(\ ),Q_\tau(\ ))$
+is an adjoint pair of endofunctors of $R$-$\mathbf{Mod}$.
+\end{sloppypar}
+
+If $\tau$ is a jansian torsion theory on $R$-$\mathbf{Mod}$, then by
+\cite[Proposition 7.10]{Golan1986}, a left $R$-module $M$ is $\tau$-torsion
+if and only if $K_\tau(M)=0$. Thus $\kappa^\tau_M$ is an $R$-epimorphism
+if and only if $M$ is $\tau$-cotorsionfree.
+
+In Chapter 38 of \cite{Golan1986} it is shown that if $\tau$ is a stable
+jansian torsion theory on $R$-$\mathbf{Mod}$, then the functor $K_\tau(\ )$
+is exact.
+
+\section{Lean companion}\label{sec:28.lean}
+
+This section records the Lean~4 companion to Chapter~28. The declarations
+formalize torsion classes, cotorsionfree modules, torsion-projective modules, and the lifting lemma for colocalizations. The block is self-contained: it starts with its imports
+and ends with the namespace, and it compiles with \texttt{lake env lean}.
+
+\lean{TorsionBook.Chapter28.TorsionClass}
+\lean{TorsionBook.Chapter28.IsTorsion}
+\lean{TorsionBook.Chapter28.IsCotorsionFree}
+\lean{TorsionBook.Chapter28.IsTorsionProjective}
+\lean{TorsionBook.Chapter28.lift_unique}
+\lean{TorsionBook.Chapter28.colocalization_lift_unique}
+\leancaption{Lean definitions and proofs for Chapter 28}
+\begin{leancode}
+-- Lean definitions and proofs for Chapter 28
+import Mathlib.Algebra.Module.Submodule.Basic
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.Algebra.Module.Projective
+
+/-!
+# Torsion Theories — Chapter 28, Lean companion
+
+This file contains formalized definitions and lemmas for Chapter 28.
+Each declaration matches a Lean tag tag in the LaTeX chapter.
+-/
+
+
+namespace TorsionBook.Chapter28
+
+universe u
+
+structure TorsionClass (R : Type u) [Ring R] where
+  isTorsion : ∀ {M : Type u} [AddCommGroup M] [Module R M], Prop
+
+variable {R : Type u} [Ring R] (τ : TorsionClass R)
+
+def IsTorsion (M : Type u) [AddCommGroup M] [Module R M] : Prop :=
+  τ.isTorsion (M := M)
+
+def IsCotorsionFree (M : Type u) [AddCommGroup M] [Module R M] : Prop :=
+  ∀ {N : Type u} [AddCommGroup N] [Module R N],
+    IsTorsion τ N → ∀ f : M →ₗ[R] N, f = 0
+
+def IsTorsionProjective (N : Type u) [AddCommGroup N] [Module R N] : Prop :=
+  ∀ {A B : Type u} [AddCommGroup A] [Module R A]
+    [AddCommGroup B] [Module R B]
+    (f : A →ₗ[R] B) (g : N →ₗ[R] B),
+    Function.Surjective f → IsTorsion τ (LinearMap.ker f) →
+      ∃ h : N →ₗ[R] A, f.comp h = g
+
+theorem lift_unique
+    {N A B : Type u} [AddCommGroup N] [Module R N]
+    [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B]
+    (f : A →ₗ[R] B) (g : N →ₗ[R] B)
+    (hcot : IsCotorsionFree τ N) (hker : IsTorsion τ (LinearMap.ker f))
+    (h₁ h₂ : N →ₗ[R] A) (h₁f : f.comp h₁ = g) (h₂f : f.comp h₂ = g) :
+    h₁ = h₂ := by
+  let d : N →ₗ[R] A := h₁ - h₂
+  have hfd : f.comp d = 0 := by
+    rw [LinearMap.comp_sub, h₁f, h₂f, sub_self]
+  have hdker : ∀ x : N, d x ∈ LinearMap.ker f := by
+    intro x
+    change f (d x) = 0
+    have := congrFun (congrArg DFunLike.coe hfd) x
+    simpa using this
+  let d' : N →ₗ[R] LinearMap.ker f :=
+    LinearMap.codRestrict (LinearMap.ker f) d hdker
+  have hd' : d' = 0 := hcot hker d'
+  have hd : d = 0 := by
+    ext x
+    have hx : (d' : N → LinearMap.ker f) x = 0 := by
+      simpa using DFunLike.congr_fun hd' x
+    have hv := congrArg (fun z : LinearMap.ker f => (z : A)) hx
+    simpa [d'] using hv
+  exact sub_eq_zero.mp hd
+
+theorem colocalization_lift_unique
+    {N N' M M' : Type u}
+    [AddCommGroup N] [Module R N] [AddCommGroup N'] [Module R N']
+    [AddCommGroup M] [Module R M] [AddCommGroup M'] [Module R M']
+    (α : N →ₗ[R] M) (α' : N' →ₗ[R] M') (β : M →ₗ[R] M')
+    (C : Submodule R M') (hC : LinearMap.range α' = C)
+    (hproj : IsTorsionProjective τ N) (hcot : IsCotorsionFree τ N)
+    (hker : IsTorsion τ (LinearMap.ker α'))
+    (himage : LinearMap.range (β.comp α) ≤ C) :
+    ∃! β' : N →ₗ[R] N', α'.comp β' = β.comp α := by
+  let α'C : N' →ₗ[R] C :=
+    LinearMap.codRestrict C α' (fun x => by
+      rw [← hC]
+      exact LinearMap.mem_range_self α' x)
+  let gC : N →ₗ[R] C :=
+    LinearMap.codRestrict C (β.comp α) (fun x => himage ⟨x, rfl⟩)
+  have hsurj : Function.Surjective α'C := by
+    intro c
+    have hc : (c : M') ∈ LinearMap.range α' := by
+      rw [hC]
+      exact c.2
+    obtain ⟨x, hx⟩ := hc
+    exact ⟨x, Subtype.ext hx⟩
+  have hkerC : IsTorsion τ (LinearMap.ker α'C) := by
+    have heq : LinearMap.ker α'C = LinearMap.ker α' := by
+      ext x
+      simp [α'C, LinearMap.mem_ker]
+    rwa [heq]
+  obtain ⟨h, hh⟩ := hproj α'C gC hsurj hkerC
+  have hcomp : α'.comp h = β.comp α := by
+    ext x
+    have hx : (α'C.comp h) x = gC x := DFunLike.congr_fun hh x
+    have hv := congrArg (fun z : C => (z : M')) hx
+    simpa [α'C, gC] using hv
+  refine ⟨h, hcomp, ?_⟩
+  intro β' hβ'
+  exact lift_unique τ α' (β.comp α) hcot hker β' h hβ' hcomp
+
+end TorsionBook.Chapter28
+\end{leancode}
+
+\section{Exercises}\label{sec:28.exercises}
+
+\begin{exercise}[Kashu, 1983b]\label{exer:28.1}
+Let $R$ and $S$ be rings and let $U$ be an object of $R$-$\mathbf{Mod}$-$S$
+which is projective as a left $R$-module. For any left $R$-module $N$, let
+\[
+  \psi_N\colon U\otimes_S\operatorname{Hom}_R(U,N)\to N
+\]
+be the $R$-homomorphism defined by $u\otimes\alpha\mapsto u\alpha$ for all
+$u\in U$ and all $\alpha\in\operatorname{Hom}_R(U,N)$. Let
+$C(N)=\operatorname{coim}(\psi_N)$ and let
+$\varphi_N\colon C(N)\to N$ be the $R$-monomorphism induced by $\psi_N$.
+Show that $\varphi_N$ is a colocalization of $N$ at the jansian torsion
+theory $\eta({}_RU)$.
+\end{exercise}
+
+\begin{exercise}[Golan and Miller, 1978]\label{exer:28.2}
+Let $\tau$ be a jansian torsion theory on $R$-$\mathbf{Mod}$ and let
+$S=K_\tau(R)$. Define an operation $*$ on $S$ by setting
+\[
+  s*s'=(s\kappa^\tau_R)s'
+\]
+for all $s$ and $s'$ in $S$. Show that this operation is associative and
+distributes over addition, but that $(S,+,*)$ is not necessarily a ring
+since it may not have a multiplicative identity.
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt]
+  \item \ref{exer:28.1}: Since $U$ is projective as a left $R$-module,
+        $\psi_N$ is an epimorphism onto the trace of $U$ in $N$, which is
+        the $\eta({}_RU)$-cotorsionfree part of $N$. The kernel of $\psi_N$
+        is annihilated by the trace ideal of $U$ and hence is
+        $\eta({}_RU)$-torsion. The induced map $\varphi_N$ therefore has
+        $\eta({}_RU)$-torsion kernel and cokernel. The module $C(N)$ is a
+        quotient of $U\otimes_S\operatorname{Hom}_R(U,N)$, which is
+        $\eta({}_RU)$-projective by the usual trace argument, and it is
+        $\eta({}_RU)$-cotorsionfree.
+  \item \ref{exer:28.2}: Associativity of $*$ follows from the associativity
+        of composition in $S=\operatorname{End}_R(K_\tau(R))$ and the
+        identity $(s\kappa^\tau_R)s'\kappa^\tau_R=(s\kappa^\tau_R)(s'\kappa^\tau_R)$.
+        Distributivity follows from additivity of composition. The map
+        $\kappa^\tau_R$ need not have a preimage of $1$ under $s\mapsto
+        s\kappa^\tau_R$, so $S$ may have no identity for $*$.
+\end{itemize}

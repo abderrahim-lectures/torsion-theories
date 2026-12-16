@@ -1,0 +1,1048 @@
+\chapter{Torsion theories compatible with ring homomorphisms}
+\label{chap:47}
+
+Let $\gamma\colon R\to S$ be a ring homomorphism and let $\tau$ be a torsion
+theory on $R$-$\mathbf{Mod}$. Put $\sigma=\gamma_\#(\tau)$ as in
+Chapter~\ref{chap:46}. Every left $S$-module is then a left $R$-module by
+restriction of scalars. It is not automatic that a left $S$-module $N$ is
+$\sigma$-torsionfree exactly when it is $\tau$-torsionfree as a left
+$R$-module. When this happens, we say that $\tau$ is compatible with
+$\gamma$. Compatibility turns many statements about $S$-modules into
+statements about $R$-modules and back. We follow Golan
+\cite[Chapter 47]{Golan1986}.
+
+\section{Compatibility and its characterizations}
+\label{sec:47.1}
+
+Recall from Chapter~\ref{chap:46} the maps $\gamma_\#$ and $\gamma^\#$. The
+map $\gamma^\#$ is defined when $S_R$ is flat. For a torsion theory $\tau$ on
+$R$-$\mathbf{Mod}$ we write $\mathcal{T}_\tau$ and $\mathcal{F}_\tau$ for its
+torsion and torsionfree classes, and $\mathcal{L}_\tau$ for its Gabriel
+filter of dense left ideals. We write $T_\tau(M)$ for the torsion submodule
+of $M$ and $U_\tau(M)=M/T_\tau(M)$ for the quotient.
+
+\begin{definition}[Compatibility]
+\label{def:47.1}
+Let $\gamma\colon R\to S$ be a ring homomorphism and let $\tau$ be a torsion
+theory on $R$-$\mathbf{Mod}$. Put $\sigma=\gamma_\#(\tau)$. We say that
+$\tau$ is \emph{compatible with $\gamma$} when a left $S$-module $N$ is
+$\sigma$-torsionfree if and only if ${}_R N$ is $\tau$-torsionfree.
+\end{definition}
+
+We recall three notions that will occur in the proofs. A nonzero left
+$R$-module $M$ is \emph{$\tau$-cocritical} when it is $\tau$-torsionfree and
+every nonzero submodule of $M$ is $\tau$-dense in $M$. A left $R$-module $M$
+is \emph{$\tau$-injective} when every $R$-homomorphism from a $\tau$-dense
+left ideal of $R$ into $M$ extends to an $R$-homomorphism from $R$ into $M$
+\cite[Proposition 8.2]{Golan1986}. Such a module is \emph{absolutely
+$\tau$-pure} when, in addition, it is $\tau$-torsionfree
+\cite[Proposition 10.1]{Golan1986}. Finally,
+\[
+  \tau\text{-}\operatorname{rad}(R)
+  =\bigcap\{(0:M)\mid M\text{ is a }\tau\text{-cocritical left }R\text{-module}\}
+\]
+is the relative Jacobson radical of $R$ with respect to $\tau$
+\cite[Proposition 24.5]{Golan1986}. The Lambek torsion theory $\chi(R)$ is
+the equivalence class of $E(R)$.
+
+For a multiplicatively closed subset $A$ of $R$, the torsion theory
+$\mu(A)$ is defined by declaring a left $R$-module $M$ to be
+$\mu(A)$-torsion when $A\cap(0:m)\ne\varnothing$ for every nonzero element
+$m\in M$ \cite[Example 1.13]{Golan1986}. When $A$ is a left Ore set, this
+is a torsion theory.
+
+\begin{example}[Louden, 1976a]
+\label{ex:47.1}
+Let $\gamma\colon R\to S$ be a ring homomorphism and let $A$ be a left Ore
+set of elements of $R$. Then the torsion theory $\mu(A)$ is compatible with
+$\gamma$ if and only if $\gamma(A)$ is a left Ore set of elements of $S$.
+\end{example}
+
+The next proposition gives eight equivalent forms of compatibility. Parts
+(1)--(3) concern modules, parts (4)--(5) the Gabriel filters, parts (6)--(7)
+the torsion submodules of $S$-modules, and part (8) is valid when $S_R$ is
+flat.
+
+\begin{proposition}
+\label{prop:47.2}
+Let $\gamma\colon R\to S$ be a ring homomorphism, let $\tau$ be a torsion
+theory on $R$-$\mathbf{Mod}$, and let $\sigma=\gamma_\#(\tau)$. The following
+conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\tau$ is compatible with $\gamma$.
+  \item If $M$ is a $\tau$-torsionfree left $R$-module, then
+  $\operatorname{Hom}_R(S,M)$ is $\tau$-torsionfree as a left $R$-module.
+  \item If $M$ is a $\tau$-torsion left $R$-module, then $S\otimes_R M$ is
+  $\tau$-torsion as a left $R$-module.
+  \item A left ideal $H$ of $S$ is $\sigma$-dense in $S$ if and only if
+  $\gamma^{-1}(H)$ is $\tau$-dense in $R$.
+  \item The set of all left ideals $H$ of $S$ such that $\gamma^{-1}(H)$ is
+  $\tau$-dense in $R$ is a Gabriel filter.
+  \item If $N$ is a left $S$-module, then $T_\tau({}_RN)$ is an $S$-submodule
+  of $N$.
+  \item If $N$ is a left $S$-module, then $T_\sigma(N)=T_\tau({}_RN)$.
+\end{enumerate}
+Moreover, if $S_R$ is flat, these conditions are also equivalent to:
+\begin{enumerate}[label=(\arabic*),start=8]
+  \item If $E$ is a member of $\tau$, then $\operatorname{Hom}_R(S,E)$ is a
+  member of $\sigma$ and is $\tau$-torsionfree as a left $R$-module.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2). Let $M$ be a $\tau$-torsionfree left $R$-module and
+put $N=T_\sigma(\operatorname{Hom}_R(S,M))$. Then $N$ is $\tau$-torsion as
+a left $R$-module because $N$ is $\sigma$-torsion. By adjunction,
+\[
+  \operatorname{Hom}_S(N,\operatorname{Hom}_R(S,M))
+  \cong \operatorname{Hom}_R(N,M)=(0),
+\]
+since $N$ is $\tau$-torsion and $M$ is $\tau$-torsionfree. As $N$ is an
+$S$-module, the isomorphism says that every $S$-homomorphism from $N$ to
+itself is zero. The identity map of $N$ is such a map, so $N=(0)$. Thus
+$\operatorname{Hom}_R(S,M)$ is $\sigma$-torsionfree, and hence
+$\tau$-torsionfree as a left $R$-module by (1).
+
+(2)$\Rightarrow$(3). Let $M$ be a $\tau$-torsion left $R$-module and let
+$E$ be a member of $\tau$. As noted above, $E$ is $\tau$-torsionfree. By
+(2), $\operatorname{Hom}_R(S,E)$ is $\tau$-torsionfree. Using adjunction,
+\[
+  \operatorname{Hom}_R(S\otimes_RM,E)
+  \cong \operatorname{Hom}_S(S\otimes_RM,\operatorname{Hom}_R(S,E))
+  \cong \operatorname{Hom}_R(M,\operatorname{Hom}_R(S,E))=(0).
+\]
+This holds for every member $E$ of $\tau$, so $S\otimes_RM$ is
+$\tau$-torsion.
+
+(3)$\Rightarrow$(1). Let $N$ be a left $S$-module which is
+$\tau$-torsionfree as a left $R$-module. Then $N$ is $\sigma$-torsionfree,
+because its $\sigma$-torsion submodule is $\tau$-torsion as an $R$-module
+and lies in the $\tau$-torsionfree module ${}_RN$. Conversely, let $N$ be
+a $\sigma$-torsionfree left $S$-module. For every $\tau$-torsion left
+$R$-module $M$, condition (3) says that $S\otimes_RM$ is $\tau$-torsion as
+an $R$-module, hence $\sigma$-torsion as an $S$-module. Therefore
+\[
+  \operatorname{Hom}_R(M,N)
+  \cong \operatorname{Hom}_S(S\otimes_RM,N)=(0).
+\]
+It follows from \cite[Proposition 1.11]{Golan1986} that $N$ is
+$\tau$-torsionfree as a left $R$-module. Hence (1) holds.
+
+(1)$\Leftrightarrow$(4). Assume (1). Let $H$ be a $\sigma$-dense left ideal
+of $S$. Then $S/H$ is $\sigma$-torsion and hence $\tau$-torsion as a left
+$R$-module. The map
+\[
+  R/\gamma^{-1}(H)\longrightarrow S/H,\qquad r+\gamma^{-1}(H)\longmapsto \gamma(r)+H
+\]
+is an injective $R$-homomorphism. Since a submodule of a $\tau$-torsion
+module is $\tau$-torsion, $R/\gamma^{-1}(H)$ is $\tau$-torsion, so
+$\gamma^{-1}(H)$ is $\tau$-dense in $R$.
+
+Conversely, let $H$ be a left ideal of $S$ such that
+$\gamma^{-1}(H)$ is $\tau$-dense in $R$. Suppose that $H$ is not
+$\sigma$-dense in $S$. Then there exists a left ideal $H'$ of $S$
+containing $H$ such that $H'$ is $\sigma$-pure in $S$
+\cite[Chapter 4]{Golan1986}. Since $\gamma^{-1}(H)\subseteq\gamma^{-1}(H')$,
+the left ideal $\gamma^{-1}(H')$ is also $\tau$-dense in $R$. By (1), the
+module $S/H'$ is $\tau$-torsionfree as a left $R$-module. The module
+$R/\gamma^{-1}(H')$ embeds in $S/H'$, so it is $\tau$-torsionfree as well.
+Thus $\gamma^{-1}(H')$ is $\tau$-pure in $R$. A submodule which is both
+$\tau$-dense and $\tau$-pure has zero quotient, which is both torsion and
+torsionfree. Hence $R/\gamma^{-1}(H')=(0)$, so
+$\gamma^{-1}(H')=R$. This means $1\in H'$, so $H'=S$, contradicting that
+$H'$ is a proper left ideal chosen above. Therefore $H$ is $\sigma$-dense
+in $S$.
+
+(4)$\Leftrightarrow$(5). Condition (4) says that the set in (5) is exactly
+$\mathcal{L}_\sigma$, which is a Gabriel filter. Conversely, assume that
+the set $\mathcal{F}$ of left ideals $H$ with $\gamma^{-1}(H)$
+$\tau$-dense is a Gabriel filter. Let $\mathcal{F}'$ be any Gabriel filter
+contained in $\mathcal{F}$, and let $H\in\mathcal{F}'$. For every $s\in S$,
+the left ideal $(H:s)$ belongs to $\mathcal{F}'$, hence
+$\gamma^{-1}(H:s)$ is $\tau$-dense in $R$. The quotient $S/H$ is then
+$\tau$-torsion as a left $R$-module: for every $s+H$ and every
+$r\in\gamma^{-1}(H:s)$, the scalar action of $r$ sends $s+H$ to zero, and
+the annihilator of $s+H$ contains the $\tau$-dense left ideal
+$\gamma^{-1}(H:s)$. Therefore $H$ is $\sigma$-dense, so $H\in
+\mathcal{L}_\sigma$. Thus every Gabriel filter contained in $\mathcal{F}$
+is contained in $\mathcal{L}_\sigma$. Taking $\mathcal{F}$ itself gives
+$\mathcal{F}\subseteq\mathcal{L}_\sigma$. The reverse inclusion holds
+because every $\sigma$-dense ideal is in $\mathcal{F}$. Hence
+$\mathcal{F}=\mathcal{L}_\sigma$, so (4) holds.
+
+(1)$\Rightarrow$(7). Let $N$ be a left $S$-module. The inclusion
+$T_\sigma(N)\subseteq T_\tau({}_RN)$ is immediate from the definition of
+$\gamma_\#(\tau)$. For the reverse inclusion, notice that
+$U_\sigma(N)=N/T_\sigma(N)$ is $\sigma$-torsionfree, so by (1) it is
+$\tau$-torsionfree as a left $R$-module. The image of $T_\tau({}_RN)$ in
+$U_\sigma(N)$ is therefore both $\tau$-torsion and $\tau$-torsionfree, so
+it is zero. Hence $T_\tau({}_RN)\subseteq T_\sigma(N)$, and equality holds.
+
+(7)$\Rightarrow$(6). By (7), $T_\tau({}_RN)=T_\sigma(N)$. The submodule
+$T_\sigma(N)$ is an $S$-submodule of $N$, so $T_\tau({}_RN)$ is an
+$S$-submodule of $N$.
+
+(7)$\Rightarrow$(4). We already proved (1)$\Rightarrow$(4). Let $H$ be a
+left ideal of $S$ such that $\gamma^{-1}(H)$ is $\tau$-dense in $R$. We
+show that $H$ is $\sigma$-dense. The map $R/\gamma^{-1}(H)\to S/H$ embeds
+$R/\gamma^{-1}(H)$ into $S/H$, so $R/\gamma^{-1}(H)\subseteq
+T_\tau({}_RS/H)$. In particular, $1+H\in T_\tau({}_RS/H)$. By (7),
+$T_\tau({}_RS/H)=T_\sigma(S/H)$ is an $S$-submodule of $S/H$. It contains
+$1+H$, so it equals all of $S/H$. Therefore $H$ is $\sigma$-dense in $S$.
+
+(2)$\Rightarrow$(8). Let $E$ be a member of $\tau$ and put
+$E'=\operatorname{Hom}_R(S,E)$. By (2), $E'$ is $\tau$-torsionfree as a
+left $R$-module. Thus $E'$ is $\sigma$-torsionfree as a left $S$-module,
+so $\chi(E')\geq\sigma$ in $S$-$\mathbf{tors}$. On the other hand, if $N$
+is a left $S$-module with $\operatorname{Hom}_S(N,E')=(0)$, then
+\[
+  \operatorname{Hom}_R(N,E)\cong\operatorname{Hom}_S(N,E')=(0),
+\]
+so $N$ is $\tau$-torsion as an $R$-module and hence $\sigma$-torsion. By
+\cite[Proposition 2.6]{Golan1986}, this gives $\chi(E')\leq\sigma$.
+Therefore $\chi(E')=\sigma$, which says that $E'$ is a member of $\sigma$.
+By (2), it is also $\tau$-torsionfree as a left $R$-module.
+
+(8)$\Rightarrow$(1). Assume that $S_R$ is flat. Since $S$ is flat as a
+left $R$-module, the functor $\operatorname{Hom}_R(S,-)$ carries injective
+left $R$-modules to injective left $S$-modules. Thus for $E$ a member of
+$\tau$, the module $E'=\operatorname{Hom}_R(S,E)$ is injective as a left
+$S$-module. By (8), $E'$ is a member of $\sigma$. Let $N$ be a
+$\sigma$-torsionfree left $S$-module. Then $N$ embeds in a direct product
+of copies of the member $E'$ \cite[Proposition 1.11]{Golan1986}. As a left
+$R$-module, each copy of $E'$ is $\tau$-torsionfree by (8). A direct product
+of $\tau$-torsionfree modules is $\tau$-torsionfree, and a submodule of a
+$\tau$-torsionfree module is $\tau$-torsionfree. Hence ${}_RN$ is
+$\tau$-torsionfree. The converse implication was proved in the beginning of
+(3)$\Rightarrow$(1). This proves (1).
+\end{proof}
+
+As an immediate consequence of Proposition~\ref{prop:47.2} and
+Proposition~\ref{prop:46.1}, if $\gamma\colon R\to S$ is a ring
+homomorphism with $S_R$ flat and $\tau=\gamma^\#\gamma_\#(\tau)$ for every
+torsion theory $\tau$ on $R$-$\mathbf{Mod}$, then every such $\tau$ is
+compatible with $\gamma$. The next result gives a partial converse.
+
+\begin{proposition}
+\label{prop:47.3}
+Let $\gamma\colon R\to S$ be a ring homomorphism such that $S_R$ is flat.
+If $\tau\in\operatorname{im}(\gamma^\#)$ is compatible with $\gamma$, then
+$\tau=\gamma^\#\gamma_\#(\tau)$.
+\end{proposition}
+
+\begin{proof}
+Let $\tau$ be compatible with $\gamma$ and lying in the image of
+$\gamma^\#$. If $M$ is a $\tau$-torsion left $R$-module, then
+$S\otimes_RM$ is $\tau$-torsion by Proposition~\ref{prop:47.2}(3), and
+hence $M$ is $\gamma^\#\gamma_\#(\tau)$-torsion by definition of
+$\gamma^\#$. Therefore $\tau\leq\gamma^\#\gamma_\#(\tau)$.
+
+Conversely, suppose that $M$ is $\gamma^\#\gamma_\#(\tau)$-torsion. Let
+$\tau'=\gamma^\#(\xi_S)$, where $\xi_S$ is the trivial torsion theory on
+$S$-$\mathbf{Mod}$. Since $\gamma^\#$ preserves meets and $\xi_S$ is the
+smallest element of $S$-$\mathbf{tors}$, $\tau'$ is the smallest element of
+$\operatorname{im}(\gamma^\#)$. Since $\tau\in\operatorname{im}(\gamma^\#)$,
+we have $\tau'\leq\tau$. Let $m'$ be a nonzero element of
+$U_{\tau'}(M)=M/T_{\tau'}(M)$. We claim that $1\otimes m'\ne 0$ in
+$S\otimes_RU_{\tau'}(M)$. If $1\otimes m'=0$, then $s\otimes m'=0$ for
+every $s\in S$, so $S\otimes_R(Rm')=(0)$. By definition of
+$\tau'=\gamma^\#(\xi_S)$, this says that $Rm'$ is $\tau'$-torsion. But
+$m'$ lies in the $\tau'$-torsionfree module $U_{\tau'}(M)$, a
+contradiction. Hence the map
+\[
+  U_{\tau'}(M)\longrightarrow S\otimes_RU_{\tau'}(M),\qquad m'\longmapsto1\otimes m'
+\]
+is injective.
+
+Because $M$ is $\gamma^\#\gamma_\#(\tau)$-torsion, its quotient
+$U_{\tau'}(M)$ is also $\gamma^\#\gamma_\#(\tau)$-torsion. Hence
+$S\otimes_RU_{\tau'}(M)$ is $\gamma_\#(\tau)$-torsion as a left
+$S$-module, and therefore $\tau$-torsion as a left $R$-module. The
+injective map above embeds $U_{\tau'}(M)$ into a $\tau$-torsion module, so
+$U_{\tau'}(M)$ is $\tau$-torsion. The submodule $T_{\tau'}(M)$ is
+$\tau'$-torsion, hence $\tau$-torsion because $\tau'\leq\tau$. Thus $M$ is
+an extension of the $\tau$-torsion module $T_{\tau'}(M)$ by the
+$\tau$-torsion module $U_{\tau'}(M)$. Therefore $M$ is $\tau$-torsion by
+closure under extensions. This proves
+$\gamma^\#\gamma_\#(\tau)\leq\tau$, and equality follows.
+\end{proof}
+
+\begin{proposition}
+\label{prop:47.4}
+Let $\gamma\colon R\to S$ be a ring homomorphism and let $\tau$ be a torsion
+theory on $R$-$\mathbf{Mod}$ such that ${}_RS/\gamma(R)$ is
+$\tau$-torsion. Then $\tau$ is compatible with $\gamma$.
+\end{proposition}
+
+\begin{proof}
+Put $\sigma=\gamma_\#(\tau)$. Let $H$ be a left ideal of $S$. By
+Proposition~\ref{prop:47.2}(4), it is enough to show that $H$ is
+$\sigma$-dense if and only if $\gamma^{-1}(H)$ is $\tau$-dense. If $H$ is
+$\sigma$-dense, then the argument in (1)$\Rightarrow$(4) of
+Proposition~\ref{prop:47.2} shows that $\gamma^{-1}(H)$ is $\tau$-dense.
+
+Conversely, assume that $I=\gamma^{-1}(H)$ is $\tau$-dense in $R$. Then we
+have an exact sequence of left $R$-modules
+\[
+  (0)\longrightarrow R/I\longrightarrow S/H\longrightarrow S/\gamma(R)\longrightarrow(0).
+\]
+By assumption, $S/\gamma(R)$ is $\tau$-torsion. Also $R/I$ is
+$\tau$-torsion because $I$ is $\tau$-dense. By closure under extensions,
+$S/H$ is $\tau$-torsion as a left $R$-module. Therefore $H$ is
+$\sigma$-dense in $S$. By Proposition~\ref{prop:47.2}, $\tau$ is
+compatible with $\gamma$.
+\end{proof}
+
+\begin{example}[Shapiro, 1980]
+\label{ex:47.5}
+Let $R$ be a subring of a ring $S$ linked to $S$ by a nonzero left ideal
+$I$, and let $\gamma\colon R\hookrightarrow S$ be the inclusion map. Then
+$\gamma(R)$ is $\xi({}_RS/I)$-dense in ${}_RS$. By
+Proposition~\ref{prop:47.4}, every generalization of $\xi({}_RS/I)$ is
+compatible with $\gamma$.
+\end{example}
+
+\begin{proposition}
+\label{prop:47.6}
+Let $R$ be a subring of a ring $S$ linked to $S$ by a nonzero left ideal
+$I$. Let $\gamma\colon R\hookrightarrow S$ be the inclusion map. Let $\tau$
+be a generalization of $\xi({}_RS/I)$ in $R$-$\mathbf{tors}$ and put
+$\sigma=\gamma_\#(\tau)$. Then:
+\begin{enumerate}[label=(\arabic*)]
+  \item $T_\sigma(N)=T_\tau({}_RN)$ for every left $S$-module $N$;
+  \item $R_\tau\cong S_\sigma$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) By Example~\ref{ex:47.5}, $\tau$ is compatible with $\gamma$. Hence (1)
+follows from Proposition~\ref{prop:47.2}(7).
+
+(2) Put $\delta=\lambda^\sigma\gamma\colon R\to S_\sigma$. By (1) and the
+definition of $\lambda^\sigma$, we have
+\[
+  \ker\delta=\{r\in R\mid \gamma(r)\in T_\sigma(S)\}=T_\tau(R).
+\]
+Thus $\ker\delta$ is $\tau$-torsion. Since $\tau$ is compatible with
+$\gamma$, every $\sigma$-torsionfree left $S$-module is
+$\tau$-torsionfree as a left $R$-module. In particular $S_\sigma$ is
+$\tau$-torsionfree. By Example~\ref{ex:47.5}, $R$ is $\tau$-dense in
+${}_RS$, so $U_\tau(R)$ is $\tau$-dense in $U_\sigma(S)$. Since
+$U_\sigma(S)$ is $\sigma$-dense in $S_\sigma$, it follows that, as a left
+$R$-module, $S_\sigma$ is $\tau$-dense over $U_\tau(R)=\operatorname{im}\delta$.
+Thus $\operatorname{coker}\delta$ is $\tau$-torsion.
+
+Now let $N$ be a left $S$-module which is an essential extension of
+$U_\sigma(S)$. Then $N$ is $\tau$-torsionfree as a left $R$-module: if
+$T_\tau({}_RN)\ne 0$, its intersection with the large submodule
+$U_\sigma(S)$ would be a nonzero submodule of $U_\sigma(S)$ which is both
+$\tau$-torsion and $\tau$-torsionfree, a contradiction. Hence the injective
+hull of $U_\sigma(S)$ in $S$-$\mathbf{Mod}$ is also its injective hull in
+$R$-$\mathbf{Mod}$, and it is $S_\sigma$. In particular, the injective
+hull of $S_\sigma$ as an $R$-module is $S_\sigma$ itself. Now
+$\delta\colon R\to S_\sigma$ has $\tau$-torsion kernel, $\tau$-torsion
+cokernel, and $S_\sigma$ is $\tau$-torsionfree with
+$E_R(S_\sigma)/S_\sigma=0$ $\tau$-torsionfree. By
+\cite[Proposition 26.9]{Golan1986}, there exists a unique $R$-isomorphism
+$\beta\colon S_\sigma\to Q_\tau(R)=R_\tau$ with $\lambda^\tau=\delta\beta$.
+Since $\delta$ and $\lambda^\tau$ are ring homomorphisms and $\beta$ is
+uniquely determined, we obtain the desired isomorphism $R_\tau\cong S_\sigma$
+of rings.
+\end{proof}
+
+\lean{TorsionBook.Chapter47.preimageLeftIdeal}
+\lean{TorsionBook.Chapter47.mem_preimageLeftIdeal}
+\lean{TorsionBook.Chapter47.preimageLeftIdeal_mono}
+\lean{TorsionBook.Chapter47.smul_commute_of_commute_range}
+\lean{TorsionBook.Chapter47.quotient_smul_mk}
+\leancaption{Lean definitions and lemmas for compatibility with a ring homomorphism}
+\begin{leancode}
+-- Lean definitions and lemmas for compatibility with a ring homomorphism.
+import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
+import Mathlib.RingTheory.Ideal.Maps
+import Mathlib.RingTheory.Ideal.Quotient.Defs
+
+namespace TorsionBook.Chapter47
+
+universe u v
+
+/-- The preimage `γ⁻¹(H)` of a left ideal `H` of `S` under a ring homomorphism
+`γ : R →+* S`. This is a left ideal of `R`. -/
+def preimageLeftIdeal {R S : Type u} [Ring R] [Ring S] (γ : R →+* S)
+    (H : Submodule S S) : Submodule R R where
+  carrier := {r | γ r ∈ H}
+  zero_mem' := by simp
+  add_mem' := by
+    intro x y hx hy
+    change γ (x + y) ∈ H
+    rw [map_add]
+    exact H.add_mem hx hy
+  smul_mem' := by
+    intro c x hx
+    change γ (c * x) ∈ H
+    rw [map_mul]
+    simpa using H.smul_mem (γ c) hx
+
+/-- Membership in the preimage left ideal is membership of the image. -/
+theorem mem_preimageLeftIdeal {R S : Type u} [Ring R] [Ring S] (γ : R →+* S)
+    (H : Submodule S S) (r : R) :
+    r ∈ preimageLeftIdeal γ H ↔ γ r ∈ H :=
+  Iff.rfl
+
+/-- Taking preimages preserves inclusion of left ideals. -/
+theorem preimageLeftIdeal_mono {R S : Type u} [Ring R] [Ring S] (γ : R →+* S)
+    {H₁ H₂ : Submodule S S} (h : H₁ ≤ H₂) :
+    preimageLeftIdeal γ H₁ ≤ preimageLeftIdeal γ H₂ := by
+  intro r hr
+  exact h hr
+
+/-- If an element `s ∈ S` commutes with every element in the image of `γ`,
+then multiplication by `s` commutes with the restricted `R`-action. This is
+the key computation in Proposition 47.7. -/
+theorem smul_commute_of_commute_range {R S : Type u} [Ring R] [Ring S]
+    (γ : R →+* S) (M : Type v) [AddCommGroup M] [Module S M] (s : S)
+    (hs : ∀ r : R, s * γ r = γ r * s) (r : R) (m : M) :
+    letI : Module R M := Module.compHom M γ
+    s • (r • m) = r • (s • m) := by
+  change s • (γ r • m) = γ r • (s • m)
+  rw [← mul_smul, ← mul_smul, hs r]
+
+/-- For a quotient ring `R ⧸ I`, the action of `R` on a module over the
+quotient is the action through the quotient map. -/
+theorem quotient_smul_mk {R : Type u} [CommRing R] (I : Ideal R)
+    (M : Type v) [AddCommGroup M] [Module (R ⧸ I) M] (r : R) (m : M) :
+    letI : Module R M := Module.compHom M (Ideal.Quotient.mk I)
+    r • m = (Ideal.Quotient.mk I r) • m := by
+  rfl
+
+end TorsionBook.Chapter47
+\end{leancode}
+
+\section{Extensions generated by centralizing elements}
+\label{sec:47.2}
+
+\begin{proposition}
+\label{prop:47.7}
+Let $\gamma\colon R\to S$ be a ring homomorphism such that $S$ is generated
+over $\gamma(R)$ by elements which centralize $\gamma(R)$. Then every
+torsion theory on $R$-$\mathbf{Mod}$ is compatible with $\gamma$.
+\end{proposition}
+
+\begin{proof}
+Write $S=\sum_{i\in\Omega}\gamma(R)a_i$, where $\gamma(r)a_i=a_i\gamma(r)$
+for every $r\in R$ and every $i\in\Omega$. Let $\tau$ be a torsion theory
+on $R$-$\mathbf{Mod}$ and let $M$ be a $\tau$-torsion left $R$-module. By
+Proposition~\ref{prop:47.2}(3), it is enough to show that
+$S\otimes_RM$ is $\tau$-torsion as a left $R$-module.
+
+A typical element of $S\otimes_RM$ has the form
+\[
+  x=\sum_{j\in\Delta}\sum_{i\in\Lambda}\gamma(r_{ij})a_i\otimes m_j,
+\]
+where $\Delta$ is a finite set and $\Lambda$ is a finite subset of
+$\Omega$. For each $j\in\Delta$, the element $m_j$ lies in the
+$\tau$-torsion module $M$, so there exists a $\tau$-dense left ideal
+$I_j$ of $R$ with $I_jm_j=0$. Put
+\[
+  I=\bigcap_{j\in\Delta}\bigcap_{i\in\Lambda}(0:r_{ij}m_j).
+\]
+Each $(0:r_{ij}m_j)$ is $\tau$-dense in $R$ because $r_{ij}m_j$ is
+$\tau$-torsion, and a finite intersection of $\tau$-dense left ideals is
+$\tau$-dense. Thus $I$ is a $\tau$-dense left ideal of $R$. For every
+$l\in I$ we compute, using the centrality of the elements $\gamma(r_{ij})$,
+\[
+  lx
+  =\sum_{j,i}\gamma(l)\gamma(r_{ij})a_i\otimes m_j
+  =\sum_{j,i}\gamma(r_{ij})\gamma(l)a_i\otimes m_j
+  =\sum_{j,i}a_i\gamma(r_{ij})\gamma(l)\otimes m_j
+  =\sum_{j,i}a_i\gamma(r_{ij})\otimes lm_j.
+\]
+Each term has $lm_j=0$ by the choice of $I$. Hence $lx=0$. Therefore the
+annihilator of every element of $S\otimes_RM$ is $\tau$-dense, so
+$S\otimes_RM$ is $\tau$-torsion as a left $R$-module. The result follows
+from Proposition~\ref{prop:47.2}(3).
+\end{proof}
+
+\begin{corollary}
+\label{cor:47.8}
+If $I$ is an ideal of $R$, then every torsion theory on $R$-$\mathbf{Mod}$
+is compatible with the canonical surjection $R\to R/I$.
+\end{corollary}
+
+\begin{proof}
+The quotient $R/I$ is generated over $\gamma(R)$ by the single element
+$1+I$, which centralizes $\gamma(R)$ because $R/I$ is a quotient of $R$.
+Apply Proposition~\ref{prop:47.7}.
+\end{proof}
+
+An object $M$ of $R$-$\mathbf{Mod}$-$R$ is \emph{generated by normalizing
+elements} when there exist a set $\{m_i\mid i\in\Omega\}$ of elements of $M$
+and a set $\{\theta_i\mid i\in\Omega\}$ of automorphisms of $R$ such that
+\[
+  M=\sum_{i\in\Omega}m_iR
+  \qquad\text{and}\qquad
+  rm_i=m_i\theta_i(r)
+\]
+for all $r\in R$ and all $i\in\Omega$.
+
+\begin{proposition}
+\label{prop:47.9}
+If $\gamma\colon R\to S$ is a ring homomorphism such that $S$ is generated
+by normalizing elements, and if $\tau$ is a torsion theory on
+$R$-$\mathbf{Mod}$ satisfying the condition that
+$\theta(I)\in\mathcal{L}_\tau$ for every $I\in\mathcal{L}_\tau$ and every
+automorphism $\theta$ of $R$, then $\tau$ is compatible with $\gamma$.
+\end{proposition}
+
+\begin{proof}
+By hypothesis, there exist a set $\{s_i\mid i\in\Omega\}$ of elements of
+$S$ and a set $\{\theta_i\mid i\in\Omega\}$ of automorphisms of $R$ such
+that
+\[
+  S=\sum_{i\in\Omega}s_iR
+  \qquad\text{and}\qquad
+  r s_i=s_i\theta_i(r)
+\]
+for all $r\in R$ and all $i\in\Omega$. Let $M$ be a $\tau$-torsion left
+$R$-module. Every element of $S\otimes_RM$ can be written as a finite sum
+\[
+  \sum_{i\in\Omega}s_i\otimes m_i.
+\]
+For each index $i$ in this sum, put $H_i=(0:m_i)$ and
+\[
+  I=\bigcap_{i\in\Omega}\theta_i^{-1}(H_i).
+\]
+Each $H_i$ is $\tau$-dense because $m_i\in M$ is $\tau$-torsion. By
+assumption, each $\theta_i^{-1}(H_i)$ is $\tau$-dense, and a finite
+intersection of dense left ideals is dense. Hence $I\in\mathcal{L}_\tau$.
+For $l\in I$, we have
+\[
+  l\Bigl(\sum_i s_i\otimes m_i\Bigr)
+  =\sum_i s_i\theta_i(l)\otimes m_i
+  \subseteq\sum_i s_iH_i\otimes m_i=0.
+\]
+Thus every element of $S\otimes_RM$ is annihilated by the $\tau$-dense
+left ideal $I$, so $S\otimes_RM$ is $\tau$-torsion. By
+Proposition~\ref{prop:47.2}(3), $\tau$ is compatible with $\gamma$.
+\end{proof}
+
+\begin{proposition}
+\label{prop:47.10}
+Let $\gamma\colon R\to S$ be a ring homomorphism. Then the set of all
+torsion theories on $R$-$\mathbf{Mod}$ compatible with $\gamma$ is a
+sublattice of $R$-$\mathbf{tors}$.
+\end{proposition}
+
+\begin{proof}
+Let $U$ be a nonempty set of torsion theories on $R$-$\mathbf{Mod}$ which
+are compatible with $\gamma$. Let $M$ be a $\bigvee U$-torsion left
+$R$-module. Then $M$ is $\tau$-torsion for every $\tau\in U$. By
+Prop\-osition~\ref{prop:47.2}(3), $S\otimes_RM$ is $\tau$-torsion as a left
+$R$-module for every $\tau\in U$, hence it is $\bigvee U$-torsion.
+Therefore $\bigvee U$ is compatible with $\gamma$.
+
+Similarly, let $N$ be a $(\bigwedge U)$-torsionfree left $R$-module. Then
+$N$ is $\tau$-torsionfree for every $\tau\in U$. By compatibility,
+$\operatorname{Hom}_R(S,N)$ is $\tau$-torsionfree for every $\tau\in U$,
+so it is $(\bigwedge U)$-torsionfree. Hence $\bigwedge U$ is compatible
+with $\gamma$. Thus the compatible theories form a sublattice.
+\end{proof}
+
+\begin{example}[Louden, 1976a]
+\label{ex:47.11}
+Let $\theta$ be an automorphism of a ring $R$ and let $R_\theta[X]$ be the
+skew polynomial ring over $R$ in the indeterminate $X$, where
+$aX=X\theta(a)$ for all $a\in R$. Let $\gamma\colon R\to R_\theta[X]$ be
+the natural embedding. Then a torsion theory $\tau$ on $R$-$\mathbf{Mod}$
+is compatible with $\gamma$ if and only if $\theta(I)$ is $\tau$-dense in
+$R$ for every $\tau$-dense left ideal $I$ of $R$. In this case, $\theta$
+extends to an endomorphism of $R_\tau$. The Lambek torsion theory $\chi(R)$
+is compatible with every such $\gamma$.
+\end{example}
+
+\section{Injective modules and localization}
+\label{sec:47.3}
+
+\begin{proposition}
+\label{prop:47.12}
+Let $\gamma\colon R\to S$ be a ring homomorphism such that $S$ is flat as a
+right $R$-module. Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$
+compatible with $\gamma$, and put $\sigma=\gamma_\#(\tau)$. Then every
+$\sigma$-injective left $S$-module is $\tau$-injective as a left $R$-module.
+\end{proposition}
+
+\begin{proof}
+Let $N$ be a $\sigma$-injective left $S$-module, let $I$ be a
+$\tau$-dense left ideal of $R$, and let $\alpha\colon I\to N$ be a nonzero
+$R$-homomorphism. Since $S_R$ is flat, $S\otimes_RI$ is canonically
+isomorphic to $SI$, and $SI$ is a $\sigma$-dense left ideal of $S$ by
+Proposition~\ref{prop:47.2}(4). Define an $S$-homomorphism
+\[
+  \alpha'\colon S\otimes_RI\longrightarrow N,
+  \qquad
+  \sum(s_i\otimes a_i)\longmapsto \sum s_i(\alpha(a_i)).
+\]
+By $\sigma$-injectivity of $N$, the map $\alpha'$ extends to an
+$S$-homomorphism $\theta'\colon S\otimes_RR\to N$. Define
+$\theta\colon R\to N$ by $\theta(a)=(1\otimes a)\theta'$. Then $\theta$
+extends $\alpha$, so ${}_RN$ is $\tau$-injective.
+\end{proof}
+
+\begin{proposition}
+\label{prop:47.13}
+Let $\gamma\colon R\to S$ be a ring homomorphism. Let $\tau$ be a torsion
+theory on $R$-$\mathbf{Mod}$ and put $\sigma=\gamma_\#(\tau)$. Then for
+every left $S$-module $N$ there exists a unique $R$-homomorphism
+\[
+  \beta_N\colon Q_\sigma(N)\longrightarrow Q_\tau({}_RN)
+\]
+satisfying $\lambda^\sigma_N\beta_N=\lambda^\tau_N$. Moreover:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\beta_N$ is a monomorphism if $\tau$ is compatible with $\gamma$;
+  \item $\beta_N$ is an isomorphism if $\tau$ is compatible with $\gamma$
+  and $S$ is flat as a right $R$-module.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Since
+\[
+  \ker(\lambda^\sigma_N)=T_\sigma(N)\subseteq T_\tau({}_RN)=\ker(\lambda^\tau_N),
+\]
+we may replace $N$ by $U_\sigma(N)$ and assume that $N$ is
+$\sigma$-torsionfree. Moreover, $N$ is $\sigma$-dense in $Q_\sigma(N)$,
+and hence, as a left $R$-module, it is $\tau$-dense in $Q_\sigma(N)$.
+Therefore, by \cite[Proposition 10.1]{Golan1986}, there exists a unique
+$R$-homomorphism $\beta_N$ having the stated property.
+
+If $\tau$ is compatible with $\gamma$, then
+$T_\sigma(N)=T_\tau({}_RN)$ and so $\lambda^\tau_N$ is injective. Since
+$N$ is large in $Q_\sigma(N)$ and $\lambda^\tau_N$ has kernel zero on $N$,
+$\beta_N$ is injective. This proves (1).
+
+For (2), if $S_R$ is flat, then by Proposition~\ref{prop:47.12} every
+$\sigma$-injective left $S$-module is $\tau$-injective. In particular,
+$Q_\sigma(N)$ is $\tau$-injective. Since $Q_\sigma(N)$ is also
+$\tau$-torsionfree, it is absolutely $\tau$-pure. The module
+$Q_\tau({}_RN)$ is the injective hull of $U_\tau({}_RN)$ in the category of
+absolutely $\tau$-pure modules, and $N$ is dense in both $Q_\sigma(N)$ and
+$Q_\tau({}_RN)$. By the uniqueness in Proposition~26.9 of Golan, $\beta_N$
+is an isomorphism.
+\end{proof}
+
+\begin{example}[Huang, 1976]
+\label{ex:47.14}
+In Proposition~\ref{prop:47.7} we saw that if $\gamma\colon R\to S$ is a
+ring homomorphism such that $S$ is generated over $\gamma(R)$ by elements
+which centralize $\gamma(R)$, then every torsion theory on
+$R$-$\mathbf{Mod}$ is compatible with $\gamma$. By
+Proposition~\ref{prop:47.13}, if $S$ is flat as a right $R$-module and
+$\tau$ is a torsion theory on $R$-$\mathbf{Mod}$, then
+$\sigma=\gamma_\#(\tau)$ and $Q_\tau({}_RN)=Q_\sigma(N)$ for every left
+$S$-module $N$. This happens in many cases:
+\begin{enumerate}[label=(\arabic*)]
+  \item If $R$ is any ring and $S=R_n$ for some $n\ge 1$, take $\gamma$ to
+  map each element of $R$ to the corresponding scalar diagonal matrix in
+  $R_n$. The same works if $S$ is the ring of all lower triangular matrices
+  in $R_n$.
+  \item If $G$ is a semigroup with identity and $S=R[G]$ is the semigroup
+  ring over $R$, then $\gamma$ can be taken as the map $r\mapsto r1_G$.
+\end{enumerate}
+\end{example}
+
+\begin{proposition}
+\label{prop:47.15}
+Let $\gamma\colon R\to S$ be a ring homomorphism, let $\tau$ be a torsion
+theory on $R$-$\mathbf{Mod}$, and put $\sigma=\gamma_\#(\tau)$.
+\begin{enumerate}[label=(\arabic*)]
+  \item If $S$ is flat as a right $R$-module and projective as a left
+  $R$-module, then there exists a monomorphism from $G_\tau(S)$ to $S_\sigma$.
+  \item If, in addition, $S$ is finitely generated, then this map is an
+  isomorphism.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Recall from Chapter 27 of Golan that the $R$-homomorphism $\lambda^\tau_S$
+factors as
+\[
+  S\xrightarrow{\zeta^\tau_S}G_\tau(S)\xrightarrow{\eta^\tau_S}Q_\tau(S),
+\]
+where by \cite[Proposition 27.1]{Golan1986}
+$\ker(\eta^\tau_S)=T_\tau(R_\tau\otimes_RS)$. Since $S$ is projective as a
+left $R$-module, $G_\tau(S)=R_\tau\otimes_RS$ is projective as a left
+$R_\tau$-module and hence is $\tau$-torsionfree as a left $R$-module.
+Thus $\eta^\tau_S$ is injective. By Proposition~\ref{prop:47.13},
+$Q_\tau({}_RS)\cong Q_\sigma(S)=S_\sigma$ in $R$-$\mathbf{Mod}$, and this
+gives the required monomorphism.
+
+(2) If ${}_RS$ is finitely generated and projective, then by
+\cite[Proposition 27.2]{Golan1986} we have
+$Q_\tau({}_RS)\cong G_\tau(Q_\tau({}_RS))$, and so the map is an
+isomorphism.
+\end{proof}
+
+\begin{proposition}
+\label{prop:47.16}
+Let $I$ be an ideal of $R$ and let $\gamma\colon R\to R/I=S$ be the
+canonical ring surjection. Let $\tau$ be a torsion theory on
+$R$-$\mathbf{Mod}$ and put $\sigma=\gamma_\#(\tau)$. Then the following
+conditions on a left $S$-module $N$ are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $Q_\tau({}_RN)=Q_\sigma({}_SN)$;
+  \item $Q_\sigma({}_SN)$ is $\tau$-injective;
+  \item $Q_\tau({}_RN)$ is a left $S$-module.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Clearly (1) implies both (2) and (3), so we prove the converse implications.
+
+(2)$\Rightarrow$(1). By Corollary~\ref{cor:47.8} and
+Proposition~\ref{prop:47.2}, we have $T_\tau(N)=T_\sigma(N)$, so we may
+replace $N$ by $U_\sigma(N)$ and assume that $N$ is $\tau$-torsionfree.
+Then $T_\tau(Q_\sigma(N))=T_\sigma(Q_\sigma(N))=(0)$, so $N$ embeds into
+$Q_\sigma(N)$. Also $Q_\sigma(N)/N$ is $\sigma$-torsion, hence
+$\tau$-torsion, and so $N$ is a $\tau$-dense $R$-submodule of
+$Q_\sigma(N)$.
+
+Since $Q_\tau(N)$ is $\tau$-injective, the map
+$\lambda^\tau_N\colon N\to Q_\tau(N)$ extends uniquely to an
+$R$-homomorphism $\alpha\colon Q_\sigma(N)\to Q_\tau(N)$. Because
+$Q_\sigma(N)$ is $\tau$-injective by (2), the inclusion
+$N\hookrightarrow Q_\sigma(N)$ extends uniquely to an $R$-homomorphism
+$\beta\colon Q_\tau(N)\to Q_\sigma(N)$. Then $\alpha\beta$ restricts to the
+identity on $N$. As $N$ is $\tau$-dense in $Q_\tau(N)$ and $Q_\tau(N)$ is
+$\tau$-torsionfree, $\alpha\beta$ is the identity. Similarly $\beta\alpha$
+is the identity. Therefore $\alpha$ is an isomorphism. Since both modules
+are left $S$-modules and $\alpha$ is determined by its restriction to the
+$S$-submodule $N$, it is also $S$-linear. Thus (1) holds.
+
+(3)$\Rightarrow$(1). Again we may assume that $N$ is $\tau$-torsionfree.
+Then $Q_\sigma(N)$ is $\tau$-torsionfree as well. We claim that
+$Q_\tau(N)$, endowed with its $S$-module structure from (3), is
+$\sigma$-injective. Let $H$ be a $\sigma$-dense left ideal of $S$ and let
+$\alpha\colon H\to Q_\tau(N)$ be an $S$-homomorphism. By
+Proposition~\ref{prop:47.2}(4), the preimage $\gamma^{-1}(H)$ is
+$\tau$-dense in $R$. Since $Q_\tau(N)$ is $\tau$-injective, $\alpha$
+extends to an $R$-homomorphism $R\to Q_\tau(N)$. Because $\alpha$ is
+$S$-linear on $H$ and $\gamma$ is surjective, the extended map induces an
+$S$-homomorphism $S\to Q_\tau(N)$ extending $\alpha$. Hence $Q_\tau(N)$ is
+$\sigma$-injective, and so it is also absolutely $\sigma$-pure. Thus
+$Q_\tau(N)\cong Q_\sigma(N)$ as left $S$-modules. Tracing the maps shows
+that this isomorphism is an $R$-homomorphism. Therefore (1) holds.
+\end{proof}
+
+\section{Cocritical modules and relative radicals}
+\label{sec:47.4}
+
+\begin{proposition}
+\label{prop:47.17}
+Let $\tau\leq\tau'$ be torsion theories on $R$-$\mathbf{Mod}$ and put
+$\sigma'=(\lambda^\tau)_\#(\tau')$. Then:
+\begin{enumerate}[label=(\arabic*)]
+  \item If $M$ is a $\tau'$-cocritical left $R$-module, then $Q_\tau(M)$ is
+  a $\sigma'$-cocritical left $R_\tau$-module.
+  \item If $N$ is a $\sigma'$-cocritical left $R_\tau$-module, then $N$ is
+  $\tau'$-cocritical as a left $R$-module.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Let $M$ be $\tau'$-cocritical as a left $R$-module. Then $Q_\tau(M)$
+is $\sigma'$-cocritical as a left $R_\tau$-module. Let $N'$ be a
+$\sigma'$-pure $R_\tau$-submodule of $Q_\tau(M)$. The exact sequence
+\[
+  (0)\longrightarrow N'\longrightarrow Q_\tau(M)\longrightarrow Q_\tau(M)/N'\longrightarrow(0)
+\]
+of left $R$-modules induces an exact sequence
+\[
+  (0)\longrightarrow Q_\tau(N')\longrightarrow Q_\tau(M)\longrightarrow Q_\tau(Q_\tau(M)/N').
+\]
+By Proposition~\ref{prop:47.4}, $Q_\tau(M)/N'$ is $\tau'$-torsionfree as a
+left $R$-module, and hence $Q_\tau(Q_\tau(M)/N')$ is also
+$\tau'$-torsionfree. Therefore $Q_\tau(N')$ is $\tau'$-pure in $Q_\tau(M)$.
+But $Q_\tau(M)$ is $\tau'$-cocritical by
+\cite[Proposition 14.3]{Golan1986}, so $Q_\tau(N')=Q_\tau(M)$. Hence
+$Q_\tau(M)/N'=Q_\tau(N')/N'$. This module is $\tau$-torsion, hence
+$\tau'$-torsion, contradicting the choice of $N'$ unless
+$N'=Q_\tau(M)$. Thus $Q_\tau(M)$ is $\sigma'$-cocritical.
+
+(2) Let $N$ be a $\sigma'$-cocritical left $R_\tau$-module. Then $N$ is
+$\tau'$-torsionfree and, by Proposition~\ref{prop:47.4}, it is
+$\tau'$-torsionfree as a left $R$-module. Let $N'$ be a nonzero
+$R$-submodule of $N$. Then $R_\tau N'$ is an $R_\tau$-submodule of $N$,
+hence is $\sigma'$-dense in $N$. Thus $R_\tau N'$ is $\tau'$-dense as an
+$R$-submodule of $N$. We have an exact sequence of left $R$-modules
+\[
+  (0)\longrightarrow R_\tau N'/N'\longrightarrow N/N'\longrightarrow N/R_\tau N'\longrightarrow(0).
+\]
+Since $R_\tau N'/N'$ is a homomorphic image of $R_\tau/R$, it is
+$\tau$-torsion and hence $\tau'$-torsion. Thus $N/N'$ is also
+$\tau'$-torsion. Therefore $N$ is $\tau'$-cocritical as a left
+$R$-module.
+\end{proof}
+
+\begin{corollary}
+\label{cor:47.18}
+If $\tau\leq\tau'$ are torsion theories on $R$-$\mathbf{Mod}$ and
+$\sigma'=(\lambda^\tau)_\#(\tau')$, then:
+\begin{enumerate}[label=(\arabic*)]
+  \item A $\tau'$-torsionfree left $R$-module $M$ is $\tau'$-cocritical if
+  and only if $Q_\tau(M)$ is $\sigma'$-cocritical.
+  \item A $\sigma'$-torsionfree left $R_\tau$-module $N$ is
+  $\sigma'$-cocritical if and only if $N$ is $\tau'$-cocritical as a left
+  $R$-module.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) If $M$ is $\tau'$-cocritical, then Proposition~\ref{prop:47.17}(1)
+gives that $Q_\tau(M)$ is $\sigma'$-cocritical. Conversely, if $Q_\tau(M)$
+is $\sigma'$-cocritical, then Proposition~\ref{prop:47.17}(2) shows that
+$Q_\tau(M)$ is $\tau'$-cocritical as a left $R$-module. Since $M$ is
+$\tau'$-torsionfree, it is isomorphic to a submodule of $Q_\tau(M)$, so
+$M$ is also $\tau'$-cocritical.
+
+(2) If $N$ is $\sigma'$-cocritical, then
+Proposition~\ref{prop:47.17}(2) gives that $N$ is $\tau'$-cocritical as a
+left $R$-module. Conversely, if $N$ is $\tau'$-cocritical as a left
+$R$-module, then Proposition~\ref{prop:47.17}(1) says $Q_\tau(N)$ is
+$\sigma'$-cocritical as a left $R_\tau$-module. By
+Proposition~\ref{prop:47.4}, $N$ is $\tau'$-torsionfree as a left
+$R$-module and hence $\tau$-torsionfree. Thus $N$ embeds as an
+$R_\tau$-submodule of $Q_\tau(N)$, so $N$ is $\sigma'$-cocritical.
+\end{proof}
+
+\begin{corollary}
+\label{cor:47.19}
+Let $\tau\leq\tau'$ be torsion theories on $R$-$\mathbf{Mod}$. If $N$ is a
+simple $(\lambda^\tau)_\#(\tau')$-torsionfree left $R_\tau$-module, then,
+as a left $R$-module, $N$ is $\tau'$-cocritical.
+\end{corollary}
+
+\begin{proof}
+This follows directly from Proposition~\ref{prop:47.17}(2), since a simple
+module is cocritical for the torsion theory it generates and is
+torsionfree.
+\end{proof}
+
+\begin{proposition}
+\label{prop:47.20}
+If $\tau\leq\tau'$ are torsion theories on $R$-$\mathbf{Mod}$ and
+$\sigma'=(\lambda^\tau)_\#(\tau')$, then
+\[
+  \tau'\text{-}\operatorname{rad}(R)
+  =(\lambda^\tau)^{-1}\bigl(\sigma'\text{-}\operatorname{rad}(R_\tau)\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $N$ be a $\sigma'$-cocritical left $R_\tau$-module. By
+Proposition~\ref{prop:47.17}(2), $N$ is $\tau'$-cocritical as a left
+$R$-module. Hence
+\[
+  \tau'\text{-}\operatorname{rad}(R)
+  \subseteq(0:{}_RN)
+  =(\lambda^\tau)^{-1}(H),
+\]
+where $H=\{s\in R_\tau\mid sN=0\}$. Taking the intersection over all such
+$N$, we get
+\[
+  \tau'\text{-}\operatorname{rad}(R)
+  \subseteq(\lambda^\tau)^{-1}\bigl(\sigma'\text{-}\operatorname{rad}(R_\tau)\bigr).
+\]
+Conversely, let $M$ be a $\tau'$-cocritical left $R$-module. By
+Proposition~\ref{prop:47.17}(1), $Q_\tau(M)$ is a
+$\sigma'$-cocritical left $R_\tau$-module. Hence, for every
+$r\in(\lambda^\tau)^{-1}(\sigma'\text{-}\operatorname{rad}(R_\tau))$, we
+have $\lambda^\tau(r)Q_\tau(M)=0$, so $r\in(0:Q_\tau(M))\subseteq(0:M)$.
+Since this holds for every $\tau'$-cocritical $M$, we get
+\[
+  (\lambda^\tau)^{-1}\bigl(\sigma'\text{-}\operatorname{rad}(R_\tau)\bigr)
+  \subseteq\tau'\text{-}\operatorname{rad}(R).
+\]
+Equality follows.
+\end{proof}
+
+\begin{proposition}
+\label{prop:47.21}
+If $\tau$ is a perfect torsion theory on $R$-$\mathbf{Mod}$, then
+\[
+  \tau\text{-}\operatorname{rad}(R)
+  =(\lambda^\tau)^{-1}\bigl(J(R_\tau)\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+If $M$ is a simple left $R_\tau$-module, then by
+\cite[Proposition 45.22]{Golan1986} $M$ is $\tau$-cocritical as a
+left $R$-module. Hence
+\[
+  \tau\text{-}\operatorname{rad}(R)
+  \subseteq(0:M)
+  =(\lambda^\tau)^{-1}(H),
+\]
+where $H=\{s\in R_\tau\mid sM=0\}$. Since $J(R_\tau)$ is the intersection
+of the annihilators of all simple left $R_\tau$-modules, we obtain
+\[
+  \tau\text{-}\operatorname{rad}(R)
+  \subseteq(\lambda^\tau)^{-1}(J(R_\tau)).
+\]
+Conversely, if $R/I$ is a $\tau$-cocritical homomorphic image of $R$, then
+$Q_\tau(R/I)$ is a simple left $R_\tau$-module by
+\cite[Proposition 45.22]{Golan1986}. Thus, for any
+$r\in(\lambda^\tau)^{-1}(J(R_\tau))$, we have
+$\lambda^\tau(r)Q_\tau(R/I)=(0)$, so $r\in(0:Q_\tau(R/I))\subseteq(0:R/I)$.
+Since this holds for each such $I$, we get
+$r\in\tau\text{-}\operatorname{rad}(R)$. The reverse inclusion follows.
+\end{proof}
+
+\begin{proposition}
+\label{prop:47.22}
+If $\pi$ is a prime perfect torsion theory on $R$-$\mathbf{Mod}$, then
+$R_\pi$ is a simple ring if and only if $T_\pi(R)=\pi\text{-}\operatorname{rad}(R)$.
+\end{proposition}
+
+\begin{proof}
+By \cite[Proposition 45.27]{Golan1986}, $R_\pi$ is left local, so
+$J(R_\pi)$ is the unique maximal proper ideal of $R_\pi$. Thus $R_\pi$ is
+simple if and only if $J(R_\pi)=(0)$. By
+\cite[Proposition 45.23]{Golan1986} and Proposition~\ref{prop:47.21}, this
+happens if and only if
+$\pi\text{-}\operatorname{rad}(R)\subseteq\ker(\lambda^\pi)=T_\pi(R)$.
+But $T_\pi(R)$ is always contained in
+$\pi\text{-}\operatorname{rad}(R)$, and so the equivalence follows.
+\end{proof}
+
+\begin{proposition}
+\label{prop:47.23}
+For a torsion theory $\tau$ on $R$-$\mathbf{Mod}$ the following conditions
+are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $S=R_\tau/J(R_\tau)$ is a simple left artinian ring which is
+  $\tau$-torsionfree as a left $R$-module;
+  \item $\tau$ is prime, perfect, and
+  $\tau=\chi(R/\tau\text{-}\operatorname{rad}(R))$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2). Since $J(R_\tau)$ annihilates all simple left
+$R_\tau$-modules, every simple left $R_\tau$-module is also a simple left
+$S$-module. Thus all simple left $R_\tau$-modules are isomorphic, proving
+that $R_\tau$ is left local. Moreover, each simple left $R_\tau$-module is
+isomorphic to a submodule of $S$ and so is $\tau$-torsionfree as a left
+$R$-module. By \cite[Proposition 45.1]{Golan1986}, this proves that $\tau$
+is perfect. Set $R'=R/\tau\text{-}\operatorname{rad}(R)$. By
+\cite[Proposition 45.23]{Golan1986} and Proposition~\ref{prop:47.21},
+$\lambda^\tau$ induces an $R$-monomorphism from $R'$ to $S$, and so
+$\chi(R')\geq\chi(S)$. On the other hand,
+\[
+  Q_\tau(R')\cong Q_\tau(R)/Q_\tau(\tau\text{-}\operatorname{rad}(R))
+  \cong R_\tau/J(R_\tau)=S
+\]
+by \cite[Proposition 45.23]{Golan1986} and Proposition~\ref{prop:47.21}.
+Hence $\chi(R')=\chi(S)$. Moreover, if $M$ is a simple left
+$R_\tau$-module, then by Proposition~\ref{prop:47.17} it is
+$\tau$-cocritical as a left $R$-module, so
+$M$ generates $\tau$: $\tau=\chi(M)\geq\chi(S)\geq\tau$. This proves (2).
+
+(2)$\Rightarrow$(1). By \cite[Proposition 45.27]{Golan1986}, $S$ has a
+nonzero socle in $R_\tau$-$\mathbf{Mod}$ and hence a nonzero socle in
+$S$-$\mathbf{Mod}$. Thus $S$, being a simple ring with a nonzero socle, is
+simple and left artinian. Moreover, since $\tau$ is perfect and $S$ is a
+left $R_\tau$-module, it must be $\tau$-torsionfree as a left $R$-module by
+\cite[Proposition 45.1]{Golan1986}.
+\end{proof}
+
+\section{Exercises}
+\label{sec:47.5}
+
+\begin{exercise}
+\label{exer:47.1}
+[Van Oystaeyen, 1978a] Let $R$ be a ring with centre $C$. If $\tau$ is a
+torsion theory on $R$-$\mathbf{Mod}$, show that
+$\mathcal{L}=\{H\mid H\text{ is an ideal of }C\text{ and }RH\text{ is a
+}\tau\text{-dense left ideal of }R\}$ is a Gabriel filter of ideals of $C$.
+If $\sigma$ is a torsion theory on $C$-$\mathbf{Mod}$ satisfying
+$\mathcal{L}_\sigma=\mathcal{L}$, find necessary and sufficient conditions
+for the map $\tau\mapsto\sigma$ to be a morphism of complete lattices.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:47.2}
+[Shapiro, 1980] Let $R$ be a subring of a ring $S$ linked to $S$ by a
+nonzero right ideal $I$. Let $\sigma$ be a generalization of $\xi(S/SI)$ in
+$S$-$\mathbf{tors}$. Show that there is a torsion theory $\tau$ on
+$R$-$\mathbf{Mod}$ such that a left ideal $H$ of $R$ is $\tau$-dense in
+$R$ if and only if $SH$ is $\sigma$-dense in $S$. Show that
+$R_\tau\cong S_\sigma$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:47.3}
+If $\gamma\colon R\to S$ is a ring surjection and if
+$\tau=\sigma\oplus\sigma'$ in $R$-$\mathbf{tors}$ (that is, $\tau$ is the
+direct decomposition of $\sigma$ and $\sigma'$), show that
+$\gamma_\#(\tau)=\gamma_\#(\sigma)\oplus\gamma_\#(\sigma')$ in
+$S$-$\mathbf{tors}$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:47.4}
+[Rubin, 1973a] Let $I$ be an ideal of $R$ and let $\gamma\colon R\to R/I$ be
+the canonical ring surjection. If $\tau$ is a torsion theory on
+$R$-$\mathbf{Mod}$ satisfying the equivalent conditions of
+Proposition~\ref{prop:47.16}, show that $\tau$ is perfect whenever
+$\gamma_\#(\tau)$ is.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:47.5}
+[Louden, 1976b] Let $\gamma\colon R\to S$ be a ring homomorphism satisfying
+the conditions that $S_R$ is flat and ${}_RS$ is projective. Let $\tau$ be
+a torsion theory on $R$-$\mathbf{Mod}$ compatible with $\gamma$ and put
+$\sigma=\gamma_\#(\tau)$. Show that there is a monomorphism
+$R_\tau\otimes_RS\to R_\sigma$, which is an equality if ${}_RS$ is
+finitely generated.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:47.6}
+[Louden, 1976b] Let $\gamma\colon R\to S$ be a ring homomorphism such that
+$S$ is finitely generated by normalizing elements. Show that the functor
+$\operatorname{Hom}_R(S,-)$ preserves essential extensions.
+\end{exercise}
+
+\section*{Selected answers}
+\addcontentsline{toc}{section}{Selected answers}
+
+\noindent\textbf{Exercise \ref{exer:47.2}.} Define $\mathcal{L}$ to be the
+set of left ideals $H$ of $R$ such that $SH$ is $\sigma$-dense in $S$.
+Using the linked right ideal $I$ and the fact that $\sigma$ is a
+generalization of $\xi(S/SI)$, one checks the two Gabriel filter axioms for
+$\mathcal{L}$ exactly as in the proof of Proposition~46.5. The torsion
+theory $\tau$ with $\mathcal{L}_\tau=\mathcal{L}$ then satisfies the
+required density condition. The isomorphism $R_\tau\cong S_\sigma$ follows
+from Proposition~47.6 with left and right roles reversed.
+
+\noindent\textbf{Exercise \ref{exer:47.3}.} By definition,
+$\mathcal{L}_{\gamma_\#(\tau)}\cong\mathcal{L}_\tau$ under preimage along
+the surjection $\gamma$, and a direct decomposition of torsion theories
+corresponds to a decomposition of the corresponding Gabriel filters.
+Since $\gamma$ is surjective, the preimage map is injective on left ideals
+and preserves finite joins and meets of filters, so it sends
+$\sigma\oplus\sigma'$ to $\gamma_\#(\sigma)\oplus\gamma_\#(\sigma')$.
+
+\noindent\textbf{Exercise \ref{exer:47.6}.} Let $N$ be an essential
+submodule of a left $R$-module $M$. We must show that
+$\operatorname{Hom}_R(S,N)$ is essential in
+$\operatorname{Hom}_R(S,M)$. If $f\colon S\to M$ is a nonzero
+$R$-homomorphism, write $S=\sum_i s_iR$ with $r s_i=s_i\theta_i(r)$.
+Since $f$ is nonzero, $f(s_i)=m_i\ne 0$ for some $i$. Since $N$ is large
+in $M$, there exists $r\in R$ with $0\ne r m_i\in N$. Using the
+normalizing relation, one obtains a nonzero element of
+$\operatorname{Hom}_R(S,N)$ in the submodule generated by $f$; hence every
+nonzero submodule of $\operatorname{Hom}_R(S,M)$ meets
+$\operatorname{Hom}_R(S,N)$.

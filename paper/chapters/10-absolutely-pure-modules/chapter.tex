@@ -1,0 +1,925 @@
+\chapter{Absolutely pure modules}\label{chap:10}
+
+In this chapter we combine the two relative conditions of the previous
+chapters. A module is absolutely $\tau$-pure when it is both
+$\tau$-torsionfree and $\tau$-injective. The name is justified by a
+characterization: such a module is $\tau$-pure in every $\tau$-torsionfree
+module that contains it. We follow Golan \cite[Chapter 10]{Golan1986}.
+
+\section{The main characterizations}\label{sec:10.1}
+
+Two extreme cases show what to expect. For the trivial torsion theory $\xi$,
+every module is $\xi$-torsionfree and every module is $\xi$-injective, so
+every module is absolutely $\xi$-pure. For the opposite torsion theory
+$\chi$, the only $\chi$-torsionfree module is $0$, so only $0$ is absolutely
+$\chi$-pure. The general definition lies between these two cases.
+
+\begin{definition}[Absolutely $\tau$-pure]\label{def:10.1-absolutely-pure}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. A left $R$-module $M$
+which is $\tau$-torsionfree and $\tau$-injective is called
+\emph{absolutely $\tau$-pure}.
+\end{definition}
+
+\begin{proposition}\label{prop:10.1}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. For a left
+$R$-module $M$ the following conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $M$ is absolutely $\tau$-pure;
+  \item $M$ is $\tau$-torsionfree and is a $\tau$-pure submodule of every
+  $\tau$-torsionfree left $R$-module containing it;
+  \item there exists an exact sequence of left $R$-modules
+  $(0)\to M\to E_1\to E_2$ in which both $E_1$ and $E_2$ are members of
+  $\tau$;
+  \item if $N'$ is a $\tau$-dense submodule of a left $R$-module $N$ then
+  any $R$-homomorphism from $N'$ to $M$ can be extended uniquely to an
+  $R$-homomorphism from $N$ to $M$;
+  \item if $\alpha\colon N\to N'$ is an $R$-homomorphism then
+  $\operatorname{Hom}_R(\alpha,M)\colon\operatorname{Hom}_R(N',M)\to
+  \operatorname{Hom}_R(N,M)$ is an isomorphism of abelian groups whenever
+  $\operatorname{Hom}_R(\alpha,E)\colon\operatorname{Hom}_R(N',E)\to
+  \operatorname{Hom}_R(N,E)$ is for some member $E$ of $\tau$;
+  \item $M$ is $\tau$-torsionfree and has a $\tau$-dense submodule $N$ such
+  that any $R$-homomorphism from a $\tau$-dense left ideal $I$ of $R$ to
+  $N$ can be extended to an $R$-homomorphism from $R$ to $M$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$(1)\Rightarrow(2)$. Assume that $M$ is absolutely $\tau$-pure and let $M'$
+be a $\tau$-torsionfree left $R$-module containing $M$. By
+Proposition~\ref{prop:8.2}(5) there exists a submodule $N$ of $M'$ such that
+$M\oplus N$ is a $\tau$-pure submodule of $M'$. Thus we have an exact
+sequence
+\[
+  (0)\to[M\oplus N]/M\to M'/M\to M'/[M\oplus N]\to(0).
+\]
+Moreover, $[M\oplus N]/M$ is isomorphic to $N$, which is $\tau$-torsionfree
+since $M'$ is $\tau$-torsionfree. Therefore $M'/M$ is $\tau$-torsionfree,
+and so $M$ is $\tau$-pure in $M'$.
+
+$(2)\Rightarrow(3)$. Since $M$ is $\tau$-torsionfree, there exists an exact
+sequence $(0)\to M\to E_1$ for some member $E_1$ of $\tau$. Moreover, by
+(2), we know that $E_1/M$ is also $\tau$-torsionfree, and so there exists an
+exact sequence $(0)\to E_1/M\to E_2$ for some member $E_2$ of $\tau$. Thus
+we have (3).
+
+$(3)\Rightarrow(1)$. By (3) we see that $M$ is isomorphic to a submodule of
+a member of $\tau$ and so is $\tau$-torsionfree. Since $E_1$ is injective,
+the embedding of $M$ into $E_1$ can be extended to an embedding of $E(M)$
+into $E_1$. Therefore the exactness of the sequence $M\to E_1\to E_2$ means
+that we have an embedding of $E_1/M$ into $E_2$, and so of $E(M)/M$ into
+$E_2$. Therefore $M$ is $\tau$-pure in $E(M)$ and hence is $\tau$-injective
+by Proposition~\ref{prop:8.2}.
+
+$(1)\Leftrightarrow(4)$. Assume (1). Since $M$ is $\tau$-injective, any
+$R$-homomorphism $\alpha$ from $N'$ to $M$ can be extended to an
+$R$-homomorphism $\beta$ from $N$ to $M$. Assume that $\beta'$ is another
+such extension. Then $\beta-\beta'$ induces an $R$-homomorphism from $N/N'$
+to $M$. Since $N/N'$ is $\tau$-torsion and $M$ is $\tau$-torsionfree, this
+must be the zero map, and so $\beta=\beta'$. Thus the extension of $\alpha$
+is unique.
+
+Now assume (4). Then surely $M$ is $\tau$-injective. Moreover, by (4) the
+inclusion map $(0)\to M$ has a unique extension $T_\tau(M)\to M$, which must
+therefore also be the zero map. Thus $T_\tau(M)=(0)$ and so $M$ is
+$\tau$-torsionfree.
+
+$(1)\Leftrightarrow(5)$. Assume (1). If $\alpha\in
+\operatorname{Hom}_R(N,N')$ and if $E$ is a member of $\tau$, then the
+injectivity of $E$ and the exactness of the sequence
+$(0)\to\ker(\alpha)\to N\to N'\to\operatorname{coker}(\alpha)\to(0)$ induce
+an exact sequence
+\[
+  (0)\to\operatorname{Hom}_R(\operatorname{coker}(\alpha),E)
+  \to\operatorname{Hom}_R(N',E)\to\operatorname{Hom}_R(N,E)
+  \to\operatorname{Hom}_R(\ker(\alpha),E)\to(0).
+\]
+If $\operatorname{Hom}(\alpha,E)$ is an isomorphism, then
+$\operatorname{Hom}_R(\operatorname{coker}(\alpha),E)=(0)=
+\operatorname{Hom}_R(\ker(\alpha),E)$. Thus $\ker(\alpha)$ and
+$\operatorname{coker}(\alpha)$ are both $\tau$-torsion. By the
+$\tau$-torsionfreeness and $\tau$-injectivity of $M$, this then implies that
+$\operatorname{Hom}(\alpha,M)$ is also an isomorphism.
+
+Now assume (5). If $\alpha\colon M\to U_\tau(M)$ is the canonical surjection
+then $\operatorname{Hom}(\alpha,E)$ is an isomorphism for any member $E$ of
+$\tau$, and so, by (5), $\operatorname{Hom}(\alpha,M)$ is an isomorphism. In
+particular, there exists an $R$-homomorphism $\beta\colon U_\tau(M)\to M$
+such that $\alpha\beta$ is the identity map on $M$. This can happen only if
+$T_\tau(M)=(0)$, and hence $M$ is $\tau$-torsionfree. If $\lambda\colon
+N''\to N$ is an $R$-monomorphism the cokernel of which is $\tau$-torsion,
+then $\operatorname{Hom}(\lambda,E)$ is an isomorphism since $E$ is
+injective and $\tau$-torsionfree, and so $\operatorname{Hom}(\lambda,M)$ is
+an isomorphism and, in particular, is surjective. This implies that $M$ is
+$\tau$-injective.
+
+$(1)\Leftrightarrow(6)$. Clearly (1) implies (6). Conversely, assume (6).
+Let $I$ be a $\tau$-dense left ideal of $R$ and let $\alpha$ be an
+$R$-homomorphism from $I$ to $M$. Set $H=(N\cap I\alpha)\alpha^{-1}$. Then
+$H$ is a left ideal of $R$ contained in $I$, and $I/H$ is isomorphic to a
+submodule of $M/N$ and so is $\tau$-torsion. In particular, from the
+exactness of the sequence $(0)\to I/H\to R/H\to R/I\to(0)$ and from
+Proposition 1.7 of \cite[Chapter 1]{Golan1986}, we conclude that $R/H$ is
+$\tau$-torsion and so $H$ is $\tau$-dense in $R$. If $\alpha'$ is the
+restriction of $\alpha$ to $H$, then, by (6), there exists an
+$R$-homomorphism $\beta\colon R\to M$ extending $\alpha'$. Moreover,
+$H(\alpha-\beta)=(0)$, and so $\alpha-\beta$ induces an $R$-homomorphism
+from $I/H$ to $M$. Since $M$ is $\tau$-torsionfree, this must be the zero
+map. Therefore $\beta$ extends $\alpha$. This proves that $M$ is
+$\tau$-injective, and hence absolutely $\tau$-pure.
+\end{proof}
+
+\lean{TorsionBook.Chapter10.absolutelyPure_iff_unique_extension}
+\leancaption{Lean proof of Proposition~\ref{prop:10.1}: (1) implies (4) and back}
+\begin{leancode}
+-- Lean proof of Proposition 10.1: absolute purity and unique extension.
+import Mathlib.Algebra.Module.Submodule.Basic
+import Mathlib.Algebra.Module.Submodule.Ker
+import Mathlib.Algebra.Module.Submodule.Lattice
+import Mathlib.Algebra.Module.Submodule.Map
+import Mathlib.Algebra.Module.Submodule.Range
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Quotient.Defs
+
+universe u
+
+namespace TorsionBook.Chapter10
+
+/-- A torsion theory on left modules over a ring `R`. -/
+structure TorsionTheory (R : Type u) [Ring R] where
+  T : ∀ (M : Type u) [AddCommGroup M] [Module R M], Submodule R M
+  map_le : ∀ {M N : Type u} [AddCommGroup M] [AddCommGroup N]
+    [Module R M] [Module R N] (f : M →ₗ[R] N), (T M).map f ≤ T N
+  idem : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (T M) = ⊤
+  quot : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (M ⧸ T M) = ⊥
+  comap_subtype : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = (T M).comap N.subtype
+  extension : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = ⊤ → T (M ⧸ N) = ⊤ → T M = ⊤
+
+variable {R : Type u} [Ring R]
+
+/-- A module is τ-torsion when it equals its torsion submodule. -/
+def IsTorsion (τ : TorsionTheory R) (M : Type u) [AddCommGroup M]
+    [Module R M] : Prop :=
+  τ.T M = ⊤
+
+/-- A module is τ-torsionfree when its torsion submodule is zero. -/
+def IsTorsionfree (τ : TorsionTheory R) (M : Type u) [AddCommGroup M]
+    [Module R M] : Prop :=
+  τ.T M = ⊥
+
+/-- A quotient of a τ-torsion module is τ-torsion. -/
+theorem isTorsion_quot (τ : TorsionTheory R) {M : Type u} [AddCommGroup M]
+    [Module R M] (N : Submodule R M) (hM : IsTorsion τ M) :
+    IsTorsion τ (M ⧸ N) := by
+  unfold IsTorsion at hM ⊢
+  rw [eq_top_iff]
+  intro y _
+  obtain ⟨x, rfl⟩ := N.mkQ_surjective y
+  have hmap : (τ.T M).map N.mkQ ≤ τ.T (M ⧸ N) := τ.map_le N.mkQ
+  have hx : x ∈ τ.T M := by rw [hM]; exact Submodule.mem_top
+  exact hmap ⟨x, hx, rfl⟩
+
+/-- A module `M` is τ-injective when every map from a submodule `N'` of
+`N` with τ-torsion quotient `N / N'` extends to a map from `N` to `M`. -/
+def IsInjective (τ : TorsionTheory R) (M : Type u) [AddCommGroup M]
+    [Module R M] : Prop :=
+  ∀ {N : Type u} [AddCommGroup N] [Module R N] (N' : Submodule R N),
+    IsTorsion τ (N ⧸ N') → ∀ g : N' →ₗ[R] M,
+      ∃ h : N →ₗ[R] M, h.comp N'.subtype = g
+
+/-- A module is absolutely τ-pure when it is τ-torsionfree and
+τ-injective. -/
+def IsAbsolutelyPure (τ : TorsionTheory R) (M : Type u) [AddCommGroup M]
+    [Module R M] : Prop :=
+  IsTorsionfree τ M ∧ IsInjective τ M
+
+/-- A linear map from a τ-torsion module to a τ-torsionfree module is
+zero. -/
+theorem map_eq_zero_of_isTorsion (τ : TorsionTheory R) {A B : Type u}
+    [AddCommGroup A] [AddCommGroup B] [Module R A] [Module R B]
+    (f : A →ₗ[R] B) (hA : IsTorsion τ A) (hB : IsTorsionfree τ B) :
+    f = 0 := by
+  have hmap : (τ.T A).map f ≤ τ.T B := τ.map_le f
+  rw [show τ.T A = ⊤ from hA, Submodule.map_top,
+    show τ.T B = ⊥ from hB] at hmap
+  apply LinearMap.ext
+  intro x
+  have hx : f x ∈ (⊥ : Submodule R B) := hmap ⟨x, rfl⟩
+  exact (Submodule.mem_bot R).mp hx
+
+/-- The unique extension property of Proposition 10.1(4). -/
+def HasUniqueDenseExtension (τ : TorsionTheory R) (M : Type u)
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ {N : Type u} [AddCommGroup N] [Module R N] (N' : Submodule R N),
+    IsTorsion τ (N ⧸ N') → ∀ g : N' →ₗ[R] M,
+      ∃! h : N →ₗ[R] M, h.comp N'.subtype = g
+
+/-- Proposition 10.1: a module is absolutely τ-pure if and only if maps from
+τ-dense submodules extend uniquely. -/
+theorem absolutelyPure_iff_unique_extension (τ : TorsionTheory R) {M : Type u}
+    [AddCommGroup M] [Module R M] :
+    IsAbsolutelyPure τ M ↔ HasUniqueDenseExtension τ M := by
+  constructor
+  · rintro ⟨hfree, hinj⟩
+    intro N _ _ N' hN' g
+    obtain ⟨h, hh⟩ := hinj N' hN' g
+    refine ⟨h, hh, ?_⟩
+    intro h' hh'
+    have hcomp : (h' - h).comp N'.subtype = 0 := by
+      apply LinearMap.ext
+      intro x
+      have hx' : h' x = g x := LinearMap.congr_fun hh' x
+      have hx : h x = g x := LinearMap.congr_fun hh x
+      change h' x - h x = 0
+      rw [hx', hx, sub_self]
+    have hker : N' ≤ LinearMap.ker (h' - h) := by
+      intro x hx
+      rw [LinearMap.mem_ker]
+      exact LinearMap.congr_fun hcomp ⟨x, hx⟩
+    let q : (N ⧸ N') →ₗ[R] M := Submodule.liftQ N' (h' - h) hker
+    have hq : q = 0 := map_eq_zero_of_isTorsion τ q hN' hfree
+    have hcomp2 : q.comp N'.mkQ = h' - h := Submodule.liftQ_mkQ N' (h' - h) hker
+    have hzero : h' - h = 0 := by
+      rw [← hcomp2, hq, LinearMap.zero_comp]
+    exact sub_eq_zero.mp hzero
+  · intro hunique
+    have hinj : IsInjective τ M := by
+      intro N _ _ N' hN' g
+      obtain ⟨h, hh, _⟩ := hunique N' hN' g
+      exact ⟨h, hh⟩
+    have hfree : IsTorsionfree τ M := by
+      have htop : IsTorsion τ (τ.T M) := τ.idem M
+      have hquot : IsTorsion τ ((τ.T M) ⧸ (⊥ : Submodule R (τ.T M))) :=
+        isTorsion_quot τ (⊥ : Submodule R (τ.T M)) htop
+      obtain ⟨h₀, h₀prop, h₀uniq⟩ :=
+        hunique (⊥ : Submodule R (τ.T M)) hquot
+          (0 : (⊥ : Submodule R (τ.T M)) →ₗ[R] M)
+      have hzero_ext : (0 : (τ.T M) →ₗ[R] M).comp
+          (⊥ : Submodule R (τ.T M)).subtype = 0 :=
+        LinearMap.zero_comp _
+      have hzero_eq : h₀ = 0 := (h₀uniq _ hzero_ext).symm
+      have hsub_ext : (τ.T M).subtype.comp
+          (⊥ : Submodule R (τ.T M)).subtype = 0 := by
+        apply LinearMap.ext
+        intro x
+        have hx : (x : τ.T M) = 0 := (Submodule.mem_bot R).mp x.2
+        change (x : M) = 0
+        exact congrArg Subtype.val hx
+      have hsub_eq : (τ.T M).subtype = h₀ := h₀uniq _ hsub_ext
+      have hsub_zero : (τ.T M).subtype = 0 := by
+        rw [hsub_eq, hzero_eq]
+      unfold IsTorsionfree
+      rw [eq_bot_iff]
+      intro x hx
+      have hx' : x = 0 := LinearMap.congr_fun hsub_zero ⟨x, hx⟩
+      exact (Submodule.mem_bot R).mpr hx'
+    exact ⟨hfree, hinj⟩
+
+end TorsionBook.Chapter10
+\end{leancode}
+
+\lean{TorsionBook.Chapter10.IsAbsolutelyPure}
+\leancaption{Lean definition: absolutely $\tau$-pure module (Definition~\ref{def:10.1-absolutely-pure})}
+\begin{leancode}
+-- Lean definition: absolutely τ-pure module.
+import Mathlib.Algebra.Module.Submodule.Basic
+import Mathlib.Algebra.Module.Submodule.Ker
+import Mathlib.Algebra.Module.Submodule.Lattice
+import Mathlib.Algebra.Module.Submodule.Map
+import Mathlib.Algebra.Module.Submodule.Range
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Quotient.Defs
+
+universe u
+
+namespace TorsionBook.Chapter10
+
+structure TorsionTheory (R : Type u) [Ring R] where
+  T : ∀ (M : Type u) [AddCommGroup M] [Module R M], Submodule R M
+  map_le : ∀ {M N : Type u} [AddCommGroup M] [AddCommGroup N]
+    [Module R M] [Module R N] (f : M →ₗ[R] N), (T M).map f ≤ T N
+  idem : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (T M) = ⊤
+  quot : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (M ⧸ T M) = ⊥
+  comap_subtype : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = (T M).comap N.subtype
+  extension : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = ⊤ → T (M ⧸ N) = ⊤ → T M = ⊤
+
+variable {R : Type u} [Ring R]
+
+def IsTorsion (τ : TorsionTheory R) (M : Type u) [AddCommGroup M]
+    [Module R M] : Prop :=
+  τ.T M = ⊤
+
+def IsTorsionfree (τ : TorsionTheory R) (M : Type u) [AddCommGroup M]
+    [Module R M] : Prop :=
+  τ.T M = ⊥
+
+def IsInjective (τ : TorsionTheory R) (M : Type u) [AddCommGroup M]
+    [Module R M] : Prop :=
+  ∀ {N : Type u} [AddCommGroup N] [Module R N] (N' : Submodule R N),
+    IsTorsion τ (N ⧸ N') → ∀ g : N' →ₗ[R] M,
+      ∃ h : N →ₗ[R] M, h.comp N'.subtype = g
+
+/-- A module is absolutely τ-pure when it is τ-torsionfree and
+τ-injective. -/
+def IsAbsolutelyPure (τ : TorsionTheory R) (M : Type u) [AddCommGroup M]
+    [Module R M] : Prop :=
+  IsTorsionfree τ M ∧ IsInjective τ M
+
+end TorsionBook.Chapter10
+\end{leancode}
+
+\lean{TorsionBook.Chapter10.map_eq_zero_of_isTorsion}
+\leancaption{Lean proof: a map from a $\tau$-torsion to a $\tau$-torsionfree module is zero}
+\begin{leancode}
+-- Lean proof: a map from a τ-torsion module to a τ-torsionfree module is zero.
+import Mathlib.Algebra.Module.Submodule.Basic
+import Mathlib.Algebra.Module.Submodule.Ker
+import Mathlib.Algebra.Module.Submodule.Lattice
+import Mathlib.Algebra.Module.Submodule.Map
+import Mathlib.Algebra.Module.Submodule.Range
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Quotient.Defs
+
+universe u
+
+namespace TorsionBook.Chapter10
+
+structure TorsionTheory (R : Type u) [Ring R] where
+  T : ∀ (M : Type u) [AddCommGroup M] [Module R M], Submodule R M
+  map_le : ∀ {M N : Type u} [AddCommGroup M] [AddCommGroup N]
+    [Module R M] [Module R N] (f : M →ₗ[R] N), (T M).map f ≤ T N
+  idem : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (T M) = ⊤
+  quot : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (M ⧸ T M) = ⊥
+  comap_subtype : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = (T M).comap N.subtype
+  extension : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = ⊤ → T (M ⧸ N) = ⊤ → T M = ⊤
+
+variable {R : Type u} [Ring R]
+
+def IsTorsion (τ : TorsionTheory R) (M : Type u) [AddCommGroup M]
+    [Module R M] : Prop :=
+  τ.T M = ⊤
+
+def IsTorsionfree (τ : TorsionTheory R) (M : Type u) [AddCommGroup M]
+    [Module R M] : Prop :=
+  τ.T M = ⊥
+
+/-- A linear map from a τ-torsion module to a τ-torsionfree module is
+zero. -/
+theorem map_eq_zero_of_isTorsion (τ : TorsionTheory R) {A B : Type u}
+    [AddCommGroup A] [AddCommGroup B] [Module R A] [Module R B]
+    (f : A →ₗ[R] B) (hA : IsTorsion τ A) (hB : IsTorsionfree τ B) :
+    f = 0 := by
+  have hmap : (τ.T A).map f ≤ τ.T B := τ.map_le f
+  rw [show τ.T A = ⊤ from hA, Submodule.map_top,
+    show τ.T B = ⊥ from hB] at hmap
+  apply LinearMap.ext
+  intro x
+  have hx : f x ∈ (⊥ : Submodule R B) := hmap ⟨x, rfl⟩
+  exact (Submodule.mem_bot R).mp hx
+
+end TorsionBook.Chapter10
+\end{leancode}
+
+\lean{TorsionBook.Chapter10.HasUniqueDenseExtension}
+\leancaption{Lean definition: unique extension property (Proposition~\ref{prop:10.1}(4))}
+\begin{leancode}
+-- Lean definition: the unique extension property of Proposition 10.1(4).
+import Mathlib.Algebra.Module.Submodule.Basic
+import Mathlib.Algebra.Module.Submodule.Ker
+import Mathlib.Algebra.Module.Submodule.Lattice
+import Mathlib.Algebra.Module.Submodule.Map
+import Mathlib.Algebra.Module.Submodule.Range
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Quotient.Defs
+
+universe u
+
+namespace TorsionBook.Chapter10
+
+structure TorsionTheory (R : Type u) [Ring R] where
+  T : ∀ (M : Type u) [AddCommGroup M] [Module R M], Submodule R M
+  map_le : ∀ {M N : Type u} [AddCommGroup M] [AddCommGroup N]
+    [Module R M] [Module R N] (f : M →ₗ[R] N), (T M).map f ≤ T N
+  idem : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (T M) = ⊤
+  quot : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (M ⧸ T M) = ⊥
+  comap_subtype : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = (T M).comap N.subtype
+  extension : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = ⊤ → T (M ⧸ N) = ⊤ → T M = ⊤
+
+variable {R : Type u} [Ring R]
+
+def IsTorsion (τ : TorsionTheory R) (M : Type u) [AddCommGroup M]
+    [Module R M] : Prop :=
+  τ.T M = ⊤
+
+/-- The unique extension property of Proposition 10.1(4). -/
+def HasUniqueDenseExtension (τ : TorsionTheory R) (M : Type u)
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ {N : Type u} [AddCommGroup N] [Module R N] (N' : Submodule R N),
+    IsTorsion τ (N ⧸ N') → ∀ g : N' →ₗ[R] M,
+      ∃! h : N →ₗ[R] M, h.comp N'.subtype = g
+
+end TorsionBook.Chapter10
+\end{leancode}
+
+\begin{corollary}\label{cor:10.2}
+A torsion theory $\tau$ on $R$-$\mathbf{Mod}$ is cohereditary if and only
+if every $\tau$-torsionfree left $R$-module is absolutely $\tau$-pure.
+\end{corollary}
+
+\begin{proof}
+If $\tau$ is a cohereditary torsion theory on $R$-$\mathbf{Mod}$, then every
+$\tau$-torsionfree left $R$-module is absolutely $\tau$-pure by
+Proposition~\ref{prop:10.1}(2), since quotients of $\tau$-torsionfree
+modules are $\tau$-torsionfree. Conversely, assume that every
+$\tau$-torsionfree left $R$-module is absolutely $\tau$-pure and let $M$ be
+a $\tau$-torsionfree left $R$-module having a submodule $N$. Then $N$ is
+$\tau$-torsionfree and so, by assumption, absolutely $\tau$-pure. By
+Proposition~\ref{prop:10.1}(2), this implies that $M/N$ is
+$\tau$-torsionfree, proving that $\tau$ is cohereditary.
+\end{proof}
+
+\begin{proposition}\label{prop:10.3}
+If $\tau$ is a jansian torsion theory on $R$-$\mathbf{Mod}$ then a left
+$R$-module $M$ is absolutely $\tau$-pure if and only if
+\[
+  \operatorname{Hom}_R(R/L_\tau(R),M)
+  =\operatorname{Ext}^1(R/L_\tau(R),M)=(0).
+\]
+\end{proposition}
+
+\begin{proof}
+If $M$ is absolutely $\tau$-pure then surely
+$\operatorname{Hom}_R(R/L_\tau(R),M)=
+\operatorname{Ext}^1(R/L_\tau(R),M)=(0)$, since $L_\tau(R)$ is
+$\tau$-dense in $R$ by Proposition 4.17 of \cite[Chapter 4]{Golan1986} and
+$M$ is $\tau$-injective.
+
+Conversely, assume that
+\[
+  \operatorname{Hom}_R(R/L_\tau(R),M)
+  =\operatorname{Ext}^1(R/L_\tau(R),M)=(0).
+\]
+Let $\alpha\in\operatorname{Hom}_R(I,M)$ for some $\tau$-dense left ideal
+$I$ of $R$.
+Then $L_\tau(R)\subseteq I$, and so $\alpha$ restricts to some element
+$\alpha'$ in $\operatorname{Hom}_R(L_\tau(R),M)$. Since
+$\operatorname{Ext}^1(R/L_\tau(R),M)=(0)$, $\alpha'$ extends to an element
+$\beta$ of $\operatorname{Hom}_R(R,M)$. Moreover, $\alpha-\beta$ induces an
+$R$-homomorphism from $I/L_\tau(R)$ to $M$ which must be the zero map since
+$I/L_\tau(R)$ is $\tau$-torsion while, by Proposition 4.20 of
+\cite[Chapter 4]{Golan1986}, $M$ is $\tau$-torsionfree. Therefore $\beta$
+extends $\alpha$, and so $M$ is $\tau$-injective and $\tau$-torsionfree.
+\end{proof}
+
+\begin{proposition}\label{prop:10.4}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$ and if $M$ is a
+$\tau$-torsionfree left $R$-module then $E_\tau(M)$ is $\mathbb{Z}$-
+isomorphic to
+\[
+  \varinjlim\{\operatorname{Hom}_R(I,M)\mid I\in\mathcal{L}_\tau\}.
+\]
+\end{proposition}
+
+\begin{proof}
+Note that $\{\operatorname{Hom}_R(I,M)\mid I\in\mathcal{L}_\tau\}$ is a
+downward-directed set of abelian groups partially ordered by inclusion, and
+therefore
+\[
+  F(M)=\varinjlim\{\operatorname{Hom}_R(I,M)\mid I\in\mathcal{L}_\tau\}
+\]
+is well defined. If $I$ is a $\tau$-dense left ideal of $R$ then the
+canonical map
+$\theta_I\colon\operatorname{Hom}_R(I,M)\to F(M)$ defined by this direct
+limit is monic and $F(M)=\bigcup\{\operatorname{im}(\theta_I)\mid
+I\in\mathcal{L}_\tau\}$. Moreover, if $I$ is a $\tau$-dense left ideal of
+$R$ and if $\beta\in\operatorname{Hom}_R(I,M)$, then, by
+Proposition~\ref{prop:10.1}, $\beta$ can be uniquely extended to an
+$R$-homomorphism $R\to E_\tau(M)$, and so, in particular, there exists a
+unique element $x_I(\beta)$ of $E_\tau(M)$ satisfying $a\beta=ax_I(\beta)$
+for all $a\in I$. This defines a $\mathbb{Z}$-homomorphism
+$\theta^I\colon\operatorname{Hom}_R(I,M)\to E_\tau(M)$ for each
+$\tau$-dense left ideal $I$ of $R$. Hence we have a unique
+$\mathbb{Z}$-homomorphism $\theta\colon F(M)\to E_\tau(M)$ defined by the
+$\theta^I$. We claim that $\theta$ is an isomorphism.
+
+Indeed, let $y\in\ker(\theta)$. Then there exist a $\tau$-dense left ideal
+$I$ of $R$ and an $R$-homomorphism $\beta\colon I\to M$ the image of which
+under $\theta_I$ is $y$. Then $y\in\ker(\theta)$ implies that
+$x_I(\beta)=0$, and so, for each $a\in I$, $a\beta=ax_I(\beta)=0$. Thus
+$x_I(\beta)\in T_\tau(E_\tau(M))=(0)$, so $\beta$ must be the zero map. Thus
+$y=0$, proving that $\theta$ is monic. Moreover, if $x\in E_\tau(M)$ then
+there exists a $\tau$-dense left ideal $I$ of $R$ satisfying $Ix\subseteq M$.
+If $\beta\in\operatorname{Hom}_R(I,M)$ is defined by $a\beta=ax$, then, for
+any $a\in I$, $ax_I(\beta)=a\beta=ax$, so $x\in\operatorname{im}(\theta)$.
+Thus $\theta$ is surjective and hence an isomorphism.
+\end{proof}
+
+In particular, we see that if $M$ is a $\tau$-torsionfree left $R$-module
+then $\varinjlim\{\operatorname{Hom}_R(I,M)\mid I\in\mathcal{L}_\tau\}$ can
+be made canonically into a left $R$-module which is isomorphic to
+$E_\tau(M)$ in $R$-$\mathbf{Mod}$. We shall denote the class of all
+absolutely $\tau$-pure left $R$-modules by $\mathcal{A}_\tau$. This class is
+clearly closed under taking direct products.
+
+\begin{proposition}\label{prop:10.5}
+If $\tau$ and $\sigma$ are distinct torsion theories on $R$-$\mathbf{Mod}$
+then $\mathcal{A}_\tau\neq\mathcal{A}_\sigma$.
+\end{proposition}
+
+\begin{proof}
+Assume that $\mathcal{A}_\tau=\mathcal{A}_\sigma$. If $M$ is a left
+$R$-module then
+\[
+  \begin{gathered}
+    M \text{ is } \tau\text{-torsionfree}
+    \iff E(M) \text{ is absolutely } \tau\text{-pure} \\
+    \iff E(M) \text{ is absolutely } \sigma\text{-pure}
+    \iff M \text{ is } \sigma\text{-torsionfree}.
+  \end{gathered}
+\]
+Thus the torsionfree classes of $\tau$ and $\sigma$ coincide, and so
+$\tau=\sigma$ by Proposition 1.9 of \cite[Chapter 1]{Golan1986}.
+\end{proof}
+
+\begin{proposition}\label{prop:10.6}
+If $U$ is a nonempty set of torsion theories on $R$-$\mathbf{Mod}$ then
+\[
+  \mathcal{A}_{\bigvee U}=\bigcap_{\tau\in U}\mathcal{A}_\tau.
+\]
+\end{proposition}
+
+\begin{proof}
+This is a direct consequence of the definitions and of
+Proposition~\ref{prop:8.3}(2).
+\end{proof}
+
+\begin{example}\label{ex:10.7}
+A nonzero right $R$-module is dominant if and only if it is faithful,
+finitely generated, and projective over $R$ and if it is lower distinguished
+as a left module over its endomorphism ring. Such modules have been studied
+by Kato [1970, 1972, 1976a] and others. In particular, Kato has shown that a
+faithful finitely generated projective right $R$-module $P$ with
+endomorphism ring $S$ is dominant if and only if the functors
+$\operatorname{Hom}_R(\operatorname{Hom}_R(P,R),-)$ and
+$\operatorname{Hom}_S(P,-)$ induce a category equivalence between
+$S$-$\mathbf{Mod}$ and $\operatorname{cgx}(R)$. Dominant modules do not
+necessarily exist even for nice rings. For example, there are no dominant
+left $\mathbb{Z}$-modules [Kato, 1972].
+\end{example}
+
+\begin{proposition}\label{prop:10.8}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $E$ be a
+member of $\tau$ having endomorphism ring $S$. Then
+$\operatorname{Hom}_S(N,E)$ is an absolutely $\tau$-pure left $R$-module
+for any right $S$-module $N$.
+\end{proposition}
+
+\begin{proof}
+Let $S^{(\Omega)}\to S^{(\Lambda)}\to N\to(0)$ be an exact sequence of
+right $S$-modules. Then we have an exact sequence of left $R$-modules
+\[
+  (0)\to\operatorname{Hom}_S(N,E)\to
+  \operatorname{Hom}_S(S^{(\Lambda)},E)\to
+  \operatorname{Hom}_S(S^{(\Omega)},E).
+\]
+But $\operatorname{Hom}_S(S^{(\Omega)},E)\cong E^\Omega$ and
+$\operatorname{Hom}_S(S^{(\Lambda)},E)\cong E^\Lambda$, and hence they are
+members of $\tau$. Thus we have an exact sequence of left $R$-modules
+$(0)\to\operatorname{Hom}_S(N,E)\to E^\Lambda\to E^\Omega$. By
+Proposition~\ref{prop:10.1}(3), this shows that
+$\operatorname{Hom}_S(N,E)$ is absolutely $\tau$-pure as a left $R$-module.
+\end{proof}
+
+\begin{proposition}\label{prop:10.9}
+If $E$ is a member of a torsion theory $\tau$ on $R$-$\mathbf{Mod}$ and if
+$M$ is a submodule of $E^n$ for some natural number $n$, then the
+$R$-homomorphism $\delta_M\colon M\to B_E(M)$ is an isomorphism if and only
+if $M$ is absolutely $\tau$-pure.
+\end{proposition}
+
+Here $S=\operatorname{End}_R(E)$ and $B_E(M)=
+\operatorname{Hom}_S(\operatorname{Hom}_R(M,E),E)$.
+
+\begin{proof}
+If $\delta_M$ is an isomorphism then $M$ is absolutely $\tau$-pure by
+Proposition~\ref{prop:10.8}. Conversely, assume that $M$ is absolutely
+$\tau$-pure. If $M=E^n$ then it is straightforward to see that $\delta_M$
+is an isomorphism. In general, we have an exact sequence
+$(0)\to M\to E'\to E''$, where $E'=E^n$ and $E''=E^{(\Omega)}$ for some
+index set $\Omega$, and hence, by the injectivity of $E$, we have a
+commutative diagram
+\[
+  \begin{tikzcd}
+    (0) \arrow[r] & M \arrow[r] \arrow[d, "\delta_M"] &
+    E' \arrow[r] \arrow[d, "\delta_{E'}"] & E'' \arrow[d, "\delta_{E''}"] \\
+    (0) \arrow[r] & B_E(M) \arrow[r] & B_E(E') \arrow[r] & B_E(E'')
+  \end{tikzcd}
+\]
+in which $\delta_{E''}$ is an $R$-monomorphism. Since $\delta_{E'}$ is an
+isomorphism, this forces $\delta_M$ to be an isomorphism.
+\end{proof}
+
+\begin{proposition}\label{prop:10.10}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let
+\[
+  \begin{tikzcd}
+    M \arrow[r, "\beta_2"] \arrow[d, "\beta_1"'] & M_2 \arrow[d, "\alpha_2"] \\
+    M_1 \arrow[r, "\alpha_1"'] & N
+  \end{tikzcd}
+\]
+be a pullback diagram in which $M_1$ and $M_2$ are both absolutely
+$\tau$-pure and $N$ is $\tau$-torsionfree. Then $M$ is absolutely
+$\tau$-pure.
+\end{proposition}
+
+\begin{proof}
+We can take $M=\{(m_1,m_2)\in M_1\oplus M_2\mid m_1\alpha_1=m_2\alpha_2\}$
+and assume that $\beta_1$ and $\beta_2$ are the canonical projections. In
+particular, $M$ is a submodule of $M_1\oplus M_2$ and so is surely
+$\tau$-torsionfree. Let $I$ be a $\tau$-dense left ideal of $R$ and let
+$\varphi$ belong to $\operatorname{Hom}_R(I,M)$. For $j=1,2$ we have
+$\varphi\beta_j\in\operatorname{Hom}_R(I,M_j)$ and so, by
+Proposition~\ref{prop:8.2}, there exists an $R$-homomorphism $\theta_j$ from
+$R$ to $M_j$ the restriction of which to $I$ is $\varphi\beta_j$. Moreover,
+if $a$ is an element of $I$ then
+\[
+  a\theta_1\alpha_1=a\varphi\beta_1\alpha_1
+  =a\varphi\beta_2\alpha_2=a\theta_2\alpha_2,
+\]
+so $\psi=\theta_1\alpha_1-\theta_2\alpha_2$ is an $R$-homomorphism from $R$
+to $N$ the kernel of which contains $I$. Thus it induces an
+$R$-homomorphism from $R/I$ to $N$, which must be the zero map since $N$ is
+$\tau$-torsionfree. Thus we have $r\theta_1\alpha_1=r\theta_2\alpha_2$ for
+all $r$ in $R$, and so $(r\theta_1,r\theta_2)$ is an element of $M$ for all
+such $r$. This implies that we have an $R$-homomorphism $\theta$ from $R$
+to $M$ defined by $\theta\colon r\mapsto(r\theta_1,r\theta_2)$ the
+restriction of which to $I$ equals $\varphi$. By
+Proposition~\ref{prop:8.2}, this proves that $M$ is $\tau$-injective and so
+absolutely $\tau$-pure.
+\end{proof}
+
+\begin{proposition}\label{prop:10.11}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $M$ be an
+absolutely $\tau$-pure left $R$-module. Then the following conditions on a
+submodule $N$ of $M$ are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $N$ is absolutely $\tau$-pure;
+  \item $N$ is a $\tau$-pure submodule of $M$;
+  \item $N$ is $\tau$-injective.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Clearly (1) and (3) are equivalent, because a submodule of the
+$\tau$-torsionfree module $M$ is $\tau$-torsionfree, and absolute purity
+adds the condition of being $\tau$-injective. If $N$ is $\tau$-injective,
+then it is a $\tau$-neat submodule of $M$ by Corollary~\ref{cor:9.12}(2),
+and since $M$ is $\tau$-torsionfree, Proposition~\ref{prop:9.9} implies
+that $N$ is $\tau$-pure in $M$. Conversely, if $N$ is $\tau$-pure in $M$,
+then $N$ is $\tau$-injective by Proposition~\ref{prop:8.4}, because $M$ is
+$\tau$-injective and the class of $\tau$-injective modules is closed under
+$\tau$-pure submodules.
+\end{proof}
+
+\begin{proposition}\label{prop:10.12}
+The following conditions on a torsion theory $\tau$ on $R$-$\mathbf{Mod}$
+are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item if $M$ is a $\tau$-injective left $R$-module then $U_\tau(M)$ is
+  absolutely $\tau$-pure;
+  \item if $M$ is an injective left $R$-module then $U_\tau(M)$ is
+  absolutely $\tau$-pure;
+  \item $\operatorname{Ext}^2(R/I,M)=(0)$ for any $\tau$-dense left ideal
+  $I$ of $R$ and any $\tau$-torsion $\tau$-injective left $R$-module $M$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$(1)\Leftrightarrow(2)$. Clearly (1) implies (2). Conversely, assume (2)
+and let $M$ be a $\tau$-injective left $R$-module. By
+Proposition~\ref{prop:8.2}, $M$ is $\tau$-pure in $E(M)$ and so
+$T_\tau(E(M))=T_\tau(M)$. Therefore $U_\tau(M)$ is isomorphic to a
+$\tau$-pure submodule of $U_\tau(E(M))$, and this, by (2), is absolutely
+$\tau$-pure. By Proposition~\ref{prop:10.11}, we then have (1).
+
+$(2)\Leftrightarrow(3)$. Assume (2). If $M$ is a $\tau$-torsion
+$\tau$-injective left $R$-module then, by Proposition~\ref{prop:8.5}, we
+have $M=T_\tau(E(M))$. Therefore, for any $\tau$-dense left ideal $I$ of
+$R$ we have an exact sequence
+\[
+  (0)=\operatorname{Ext}^1(R/I,E(M)/M)\to\operatorname{Ext}^2(R/I,M)
+  \to\operatorname{Ext}^2(R/I,E(M))=(0),
+\]
+and so $\operatorname{Ext}^2(R/I,M)=(0)$.
+
+Conversely, assume (3). If $M$ is an injective left $R$-module then
+$M=M_1\oplus M_2$, where $M_2=E(T_\tau(M))$ and $M_1$ is $\tau$-torsionfree
+and injective. Therefore $T_\tau(M)=T_\tau(M_2)$ and so $T_\tau(M)$ is
+$\tau$-injective. Thus, for any $\tau$-dense left ideal $I$ of $R$ we have
+an exact sequence
+\[
+  (0)=\operatorname{Ext}^1(R/I,M)\to\operatorname{Ext}^1(R/I,U_\tau(M))
+  \to\operatorname{Ext}^2(R/I,T_\tau(M))=(0),
+\]
+and so $\operatorname{Ext}^1(R/I,U_\tau(M))=(0)$, proving that
+$U_\tau(M)$ is absolutely $\tau$-pure.
+\end{proof}
+
+\begin{proposition}\label{prop:10.13}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. Then the following
+conditions on a $\tau$-torsionfree left $R$-module $M$ are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $E_\tau(M)=E(M)$;
+  \item for each left ideal $H$ of $R$ and for each $R$-homomorphism
+  $\alpha\colon H\to M$ there exists a $\tau$-dense left ideal $I$ of $R$
+  containing $H$ and an $R$-homomorphism $\beta\colon I\to M$ extending
+  $\alpha$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$(1)\Rightarrow(2)$. If $\alpha\colon H\to M$ is an $R$-homomorphism from a
+left ideal $H$ of $R$ to $M$ then there exists an $R$-homomorphism
+$\varphi\colon R\to E(M)$ extending $\alpha$. Set $I=(M:1\varphi)$. By
+(1), $I$ is a $\tau$-dense left ideal of $R$ containing $H$, and
+$I\varphi\subseteq M$. Therefore we can take $\beta$ to be the restriction
+of $\varphi$ to $I$.
+
+$(2)\Rightarrow(1)$. Let $I$ be a left ideal of $R$ and let
+$\alpha\colon I\to M$ be an $R$-homomorphism. Then there exists an
+$R$-homomorphism $\varphi\colon R\to E(M)$ extending $\alpha$. Set
+$x=1\varphi\in E(M)$ and suppose that $x\notin E_\tau(M)$. Define the
+$R$-homomorphism $\beta\colon(M:x)\to M$ by $\beta\colon a\mapsto ax$. By
+(2), there exist a $\tau$-dense left ideal $K$ of $R$ containing $(M:x)$ and
+an $R$-homomorphism $\beta'\colon K\to M$ extending $\beta$. If
+$K=(M:x)$ then $x\in E_\tau(M)$, contrary to our assumption. Therefore $K$
+must properly contain $(M:x)$. By injectivity, there exists an element $y$
+of $E(M)$ such that $a\beta'=ay$ for every element $a$ of $K$. Since
+$(M:y)$ contains $K$, we know that $(M:y)$ is $\tau$-dense in $R$. Since
+$E(M)$ is $\tau$-torsionfree, this implies that
+$\operatorname{Hom}_R(R/(M:y),E(M))=(0)$. Therefore, in particular,
+$(M:y)(y-x)\neq(0)$ since $y\neq x$. Thus there exists an element $c$ of
+$(M:y)$ satisfying $cy\neq cx$. Since $Rc(y-x)\cap M\neq(0)$, there exists
+an element $r$ of $R$ satisfying $rc(y-x)\in M$. Since $rcy$ is an element
+of $M$, we see that $rcx\in M$ and so $rc\in(M:x)$. Therefore
+\[
+  0=rc(\beta'-\beta)=rc\beta'-rc\beta=rcy-rcx=rc(y-x),
+\]
+which is a contradiction. Thus we conclude that $x\in E_\tau(M)$.
+
+Again, let $I$ be a left ideal of $R$ and this time let $\alpha$ be an
+arbitrary $R$-homomorphism from $I$ to $E_\tau(M)$. Set $H=M\alpha^{-1}$.
+Then $\alpha$ induces an $R$-monomorphism
+$\alpha'\colon I/H\to E_\tau(M)/M$, and so, in particular, $H$ is
+$\tau$-dense in $I$. Let $\alpha''$ be the restriction of $\alpha$ to $H$.
+Since $E_\tau(M)$ is absolutely $\tau$-pure, we know, by
+Proposition~\ref{prop:10.1}, that there exists a unique $R$-homomorphism
+$\psi$ from $I$ to $E_\tau(M)$ the restriction of which to $H$ is
+$\alpha''$. On the other hand, by the discussion above we know that there
+exists an element $x$ of $E_\tau(M)$ satisfying $a\alpha''=ax$ for every
+element $a$ of $H$. Therefore, by uniqueness, $b\alpha=bx$ for every
+element $b$ of $I$. This shows that $\alpha$ can be extended to an
+$R$-homomorphism from $R$ to $E_\tau(M)$, proving that $E_\tau(M)$ is in
+fact injective. Thus we have (1).
+\end{proof}
+
+\begin{proposition}\label{prop:10.14}
+For a torsion theory $\tau$ on $R$-$\mathbf{Mod}$ the following conditions
+are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\tau\geqslant\tau_G$;
+  \item every left $R$-module is $\tau$-dense in its injective hull.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$(1)\Rightarrow(2)$. If $E$ is a member of $\tau$ then, by (1), it is
+$\tau_G$-torsionfree and so is nonsingular. Let $M$ be a nonzero left
+$R$-module and let $\alpha$ be an $R$-homomorphism from $E(M)/M$ to $E$. If
+$x+M$ is an element of $E(M)/M$ not in the kernel of $\alpha$ then
+$(M:x)$ is a large left ideal of $R$ contained in $(0:(x+M)\alpha)$. Thus
+$x+M\in T_\tau(E(M)/M)$, which is a contradiction. This forces $\alpha$ to
+be the zero map and so $E(M)/M$ is $\tau$-torsion.
+
+$(2)\Rightarrow(1)$. If $N$ is a large submodule of a left $R$-module $M$
+then, by (2), $N$ is $\tau$-dense in $M$. This proves (1).
+\end{proof}
+
+\begin{proposition}\label{prop:10.15}
+If $\tau$ is a generalization of $\tau_G$ in $R$-$\mathbf{Mod}$ then
+$\tau$-torsionfree homomorphic images of $\tau$-torsionfree injective left
+$R$-modules are again injective.
+\end{proposition}
+
+\begin{proof}
+Let $N$ be a $\tau$-pure submodule of a $\tau$-torsionfree injective left
+$R$-module $M$. Then $E(N)$ is a direct summand of $M$ and so
+$M/N\cong E(N)/N\oplus W$ for some submodule $W$ of $M$. By
+Proposition~\ref{prop:10.14} we know that $E(N)/N$ is $\tau$-torsion and
+so must be $(0)$. Thus $N$ is injective and so the exact sequence
+$(0)\to N\to M\to M/N\to(0)$ splits, proving that $M/N$ is injective too.
+\end{proof}
+
+\begin{proposition}\label{prop:10.16}
+For a torsion theory $\tau$ on $R$-$\mathbf{Mod}$ the following conditions
+are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item every absolutely $\tau$-pure left $R$-module is injective;
+  \item every $\tau$-torsionfree left $R$-module is $\tau$-dense in its
+  injective hull.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$(1)\Rightarrow(2)$. If $M$ is a $\tau$-torsionfree left $R$-module then
+$E_\tau(M)\subseteq E(M)$ and, by (1), we in fact have equality. Since $M$
+is $\tau$-dense in $E_\tau(M)$, (2) follows.
+
+$(2)\Rightarrow(1)$. If $M$ is an absolutely $\tau$-pure left $R$-module
+then $E(M)/M$ is $\tau$-torsion by (2) and $\tau$-torsionfree by
+definition. Therefore it must equal $(0)$ and so $M$ is injective.
+\end{proof}
+
+By Proposition~\ref{prop:10.14} we see that if $\tau$ is a generalization of
+$\tau_G$ then the equivalent conditions of Proposition~\ref{prop:10.16}
+indeed hold. The converse is false, as the following example illustrates.
+
+\begin{example}[G\'omez, 1985]\label{ex:10.17}
+Let $R$ be a commutative ring having a large prime ideal $H$ such that
+$R/H$ is a field. For example, take $R$ to be a ring regular in the sense
+of von Neumann which is not semisimple. The torsion theory $\tau$ on
+$R$-$\mathbf{Mod}$ defined by the condition that a left ideal of $R$ is
+$\tau$-dense in $R$ if and only if it does not contain $H$ is not a
+generalization of $\tau_G$, but it does satisfy the equivalent conditions of
+Proposition~\ref{prop:10.16}.
+\end{example}
+
+\section{Exercises}\label{sec:10.2}
+
+\begin{exercise}
+If $M$ is a left $R$-module, show that
+\[
+  \bigvee\{\tau\in R\text{-}\mathbf{tors}\mid M \text{ is absolutely }
+  \tau\text{-pure}\}=\chi(M)\wedge\chi(E(M)/M).
+\]
+\end{exercise}
+
+\begin{exercise}[Aoyama, 1976]
+Let $R$ be a commutative ring and let $\tau$ be a torsion theory on
+$R$-$\mathbf{Mod}$. If $M$ and $N$ are left $R$-modules, show that
+$\operatorname{Hom}_R(N,M)$ is absolutely $\tau$-pure whenever $M$ is.
+\end{exercise}
+
+\begin{exercise}[Onodera, 1976]
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $E$ be a
+member of $\tau$ having endomorphism ring $S$. Let $M$ be a left $R$-module
+and let $\delta\colon M\to B_E(M)$ and
+$\varphi\colon\operatorname{Hom}_R(M,E)\to
+\operatorname{Hom}_R(B_E(M),E)$ be the canonical homomorphisms. Show that
+the following conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\delta$ is an $R$-isomorphism;
+  \item $M$ is absolutely $\tau$-pure and $\varphi$ is an $S$-isomorphism.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Tachikawa, 1969]
+Let $M$ be a left $R$-module having endomorphism ring $S$. Show that the
+following conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $M$ is a generator of $R$-$\mathbf{Mod}$;
+  \item if $E$ is an injective cogenerator of $R$-$\mathbf{Mod}$ and if
+  ${}_SW=\operatorname{Hom}_R(M,E)$ then $R$-$\mathbf{Mod}$ is
+  categorically equivalent to $\operatorname{cgx}(W)$.
+\end{enumerate}
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\textbf{10.1.} By Proposition~\ref{prop:10.1}, $M$ is absolutely
+$\tau$-pure exactly when $\tau\leqslant\chi(M)$ and $\tau\leqslant
+\chi(E(M)/M)$; taking the join over all such $\tau$ gives the formula.
+
+\textbf{10.2.} Use Proposition~\ref{prop:10.1}(4). A map from a
+$\tau$-dense submodule $N'$ of $N$ to $\operatorname{Hom}_R(N,M)$
+corresponds by adjunction to a map $N'\otimes_RN\to M$; the unique
+extension property for $M$ gives the unique extension for
+$\operatorname{Hom}_R(N,M)$.
+
+\textbf{10.3.} If $\delta$ is an isomorphism then $M\cong B_E(M)$ is
+absolutely $\tau$-pure by Proposition~\ref{prop:10.8}. Conversely, the
+commutative diagram of Proposition~\ref{prop:10.9} shows that the
+canonical map is an isomorphism; the assertion about $\varphi$ follows by
+duality.
+
+\textbf{10.4.} This is a standard consequence of the equivalence between
+generators and the functor $\operatorname{Hom}_R(M,-)$; the cogenerator $E$
+gives the duality with $\operatorname{cgx}(W)$.

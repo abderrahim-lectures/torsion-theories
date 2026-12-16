@@ -1,0 +1,549 @@
+\chapter{The Prelocalization Functor}\label{chap:27}
+
+The localization functor $Q_\tau$ is built from the torsionfree quotient
+$U_\tau(M)$ and its $\tau$-injective hull. There is a second functor,
+$G_\tau(\ )=R_\tau\otimes_R(\ )$, which is easier to compute in many cases.
+A natural map $\zeta^\tau_M\colon M\to G_\tau(M)$ and a natural map
+$\eta^\tau_M\colon G_\tau(M)\to Q_\tau(M)$ relate the two functors by
+$\lambda^\tau_M=\zeta^\tau_M\eta^\tau_M$. In this chapter we prove that
+$\eta^\tau_M$ is an isomorphism for finitely generated projective modules
+and study when $G_\tau$ detects finiteness, projectivity, and coherence.
+We follow Golan \cite[Chapter 27]{Golan1986}. Recall the right-action
+convention of Chapter~\ref{chap:26}: homomorphisms act on the right.
+
+\section{The prelocalization functor}\label{sec:27.1}
+
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. The ring $R_\tau$ was
+defined in Chapter~\ref{chap:26} as $\operatorname{End}_R(Q_\tau(R))$, and
+$Q_\tau(R)\cong R_\tau$ as a left $R$-module. We write
+\[
+  G_\tau(M)=R_\tau\otimes_R M
+\]
+for every left $R$-module $M$, and $G_\tau(\ )=R_\tau\otimes_R(\ )$ for the
+corresponding endofunctor of $R$-$\mathbf{Mod}$.
+
+\begin{definition}[Prelocalization functor]\label{def:27.1}
+The endofunctor $G_\tau(\ )=R_\tau\otimes_R(\ )$ of $R$-$\mathbf{Mod}$ is
+called the \emph{$\tau$-prelocalization functor}. There are natural
+transformations
+\[
+  \zeta^\tau\colon 1_{R\text{-}\mathbf{Mod}}\to G_\tau(\ ),
+  \qquad
+  \eta^\tau\colon G_\tau(\ )\to Q_\tau(\ )
+\]
+defined for each left $R$-module $M$ by
+\[
+  m\zeta^\tau_M=1\otimes m,
+  \qquad
+  \eta^\tau_M\Bigl(\sum_i q_i\otimes m_i\Bigr)
+  =\sum_i q_i\bigl(m_i\lambda^\tau_M\bigr).
+\]
+\end{definition}
+
+In the definition of $\eta^\tau_M$, the element $q_i\in R_\tau$ acts on
+$Q_\tau(M)$ through the left $R_\tau$-module structure of
+Proposition~\ref{prop:26.33}, since $Q_\tau(M)$ is absolutely
+$\tau$-pure. For every left $R$-module $M$ we have
+\[
+  \lambda^\tau_M=\zeta^\tau_M\eta^\tau_M.
+\]
+Indeed, for $m\in M$,
+\[
+  m\zeta^\tau_M\eta^\tau_M
+  =\bigl(1_{R_\tau}(m\lambda^\tau_M)\bigr)=m\lambda^\tau_M.
+\]
+As a consequence,
+\[
+  \ker(\zeta^\tau_M)\subseteq\ker(\lambda^\tau_M)=T_\tau(M).
+\]
+
+\begin{proposition}\label{prop:27.1}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$ and $M$ is a left
+$R$-module, then
+\[
+  \ker(\eta^\tau_M)=T_\tau\bigl(G_\tau(M)\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+Since $Q_\tau(M)$ is $\tau$-torsionfree, we have
+$T_\tau(G_\tau(M))\subseteq\ker(\eta^\tau_M)$. Also
+$T_\tau(M)\zeta^\tau_M\subseteq T_\tau(G_\tau(M))$. Hence the injection of
+$U_\tau(M)$ into $Q_\tau(M)$ can be written as $\alpha\beta$, where
+\[
+  \alpha\colon U_\tau(M)\to G_\tau(M)/T_\tau(G_\tau(M))
+\]
+is an $R$-monomorphism induced by $\zeta^\tau_M$, and
+\[
+  \beta\colon G_\tau(M)/T_\tau(G_\tau(M))\to Q_\tau(M)
+\]
+is induced by $\eta^\tau_M$. It suffices to show that $\beta$ is monic.
+
+For an element $m\in M$, let
+\[
+  \varphi_m\colon R_\tau/U_\tau(R)\to G_\tau(M)/\operatorname{im}(\zeta^\tau_M)
+\]
+be the $R$-homomorphism defined by
+\[
+  \varphi_m\colon q+U_\tau(R)\longmapsto (q\otimes m)+\operatorname{im}(\zeta^\tau_M).
+\]
+This map is well defined: if $r\in U_\tau(R)$, then
+$(r+U_\tau(R))\otimes m=1\otimes(rm+\operatorname{im}(\zeta^\tau_M))\in
+\operatorname{im}(\zeta^\tau_M)$. Moreover, the maps $\varphi_m$ combine to
+an $R$-epimorphism
+\[
+  \varphi=\bigoplus_{m\in M}\varphi_m\colon
+  [R_\tau/U_\tau(R)]^{(M)}\to G_\tau(M)/\operatorname{im}(\zeta^\tau_M).
+\]
+Hence $G_\tau(M)/\operatorname{im}(\zeta^\tau_M)$ is $\tau$-torsion. There
+is also a canonical $R$-epimorphism from
+$G_\tau(M)/\operatorname{im}(\zeta^\tau_M)$ onto
+$[G_\tau(M)/T_\tau(G_\tau(M))]/\operatorname{im}(\alpha)$, so this module is
+$\tau$-torsion as well. Since $G_\tau(M)/T_\tau(G_\tau(M))$ is
+$\tau$-torsionfree, \cite[Proposition 5.7]{Golan1986} shows that
+$\operatorname{im}(\alpha)$ is large in
+$G_\tau(M)/T_\tau(G_\tau(M))$. Because $\alpha\beta$ is monic, we have
+$\operatorname{im}(\alpha)\cap\ker(\beta)=0$, and hence $\ker(\beta)=0$.
+Thus $\beta$ is monic.
+\end{proof}
+
+In general, $\eta^\tau_M$ is not an isomorphism for every left $R$-module
+$M$. Conditions for this to happen are studied in later chapters. The
+following result gives an important case.
+
+\begin{proposition}\label{prop:27.2}
+If $M$ is a finitely generated projective left $R$-module, then
+$\eta^\tau_M$ is an isomorphism for every torsion theory $\tau$ on
+$R$-$\mathbf{Mod}$.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:26.23} and the identification
+$R_\tau\cong Q_\tau(R)$, the map $\eta^\tau_R$ is an isomorphism. If
+$M=R^n$ for $n>0$, then by Proposition~\ref{prop:26.16} the map
+$\eta^\tau_M$ factors as a chain of isomorphisms
+\[
+  G_\tau(M)\cong G_\tau(R)^n\cong Q_\tau(R)^n\cong Q_\tau(M),
+\]
+so it is an isomorphism. Now let $M$ be a finitely generated projective
+left $R$-module. There is a left $R$-module $N$ such that
+$M\oplus N\cong R^n$ for some natural number $n$. Then
+\[
+  G_\tau(M)\oplus G_\tau(N)\cong G_\tau(R^n)\cong Q_\tau(R^n)
+  \cong Q_\tau(M)\oplus Q_\tau(N),
+\]
+and restricting to $G_\tau(M)$ gives $\eta^\tau_M$ as an isomorphism.
+\end{proof}
+
+\begin{proposition}\label{prop:27.3}
+If $I$ is a left ideal of a ring $R$ and $\tau$ is a torsion theory on
+$R$-$\mathbf{Mod}$, then the sequence
+\[
+  T_\tau\bigl(G_\tau(I)\bigr)\to G_\tau(I)\to G_\tau(R)
+\]
+is exact.
+\end{proposition}
+
+\begin{proof}
+Let $\alpha$ denote the right-hand map. Since $G_\tau(R)\cong R_\tau$ and
+$R_\tau$ is $\tau$-torsionfree, we have
+$T_\tau(G_\tau(I))\subseteq\ker(\alpha)$. Conversely, let
+$\sum_i(q_i\otimes a_i)\in\ker(\alpha)$ and put
+\[
+  H=\bigcap_i(R:q_i).
+\]
+Then $H$ is $\tau$-dense in $R$. For each $h\in H$ we have
+\[
+  h\sum_i(q_i\otimes a_i)
+  =\sum_i(hq_i\otimes a_i)
+  =\sum_i(1\otimes hq_ia_i)
+  =1\otimes\Bigl(\sum_i hq_ia_i\Bigr)=0.
+\]
+Thus $H\subseteq(0:\sum_i(q_i\otimes a_i))$, which shows that
+$(0:\sum_i(q_i\otimes a_i))$ is $\tau$-dense in $R$. Therefore
+$\sum_i(q_i\otimes a_i)\in T_\tau(G_\tau(I))$. This proves exactness.
+\end{proof}
+
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$ and $M$ is a left
+$R$-module, then $G_\tau(M)$ is also a left $R_\tau$-module. Its structure
+over $R_\tau$ often tells us something about the structure of $M$ over $R$.
+
+\begin{proposition}\label{prop:27.4}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $M$ be a
+$\tau$-torsionfree left $R$-module. A sufficient condition for $M$ to be
+$\tau$-finitely generated is that $G_\tau(M)$ be finitely generated as a
+left $R_\tau$-module.
+\end{proposition}
+
+\begin{proof}
+Let $\{1\otimes m_1,\dots,1\otimes m_n\}$ be a set of generators for
+$G_\tau(M)$ as a left $R_\tau$-module, and put $M'=\sum_i Rm_i$. Since $M$
+is $\tau$-torsionfree, $\zeta^\tau_M$ is monic. Let $m$ be a nonzero
+element of $M$. Then
+\[
+  1\otimes m=\sum_i q_i\otimes m_i
+\]
+for some elements $q_i\in R_\tau$. Moreover, $I=\bigcap_i(R:q_i)$ is a
+$\tau$-dense left ideal of $R$ satisfying
+\[
+  I(1\otimes m)\subseteq R\otimes_R M'=M'.
+\]
+Thus $I\subseteq(M':m)$, so $(M':m)$ is $\tau$-dense in $R$. This proves
+that $M'$ is a $\tau$-dense submodule of $M$.
+\end{proof}
+
+\begin{proposition}\label{prop:27.5}
+Let $\tau$ be a faithful torsion theory on $R$-$\mathbf{Mod}$ and let $M$ be
+a finitely generated left $R$-module. If $G_\tau(M)$ is projective as a left
+$R_\tau$-module, then $M$ is $\tau$-finitely presented. The converse holds
+if the ring $R_\tau$ is regular in the sense of von Neumann.
+\end{proposition}
+
+\begin{proof}
+By hypothesis, there exist a finitely generated free left $R$-module $F$ and
+an $R$-epimorphism $\varphi\colon F\to M$ with kernel $K$. If $\lambda$ is
+the inclusion of $K$ into $F$, we get an exact sequence
+\[
+  G_\tau(K)\xrightarrow{G_\tau(\lambda)}G_\tau(F)
+  \xrightarrow{G_\tau(\varphi)}G_\tau(M)\to 0.
+\]
+Since $G_\tau(M)$ is projective, $\operatorname{im}(G_\tau(\lambda))$ is a
+direct summand of $G_\tau(F)$. Therefore it is a finitely generated left
+$R_\tau$-module. Choose generators $\{1\otimes x_1,\dots,1\otimes x_n\}$ for
+it and put $K'=\sum_i Rx_i$. We claim that $K'$ is a $\tau$-dense submodule
+of $K$. First, $F$ is $\tau$-torsionfree because $\tau$ is faithful, so the
+map $F\to G_\tau(F)$ is monic. Thus if $a\in K$ is nonzero, then
+$1\otimes a\neq 0$. Write
+\[
+  1\otimes a=\sum_i q_i\otimes a_i
+\]
+with $q_i\in R_\tau$, and put $H=\bigcap_i(R:q_i)$. Then $H$ is
+$\tau$-dense in $R$. If $b\in H$, then
+\[
+  b(1\otimes a)=\sum_i bq_i\otimes a_i=\sum_i 1\otimes bq_ia_i,
+\]
+so
+\[
+  1\otimes\Bigl(ba-\sum_i bq_ix_i\Bigr)=0.
+\]
+Hence $ba-\sum_i bq_ix_i=0$, so $ba\in K'$. Thus $I\subseteq(K':a)$, and
+therefore $(K':a)$ is $\tau$-dense in $R$. This proves that $K'$ is a
+$\tau$-dense submodule of $K$. Hence $K$ is a $\tau$-finitely generated
+submodule of $F$, and $M$ is $\tau$-finitely presented.
+
+Now assume that $R_\tau$ is regular in the sense of von Neumann. Suppose
+that $M$ is $\tau$-finitely presented. Then there exists an $R$-epimorphism
+from a finitely generated free left $R$-module $N$ onto $M$ whose kernel
+$K$ is $\tau$-finitely generated. In particular, there exist $x_1,\dots,x_n
+\in K$ such that $L=\sum_i Rx_i$ is a $\tau$-dense submodule of $K$. To
+show that $G_\tau(M)$ is a projective left $R_\tau$-module, it suffices to
+show that the exact sequence
+\[
+  G_\tau(K)\to G_\tau(N)\to G_\tau(M)\to 0
+\]
+splits, or equivalently that the image of $G_\tau(K)$ in $G_\tau(N)$ is a
+direct summand of $G_\tau(N)$. Let $\alpha\colon K\to N$ be the inclusion
+and put
+\[
+  W=\sum_{i=1}^n R_\tau(1\otimes x_i)G_\tau(\alpha)\subseteq G_\tau(N).
+\]
+Since $W$ is a finitely generated submodule of a projective module over a
+regular ring, it is a direct summand of $G_\tau(N)$. We claim that $W$ is
+$\tau$-dense in $\operatorname{im}(G_\tau(\alpha))$. Indeed, if
+$\sum_i(q_i\otimes y_i)G_\tau(\alpha)$ is a nonzero element of
+$\operatorname{im}(G_\tau(\alpha))$, then $H=\bigcap_i(L:y_i)$ is
+$\tau$-dense in $R$, and so is $I=\bigcap_i(H:q_i)$. For each $a\in I$ we
+have
+\[
+  a\sum_i(q_i\otimes y_i)G_\tau(\alpha)
+  =\sum_i(aq_i\otimes y_ia)G_\tau(\alpha)
+  =\sum_i(1\otimes aq_iy_ia)G_\tau(\alpha)\in W.
+\]
+Thus $(W:\sum_i(q_i\otimes y_i)G_\tau(\alpha))$ is $\tau$-dense in $R$,
+and $W$ is a $\tau$-dense submodule of
+$\operatorname{im}(G_\tau(\alpha))$.
+
+We claim that $W=\operatorname{im}(G_\tau(\alpha))$. Take
+$w\in\operatorname{im}(G_\tau(\alpha))$. Because $W$ is $\tau$-dense, we
+can write $w=u+v$ with $u\in W$ and $(0:v)=(W:w)\in\mathcal{L}_\tau$.
+Since $G_\tau(N)$ is $\tau$-torsionfree, this can happen only when $v=0$.
+Hence $W=\operatorname{im}(G_\tau(\alpha))$, as required.
+\end{proof}
+
+\begin{proposition}\label{prop:27.6}
+For a finitely generated left $R$-module $M$, the following conditions are
+equivalent:
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em, itemsep=1pt]
+  \item $M$ is projective;
+  \item $M$ is flat and, for every faithful torsion theory $\tau$ on
+        $R$-$\mathbf{Mod}$, $G_\tau(M)$ is projective as a left
+        $R_\tau$-module.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2). Let $\tau$ be a faithful torsion theory on
+$R$-$\mathbf{Mod}$. By hypothesis, there exists an exact sequence
+\[
+  0\to K\to F\to M\to 0
+\]
+in $R$-$\mathbf{Mod}$ with $F$ finitely generated and free. This sequence
+splits by (1), so
+\[
+  0\to G_\tau(K)\to G_\tau(F)\to G_\tau(M)\to 0
+\]
+is split exact in $R_\tau$-$\mathbf{Mod}$. Since $G_\tau(F)$ is a free left
+$R_\tau$-module, $G_\tau(M)$ is a projective left $R_\tau$-module.
+
+(2)$\Rightarrow$(1). By Proposition~\ref{prop:27.5}, $M$ is
+$\tau$-finitely generated for every faithful torsion theory $\tau$ on
+$R$-$\mathbf{Mod}$. Hence there exists an exact sequence
+\[
+  0\to K\to F\to M\to 0,
+\]
+where $F$ is finitely generated and free and $K$ has a $\tau$-dense finitely
+generated submodule $K'$. The module $F$ is $\tau$-torsionfree since $\tau$
+is faithful, and hence so is $K$. By \cite[Proposition 5.7]{Golan1986},
+$K'$ is a large submodule of $K$. Since $M$ is flat, there exists an
+$R$-homomorphism $\alpha\colon F\to K$ which is the identity on $K'$. If
+$x\in K$ and $rx\in K'$, then $rx=(rx)\alpha=r(x\alpha)$, so
+$r(x-x\alpha)=0$. Therefore $(K':x)\subseteq(0:x-x\alpha)$, and so
+$(0:x-x\alpha)$ is $\tau$-dense in $R$. This implies $x-x\alpha\in T_\tau(R)=0$,
+and so $x=x\alpha$. This shows that $\alpha$ is the identity on $K$, so the
+sequence splits. Hence $M$ is projective.
+\end{proof}
+
+\begin{proposition}\label{prop:27.7}
+Let $\tau$ be a faithful torsion theory on $R$-$\mathbf{Mod}$ such that
+$R_\tau$ is a ring regular in the sense of von Neumann. Then the following
+conditions are equivalent:
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em, itemsep=1pt]
+  \item $R_\tau$ is flat as a right $R$-module;
+  \item $G_\tau(I)$ is a $\tau$-torsionfree left $R$-module for every
+        finitely generated left ideal $I$ of $R$;
+  \item $G_\tau(I)$ is a projective left $R_\tau$-module for every finitely
+        generated left ideal $I$ of $R$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:27.3}, (1) implies (2). Now assume (2). If $I$ is
+a finitely generated left ideal of $R$, then
+\[
+  0\to G_\tau(I)\to G_\tau(R)
+\]
+is exact by Proposition~\ref{prop:27.3}. Thus $G_\tau(I)$ is isomorphic to
+a finitely generated submodule of a projective left $R_\tau$-module over a
+regular ring, and so is projective. This proves (3). Finally, assume (3).
+For any finitely generated left ideal $I$ of $R$, the module $G_\tau(I)$ is
+a submodule of a free $R_\tau$-module and so is $\tau$-torsionfree. Then (1)
+follows by Proposition~\ref{prop:27.3} and the flatness criterion used there.
+\end{proof}
+
+Before proving the next result, we recall some facts about rings regular in
+the sense of von Neumann. If $R$ is such a ring, then it is left
+semihereditary. Moreover, every finitely generated submodule of $R^n$ has
+the form $Re_1\oplus\cdots\oplus Re_n$, where each $e_k$ is an idempotent
+element of $R$; see Rotman \cite{Rotman2008}. We also note that if $I$ and
+$H$ are right ideals of a ring $R$ and $M$ is a flat left $R$-module, then
+\[
+  (I\cap H)M=IM\cap HM.
+\]
+This is a standard lemma on flat modules; see, for example, the source cited
+in \cite[Chapter 27]{Golan1986}.
+
+\begin{proposition}\label{prop:27.8}
+For a faithful torsion theory $\tau$ on $R$-$\mathbf{Mod}$ such that
+$R_\tau$ is regular in the sense of von Neumann, the following conditions
+are equivalent:
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em, itemsep=1pt]
+  \item $R_\tau$ is flat as a right $R$-module;
+  \item $R^n$ is $\tau$-coherent for every natural number $n$;
+  \item if $M$ is a finitely generated submodule of $R^n$ for some natural
+        number $n$ and $x\in R^n$, then $(M:x)$ is $\tau$-finitely
+        generated;
+  \item (i) if $x\in R^n$ for some natural number $n$, then $(0:x)$ is
+        $\tau$-finitely generated; and (ii) if $M$ and $N$ are finitely
+        generated submodules of $R^n$ for some natural number $n$, then
+        $M\cap N$ is $\tau$-finitely generated.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(4). If $x\in R^n$ and $I=(0:x)$, then by (1) there is an
+exact sequence
+\[
+  0\to G_\tau(I)\to R_\tau\to G_\tau(Rx)\to 0
+\]
+of left $R_\tau$-modules. It splits since $G_\tau(Rx)$ is a finitely
+generated submodule of $R_\tau{}^n$. Therefore $G_\tau(I)$ is finitely
+generated as a left $R_\tau$-module, and Proposition~\ref{prop:27.4} gives
+(4)(i).
+
+If $M$ and $N$ are finitely generated submodules of $R^n$, then there exist
+idempotent elements $e_1,\dots,e_n,f_1,\dots,f_n$ of $R$ such that
+\[
+  R_\tau M=\bigoplus_{i=1}^nR_\tau e_i,
+  \qquad
+  R_\tau N=\bigoplus_{i=1}^nR_\tau f_i.
+\]
+As noted above, $R_\tau(Re_i\cap Rf_i)=R_\tau e_i\cap R_\tau f_i$ for each
+$1\le i\le n$, and so this equals $R_\tau g_i$ for some idempotent
+$g_i\in R$. Therefore
+\[
+  R_\tau(M\cap N)=\bigoplus_{i=1}^nR_\tau g_i,
+\]
+and this is a finitely generated left $R_\tau$-module isomorphic to
+$G_\tau(M\cap N)$. By Proposition~\ref{prop:27.4}, $M\cap N$ is
+$\tau$-finitely generated. This proves (4)(ii).
+
+(4)$\Rightarrow$(3). If $M$ is a finitely generated submodule of $R^n$ and
+$x\in R^n$, then
+\[
+  0\to(0:x)\to(M:x)\to M\cap Rx\to 0
+\]
+is exact. By (4), both $(0:x)$ and $M\cap Rx$ are $\tau$-finitely
+generated, and hence so is $(M:x)$ by \cite[Proposition 17.4]{Golan1986}.
+
+(3)$\Rightarrow$(2). Let $M=Rx_1+\cdots+Rx_k$ be a finitely generated
+submodule of $R^n$. If $k=1$, then the exactness of
+\[
+  0\to(0:x_1)\to R\to Rx_1\to 0
+\]
+and (3) show that $M$ is $\tau$-finitely presented. Assume inductively that
+$k>1$ and that every submodule of $R^n$ generated by fewer than $k$ elements
+is $\tau$-finitely presented. Let $\alpha\colon R^k\to M$ be the canonical
+surjection with kernel $K$. Set $M'=Rx_1+\cdots+Rx_{k-1}$ and let
+$\alpha'\colon R^{k-1}\to M'$ be the canonical surjection with kernel $K'$.
+Then
+\[
+  0\to K'\to K\to(M':x_k)\to 0
+\]
+is exact. By (3) and the induction hypothesis, $K'$ is $\tau$-finitely
+generated. Also $(K':x_k)$ is $\tau$-finitely generated by
+\cite[Proposition 17.4]{Golan1986}. Therefore $K$ is $\tau$-finitely
+generated and $M$ is $\tau$-finitely presented.
+
+(2)$\Rightarrow$(1). If $I$ is a finitely generated left ideal of $R$, then
+(2) and Proposition~\ref{prop:27.5} imply that $G_\tau(I)$ is a projective
+left $R_\tau$-module and so is $\tau$-torsionfree. Now (1) follows from
+Proposition~\ref{prop:27.7}.
+\end{proof}
+
+Note that the right adjoint of $G_\tau(\ )$ is the endofunctor
+$H_\tau(\ )=\operatorname{Hom}_R(R_\tau,\ )$ of $R$-$\mathbf{Mod}$. For any
+left $R$-module $M$, the module $H_\tau(M)$ is a left $R_\tau$-module.
+Moreover, there is a canonical natural transformation $\varepsilon^\tau$
+from $H_\tau(\ )$ to the identity endofunctor of $R$-$\mathbf{Mod}$ defined
+by
+\[
+  \alpha\varepsilon^\tau_M=1\alpha
+\]
+for every left $R$-module $M$ and every $\alpha\in\operatorname{Hom}_R(R_\tau,M)$.
+If $M$ is also a left $R_\tau$-module, then $\varepsilon^\tau_M$ is an
+$R$-epimorphism. In general, for an arbitrary left $R$-module $M$,
+$\operatorname{im}(\varepsilon^\tau_M)$ is the sum of all submodules of $M$
+which are also left $R_\tau$-modules. There is at least one such submodule,
+namely $0$. The functor $H_\tau(\ )$ is called the
+\emph{$\tau$-counterlocalization functor} on $R$-$\mathbf{Mod}$.
+
+\section{Lean companion}\label{sec:27.lean}
+
+This section records the Lean~4 companion to Chapter~27. The declarations
+formalize the prelocalization map and its tensor identities for an $R$-algebra. The block is self-contained: it starts with its imports
+and ends with the namespace, and it compiles with \texttt{lake env lean}.
+
+\lean{TorsionBook.Chapter27.prelocalizationMap}
+\lean{TorsionBook.Chapter27.prelocalizationMap_tmul}
+\lean{TorsionBook.Chapter27.prelocalizationR_equiv}
+\lean{TorsionBook.Chapter27.prelocalizationProd}
+\lean{TorsionBook.Chapter27.prelocalization_projective}
+\leancaption{Lean definitions and proofs for Chapter 27}
+\begin{leancode}
+-- Lean definitions and proofs for Chapter 27
+import Mathlib.LinearAlgebra.TensorProduct.Basic
+import Mathlib.LinearAlgebra.TensorProduct.Prod
+import Mathlib.LinearAlgebra.TensorProduct.Projective
+import Mathlib.LinearAlgebra.TensorProduct.Associator
+import Mathlib.LinearAlgebra.TensorProduct.Tower
+
+/-!
+# Torsion Theories — Chapter 27, Lean companion
+
+This file contains formalized definitions and lemmas for Chapter 27.
+Each declaration matches a Lean tag tag in the LaTeX chapter.
+-/
+
+
+namespace TorsionBook.Chapter27
+
+open scoped TensorProduct
+
+universe u v
+
+variable {R : Type u} [CommRing R]
+variable (S : Type v) [CommRing S] [Algebra R S]
+
+def prelocalizationMap (M : Type*) [AddCommMonoid M] [Module R M] :
+    M →ₗ[R] S ⊗[R] M :=
+  (TensorProduct.mk R S M) 1
+
+theorem prelocalizationMap_tmul (M : Type*) [AddCommMonoid M] [Module R M]
+    (m : M) : prelocalizationMap S M m = (1 : S) ⊗ₜ[R] m := rfl
+
+def prelocalizationR_equiv : S ⊗[R] R ≃ₗ[S] S :=
+  TensorProduct.AlgebraTensorModule.rid R S S
+
+def prelocalizationProd (M N : Type*) [AddCommMonoid M] [Module R M]
+    [AddCommMonoid N] [Module R N] :
+    S ⊗[R] (M × N) ≃ₗ[S] (S ⊗[R] M) × (S ⊗[R] N) :=
+  TensorProduct.prodRight R S S M N
+
+theorem prelocalization_projective (P : Type*) [AddCommMonoid P] [Module R P]
+    [Module.Projective R P] : Module.Projective S (S ⊗[R] P) :=
+  inferInstance
+
+end TorsionBook.Chapter27
+\end{leancode}
+
+\section{Exercises}\label{sec:27.exercises}
+
+\begin{exercise}[E27.1]\label{exer:27.1}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$, then a left
+$R$-module $N$ is $\tau$-reduced if and only if $H_\tau(N)=0$. If $M$ is a
+left $R$-module, show that $\operatorname{Hom}_R(M,N)=0$ for every
+$\tau$-reduced left $R$-module $N$ if and only if no nonzero homomorphic
+image of $M$ is $\tau$-reduced.
+\end{exercise}
+
+\begin{exercise}[Wei, 1969]\label{exer:27.2}
+If $R$ is a Dedekind domain, show that a left $R$-module $N$ is reduced in
+the classical sense if and only if it is $\chi(R)$-reduced.
+\end{exercise}
+
+\begin{exercise}[Armendariz, 1971]\label{exer:27.3}
+If $R$ is an integral domain, show that every $\chi(R)$-divisible left
+$R$-module is injective if and only if $R$ is a left Ore domain.
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt]
+  \item \ref{exer:27.1}: By adjunction,
+        $\operatorname{Hom}_R(M,N)\cong
+        \operatorname{Hom}_{R_\tau}(M\otimes_R R_\tau,N)$. The module $N$
+        is $\tau$-reduced precisely when $\varepsilon^\tau_N$ is zero. The
+        stated vanishing for all such $N$ is therefore equivalent to
+        $M\otimes_R R_\tau=0$; by the right exactness of the tensor product
+        this happens exactly when no nonzero homomorphic image of $M$ is
+        $\tau$-reduced.
+  \item \ref{exer:27.2}: For a Dedekind domain, $\chi(R)$ is the classical
+        torsion theory, and a module is $\chi(R)$-divisible exactly when it
+        is divisible in the usual sense. A module is reduced when it has no
+        nonzero divisible submodule; this is the same as
+        $\operatorname{Hom}_R(N,Q)=0$ up to the usual bidual argument.
+  \item \ref{exer:27.3}: Use the characterization of left Ore domains by the
+        injectivity of divisible modules together with the fact that
+        $\chi(R)$-divisible modules are exactly the usual divisible modules
+        over a domain.
+\end{itemize}

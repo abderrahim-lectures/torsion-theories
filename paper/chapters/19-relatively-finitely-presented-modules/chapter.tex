@@ -1,0 +1,970 @@
+\chapter{Relatively finitely presented modules}\label{chap:19}
+
+\makeatletter
+\@ifundefined{definitionstar}{\theoremstyle{definition}\newtheorem*{definitionstar}{Definition}}{}
+\@ifundefined{examplestar}{\theoremstyle{definition}\newtheorem*{examplestar}{Example}}{}
+\@ifundefined{remarkstar}{\theoremstyle{remark}\newtheorem*{remarkstar}{Remark}}{}
+\makeatother
+
+A finitely presented module is a quotient of a finitely generated free
+module by a finitely generated submodule. For a torsion theory $\tau$, we
+replace the second ``finitely generated'' by ``$\tau$-finitely generated''.
+This gives the $\tau$-finitely presented modules. The chapter relates them
+to $\tau$-finitely generated modules, to direct limits, to tensor products
+and to flatness. We follow Golan \cite[Chapter 19]{Golan1986}.
+
+Throughout, $R$ is an associative ring with $1$, all modules are unital left
+$R$-modules, and $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$. We write
+$T_\tau(M)$ for the $\tau$-torsion submodule of $M$ and
+$U_\tau(M)=M/T_\tau(M)$. Recall that a submodule $N$ of $M$ is
+$\tau$-dense in $M$ when $M/N$ is $\tau$-torsion and $\tau$-pure in $M$
+when $M/N$ is $\tau$-torsionfree \cite[Chapters 1 and 6]{Golan1986}. We also
+use the $\tau$-injective hull $E_\tau(M)$ \cite[Chapter 8]{Golan1986} and
+the notion of a $\tau$-torsionfree homomorphic image from
+\cite[Chapter 16]{Golan1986}. The torsion theory $\tau$ is faithful when
+$R$ is $\tau$-torsionfree as a left $R$-module \cite[Chapter 5]{Golan1986}.
+For an abelian group $Y$ we write
+$Y^*=\operatorname{Hom}_{\mathbf{Z}}(Y,\mathbf{Q}/\mathbf{Z})$.
+
+\section{Finitely presented relative to a torsion theory}\label{sec:19.1}
+
+\begin{definitionstar}
+\label{def:19.1}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. A left $R$-module $M$
+is \emph{$\tau$-finitely presented} when $M$ is isomorphic to $F/K$, where
+$F$ is a finitely generated free left $R$-module and $K$ is a
+$\tau$-finitely generated submodule of $F$.
+\end{definitionstar}
+
+For the trivial torsion theory $\xi$, a submodule is $\xi$-finitely
+generated exactly when it is finitely generated. Thus the
+$\xi$-finitely presented modules are the usual finitely presented modules.
+For the improper torsion theory $\chi$, every submodule is $\chi$-finitely
+generated, so the $\chi$-finitely presented modules are the finitely
+generated modules that are quotients of finitely generated free modules,
+that is, all finitely generated modules.
+
+\begin{example}[Goodearl, 1976]\label{ex:19.1}
+A left $R$-module $M$ is \emph{essentially finitely presented} when it is
+isomorphic to $F/K$, where $F$ is a finitely generated free left
+$R$-module and $K$ is essentially finitely generated. A left nonsingular
+ring $R$ is $\tau_G$-finitely presented as a left module over itself if and
+only if it is essentially finitely presented.
+\end{example}
+
+The reference is Goodearl [1976]; see \cite[Chapter 19]{Golan1986}.
+Recall from Example~\ref{ex:17.2} that essentially finitely generated means
+having a finitely generated large submodule.
+
+\begin{proposition}\label{prop:19.2}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$, then the class of all
+$\tau$-finitely presented left $R$-modules is closed under taking direct
+summands.
+\end{proposition}
+
+\begin{proof}
+Let $M=F/K$ be $\tau$-finitely presented, where $F$ is finitely generated
+and free and $K$ is $\tau$-finitely generated. Write
+\[
+  M=W_1\oplus W_2,
+\]
+where $W_i=(N_i+K)/K$ for finitely generated submodules $N_i$ of $F$. Then
+\[
+  W_1\cong F/(N_2+K).
+\]
+Since $K$ is $\tau$-finitely generated, it has a finitely generated
+$\tau$-dense submodule $K'$. The submodule $N_2+K'$ of $N_2+K$ is finitely
+generated. Moreover,
+\[
+  (N_2+K)/(N_2+K')\cong K/\bigl[K\cap(N_2+K')\bigr],
+\]
+which is a homomorphic image of $K/K'$. Hence $(N_2+K)/(N_2+K')$ is
+$\tau$-torsion, and $N_2+K'$ is $\tau$-dense in $N_2+K$. Thus $N_2+K$ is
+$\tau$-finitely generated. Therefore $W_1\cong F/(N_2+K)$ is
+$\tau$-finitely presented. By symmetry, $W_2$ is also $\tau$-finitely
+presented.
+\end{proof}
+
+\begin{proposition}\label{prop:19.3}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. Then the following
+conditions on a finitely generated left $R$-module $M$ are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $M$ is $\tau$-finitely presented;
+  \item if $(0)\to K\to F\to M\to(0)$ is an exact sequence in which $F$ is
+  $\tau$-finitely generated, then $K$ is $\tau$-finitely generated;
+  \item there exists an exact sequence $(0)\to K\to F\to M\to(0)$ with $F$
+  $\tau$-finitely presented and $K$ $\tau$-finitely generated;
+  \item if $N$ is a $\tau$-torsionfree left $R$-module, then the canonical
+  map
+  \[
+    \operatorname{Hom}_{\mathbf{Z}}(N,\mathbf{Q}/\mathbf{Z})\otimes_R M
+    \longrightarrow
+    \operatorname{Hom}_{\mathbf{Z}}
+      \bigl(\operatorname{Hom}_R(M,N),\mathbf{Q}/\mathbf{Z}\bigr)
+  \]
+  is an isomorphism;
+  \item if $E$ is an injective $\tau$-torsionfree left $R$-module, then the
+  canonical map
+  \[
+    \operatorname{Hom}_{\mathbf{Z}}(E,\mathbf{Q}/\mathbf{Z})\otimes_R M
+    \longrightarrow
+    \operatorname{Hom}_{\mathbf{Z}}
+      \bigl(\operatorname{Hom}_R(M,E),\mathbf{Q}/\mathbf{Z}\bigr)
+  \]
+  is an isomorphism;
+  \item there exists a member $E$ of $\tau$ such that the canonical map
+  \[
+    \operatorname{Hom}_{\mathbf{Z}}(E^{\Omega},\mathbf{Q}/\mathbf{Z})
+    \otimes_R M
+    \longrightarrow
+    \operatorname{Hom}_{\mathbf{Z}}
+      \bigl(\operatorname{Hom}_R(M,E^{\Omega}),\mathbf{Q}/\mathbf{Z}\bigr)
+  \]
+  is an isomorphism for any set $\Omega$ of cardinality less than or equal
+  to the cardinality of $R$.
+\end{enumerate}
+Here $E^{\Omega}$ is a direct product of copies of $E$.
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2): Let $\beta\colon F\to M$ be an $R$-epimorphism from a
+$\tau$-finitely generated left $R$-module $F$ onto $M$, with kernel $K$.
+Since $M$ is $\tau$-finitely presented, there exist a finitely generated
+free left $R$-module $F'$ and an $R$-epimorphism $\beta'\colon F'\to M$
+whose kernel $K'$ is $\tau$-finitely generated. Set
+\[
+  W=\{(x,x')\in F\oplus F'\mid x\beta=x'\beta'\}.
+\]
+We have canonical exact sequences
+\[
+  (0)\to K\to W\to F'\to(0)
+  \qquad\text{and}\qquad
+  (0)\to K'\to W\to F\to(0).
+\]
+Apply Proposition~\ref{prop:17.4}(1) to the second sequence. Since $K'$ and
+$F$ are $\tau$-finitely generated, $W$ is $\tau$-finitely generated. The
+first sequence splits because $F'$ is free. Hence $K$ is a homomorphic
+image of $W$. By Proposition~\ref{prop:17.4}(2), $K$ is $\tau$-finitely
+generated.
+
+(2)$\Rightarrow$(3): Since $M$ is finitely generated, there is an exact
+sequence $(0)\to K\to F\to M\to(0)$ with $F$ finitely generated and free.
+Then $F$ is $\tau$-finitely presented, and (2) shows that $K$ is
+$\tau$-finitely generated.
+
+(3)$\Rightarrow$(1): Let $F'$ be a finitely generated free left $R$-module
+with an $R$-epimorphism $\beta'\colon F'\to M$ whose kernel is $K'$. By
+(3), there exist a $\tau$-finitely presented left $R$-module $F$ and an
+$R$-epimorphism $\beta\colon F\to M$ whose kernel $K$ is $\tau$-finitely
+generated. Form $W$ as above. We have the same two exact sequences. Since
+$F'$ is $\tau$-finitely generated, Proposition~\ref{prop:17.4}(1) applied
+to $(0)\to K\to W\to F'\to(0)$ shows that $W$ is $\tau$-finitely
+generated. The proof of (1)$\Rightarrow$(2), applied to
+$(0)\to K'\to W\to F\to(0)$, shows that $K'$ is $\tau$-finitely generated.
+Thus $M\cong F'/K'$ has a presentation with $F'$ finitely generated free
+and $K'$ $\tau$-finitely generated, which is (1).
+
+(1)$\Rightarrow$(4): Let $(0)\to K\to F\to M\to(0)$ be exact with $F$
+finitely generated and free and $K$ $\tau$-finitely generated. Let $K'$ be
+a finitely generated $\tau$-dense submodule of $K$. Then $Y=K/K'$ is
+$\tau$-torsion, and $W=F/K'$ is finitely presented. We have a commutative
+diagram with exact rows:
+\[
+  \begin{tikzcd}
+    & N^*\otimes_R W \arrow[r] \arrow[d, "\alpha"]
+    & N^*\otimes_R M \arrow[r] \arrow[d, "\beta"] & (0) \\
+    \operatorname{Hom}_R(Y,N)^* \arrow[r]
+    & \operatorname{Hom}_R(W,N)^* \arrow[r]
+    & \operatorname{Hom}_R(M,N)^* \arrow[r] & (0).
+  \end{tikzcd}
+\]
+Here $\alpha$ is the canonical map for $W$, and it is an isomorphism because
+$W$ is finitely presented. The first term in the bottom row is $0$ because
+$\operatorname{Hom}_R(Y,N)=0$, as $N$ is $\tau$-torsionfree and $Y$ is
+$\tau$-torsion. The map $\beta$ is the canonical map for $M$. By the five
+lemma and the diagram chase, $\beta$ is an isomorphism.
+
+(4)$\Rightarrow$(5)$\Rightarrow$(6): These implications are immediate,
+because every injective $\tau$-torsionfree module is $\tau$-torsionfree,
+and every member of $\tau$ is injective and $\tau$-torsionfree. For (6),
+take $E$ to be any member of $\tau$ and use that a direct product of copies
+of $E$ is injective and $\tau$-torsionfree.
+
+(6)$\Rightarrow$(1): Let $(0)\to K\to F\to M\to(0)$ be exact with $F$
+finitely generated and free. Then $K$ is the directed union of the directed
+system $\{K_i\mid i\in\Omega\}$ of its finitely generated submodules. Set
+$L_i=K/K_i$, and let $\pi_{ij}\colon L_j\to L_i$ be the canonical
+epimorphism whenever $K_i\subseteq K_j$. Then $\{L_i,\pi_{ij};\Omega\}$ is
+a directed system. We want to show that some $L_h$ is $\tau$-torsion.
+
+Suppose this is false and fix $k\in\Omega$. If $R$ is finite, then $K$ is
+finite and hence finitely generated, so there is nothing to prove. Assume
+that $R$ is infinite. Let
+\[
+  A=\{i\in\Omega\mid K_k\subseteq K_i\text{ and }L_i
+  \text{ is not }\tau\text{-torsion}\}.
+\]
+Then $|A|\le |R|$. Choose a member $E$ of $\tau$ satisfying (6) for a set
+of indices of cardinality $|A|$. The canonical map
+\[
+  \varphi\colon
+  \operatorname{Hom}_{\mathbf{Z}}(E^{A},\mathbf{Q}/\mathbf{Z})
+  \otimes_R M
+  \longrightarrow
+  \operatorname{Hom}_{\mathbf{Z}}
+    \bigl(\operatorname{Hom}_R(M,E^{A}),\mathbf{Q}/\mathbf{Z}\bigr)
+\]
+is an isomorphism. By Lemma~2.3 of Skljarenko [1978] (cited in
+\cite[Chapter 19]{Golan1986}),
+\[
+  \ker(\varphi)\cong
+  \varinjlim_{i\in A}
+  \operatorname{Hom}_{\mathbf{Z}}
+    \bigl(\operatorname{Hom}_R(L_i,E^{A}),\mathbf{Q}/\mathbf{Z}\bigr),
+\]
+so this direct limit is $0$.
+
+For each $i\in A$, the module $L_i$ is not $\tau$-torsion. Hence there
+exists a nonzero $R$-homomorphism $\beta_i\colon L_i\to E$. Let
+$\alpha_i=\pi_{ki}\beta_i\colon L_k\to E$; this is nonzero because
+$\pi_{ki}$ is surjective. Since $\mathbf{Q}/\mathbf{Z}$ is an injective
+cogenerator of $\mathbf{Z}$-$\mathbf{Mod}$, for each $i\in A$ there is a
+homomorphism
+\[
+  \theta_i\colon\operatorname{Hom}_R(L_k,E)\longrightarrow\mathbf{Q}/\mathbf{Z}
+\]
+with $\theta_i(\alpha_i)\neq 0$. These maps define a homomorphism
+$\oplus_i\theta_i$ from the direct sum
+$\operatorname{Hom}_R(L_k,E)^{(A)}$ to $\mathbf{Q}/\mathbf{Z}$. By the
+injectivity of $\mathbf{Q}/\mathbf{Z}$, it extends to a homomorphism
+\[
+  \theta\colon\operatorname{Hom}_R(L_k,E)^{A}
+  \longrightarrow\mathbf{Q}/\mathbf{Z}.
+\]
+Using the isomorphism
+\[
+  \operatorname{Hom}_R(L_k,E)^{A}
+  \cong\operatorname{Hom}_R(L_k,E^{A}),
+\]
+we obtain a homomorphism
+\[
+  \theta'\colon\operatorname{Hom}_R(L_k,E^{A})
+  \longrightarrow\mathbf{Q}/\mathbf{Z}
+\]
+such that the following holds. Let $\alpha_i'$ be the composition of
+$\alpha_i$ with the canonical embedding of $E$ into the $i$-th component of
+$E^{A}$. Then $\theta'(\alpha_i')\neq 0$. The maps
+\[
+  \psi_i\colon\operatorname{Hom}_R(L_i,E)\longrightarrow
+  \mathbf{Q}/\mathbf{Z},\qquad
+  \psi_i(\beta)=\theta_i(\pi_{ki}\beta),
+\]
+satisfy $\psi_i(\beta_i)\neq 0$ for every $i\in A$, and $\theta'$
+represents the element of the direct limit defined by the family
+$\{\psi_i\}$. This contradicts the fact that the direct limit is $0$.
+Therefore some $L_h=K/K_h$ is $\tau$-torsion, that is, $K_h$ is a finitely
+generated $\tau$-dense submodule of $K$. Hence $K$ is $\tau$-finitely
+generated, and $M$ is $\tau$-finitely presented.
+\end{proof}
+
+\lean{TorsionBook.Chapter19.finitePresentation_iff_ker_fg}
+\leancaption{Lean proof of the equivalence of (1) and (2) in Proposition~\ref{prop:19.3} for the trivial torsion theory}
+\begin{leancode}
+-- Lean proof of the equivalence of (1) and (2) in Proposition 19.3 for the
+-- trivial torsion theory.
+import Mathlib.Algebra.Module.Submodule.Ker
+import Mathlib.Algebra.Module.LinearMap.Basic
+import Mathlib.Algebra.Module.FinitePresentation
+
+namespace TorsionBook.Chapter19
+
+/-- For a finitely generated free module `F`, a surjection `F → M` has
+finitely generated kernel exactly when `M` is finitely presented. -/
+theorem finitePresentation_iff_ker_fg
+    {R M : Type*} [Ring R] [AddCommGroup M] [Module R M] {n : ℕ}
+    (f : (Fin n → R) →ₗ[R] M) (hf : Function.Surjective f) :
+    Module.FinitePresentation R M ↔ (LinearMap.ker f).FG := by
+  exact (Module.FinitePresentation.fg_ker_iff f hf).symm
+
+end TorsionBook.Chapter19
+\end{leancode}
+
+\begin{proposition}\label{prop:19.4}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. If $N$ is a submodule
+of a left $R$-module $M$, then:
+\begin{enumerate}[label=(\arabic*)]
+  \item $M$ is $\tau$-finitely presented whenever both $N$ and $M/N$ are;
+  \item $N$ is $\tau$-finitely generated whenever $M$ is finitely generated
+  and $M/N$ is $\tau$-finitely presented.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Let $\lambda\colon N\to M$ be the canonical embedding and let
+$\nu\colon M\to M/N$ be the canonical surjection. By hypothesis, there
+exist finitely generated free $R$-modules $F$ and $F'$ and $R$-epimorphisms
+$\beta\colon F\to N$ and $\beta'\colon F'\to M/N$ such that
+$K=\ker(\beta)$ and $K'=\ker(\beta')$ are $\tau$-finitely generated. Since
+$F'$ is projective, there exists an $R$-homomorphism $\gamma\colon F'\to M$
+such that $\beta\nu=\beta'$ in the sense $\gamma\nu=\beta'$. Define an
+$R$-epimorphism
+\[
+  \beta''\colon F\oplus F'\longrightarrow M,\qquad
+  (x,x')\longmapsto x\beta\lambda+x'\gamma,
+\]
+and let $K''=\ker(\beta'')$. There is an exact sequence
+\[
+  (0)\longrightarrow K\longrightarrow K''\longrightarrow K'
+  \longrightarrow(0),
+\]
+where the first map is $x\mapsto(x,0)$ and the second map is the restriction
+of the projection onto $F'$. By Proposition~\ref{prop:17.4}(1), $K''$ is
+$\tau$-finitely generated. Since $F\oplus F'$ is finitely generated and
+free, $M\cong(F\oplus F')/K''$ is $\tau$-finitely presented.
+
+(2) By hypothesis, there exist a finitely generated free left $R$-module
+$F$ and an $R$-epimorphism $\beta\colon F\to M$. Let
+$\nu\colon M\to M/N$ be the canonical surjection and let
+$K=\ker(\beta\nu)$. Since $M/N$ is $\tau$-finitely presented and $F$ is
+$\tau$-finitely generated, Proposition~\ref{prop:19.3}(2) shows that $K$
+is $\tau$-finitely generated. Moreover, $\beta$ restricts to an
+$R$-epimorphism from $K$ to $N$. Therefore $N$ is a homomorphic image of
+$K$, and Proposition~\ref{prop:17.4}(2) shows that $N$ is $\tau$-finitely
+generated.
+\end{proof}
+
+\lean{TorsionBook.Chapter19.finitePresentation_of_submodule_quotient}
+\leancaption{Lean proof of Proposition~\ref{prop:19.4}(1) for the trivial torsion theory}
+\begin{leancode}
+-- Lean proof of Proposition 19.4(1) for the trivial torsion theory.
+import Mathlib.Algebra.Module.Submodule.Ker
+import Mathlib.Algebra.Module.LinearMap.Basic
+import Mathlib.Algebra.Module.FinitePresentation
+
+namespace TorsionBook.Chapter19
+
+/-- If a submodule `N` and the quotient `M ⧸ N` are finitely presented, then
+`M` is finitely presented. -/
+theorem finitePresentation_of_submodule_quotient
+    {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
+    (N : Submodule R M) [Module.FinitePresentation R N]
+    [Module.FinitePresentation R (M ⧸ N)] :
+    Module.FinitePresentation R M := by
+  haveI hker :
+      Module.FinitePresentation R ↥(LinearMap.ker (Submodule.mkQ N)) := by
+    rw [Submodule.ker_mkQ]
+    infer_instance
+  exact Module.finitePresentation_of_ker (Submodule.mkQ N)
+    (Submodule.mkQ_surjective N)
+
+end TorsionBook.Chapter19
+\end{leancode}
+
+\begin{proposition}\label{prop:19.5}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. A left $R$-module $M$
+is $\tau$-finitely presented if and only if there is an exact sequence
+\[
+  (0)\longrightarrow N'\longrightarrow N\longrightarrow M\longrightarrow(0)
+\]
+in which $N'$ is $\tau$-torsion and $N$ is finitely presented.
+\end{proposition}
+
+\begin{proof}
+If $M$ is $\tau$-finitely presented, then there is an exact sequence
+\[
+  (0)\longrightarrow K\longrightarrow F\longrightarrow M\longrightarrow(0)
+\]
+with $F$ finitely generated and free and $K$ $\tau$-finitely generated.
+Then $K$ has a finitely generated $\tau$-dense submodule $K'$. The sequence
+\[
+  (0)\longrightarrow K/K'\longrightarrow F/K'\longrightarrow M
+  \longrightarrow(0)
+\]
+is exact. Here $K/K'$ is $\tau$-torsion and $F/K'$ is finitely presented
+because $K'$ is finitely generated.
+
+Conversely, assume that such an exact sequence exists with $N'$
+$\tau$-torsion and $N$ finitely presented. Choose a finitely generated free
+module $F$ and an epimorphism $F\to N$ with $\tau$-finitely generated
+kernel $K_N$; this is possible because $N$ is finitely presented. Compose
+with $N\to M$ to obtain an epimorphism $F\to M$. Its kernel $K$ fits into
+an exact sequence
+\[
+  (0)\longrightarrow K_N\longrightarrow K\longrightarrow N'
+  \longrightarrow(0).
+\]
+The module $N'$ is $\tau$-torsion and hence $\tau$-finitely generated.
+Proposition~\ref{prop:17.4}(1) shows that $K$ is $\tau$-finitely
+generated. Thus $M\cong F/K$ is $\tau$-finitely presented.
+\end{proof}
+
+\begin{proposition}\label{prop:19.6}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$, then every
+$\tau$-torsionfree left $R$-module is a direct limit of $\tau$-torsionfree
+$\tau$-finitely presented left $R$-modules.
+\end{proposition}
+
+\begin{proof}
+Let $M$ be a $\tau$-torsionfree left $R$-module. There exists a directed
+system $\{M_i\mid i\in\Omega\}$ of finitely presented left $R$-modules
+such that $M=\varinjlim M_i$; see Bourbaki [1961], cited in
+\cite[Chapter 19]{Golan1986}. For each $i\in\Omega$, set
+$N_i=U_\tau(M_i)$. Then we have an exact sequence
+\[
+  (0)\longrightarrow T_\tau(M_i)\longrightarrow M_i\longrightarrow N_i
+  \longrightarrow(0),
+\]
+and direct limits preserve exactness, so there is an exact sequence
+\[
+  (0)\longrightarrow\varinjlim T_\tau(M_i)\longrightarrow M
+  \longrightarrow\varinjlim N_i\longrightarrow(0).
+\]
+The class of all $\tau$-torsion left $R$-modules is closed under taking
+direct limits. Thus $\varinjlim T_\tau(M_i)$ is a $\tau$-torsion submodule
+of $M$. Since $M$ is $\tau$-torsionfree, this submodule is $0$. Hence
+$M\cong\varinjlim N_i$. Moreover, each $N_i$ is $\tau$-finitely presented
+by Proposition~\ref{prop:19.5}, because $T_\tau(M_i)$ is $\tau$-torsion and
+$M_i$ is finitely presented. The modules $N_i$ are $\tau$-torsionfree by
+construction.
+\end{proof}
+
+\begin{proposition}\label{prop:19.7}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. If $M$ is a finitely
+presented left $R$-module, then $U_\tau(M)$ is $\tau$-finitely presented.
+Conversely, if $N$ is a $\tau$-finitely presented $\tau$-torsionfree left
+$R$-module, then there exists a finitely presented left $R$-module $M$ such
+that $U_\tau(M)\cong N$.
+\end{proposition}
+
+\begin{proof}
+Let $M$ be finitely presented. Then there exist a finitely generated free
+left $R$-module $F$ and an $R$-epimorphism $\beta\colon F\to M$ whose
+kernel $K'$ is finitely generated. Let $\nu\colon M\to U_\tau(M)$ be the
+canonical surjection and let $K=\ker(\beta\nu)$. Then $K'\subseteq K$, and
+we have a commutative diagram with exact rows
+\[
+  \begin{tikzcd}
+    (0) \arrow[r] & K/K' \arrow[r] \arrow[d, "\varphi"']
+    & F/K' \arrow[r] \arrow[d, "\psi"']
+    & F/K \arrow[r] \arrow[d, "\theta"']
+    & (0) \\
+    (0) \arrow[r] & T_\tau(M) \arrow[r]
+    & M \arrow[r]
+    & U_\tau(M) \arrow[r]
+    & (0).
+  \end{tikzcd}
+\]
+Here $\psi$ and $\theta$ are isomorphisms. Also $K/K'\cong T_\tau(M)$
+because $F/K'=M$ and $F/K=U_\tau(M)$, so $\varphi$ is an isomorphism as
+well. Hence $K/K'$ is $\tau$-torsion. Since $K'$ is finitely generated,
+$K$ is $\tau$-finitely generated by Proposition~\ref{prop:17.4}(1), and
+$U_\tau(M)\cong F/K$ is $\tau$-finitely presented.
+
+Conversely, let $N$ be $\tau$-finitely presented and $\tau$-torsionfree.
+Then there is an exact sequence
+\[
+  (0)\longrightarrow K\longrightarrow F\longrightarrow N\longrightarrow(0)
+\]
+with $F$ finitely generated and free and $K$ $\tau$-finitely generated.
+Let $K'$ be a finitely generated $\tau$-dense submodule of $K$. Then
+$K/K'$ is $\tau$-torsion and
+\[
+  (F/K')/(K/K')\cong F/K\cong N.
+\]
+Thus $K/K'$ is contained in $T_\tau(F/K')$. On the other hand, the quotient
+$(F/K')/(K/K')\cong N$ is $\tau$-torsionfree, so every $\tau$-torsion
+submodule of $F/K'$ is contained in $K/K'$. Hence $K/K'=T_\tau(F/K')$,
+and $K/K'$ is $\tau$-pure in $F/K'$. Therefore
+\[
+  N\cong U_\tau(F/K'),
+\]
+where $M=F/K'$ is finitely presented.
+\end{proof}
+
+\begin{proposition}\label{prop:19.8}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$, then the following
+conditions on a finitely generated left $R$-module $M$ are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $M$ is $\tau$-finitely presented;
+  \item if $\{N_i,\theta_{ij};\Omega\}$ is a directed system of
+  $\tau$-torsionfree left $R$-modules and $N=\varinjlim N_i$, then for each
+  $R$-homomorphism $\alpha\colon M\to N$ there exist an index $k\in\Omega$
+  and an $R$-homomorphism $\alpha_k\colon M\to N_k$ such that
+  $\alpha=\alpha_k\theta_k$, where $\theta_k\colon N_k\to N$ is canonical;
+  \item the same statement as (2), with the $N_i$ assumed injective and
+  $\tau$-torsionfree;
+  \item if $\{N_i,\theta_{ij};\Omega\}$ is a directed system of
+  $\tau$-torsionfree left $R$-modules and $N=\varinjlim N_i$, then
+  $\operatorname{Hom}_R(M,N)$ is canonically isomorphic to
+  $\varinjlim\operatorname{Hom}_R(M,N_i)$;
+  \item if $\{M_j,\theta_{ij};\Omega\}$ is a directed system of left
+  $R$-modules and $M=\varinjlim M_j$, then $U_\tau(M)$ is $\tau$-finitely
+  presented and $T_\tau(M)=\varinjlim T_\tau(M_j)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2): Let $\alpha\colon M\to N$ be an $R$-homomorphism.
+Since $M$ is $\tau$-finitely presented, there exist a finitely generated
+free left $R$-module $F$, a $\tau$-finitely generated submodule $K$ of $F$,
+and an $R$-epimorphism $\beta\colon F\to M$ with kernel $K$ and
+$F/K\cong M$. Then $\beta\alpha\in\operatorname{Hom}_R(F,N)$. Since $F$ is
+finitely generated and $N=\varinjlim N_i$, the image $F\beta\alpha$ lies in
+the image of some canonical map $\theta_h\colon N_h\to N$. Because $F$ is
+free, there exists an $R$-homomorphism $\psi\colon F\to N_h$ satisfying
+\[
+  \psi\theta_h=\beta\alpha.
+\]
+Let $K'$ be a finitely generated $\tau$-dense submodule of $K$. Since
+$K'\beta\alpha=0$, we have $K'\psi\subseteq\ker(\theta_h)
+=\bigcup_{k\ge h}\ker(\theta_{hk})$. The module $K'\psi$ is finitely
+generated, so there exists $k\ge h$ such that
+$K'\psi\subseteq\ker(\theta_{hk})$. Moreover,
+$K'\subseteq\ker(\psi\theta_{hk})$. Thus $\psi$ induces an
+$R$-homomorphism
+\[
+  \psi'\colon F/K'\longrightarrow N_k.
+\]
+Since $N_k$ is $\tau$-torsionfree and $K/K'$ is $\tau$-torsion, the map
+$\psi'$ induces an $R$-homomorphism
+\[
+  \alpha_k\colon F/K\cong M\longrightarrow N_k
+\]
+satisfying $\alpha_k\theta_k=\alpha$.
+
+(2)$\Rightarrow$(4)$\Rightarrow$(3): This is standard homological algebra.
+The canonical map $\varinjlim\operatorname{Hom}_R(M,N_i)\to
+\operatorname{Hom}_R(M,N)$ is surjective by (2). It is injective because if
+an image of some $\alpha_k$ is zero, then the image of $\alpha_k$ is
+finitely generated and lies in the union of the kernels of the maps
+$\theta_{kj}$. Hence it lies in one of them. Finally, (4) gives the
+surjectivity statement in (3).
+
+(2)$\Rightarrow$(5): Without loss of generality we may assume that
+$M'=\varinjlim T_\tau(M_i)$ is a submodule of $M$. Then there is a
+canonical $R$-epimorphism
+\[
+  \alpha\colon M\longrightarrow\varinjlim U_\tau(M_i)
+\]
+with kernel $M'$. By (2), there exist $j\in\Omega$ and an
+$R$-homomorphism $\alpha_j\colon M\to U_\tau(M_j)$ such that, when composed
+with the canonical map $U_\tau(M_j)\to\varinjlim U_\tau(M_i)$, it yields
+$\alpha$. Let $v\colon M\to U_\tau(M)$ be the canonical surjection. Since
+$U_\tau(M_j)$ is $\tau$-torsionfree, we have $T_\tau(M)\alpha_j=0$, and
+$\alpha_j$ induces an $R$-epimorphism
+\[
+  \beta_j\colon U_\tau(M)\longrightarrow U_\tau(M_j)
+\]
+satisfying $\alpha_j=v\beta_j$. Since $M'$ is $\tau$-torsion, it is
+contained in $T_\tau(M)$. On the other hand,
+\[
+  T_\tau(M)v\beta_j\theta_j=T_\tau(M)\alpha=0,
+\]
+so $T_\tau(M)\subseteq\ker(\alpha)=M'$. Thus $T_\tau(M)=M'$ and
+$U_\tau(M)\cong\varinjlim U_\tau(M_i)$. This implies that $\beta_j\theta_j$
+is an isomorphism, and so $\beta_j$ is a split monomorphism. Therefore
+$U_\tau(M)$ is a direct summand of $U_\tau(M_j)$. Choosing each $M_i$ to be
+finitely presented (which can be done), Proposition~\ref{prop:19.7} shows
+that each $U_\tau(M_i)$ is $\tau$-finitely presented. By
+Proposition~\ref{prop:19.2}, the direct summand $U_\tau(M)$ is
+$\tau$-finitely presented.
+
+(5)$\Rightarrow$(1): Let $(0)\to K\to F\to M\to(0)$ be an exact sequence
+with $F$ finitely generated and free. We must show that $K$ is
+$\tau$-finitely generated. Write $K$ as the directed union of the set
+$\{K_i\}$ of its finitely generated submodules. Let $L/K=T_\tau(F/K)
+\cong T_\tau(M)$, and for each $i$, let $L_i/K_i=T_\tau(L/K_i)$. Then
+$\{L_i\}$ is a directed family of submodules of $L$. We claim that $L$ is
+the directed union of $\{L_i\}$. Since
+\[
+  M\cong F/K=F\Bigl/\bigcup_i K_i=\varinjlim F/K_i,
+\]
+condition (5) gives
+\[
+  L/K\cong T_\tau(M)
+  =\varinjlim T_\tau(F/K_i)
+  =\varinjlim(L_i/K_i)
+  \cong\bigl(\bigcup_i L_i\bigr)/K,
+\]
+so $L=\bigcup_i L_i$. By (5), $U_\tau(M)=F/L$ is $\tau$-finitely
+presented, so $L$ is $\tau$-finitely generated. Let $L'$ be a
+$\tau$-dense finitely generated submodule of $L$. Since $L=\bigcup_i L_i$,
+we have $L'\subseteq L_j$ for some index $j$. The canonical surjection
+$L/L'\to L/L_j$ is an $R$-epimorphism, so $L/L_j$ is $\tau$-torsion.
+Because $L_j/K_j$ is also $\tau$-torsion, $L/K_j$ is $\tau$-torsion. Hence
+$K/K_j$ is $\tau$-torsion, and $K$ is $\tau$-finitely generated.
+
+(3)$\Rightarrow$(2): Let $E$ be a member of $\tau$ and define an
+endofunctor $H$ of $R$-$\mathbf{Mod}$ on objects by
+\[
+  H(N)=E^{\operatorname{Hom}_R(N,E)}
+\]
+and on morphisms as follows. If $\alpha'\in\operatorname{Hom}_R(N_1,N_2)$,
+then $\alpha'$ defines a canonical map
+\[
+  \alpha'^*\colon\operatorname{Hom}_R(N_2,E)
+  \longrightarrow\operatorname{Hom}_R(N_1,E).
+\]
+This map in turn defines $H(\alpha')\colon H(N_1)\to H(N_2)$ by
+$H(\alpha')\colon f\mapsto f\alpha'^*$. Note that $H(N)$ is injective for
+every left $R$-module $N$. Define a natural transformation $\eta$ from the
+identity functor to $H$ as follows. For a left $R$-module $N$, the map
+\[
+  \eta_N\colon N\longrightarrow H(N)
+\]
+sends $x$ to the function $\beta\mapsto x\beta$ on
+$\operatorname{Hom}_R(N,E)$. Then $\ker(\eta_N)=T_\tau(N)$.
+
+Now suppose we are in the situation of (2). For each $i\in\Omega$ we have
+an exact sequence
+\[
+  (0)\longrightarrow N_i\longrightarrow H(N_i)\longrightarrow
+  H(N_i)/N_i\longrightarrow(0),
+\]
+and these sequences induce an exact sequence
+\[
+  (0)\longrightarrow N\longrightarrow\varinjlim H(N_i)\longrightarrow
+  \varinjlim H(N_i)/N_i\longrightarrow(0).
+\]
+By (3), there exist $k\in\Omega$ and an $R$-homomorphism
+$\alpha_k\colon M\to H(N_k)$ such that the diagram
+\[
+  \begin{tikzcd}
+    M \arrow[r, "\alpha"] \arrow[d, "\alpha_k"']
+    & N \arrow[d, "\theta_k"] \\
+    H(N_k) \arrow[r, "\psi_k"']
+    & \varinjlim H(N_i)
+  \end{tikzcd}
+\]
+commutes. Here $\psi_k$ is the canonical map and $\theta_k\colon N_k\to N$
+is the canonical map. Let
+\[
+  \varphi_k\colon H(N_k)/N_k\longrightarrow
+  \varinjlim H(N_i)/N_i
+\]
+be the canonical map. Then the diagram
+\[
+  \begin{tikzcd}
+    H(N_k) \arrow[r, "\pi_k"] \arrow[d, "\psi_k"']
+    & H(N_k)/N_k \arrow[d, "\varphi_k"] \\
+    \varinjlim H(N_i) \arrow[r, "\pi"']
+    & \varinjlim H(N_i)/N_i
+  \end{tikzcd}
+\]
+commutes. Since $M\subseteq\ker(\pi\eta_N\alpha)$, it follows that
+$\operatorname{im}(\pi_k\alpha_k)\subseteq\ker(\varphi_k)$. But
+$\operatorname{im}(\pi_k\alpha_k)$ is finitely generated, so there exists
+$h\ge k$ such that $\operatorname{im}(\pi_k\alpha_k)$ is contained in the
+kernel of the canonical map $\varphi_{kh}\colon H(N_k)/N_k\to
+H(N_h)/N_h$. Therefore $\operatorname{im}(\pi_k\alpha_k)\subseteq N_h$.
+Thus $\alpha=\alpha_h\theta_h$, where $\alpha_h$ is the composition of
+$\pi_k\alpha_k$ with the canonical map. This proves (2).
+\end{proof}
+
+\begin{proposition}\label{prop:19.9}
+For a faithful torsion theory $\tau$ on $R$-$\mathbf{Mod}$ the following
+conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item every $\tau$-torsionfree $\tau$-finitely presented left $R$-module
+  is embeddable in a free left $R$-module;
+  \item every member of $\tau$ is flat;
+  \item every $\tau$-torsionfree injective left $R$-module is flat;
+  \item the injective hull of every $\tau$-torsionfree $\tau$-finitely
+  presented left $R$-module is flat.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2): Let $E$ be a member of $\tau$ and let $M$ be a
+finitely presented left $R$-module. By a result of Lazard [1969] (cited in
+\cite[Chapter 19]{Golan1986}), to show that $E$ is flat it suffices to show
+that every $R$-homomorphism from $M$ to $E$ factors through a finitely
+generated free left $R$-module. Let $\alpha\colon M\to E$ be such a
+homomorphism. Since $E$ is $\tau$-torsionfree, we have
+$T_\tau(M)\subseteq\ker(\alpha)$, so $\alpha$ induces an $R$-homomorphism
+\[
+  \alpha'\colon U_\tau(M)\longrightarrow E.
+\]
+By Proposition~\ref{prop:19.7}, $U_\tau(M)$ is $\tau$-finitely presented
+(and finitely generated). By (1), there exists an $R$-monomorphism from
+$U_\tau(M)$ to $R^{(\Omega)}$ for some index set $\Omega$. Since
+$U_\tau(M)$ is finitely generated, we may take $\Omega$ finite. By the
+injectivity of $E$, there exists an $R$-homomorphism
+$\beta\colon R^{(\Omega)}\to E$ extending $\alpha'$ along this embedding.
+Thus $\alpha$ factors through a finitely generated free $R$-module.
+
+(2)$\Rightarrow$(3): If $M$ is a $\tau$-torsionfree injective left
+$R$-module, then there exists an $R$-monomorphism from $M$ to some member
+$E$ of $\tau$. Since $M$ is injective, it is a direct summand of $E$. Thus
+$M$ is flat because $E$ is flat and a direct summand of a flat module is
+flat.
+
+(3)$\Rightarrow$(4): This is immediate, because the injective hull of a
+$\tau$-torsionfree module is injective and $\tau$-torsionfree.
+
+(4)$\Rightarrow$(1): Let $M$ be a $\tau$-torsionfree $\tau$-finitely
+presented left $R$-module. By Proposition~\ref{prop:19.7}, $M\cong
+U_\tau(N)$ for a finitely presented left $R$-module $N$. By (4), $E(M)$ is
+flat. By Lazard's criterion, there exist an integer $k$ and
+$R$-homomorphisms $\alpha\colon N\to R^k$ and $\beta\colon R^k\to E(M)$
+such that $\alpha\beta$ extends the canonical $R$-epimorphism from $N$ to
+$M$. Since $\tau$ is faithful, $R^k$ is $\tau$-torsionfree, and hence
+$T_\tau(N)\subseteq\ker(\alpha)$. This yields an $R$-monomorphism from $M$
+to $R^k$.
+\end{proof}
+
+\begin{proposition}\label{prop:19.10}
+For a faithful torsion theory $\tau$ on $R$-$\mathbf{Mod}$ the following
+conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item every member of $\tau$ is flat and $R$ is left semihereditary;
+  \item every member of $\tau$ is flat and $\operatorname{wgd}(R)\le 1$;
+  \item every $\tau$-torsionfree left $R$-module is flat.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2): By Theorem~4.1 of Chase [1960] (cited in
+\cite[Chapter 19]{Golan1986}), a ring $R$ is left semihereditary if and
+only if $R$ is left coherent and $\operatorname{wgd}(R)\le 1$.
+
+(2)$\Rightarrow$(3): Let $M$ be a $\tau$-torsionfree left $R$-module. Then
+there exist a member $E$ of $\tau$ and an $R$-monomorphism from $M$ to $E$.
+By (2), $E$ is flat. Since $\operatorname{wgd}(R)\le 1$, submodules of flat
+modules are flat; hence $M$ is flat.
+
+(3)$\Rightarrow$(1): Every finitely generated torsionless left $R$-module
+$M$ embeds in a direct product of copies of $R$. Since $\tau$ is faithful,
+$R$ is $\tau$-torsionfree, and products of $\tau$-torsionfree modules are
+$\tau$-torsionfree. Thus $M$ is $\tau$-torsionfree and hence flat by (3).
+By Theorem~4.1 of Chase [1960], this shows that $R$ is left
+semihereditary. Every member of $\tau$ is $\tau$-torsionfree, so every
+member of $\tau$ is flat by (3).
+\end{proof}
+
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$, then a left
+$R$-module $M$ is \emph{$\tau$-coherent} when every finitely generated
+submodule of $M$ is $\tau$-finitely presented. A left $R$-module $M$ is
+\emph{FP-injective} when $\operatorname{Ext}^1(N,M)=0$ for every finitely
+presented left $R$-module $N$.
+
+\begin{proposition}\label{prop:19.11}
+For a torsion theory $\tau$ on $R$-$\mathbf{Mod}$ the following conditions
+are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item every finitely generated free left $R$-module is $\tau$-coherent;
+  \item $R$ is $\tau$-coherent as a left $R$-module;
+  \item if $M$ is a $\tau$-torsionfree FP-injective left $R$-module
+  satisfying the condition that $\operatorname{Ext}^1(N,M)=0$ for every
+  finitely presented left $R$-module $N$, then
+  $\operatorname{Hom}_{\mathbf{Z}}(M,\mathbf{Q}/\mathbf{Z})$ is a flat
+  right $R$-module;
+  \item there exists a $\Pi$-flat right $R$-module $W$ satisfying the
+  condition that any left $R$-module $M$ with $W\otimes_R M=0$ is
+  $\tau$-torsion.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For any abelian group $Y$ we write $Y^*=\operatorname{Hom}_{\mathbf{Z}}
+(Y,\mathbf{Q}/\mathbf{Z})$.
+
+(1)$\Rightarrow$(2): This is immediate.
+
+(2)$\Rightarrow$(3): Let $M$ be a $\tau$-torsionfree FP-injective left
+$R$-module. Then $M^*$ is canonically a right $R$-module. To establish (3)
+we must show that if $I$ is a finitely generated left ideal of $R$, then
+the sequence
+\[
+  (0)\longrightarrow M^*\otimes_R I\longrightarrow M^*\otimes_R R
+\]
+is exact. By hypothesis, the sequence of abelian groups
+\[
+  (0)\longrightarrow\operatorname{Hom}_R(R/I,M)\longrightarrow
+  \operatorname{Hom}_R(R,M)\longrightarrow\operatorname{Hom}_R(I,M)
+  \longrightarrow(0)
+\]
+is exact. Let
+$\varphi_I\colon M^*\otimes_R I\to\operatorname{Hom}_R(I,M)^*$ be the
+homomorphism of abelian groups defined in
+Proposition~\ref{prop:17.7}. The diagram
+\[
+  \begin{tikzcd}
+    M^*\otimes_R I \arrow[r] \arrow[d, "\varphi_I"']
+    & M^*\otimes_R R \arrow[d, "\theta"] \\
+    (0) \arrow[r]
+    & \operatorname{Hom}_R(I,M)^* \arrow[r]
+    & \operatorname{Hom}_R(R,M)^*
+  \end{tikzcd}
+\]
+commutes and has an exact bottom row. Moreover, by (2), $I$ is
+$\tau$-finitely presented, and Proposition~\ref{prop:19.3} shows that
+$\varphi_I$ is an isomorphism. Thus the top map is injective, proving (3).
+
+(3)$\Rightarrow$(4): Let $E$ be a member of $\tau$ and set $W=E^*$. Then
+$W$ is a flat right $R$-module. If $\Omega$ is a nonempty set, then
+\[
+  W^\Omega=\operatorname{Hom}_{\mathbf{Z}}(E,\mathbf{Q}/\mathbf{Z})^\Omega
+  \cong\operatorname{Hom}_{\mathbf{Z}}(E^{(\Omega)},\mathbf{Q}/\mathbf{Z}).
+\]
+But $E^{(\Omega)}$ is $\tau$-torsionfree and satisfies
+$\operatorname{Ext}^1(N,E^{(\Omega)})=0$ for every finitely presented left
+$R$-module $N$. Therefore, by (3), $W^\Omega$ is flat.
+
+Now let $M$ be a finitely generated left $R$-module and let $F$ be a
+finitely generated free left $R$-module mapping epimorphically onto $M$.
+Then we have a commutative diagram with exact rows
+\[
+  \begin{tikzcd}
+    W\otimes_R F \arrow[r] \arrow[d, "\varphi_F"']
+    & W\otimes_R M \arrow[r] \arrow[d, "\varphi_M"']
+    & (0) \\
+    \operatorname{Hom}_R(F,E)^* \arrow[r]
+    & \operatorname{Hom}_R(M,E)^* \arrow[r]
+    & (0)
+  \end{tikzcd}
+\]
+in which $\varphi_F$ is an isomorphism and so $\varphi_M$ is an
+epimorphism. Thus $W\otimes_R M=0$ implies that
+$\operatorname{Hom}_R(M,E)^*=0$. Since $\mathbf{Q}/\mathbf{Z}$ is an
+injective cogenerator of $\mathbf{Z}$-$\mathbf{Mod}$, this implies that
+$\operatorname{Hom}_R(M,E)=0$ and so $M$ is $\tau$-torsion. An arbitrary
+left $R$-module is $\tau$-torsion if and only if each of its finitely
+generated submodules is $\tau$-torsion. This proves (4).
+
+(4)$\Rightarrow$(1): Let $L$ be a finitely generated submodule of a
+finitely generated free left $R$-module $M$, and let
+\[
+  (0)\longrightarrow K\longrightarrow F\longrightarrow L\longrightarrow(0)
+\]
+be an exact sequence in which $F$ is finitely generated and free. For each
+nonempty set $\Omega$ we have a commutative diagram
+\[
+  \begin{tikzcd}
+    (0) \arrow[r] & W^\Omega\otimes_R K \arrow[r] \arrow[d, "\alpha_K"']
+    & W^\Omega\otimes_R F \arrow[r] \arrow[d, "\alpha_F"']
+    & W^\Omega\otimes_R L \arrow[r] \arrow[d, "\alpha_L"']
+    & (0) \\
+    (0) \arrow[r] & (W\otimes_R K)^\Omega \arrow[r]
+    & (W\otimes_R F)^\Omega \arrow[r]
+    & (W\otimes_R L)^\Omega \arrow[r]
+    & (0)
+  \end{tikzcd}
+\]
+in which $\alpha_K,\alpha_F,\alpha_L$ are the canonical maps. Moreover,
+$\alpha_F$ is an isomorphism, so $\alpha_K$ is injective. Since $L$ is a
+submodule of a finitely generated free left $R$-module, $\alpha_L$ is also
+injective. Therefore $\alpha_K$ is surjective. By Lemma~1.1 of Colby and
+Rutter [1971] (cited in \cite[Chapter 19]{Golan1986}), $K$ has a finitely
+generated submodule $K'$ satisfying $W\otimes_R K/K'=0$. By (4), $K'$ is
+$\tau$-dense in $K$. Thus $K$ is $\tau$-finitely generated, and $L$ is
+$\tau$-finitely presented.
+\end{proof}
+
+\subsection*{Exercises}
+
+\begin{exercise}[Martinez, 1982]\label{ex:19.101}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$ and if $M$ is a
+$\tau$-finitely presented left $R$-module, show that
+$\operatorname{Hom}_R(M,\;)$ preserves direct limits of
+$\tau$-torsionfree left $R$-modules. Show that the converse holds if $M$ is
+$\tau$-torsionfree.
+\end{exercise}
+
+\begin{exercise}\label{ex:19.102}
+Show that the following conditions on a torsion theory $\tau$ on
+$R$-$\mathbf{Mod}$ are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $R$ is $\tau$-coherent;
+  \item every $\tau$-finitely presented left $R$-module is $\tau$-coherent.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Gomez \& Rodriguez, 1983]\label{ex:19.103}
+If $\tau$ is a faithful torsion theory on $R$-$\mathbf{Mod}$, show that
+every $\tau$-finitely presented flat left $R$-module is projective.
+\end{exercise}
+
+\begin{exercise}[Jones, 1982a]\label{ex:19.104}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. Show that $R$ is
+$\tau$-coherent if and only if the following conditions are satisfied:
+\begin{enumerate}[label=(\arabic*)]
+  \item if $a\in R$, then $(0:a)$ is $\tau$-finitely generated;
+  \item if $I$ and $H$ are finitely generated left ideals of $R$, then
+  $I\cap H$ is $\tau$-finitely generated.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Miller \& Teply, 1979]\label{ex:19.105}
+Let $R$ be a right noetherian ring and let $\tau$ be a jansian torsion
+theory on $R$-$\mathbf{Mod}$. Show that the following conditions on a
+$\tau$-finitely presented left $R$-module $M$ are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $M$ is $\tau$-codivisible;
+  \item $M/T_\tau(R)M$ is a projective left $U_\tau(R)$-module.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Jones, 1982a]\label{ex:19.106}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $M$ be a
+$\tau$-finitely presented left $R$-module having a $\tau$-finitely
+generated submodule $N$. Show that $M/N$ is $\tau$-finitely presented.
+\end{exercise}
+
+\begin{exercise}[Jones, 1982a]\label{ex:19.107}
+For a torsion theory $\tau$ on $R$-$\mathbf{Mod}$ show that the following
+conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $R$ is $\tau$-coherent;
+  \item the class of $\tau$-finitely presented left $R$-modules is closed
+  under taking finitely generated submodules;
+  \item if $I$ is a finitely generated left ideal of $R$ and if $a$ is an
+  element of $R$, then $(I:a)$ is $\tau$-finitely generated.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Jones, 1982a]\label{ex:19.108}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$, show that $R$ is
+$\tau$-coherent as a left $R$-module if and only if any direct limit of
+$\tau$-torsionfree FP-injective left $R$-modules is FP-injective.
+\end{exercise}
+
+\begin{exercise}[Rangaswamy \& Vanaja, 1974]\label{ex:19.109}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$, show that every
+$\tau$-finitely presented left $R$-module has a projective cover if and
+only if the following conditions are satisfied:
+\begin{enumerate}[label=(\arabic*)]
+  \item $R/J(R)$ is regular in the sense of von Neumann;
+  \item idempotents lift modulo $J(R)$;
+  \item any $\tau$-torsion submodule $[I+J(R)]/J(R)$ of $R/J(R)$ is a
+  completely reducible summand of $R/J(R)$ whenever $I\cap J(R)$ is
+  $\tau$-finitely generated.
+\end{enumerate}
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\begin{itemize}
+  \item \ref{ex:19.101}: Use Proposition~\ref{prop:19.8}(4) for the forward
+  direction. For the converse, apply the preservation of direct limits to a
+  presentation of $M$ by finitely generated free modules and use
+  Proposition~\ref{prop:19.8}(2).
+  \item \ref{ex:19.102}: If $R$ is $\tau$-coherent, then every finitely
+  generated submodule of any $\tau$-finitely presented module is a
+  quotient of a finitely generated free module; use Proposition~19.4 to
+  show that such a submodule is $\tau$-finitely presented. The converse is
+  immediate from the definition.
+  \item \ref{ex:19.104}: For a finitely generated left ideal $I=Ra_1+\cdots
+  +Ra_n$, use the iterated exact sequences relating $I\cap Ra$ and
+  $(I:a)$; both conditions make the relevant kernels $\tau$-finitely
+  generated. The converse follows by taking $I$ finitely generated and
+  $a\in R$.
+  \item \ref{ex:19.106}: Present $M$ as $F/K$ with $F$ finitely generated
+  free and $K$ $\tau$-finitely generated. Lift $N$ to a finitely generated
+  submodule $L$ of $F$ with $L+K/K=N$; the kernel of $F/L\to M/N$ is
+  $(K+L)/L$, a homomorphic image of $K$ that is $\tau$-finitely generated.
+  Then use Proposition~19.3.
+  \item \ref{ex:19.107}: Use the equivalence of (1) and (3) in
+  Proposition~19.3, together with the exact sequences for intersections
+  with principal left ideals.
+\end{itemize}

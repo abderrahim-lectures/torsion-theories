@@ -1,0 +1,989 @@
+\chapter{Torsion modules}
+\label{chap:3}
+
+For a torsion theory $\tau$ on $R$-$\mathbf{Mod}$, Chapter 1 showed that the
+class $\mathcal{T}_\tau$ of torsion modules is closed under submodules,
+quotients, direct sums, and extensions. It need not be closed under injective
+hulls or direct products. When it is closed under one of these operations, we
+give the theory a name. Stable and jansian torsion theories appear throughout
+the book. This chapter also constructs the torsion submodule $T_\tau(M)$ of
+an arbitrary module $M$. Every module has a unique largest $\tau$-torsion
+submodule, and the quotient by it is $\tau$-torsionfree. We then study two
+useful lemmas: a characterization of which submodules arise as $T_\tau(M)$,
+and a diagram lemma on torsion kernels and cokernels. We follow Golan
+\cite[Chapter 3]{Golan1986}.
+
+\section{Stable and jansian torsion theories}
+\label{sec:3.1}
+
+Recall that a submodule $N$ of a module $M$ is large in $M$ when
+$N\cap N'\neq(0)$ for every nonzero submodule $N'$ of $M$. A submodule $N$ is
+small in $M$ when $N+N'\neq M$ for every proper submodule $N'$ of $M$.
+
+\begin{definition}[Stable and jansian torsion theories]
+\label{def:3.1}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$.
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item $\tau$ is \emph{stable} if the class $\mathcal{T}_\tau$ is closed
+  under taking injective hulls.
+  \item $\tau$ is \emph{jansian} if the class $\mathcal{T}_\tau$ is closed
+  under taking direct products.
+\end{enumerate}
+\end{definition}
+
+We denote the set of all stable torsion theories on $R$-$\mathbf{Mod}$ by
+$R$-$\mathbf{stab}$, and the set of all jansian torsion theories on
+$R$-$\mathbf{Mod}$ by $R$-$\mathbf{jans}$. Both sets are closed under taking
+arbitrary meets in $R$-$\mathbf{tors}$: this follows from Proposition
+\ref{prop:2.5}(1) and the definitions.
+
+\begin{example}
+\label{ex:3.1}
+By results of Ahluwalia, Faith, and Papp, there exist torsion theories
+$\tau_1$ and $\tau_2$ on $R$-$\mathbf{Mod}$ defined by the following
+conditions:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item a left $R$-module $M$ is $\tau_1$-torsion if and only if every
+  homomorphic image of $M$ is flat;
+  \item a left $R$-module $M'$ is $\tau_2$-torsion if and only if every
+  homomorphic image of $M'$ is projective.
+\end{enumerate}
+If the ring $R$ is left noetherian, then there exists a torsion theory
+$\tau_3$ on $R$-$\mathbf{Mod}$ defined by the condition:
+\begin{enumerate}[label=(\arabic*), start=3, leftmargin=2em]
+  \item a left $R$-module $M''$ is $\tau_3$-torsion if and only if every
+  homomorphic image of $E(M'')$ is injective.
+\end{enumerate}
+More generally, if $n$ is any nonnegative integer, then there exist torsion
+theories $\tau_{1,n}$ and $\tau_{2,n}$ on $R$-$\mathbf{Mod}$ defined by:
+\begin{enumerate}[label=(\arabic*$'$), leftmargin=2em]
+  \item a left $R$-module $M$ is $\tau_{1,n}$-torsion if and only if every
+  homomorphic image of $M$ has flat dimension at most $n$;
+  \item a left $R$-module $M'$ is $\tau_{2,n}$-torsion if and only if every
+  homomorphic image of $M'$ has projective dimension at most $n$.
+\end{enumerate}
+If the ring $R$ is left noetherian, then there exists a torsion theory
+$\tau_{3,n}$ on $R$-$\mathbf{Mod}$ defined by the condition:
+\begin{enumerate}[label=(\arabic*$'$), start=3, leftmargin=2em]
+  \item a left $R$-module $M''$ is $\tau_{3,n}$-torsion if and only if every
+  submodule of $M''$ has injective dimension at most $n$.
+\end{enumerate}
+\end{example}
+
+\begin{example}[Papp]
+\label{ex:3.2}
+If $R$ is a left noetherian ring, then there exists a torsion theory $\tau$ on
+$R$-$\mathbf{Mod}$ defined by the condition that a left $R$-module $M$ is
+$\tau$-torsion if and only if every homomorphic image of $E(M)$ is injective.
+If $R$ is left artinian, then this torsion theory is jansian.
+\end{example}
+
+\begin{definition}[Pseudoprojective and locally projective modules]
+\label{def:3.3}
+A left $R$-module $P$ is \emph{pseudoprojective} if and only if, for every
+$R$-epimorphism $\sigma\colon N\to N''$ and every nonzero $R$-homomorphism
+$\varphi\colon P\to N''$, there exist an $R$-endomorphism $\theta$ of $P$ and
+an $R$-homomorphism $\psi\colon P\to N$ such that
+$0\neq\theta\varphi=\psi\sigma$.
+A left $R$-module $M$ is \emph{locally projective} if and only if, for every
+$R$-epimorphism $\alpha\colon N\to N''$, every nonzero $R$-homomorphism
+$\varphi\colon M\to N''$, and every finitely-generated submodule $M'$ of $M$,
+the restriction of $\varphi$ to $M'$ can be extended to an $R$-homomorphism
+from $M'$ to $N$.
+\end{definition}
+
+\begin{example}
+\label{ex:3.3}
+If $P$ is a projective left $R$-module, then there exists a jansian torsion
+theory $\eta(P)$ on $R$-$\mathbf{Mod}$ defined by the condition that a left
+$R$-module $M$ is $\eta(P)$-torsion if and only if
+$\operatorname{Hom}_R(P,M)=(0)$.
+
+This construction generalizes as follows. Any idempotent ideal of $R$ is
+pseudoprojective as a left $R$-module. Following Zimmerman-Huisgen and
+Nishida, locally projective left $R$-modules are pseudoprojective. Using
+Proposition \ref{prop:1.7}, one shows that a left $R$-module $P$ is
+pseudoprojective if and only if there exists a jansian torsion theory
+$\eta(P)$ on $R$-$\mathbf{Mod}$ defined by the condition that a left
+$R$-module $M$ is $\eta(P)$-torsion if and only if
+$\operatorname{Hom}_R(P,M)=(0)$.
+
+Bass calls a ring $p$-connected if and only if $\eta(M)\in\{\xi,\chi\}$ for
+every projective left $R$-module $M$. A ring having the property that every
+projective left $R$-module is either finitely generated or free is
+$p$-connected, by Smith, who also gives examples. See also Akasaki.
+\end{example}
+
+\begin{example}
+\label{ex:3.4}
+Let $I$ be an ideal of $R$. For any left $R$-module $M$ and any ordinal $h$,
+we define the submodule $I^hM$ of $M$ as follows:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item $I^0M=M$;
+  \item if $h$ is not a limit ordinal, then $I^hM=I(I^{h-1}M)$;
+  \item if $h$ is a limit ordinal, then $I^hM=\bigcap_{j<h}I^jM$.
+\end{enumerate}
+Then there exists a jansian torsion theory $\tau$ on $R$-$\mathbf{Mod}$ defined
+by the condition that a left $R$-module $M$ is $\tau$-torsion if and only if
+$I^hM=(0)$ for some ordinal $h$.
+
+If $R=\mathbb{Z}$ and $I=p\mathbb{Z}$, then the modules $I^hM$ are the
+building blocks of the Ulm-Kaplansky invariants. Moreover, a left
+$\mathbb{Z}$-module is $\tau$-torsion if and only if it is $p$-reduced.
+\end{example}
+
+\begin{example}
+\label{ex:3.5}
+Any generalization of the Goldie torsion theory $\tau_G$ is clearly stable.
+If $R$ is $\tau_G$-torsionfree, then $\tau_G$ is jansian if and only if
+$\operatorname{soc}(R)+Z({}_RR)$ is a large left ideal of $R$, by Thomas. If
+this condition is not satisfied, then it is still true that a sufficient
+condition for $\tau_G$ to be jansian is that $\operatorname{soc}(R)$ be large
+in $R$. Indeed, $\tau_G$ is jansian if and only if nonzero
+$\tau_G$-torsionfree left $R$-modules have nonzero socles (Teply), or
+equivalently, if and only if it is of the form $\xi(\mathcal{A})$, where
+$\mathcal{A}$ is a set of projective simple left $R$-modules (Raggi and
+Rios).
+\end{example}
+
+\begin{proposition}
+\label{prop:3.6}
+Let $R$ be a left perfect ring and let $\mathcal{A}$ be a nonempty class of
+left $R$-modules closed under taking submodules and homomorphic images. Let
+$\mathcal{B}$ be the class of all left $R$-modules $M'$ satisfying the
+condition that $\operatorname{Hom}_R(N,M')=(0)$ whenever
+$\operatorname{Hom}_R(N,M)=(0)$ for all $M$ in $\mathcal{A}$. Then there
+exists a jansian torsion theory $\tau$ on $R$-$\mathbf{Mod}$ satisfying the
+condition that $\mathcal{T}_\tau=\mathcal{B}$.
+\end{proposition}
+
+\begin{proof}
+It is immediate from the definition that $\mathcal{B}$ is closed under taking
+extensions, direct products, and submodules. We must therefore show that it is
+closed under taking homomorphic images. Let $M'$ be a nonzero member of
+$\mathcal{B}$ and let $M''$ be a nonzero proper submodule of $M'$. We want to
+show that if $N$ is a left $R$-module satisfying
+$\operatorname{Hom}_R(N,M)=(0)$ for all members $M$ of $\mathcal{A}$, then
+$\operatorname{Hom}_R(N,M'/M'')=(0)$.
+
+Let $N$ be such a left $R$-module and let $\mu\colon P\to N$ be a projective
+cover. We claim that $\operatorname{Hom}_R(P,M)=(0)$ for all members $M$ of
+$\mathcal{A}$. Assume not, and let $\alpha$ be a nonzero element of
+$\operatorname{Hom}_R(P,M_0)$ for some member $M_0$ of $\mathcal{A}$. Since
+\[
+  W=P/[\ker(\mu)+\ker(\alpha)]
+\]
+is a homomorphic image of $N$, we know that $\operatorname{Hom}_R(W,M)=(0)$
+for all $M$ in $\mathcal{A}$. On the other hand, $P/\ker(\alpha)$ is
+isomorphic to a submodule of $M_0$ and so belongs to $\mathcal{A}$. Thus $W$
+also belongs to $\mathcal{A}$, which is a contradiction unless $W=(0)$. Thus
+$P=\ker(\alpha)+\ker(\mu)=\ker(\alpha)$, since $\ker(\mu)$ is small in $P$.
+From this contradiction we establish the claim.
+
+Hence, in particular, $\operatorname{Hom}_R(P,M')=(0)$. From the exactness of
+the sequence
+\[
+  0=\operatorname{Hom}_R(P,M')\longrightarrow
+  \operatorname{Hom}_R(P,M'/M'')\longrightarrow 0
+\]
+we deduce that $\operatorname{Hom}_R(P,M'/M'')=(0)$; here we use that $P$ is
+projective. We also have the exact sequence
+\[
+  0\longrightarrow \operatorname{Hom}_R(N,M'/M'')
+  \longrightarrow \operatorname{Hom}_R(P,M'/M'')=0,
+\]
+and so $\operatorname{Hom}_R(N,M'/M'')=(0)$. Therefore $M'/M''$ is a member
+of $\mathcal{B}$, as desired. Proposition \ref{prop:1.7} now gives the
+required torsion theory $\tau$, and $\mathcal{B}$ is closed under direct
+products, so $\tau$ is jansian.
+\end{proof}
+
+\begin{proposition}
+\label{prop:3.7}
+A sufficient condition for a torsion theory $\tau$ on $R$-$\mathbf{Mod}$ to
+be stable is that every nonzero $\tau$-torsionfree left $R$-module have a
+nonzero projective submodule.
+\end{proposition}
+
+\begin{proof}
+It suffices to show that if $\tau$ satisfies the stated condition, then it is
+a generalization of $\tau_G$. To do this, we must show that $R/I$ is
+$\tau$-torsion for every large left ideal $I$ of $R$. Let $I$ be a large left
+ideal of $R$ such that $R/I$ is not $\tau$-torsion. Then there exists a
+nonzero $R$-homomorphism $\alpha$ from $R/I$ to a member $E$ of $\tau$. If
+$H/I=\ker(\alpha)$, then $R/H$ is a nonzero $\tau$-torsionfree homomorphic
+image of $R/I$. By hypothesis, $R/H$ has a nonzero projective submodule
+$K/H$. This implies that there exists a submodule $H'$ of $K$ such that
+$K=H\oplus H'$. But $I$ is large in $R$ and $I\subseteq H$, so $H$ is large
+in $R$. Hence $H'$ is zero, a contradiction. Thus $R/I$ must be
+$\tau$-torsion, and $\tau\geqq\tau_G$.
+\end{proof}
+
+Recall from Chapter 1 that a left $R$-module $M$ is nonsingular if for every
+nonzero $m\in M$ the left ideal $(0:m)$ is not large in $R$.
+
+\begin{proposition}
+\label{prop:3.8}
+A torsion theory on $R$-$\mathbf{Mod}$ having a nonsingular member is stable.
+\end{proposition}
+
+\begin{proof}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ having a nonsingular
+member $E$, and let $M$ be a $\tau$-torsion left $R$-module. Since
+$\operatorname{Hom}_R(M,E)=(0)$, the exactness of the sequence
+\[
+  0\longrightarrow M\longrightarrow E(M)\longrightarrow E(M)/M\longrightarrow 0
+\]
+shows that $\operatorname{Hom}_R(E(M),E)$ is canonically isomorphic to
+$\operatorname{Hom}_R(E(M)/M,E)$. Let $\alpha$ be a nonzero element of
+$\operatorname{Hom}_R(E(M)/M,E)$, and let $x'=x+M$ be an element of
+$E(M)/M$ not in the kernel of $\alpha$. Since $M$ is large in $E(M)$, the
+left ideal $I=(M:x)$ is large in $R$ and $(0)=(Ix')\alpha=I(x'\alpha)$. But
+$E$ is nonsingular, and so we must have $0=x'\alpha$, contradicting the
+choice of $x'$. Thus $\operatorname{Hom}_R(E(M)/M,E)=(0)$, and so
+$\operatorname{Hom}_R(E(M),E)=(0)$. This proves that $E(M)$ is
+$\tau$-torsion, and so $\tau$ is stable.
+\end{proof}
+
+\section{Minimal injective resolutions and a first Ext calculation}
+\label{sec:3.2}
+
+\begin{proposition}
+\label{prop:3.9}
+Let $E$ be an artinian member of a torsion theory $\tau$ on
+$R$-$\mathbf{Mod}$ having endomorphism ring $S$. Then
+$\operatorname{Ext}^1(S/H,E)$ is a $\tau$-torsion left $R$-module for any
+right ideal $H$ of $S$.
+\end{proposition}
+
+\begin{proof}
+Since $E$ is injective and artinian, the ring $S$ is right noetherian; for a
+generalization of this result see Corollary 2.2 of Miller and Turnidge. For
+notational convenience, put $N^*=\operatorname{Hom}_R(\operatorname{Hom}_S(N,E),E)$
+for any right $S$-module $N$. Then for each right ideal $H$ of $S$ we have a
+canonical $S$-homomorphism $\varphi_H\colon H\to H^*$. It is easily seen
+that $\varphi_S\colon S\to S^*$ is in fact an isomorphism, which induces a
+canonical $S$-isomorphism
+\[
+  \varphi_{S^n}\colon S^n\longrightarrow
+  \operatorname{Hom}_R(\operatorname{Hom}_S(S^n,E),E)\cong(S^*)^n
+\]
+for every positive integer $n$.
+
+If $H$ is a right ideal of $S$, then it is finitely generated, since $S$ is
+right noetherian. Hence there exists an $S$-epimorphism $\alpha\colon S^n\to
+H$ for some positive integer $n$. This induces an $R$-monomorphism
+$\operatorname{Hom}_S(H,E)\to\operatorname{Hom}_S(S^n,E)$. Since $E$ is
+injective as a left $R$-module, we then have a canonical $S$-epimorphism
+$\theta\colon(S^*)^n\to H^*$ such that the diagram
+\[
+\begin{tikzcd}
+  S^n \arrow[r, "\alpha"] \arrow[d, "\varphi_{S^n}"'] & H \arrow[d, "\varphi_H"] \\
+  (S^*)^n \arrow[r, "\theta"'] & H^* \arrow[r] & (0)
+\end{tikzcd}
+\]
+commutes. Since $\varphi_{S^n}$ and $\theta$ are both epic, so is
+$\varphi_H$. Moreover, $\varphi_H$ is also monic since $H\subseteq E^E$.
+Therefore $\varphi_H$ is an $S$-isomorphism for any right ideal $H$ of $S$.
+
+Now let $H$ be a right ideal of $S$ and let
+$W=\operatorname{Ext}^1(S/H,E)$. Then the exact sequence
+\[
+  0\longrightarrow H\longrightarrow S\longrightarrow S/H\longrightarrow 0
+\]
+yields an exact sequence of left $R$-modules
+\[
+  0\longrightarrow \operatorname{Hom}_S(S/H,E)
+  \longrightarrow \operatorname{Hom}_S(S,E)
+  \longrightarrow \operatorname{Hom}_S(H,E)\longrightarrow W\longrightarrow 0
+\]
+and hence an exact sequence of right $S$-modules
+\[
+  0\longrightarrow \operatorname{Hom}_R(W,E)
+  \longrightarrow H^*\longrightarrow S^*\longrightarrow (S/H)^*\longrightarrow 0.
+\]
+To show that $W$ is $\tau$-torsion it therefore suffices to show that the map
+from $H^*$ to $S^*$ is monic. But we have a commutative diagram
+\[
+\begin{tikzcd}
+  H \arrow[r] \arrow[d, "\varphi_H"'] & S \arrow[d, "\varphi_S"] \\
+  H^* \arrow[r] & S^*
+\end{tikzcd}
+\]
+the top map of which is monic and the side maps of which are, as we have
+already seen, isomorphisms. Therefore the desired result follows.
+\end{proof}
+
+\begin{proposition}
+\label{prop:3.10}
+If $\tau$ is a stable torsion theory on $R$-$\mathbf{Mod}$ and if $M$ is a
+nonzero left $R$-module having minimal injective resolution
+\[
+  0\longrightarrow M\longrightarrow E_0\longrightarrow E_1
+  \longrightarrow\cdots,
+\]
+then $M$ is $\tau$-torsion if and only if $E_i$ is $\tau$-torsion for all
+$i\geq0$.
+\end{proposition}
+
+\begin{proof}
+If $M$ is $\tau$-torsion, then, by stability, so is $E_0=E(M)$. If $E_i$ has
+already been shown to be $\tau$-torsion, then $M^{(i+1)}$, being a homomorphic
+image of $E_i$, is also $\tau$-torsion, and so, by stability, is
+$E_{i+1}=E(M^{(i+1)})$. Conversely, if every $E_i$ is $\tau$-torsion, then
+surely $E_0$ is, and so $M$, being a submodule of $E_0$, is also
+$\tau$-torsion.
+\end{proof}
+
+\section{The torsion submodule}
+\label{sec:3.3}
+
+The following result is extremely important in the development of all that
+follows.
+
+\begin{proposition}
+\label{prop:3.11}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$, then any left
+$R$-module $M$ has a unique maximal $\tau$-torsion submodule, which we will
+denote by $T_\tau(M)$.
+\end{proposition}
+
+\begin{proof}
+Let $\{N_i\mid i\in\Omega\}$ be the set of all $\tau$-torsion submodules of
+$M$. This set is nonempty since $(0)$ belongs to it. Set
+$T_\tau(M)=\sum_{i\in\Omega}N_i$. Then $T_\tau(M)$ is a homomorphic image of
+$\bigoplus_{i\in\Omega}N_i$, and so, by Proposition \ref{prop:1.7}, it is
+again $\tau$-torsion. Every $\tau$-torsion submodule of $M$ is contained in
+$T_\tau(M)$ by construction, so $T_\tau(M)$ is the unique maximal
+$\tau$-torsion submodule of $M$.
+\end{proof}
+
+We can also describe $T_\tau(M)$ as an intersection of kernels. Fix a member
+$E$ of $\tau$. The intersection of the kernels of all $R$-homomorphisms
+$M\to E$ is a submodule of $M$. In fact this intersection is $T_\tau(M)$.
+Let us prove this directly.
+
+\begin{definition}[The torsion submodule]
+\label{def:3.2}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $E$ be a member
+of $\tau$. For a left $R$-module $M$, put
+\[
+  T_\tau(M)=\bigcap\{\ker(f)\mid f\colon M\to E\ \text{is}\ R\text{-linear}\}.
+\]
+Equivalently, $m\in T_\tau(M)$ if and only if $f(m)=0$ for every
+$R$-homomorphism $f\colon M\to E$.
+\end{definition}
+\lean{TorsionBook.Chapter3.IsTorsion}
+\lean{TorsionBook.Chapter3.torsionPart}
+\lean{TorsionBook.Chapter3.mem_torsionPart}
+\leancaption{Lean definition: the torsion submodule $T_\tau(M)$}
+\begin{leancode}
+-- Lean definition: the torsion submodule as an intersection of kernels.
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+
+noncomputable section
+
+namespace TorsionBook.Chapter3
+
+universe u
+
+variable {R : Type u} [Ring R]
+
+/-- The τ-torsion submodule `T_τ(M)`: the intersection of the kernels of
+all `R`-linear maps from `M` to `E` (the maximal torsion submodule). -/
+def torsionPart (R : Type u) [Ring R] (E : Type u) [AddCommGroup E]
+    [Module R E] (M : Type u) [AddCommGroup M] [Module R M] :
+    Submodule R M :=
+  ⨅ (f : M →ₗ[R] E), LinearMap.ker f
+
+/-- An element of `M` lies in `T_τ(M)` exactly when every map `M → E`
+kills it. -/
+theorem mem_torsionPart
+    {E M : Type u} [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] {m : M} :
+    m ∈ torsionPart R E M ↔ ∀ f : M →ₗ[R] E, f m = 0 := by
+  rw [torsionPart, Submodule.mem_iInf]
+  constructor
+  · intro h f
+    exact LinearMap.mem_ker.mp (h f)
+  · intro h f
+    exact LinearMap.mem_ker.mpr (h f)
+
+end TorsionBook.Chapter3
+\end{leancode}
+
+Let $\tau$ be a torsion theory and let $E$ be a member of $\tau$. The
+definition above agrees with Proposition \ref{prop:3.11}. Every
+$\tau$-torsion submodule of $M$ is contained in $T_\tau(M)$, and $T_\tau(M)$
+itself is $\tau$-torsion. We prove this in Lemma \ref{lem:3.11}.
+
+\begin{lemma}
+\label{lem:3.11}
+Let $E$ be an injective left $R$-module and let $M$ be a left $R$-module.
+Define $T_\tau(M)$ as in Definition \ref{def:3.2}. Then $T_\tau(M)$ is the
+unique maximal $\tau$-torsion submodule of $M$. In particular, $M$ is
+$\tau$-torsion if and only if $T_\tau(M)=M$.
+\end{lemma}
+\lean{TorsionBook.Chapter3.le_torsionPart_of_isTorsion}
+\lean{TorsionBook.Chapter3.isTorsion_torsionPart}
+\lean{TorsionBook.Chapter3.torsionPart_eq_top_iff}
+\leancaption{Lean proof of Proposition~\ref{prop:3.11} (maximal torsion submodule)}
+\begin{leancode}
+-- Lean proof: the torsion submodule is maximal and τ-torsion.
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+
+noncomputable section
+
+namespace TorsionBook.Chapter3
+
+universe u
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion for the torsion theory of an injective module
+`E` when every `R`-linear map from `M` to `E` is zero. -/
+def IsTorsion (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    (M : Type u) [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- The τ-torsion submodule `T_τ(M)`: the intersection of the kernels of
+all `R`-linear maps from `M` to `E` (the maximal torsion submodule). -/
+def torsionPart (R : Type u) [Ring R] (E : Type u) [AddCommGroup E]
+    [Module R E] (M : Type u) [AddCommGroup M] [Module R M] :
+    Submodule R M :=
+  ⨅ (f : M →ₗ[R] E), LinearMap.ker f
+
+/-- An element of `M` lies in `T_τ(M)` exactly when every map `M → E`
+kills it. -/
+theorem mem_torsionPart
+    {E M : Type u} [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] {m : M} :
+    m ∈ torsionPart R E M ↔ ∀ f : M →ₗ[R] E, f m = 0 := by
+  rw [torsionPart, Submodule.mem_iInf]
+  constructor
+  · intro h f
+    exact LinearMap.mem_ker.mp (h f)
+  · intro h f
+    exact LinearMap.mem_ker.mpr (h f)
+
+/-- Every τ-torsion submodule of `M` lies in `T_τ(M)`. -/
+theorem le_torsionPart_of_isTorsion
+    {E M : Type u} [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] (N : Submodule R M)
+    (hN : IsTorsion R E N) : N ≤ torsionPart R E M := by
+  intro x hx
+  rw [mem_torsionPart]
+  intro f
+  have hres : f.comp N.subtype = 0 := hN (f.comp N.subtype)
+  have hx' : (f.comp N.subtype) ⟨x, hx⟩ = 0 :=
+    LinearMap.congr_fun hres ⟨x, hx⟩
+  rw [LinearMap.comp_apply] at hx'
+  change f x = 0 at hx'
+  exact hx'
+
+/-- `T_τ(M)` is itself τ-torsion when `E` is injective. -/
+theorem isTorsion_torsionPart
+    {E M : Type u} [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] (hE : Module.Injective R E) :
+    IsTorsion R E (torsionPart R E M) := by
+  intro f
+  obtain ⟨g, hg⟩ := hE.out (torsionPart R E M).subtype
+    (torsionPart R E M).subtype_injective f
+  apply LinearMap.ext
+  intro x
+  have hx : g ↑x = f x := hg x
+  have hmem : (x : M) ∈ torsionPart R E M := x.2
+  rw [mem_torsionPart] at hmem
+  have hzero : g (x : M) = 0 := hmem g
+  rw [← hx]
+  exact hzero
+
+/-- `M` is τ-torsion if and only if `T_τ(M) = M`. -/
+theorem torsionPart_eq_top_iff
+    {E M : Type u} [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] :
+    torsionPart R E M = ⊤ ↔ IsTorsion R E M := by
+  constructor
+  · intro htop f
+    apply LinearMap.ext
+    intro x
+    have hx : x ∈ torsionPart R E M := by
+      rw [htop]
+      exact Submodule.mem_top
+    rw [mem_torsionPart] at hx
+    exact hx f
+  · intro h
+    apply eq_top_iff.mpr
+    intro x _
+    rw [mem_torsionPart]
+    intro f
+    exact LinearMap.congr_fun (h f) x
+
+end TorsionBook.Chapter3
+\end{leancode}
+
+In fact, $T_\tau(\ )$ is a subfunctor of the identity endofunctor on
+$R$-$\mathbf{Mod}$ for any torsion theory $\tau$. For the moment, we note
+only that, as a consequence of Proposition \ref{prop:3.11}, if
+$\alpha\colon M\to N$ is an $R$-homomorphism of left $R$-modules, then
+$T_\tau(M)\alpha\subseteq T_\tau(N)$. In particular, since multiplication on
+the right is an endomorphism of $R$ considered as a left module over itself,
+$T_\tau(R)$ is an ideal of $R$.
+\lean{TorsionBook.Chapter3.map_torsionPart_le}
+\leancaption{Lean proof: $T_\tau$ is a subfunctor of the identity}
+\begin{leancode}
+-- Lean proof: a linear map sends the torsion submodule into the target one.
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+
+noncomputable section
+
+namespace TorsionBook.Chapter3
+
+universe u
+
+variable {R : Type u} [Ring R]
+
+/-- The τ-torsion submodule `T_τ(M)`: the intersection of the kernels of
+all `R`-linear maps from `M` to `E` (the maximal torsion submodule). -/
+def torsionPart (R : Type u) [Ring R] (E : Type u) [AddCommGroup E]
+    [Module R E] (M : Type u) [AddCommGroup M] [Module R M] :
+    Submodule R M :=
+  ⨅ (f : M →ₗ[R] E), LinearMap.ker f
+
+/-- An element of `M` lies in `T_τ(M)` exactly when every map `M → E`
+kills it. -/
+theorem mem_torsionPart
+    {E M : Type u} [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] {m : M} :
+    m ∈ torsionPart R E M ↔ ∀ f : M →ₗ[R] E, f m = 0 := by
+  rw [torsionPart, Submodule.mem_iInf]
+  constructor
+  · intro h f
+    exact LinearMap.mem_ker.mp (h f)
+  · intro h f
+    exact LinearMap.mem_ker.mpr (h f)
+
+/-- A homomorphism maps the torsion submodule into the torsion submodule:
+`T_τ(M) f ⊆ T_τ(N)`. -/
+theorem map_torsionPart_le
+    {E M N : Type u} [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
+    (f : M →ₗ[R] N) :
+    (torsionPart R E M).map f ≤ torsionPart R E N := by
+  intro y hy
+  obtain ⟨x, hx, rfl⟩ := Submodule.mem_map.mp hy
+  rw [mem_torsionPart] at hx ⊢
+  intro g
+  have hgf : (g.comp f) x = 0 := hx (g.comp f)
+  rw [LinearMap.comp_apply] at hgf
+  exact hgf
+
+end TorsionBook.Chapter3
+\end{leancode}
+
+For any left $R$-module $M$, set $U_\tau(M)=M/T_\tau(M)$. Then
+$U_\tau(\ )$ is an endofunctor of $R$-$\mathbf{Mod}$ which is a quotient of
+the identity endofunctor. Note that $U_\tau(R)$ is, in particular, a factor
+ring of $R$.
+
+\begin{proposition}
+\label{prop:3.12}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$ and if $M$ is a left
+$R$-module, then:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item $T_\tau(U_\tau(M))=(0)$;
+  \item $T_\tau(N)=T_\tau(M)\cap N$ for any submodule $N$ of $M$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Suppose that $N/T_\tau(M)$ is a $\tau$-torsion submodule of
+$U_\tau(M)=M/T_\tau(M)$. Then the exact sequence
+\[
+  0\longrightarrow T_\tau(M)\longrightarrow N
+  \longrightarrow N/T_\tau(M)\longrightarrow 0
+\]
+and Proposition \ref{prop:1.7} show that $N$ is $\tau$-torsion. Hence
+$N\subseteq T_\tau(M)$ by Proposition \ref{prop:3.11}, and so
+$N/T_\tau(M)=(0)$.
+
+(2) Let $x\in N$. Any $R$-homomorphism $N\to E$ extends to an
+$R$-homomorphism $M\to E$ because $E$ is injective, and every
+$R$-homomorphism $M\to E$ restricts to one on $N$. Hence $x\in T_\tau(N)$
+if and only if $x\in T_\tau(M)$. Thus
+$T_\tau(N)=T_\tau(M)\cap N$.
+\end{proof}
+\lean{TorsionBook.Chapter3.torsionPart_submodule_eq_comap}
+\leancaption{Lean proof of Proposition~\ref{prop:3.12} (2)}
+\begin{leancode}
+-- Lean proof: the torsion submodule of a submodule is its intersection with T(M).
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+
+noncomputable section
+
+namespace TorsionBook.Chapter3
+
+universe u
+
+variable {R : Type u} [Ring R]
+
+/-- The τ-torsion submodule `T_τ(M)`: the intersection of the kernels of
+all `R`-linear maps from `M` to `E` (the maximal torsion submodule). -/
+def torsionPart (R : Type u) [Ring R] (E : Type u) [AddCommGroup E]
+    [Module R E] (M : Type u) [AddCommGroup M] [Module R M] :
+    Submodule R M :=
+  ⨅ (f : M →ₗ[R] E), LinearMap.ker f
+
+/-- An element of `M` lies in `T_τ(M)` exactly when every map `M → E`
+kills it. -/
+theorem mem_torsionPart
+    {E M : Type u} [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] {m : M} :
+    m ∈ torsionPart R E M ↔ ∀ f : M →ₗ[R] E, f m = 0 := by
+  rw [torsionPart, Submodule.mem_iInf]
+  constructor
+  · intro h f
+    exact LinearMap.mem_ker.mp (h f)
+  · intro h f
+    exact LinearMap.mem_ker.mpr (h f)
+
+/-- For a submodule `N` of `M`, `T_τ(N) = T_τ(M) ∩ N`
+(intersection with the ambient torsion submodule). -/
+theorem torsionPart_submodule_eq_comap
+    {E M : Type u} [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] (hE : Module.Injective R E)
+    (N : Submodule R M) :
+    torsionPart R E N = (torsionPart R E M).comap N.subtype := by
+  apply Submodule.ext
+  intro x
+  rw [Submodule.mem_comap, mem_torsionPart, mem_torsionPart]
+  constructor
+  · intro hf g
+    exact hf (g.comp N.subtype)
+  · intro hg f
+    obtain ⟨g, hg'⟩ := hE.out N.subtype N.subtype_injective f
+    have hzero : g ↑x = 0 := hg g
+    rw [← hg' x]
+    exact hzero
+
+end TorsionBook.Chapter3
+\end{leancode}
+
+We note that $U_\tau(M)$ is $\tau$-torsionfree: if it were not, then by
+Proposition \ref{prop:1.11}(2) there would be a nonzero map from a
+$\tau$-torsion module to $E(U_\tau(M))$; its image meets $U_\tau(M)$ in a
+nonzero $\tau$-torsion submodule, which contradicts (1). This is the easy
+direction of Proposition \ref{prop:5.5} below.
+
+\begin{proposition}
+\label{prop:3.13}
+Let $\tau$ and $\sigma$ be torsion theories on $R$-$\mathbf{Mod}$ and let
+$\mathcal{A}$ be the class of all left $R$-modules $M$ satisfying the
+condition that $U_\tau(M)$ is $\sigma$-torsion. Then
+$\xi(\mathcal{A})=\tau\vee\sigma$.
+\end{proposition}
+
+\begin{proof}
+Every $\tau$-torsion left $R$-module surely belongs to $\mathcal{A}$.
+Moreover, if $M$ is a $\sigma$-torsion left $R$-module, then so is
+$U_\tau(M)$, and so every $\sigma$-torsion left $R$-module also belongs to
+$\mathcal{A}$. Thus
+\[
+  \tau\vee\sigma\leqq\xi(\mathcal{A}).
+\]
+On the other hand, if $M$ is a member of $\mathcal{A}$, then $U_\tau(M)$ and
+$T_\tau(M)$ are both $(\tau\vee\sigma)$-torsion, and hence, by Proposition
+\ref{prop:1.7}, $M$ is also $(\tau\vee\sigma)$-torsion. Thus
+$\xi(\mathcal{A})\leqq\tau\vee\sigma$, and we have equality.
+\end{proof}
+
+There is another way to obtain the submodule $T_\tau(M)$ of a left
+$R$-module $M$. Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let
+$E$ be a fixed member of $\tau$. Let $S$ be the endomorphism ring of $E$ and
+let $B_E(\ )$ be the endofunctor of $R$-$\mathbf{Mod}$ defined by
+\[
+  B_E(M)=\operatorname{Hom}_S(\operatorname{Hom}_R(M,E),E).
+\]
+Then there exists a canonical natural transformation $\delta$ from the
+identity endofunctor on $R$-$\mathbf{Mod}$ to $B_E(\ )$ such that for any
+element $m$ of $M$ and every element $\alpha$ of $\operatorname{Hom}_R(M,E)$
+we have $(m\delta_M)(\alpha)=m\alpha$.
+
+\begin{proposition}
+\label{prop:3.14}
+If $E$ is a member of a torsion theory $\tau$ on $R$-$\mathbf{Mod}$ and if
+$M$ is a left $R$-module, then $\ker(\delta_M)=T_\tau(M)$.
+\end{proposition}
+
+\begin{proof}
+If $m\in T_\tau(M)$, then $m\alpha=0$ for any element $\alpha$ of
+$\operatorname{Hom}_R(M,E)$, and so $m\in\ker(\delta_M)$. Conversely, let
+$\alpha\in\operatorname{Hom}_R(\ker(\delta_M),E)$. Since $E$ is injective,
+$\alpha$ can be extended to an $R$-homomorphism $\alpha'$ from $M$ to $E$.
+If $\alpha$ is not the zero map, then there exists an element $x$ of
+$\ker(\delta_M)$ satisfying $x\alpha\neq0$, and so $x\alpha'\neq0$. But
+$x\alpha'=(x\delta_M)(\alpha')$, contradicting the assumption that $x$
+belongs to $\ker(\delta_M)$. Hence
+$\operatorname{Hom}_R(\ker(\delta_M),E)=(0)$, and so $\ker(\delta_M)$ is
+$\tau$-torsion. This proves that $\ker(\delta_M)=T_\tau(M)$.
+\end{proof}
+
+A torsion theory $\tau$ on $R$-$\mathbf{Mod}$ is \emph{(finitely) splitting}
+if and only if $T_\tau(M)$ is a direct summand of $M$ for every
+(finitely-generated) left $R$-module $M$. Splitting torsion theories have
+been extensively studied, especially over commutative rings; see the papers
+of Bernhardt, Call and Shores, Teply, and Teply and Fuelberth. Of particular
+interest is the problem of determining when the Goldie torsion theory on
+$R$-$\mathbf{Mod}$ is splitting. Teply summarized the extensive literature on
+this subject.
+
+Given a submodule $N$ of a left $R$-module $M$, there does not necessarily
+exist a torsion theory $\tau$ on $R$-$\mathbf{Mod}$ satisfying the condition
+that $N=T_\tau(M)$. Indeed, we have the following result.
+
+\begin{proposition}
+\label{prop:3.15}
+The following conditions on a submodule $N$ of a left $R$-module $M$ are
+equivalent:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item there exists a torsion theory $\tau$ on $R$-$\mathbf{Mod}$ such that
+  $N=T_\tau(M)$;
+  \item if $x$ is an element of $N$ and $y$ is an element of $M\setminus N$,
+  then $(0:x)$ is not contained in $(N:y)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2): Suppose that there exist an element $x$ of $N$ and an
+element $y$ of $M\setminus N$ satisfying $(0:x)\subseteq(N:y)$. Then we can
+define a nonzero $R$-homomorphism $\alpha\colon Rx\to M/N$ by setting
+$\alpha\colon ax\mapsto ay+N$. This is well-defined because $ax=0$ implies
+$a\in(0:x)\subseteq(N:y)$, hence $ay\in N$. It is nonzero because
+$\alpha(x)=y+N\neq0$. By (1), $Rx$ is $\tau$-torsion, and $M/N=U_\tau(M)$ is
+$\tau$-torsionfree by the note after Proposition \ref{prop:3.12} and
+Proposition \ref{prop:1.11}(2). Thus there can be no nonzero
+$R$-homomorphism between them, and (2) must hold.
+
+(2)$\Rightarrow$(1): Let $\tau=\chi(M/N)$, the torsion theory cogenerated by
+$M/N$. Then $M/N$ is $\tau$-torsionfree. We show that $N$ is
+$\tau$-torsion. Let $\alpha\colon N\to E(M/N)$ be an $R$-homomorphism and
+suppose that $\alpha\neq0$. Choose $x\in N$ with $x\alpha\neq0$. Since
+$M/N$ is large in $E(M/N)$, the nonzero submodule $R(x\alpha)$ of
+$E(M/N)$ meets $M/N$ in a nonzero submodule. Hence there exists $r\in R$
+such that $0\neq r(x\alpha)\in M/N$. Put $x'=rx\in N$ and write
+$x'\alpha=y+N$ with $y\in M\setminus N$. If $s\in(0:x')$, then $sx'=0$,
+so
+\[
+  0=(sx')\alpha=s(x'\alpha)=s(y+N)=sy+N.
+\]
+Hence $s\in(N:y)$, and we get $(0:x')\subseteq(N:y)$, contradicting (2).
+Therefore
+\[
+  \operatorname{Hom}_R(N,E(M/N))=(0).
+\]
+Thus $N$ is $\tau$-torsion.
+
+Since $N$ is $\tau$-torsion, $N\subseteq T_\tau(M)$. If $T_\tau(M)\neq N$,
+then $T_\tau(M)/N$ is a nonzero submodule of $M/N$. Being a quotient of
+$T_\tau(M)$, it is $\tau$-torsion. Being a submodule of the
+$\tau$-torsionfree module $M/N$, it is also $\tau$-torsionfree. This
+contradicts Corollary \ref{cor:1.12}. Thus $N=T_\tau(M)$.
+\end{proof}
+
+A torsion theory $\tau$ is \emph{splitting} when $T_\tau(M)$ is a direct
+summand of $M$ for every left $R$-module $M$.
+
+\begin{proposition}
+\label{prop:3.16}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let
+\[
+\begin{tikzcd}
+  M_1 \arrow[r, "\beta"] \arrow[d, "\alpha_1"'] &
+  M_2 \arrow[r, "\delta"] \arrow[d, "\alpha_2"'] &
+  P \arrow[r] \arrow[d, "\gamma"] & (0) \\
+  N_1 \arrow[r, "\beta'"'] &
+  N_2 \arrow[r, "\delta'"'] &
+  Q \arrow[r] & (0)
+\end{tikzcd}
+\]
+be a commutative diagram in $R$-$\mathbf{Mod}$ having exact rows. If
+$\operatorname{coker}(\alpha_1)$, $\ker(\alpha_2)$, and
+$\operatorname{coker}(\alpha_2)$ are all $\tau$-torsion, then so are
+$\ker(\gamma)$ and $\operatorname{coker}(\gamma)$.
+\end{proposition}
+
+\begin{proof}
+Since $\operatorname{coker}(\gamma)$ is a homomorphic image of
+$\operatorname{coker}(\alpha_2)$, it is clearly $\tau$-torsion. Let
+$x\in\ker(\gamma)\subseteq P$. Since $\delta$ is surjective, there exists
+$y\in M_2$ with $y\delta=x$. Then
+\[
+  0=x\gamma=y\delta\gamma=y\alpha_2\delta'.
+\]
+Hence $y\alpha_2\in\ker(\delta')=\operatorname{im}(\beta')$, so
+$y\alpha_2=z\beta'$ for some $z\in N_1$. Let $z'$ be the image of $z$ in
+$\operatorname{coker}(\alpha_1)$. Since $\operatorname{coker}(\alpha_1)$ is
+$\tau$-torsion, so is $Rz'$. Set $I=(\operatorname{im}(\alpha_1):z)$. Then
+$R/I$ is isomorphic to $Rz'$, and so it is also $\tau$-torsion.
+
+Moreover, $I(y\alpha_2)=I(z\beta')\subseteq\operatorname{im}(\alpha_1\beta')
+=\operatorname{im}(\beta\alpha_2)$. Pick an element $a\in I$. Then
+$ay\alpha_2=t\beta\alpha_2$ for some $t\in M_1$. Thus
+$ay-t\beta\in\ker(\alpha_2)$. Since $\ker(\alpha_2)$ is $\tau$-torsion, so
+is $R(ay-t\beta)$. Therefore
+\[
+  R(ay-t\beta)\delta=Ray\delta=Rax
+\]
+is $\tau$-torsion. This is true for every element $a$ of $I$, and so $Ix$ is
+$\tau$-torsion. But $Rx/Ix$ is also $\tau$-torsion, since it is a
+homomorphic image of $R/I$. Therefore, by the exactness of the sequence
+\[
+  0\longrightarrow Ix\longrightarrow Rx\longrightarrow Rx/Ix\longrightarrow 0,
+\]
+we see that $Rx$ is $\tau$-torsion. Since this is true for all elements $x$
+of $\ker(\gamma)$, it follows that $\ker(\gamma)$ is $\tau$-torsion.
+\end{proof}
+
+\begin{proposition}
+\label{prop:3.17}
+Let
+\[
+  0\longrightarrow M'\longrightarrow M\longrightarrow M''\longrightarrow 0
+\]
+be an exact sequence of left $R$-modules in which $M''$ is uniform and
+$E(M')$ is $\chi(M'')$-torsion. Then
+\[
+  E(M)\cong E(M')\oplus E(M'').
+\]
+\end{proposition}
+
+\begin{proof}
+Without loss of generality, we can assume that $M'$ is a submodule of $M$.
+Clearly $E(M)=E(M')\oplus E_1$ for some submodule $E_1$ of $E(M)$, because
+$E(M')$ is injective. By hypothesis,
+\[
+  \operatorname{Hom}_R(E(M'),E(M''))=(0),
+\]
+and so $E_1$ must be nonzero: otherwise $E(M)=E(M')$, so $M''\cong M/M'$
+embeds in $E(M')/M'$, which is $\chi(M'')$-torsion, while $M''$ is
+$\chi(M'')$-torsionfree. Then $N=M\cap E_1$ is a nonzero submodule of
+$M$, because $M$ is large in $E(M)$ and $E_1\neq0$. Since $N\cap M'=(0)$,
+the module $N$ is isomorphic to a submodule of $M''$. Since $M''$ is
+uniform, every nonzero submodule of $M''$ is large in $M''$, and so
+$E(N)\cong E(M'')$. But $N$ is large in $E_1$, and $E_1$ is injective, hence
+$E(N)=E_1$. Thus
+\[
+  E(M)=E(M')\oplus E_1\cong E(M')\oplus E(M'').
+\]
+\end{proof}
+
+\section{Exercises}
+\label{sec:3.4}
+
+\begin{exercise}
+\label{exer:3.1}
+Let $R$ be a commutative ring and let $\tau$ be a torsion theory on
+$R$-$\mathbf{Mod}$. If $M$ is a $\tau$-torsion left $R$-module, show that
+$\operatorname{Tor}_k^R(M,N)$ is also $\tau$-torsion for every left
+$R$-module $N$ and for all nonnegative integers $k$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:3.2}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $M$ be a left
+$R$-module. Show that $\operatorname{soc}(T_\tau(M))$ is the intersection of
+those submodules $N$ of $M$ which have nonzero intersection with every
+nonzero submodule of $T_\tau(M)$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:3.3}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$ and if $M$ is a left
+$R$-module, show that
+\[
+  T_\tau(M)\cap J(M)=\sum\{N'\mid N'\ \text{is a small}\ \tau\text{-torsion
+  submodule of}\ M\}.
+\]
+\end{exercise}
+
+\begin{exercise}
+\label{exer:3.4}
+Show that a torsion theory $\tau$ on $R$-$\mathbf{Mod}$ is jansian if and
+only if the class of all $\tau$-torsion left $R$-modules is closed under
+taking ultraproducts.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:3.5}
+Let $\tau$ be a proper torsion theory on $R$-$\mathbf{Mod}$ and let $a$ be an
+arbitrary element of $R$. Show that the left $R$-module $Ra+(0:a)$ is not
+$\tau$-torsion.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:3.6}
+If $M$ is a left $R$-module and if $\tau$ is a stable torsion theory on
+$R$-$\mathbf{Mod}$, show that
+$E(U_\tau(M))\cong E(M)/E(T_\tau(M))$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:3.7}
+Show that a torsion theory $\tau$ on $R$-$\mathbf{Mod}$ is splitting if and
+only if $\operatorname{Ext}^1(N,M)=(0)$ for every $\tau$-torsionfree left
+$R$-module $N$ and every $\tau$-torsion left $R$-module $M$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:3.8}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $M$ be a left
+$R$-module. Show that the following conditions are equivalent:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item $T_\tau(E(M))\subseteq M$;
+  \item if $M$ is contained in a left $R$-module $W$ and satisfies
+  $W=M+T_\tau(W)$, then $M$ is a direct summand of $W$;
+  \item if $N'$ is a submodule of a left $R$-module $N$ satisfying
+  $N=N'+T_\tau(N)$, then every $R$-homomorphism from $N'$ to $M$ can be
+  extended to an $R$-homomorphism from $N$ to $M$.
+\end{enumerate}
+\end{exercise}
+
+\section*{Selected answers}
+\addcontentsline{toc}{section}{Selected answers}
+
+\noindent\textbf{Exercise \ref{exer:3.1}.} Take a projective resolution
+$P_\bullet\to N$ of $N$. Since $R$ is commutative, each
+$P_k\otimes_R M$ is a direct sum of copies of $M$, hence $\tau$-torsion.
+The modules $\operatorname{Tor}_k^R(M,N)$ are subquotients of the complex
+$P_\bullet\otimes_R M$, so they are $\tau$-torsion by Proposition
+\ref{prop:1.7}.
+
+\noindent\textbf{Exercise \ref{exer:3.2}.} For a module $X$, the socle
+$\operatorname{soc}(X)$ is the intersection of all large submodules of $X$.
+A submodule $N$ of $M$ has nonzero intersection with every nonzero submodule
+of $T_\tau(M)$ if and only if $N\cap T_\tau(M)$ is large in $T_\tau(M)$.
+Taking the intersection over all such $N$ gives the intersection of all
+large submodules of $T_\tau(M)$, which is $\operatorname{soc}(T_\tau(M))$.
+
+\noindent\textbf{Exercise \ref{exer:3.7}.} A module $M$ splits as
+$T_\tau(M)\oplus U_\tau(M)$ if and only if the exact sequence
+\[
+  0\longrightarrow T_\tau(M)\longrightarrow M
+  \longrightarrow U_\tau(M)\longrightarrow 0
+\]
+splits. The obstruction to this splitting is the class of the sequence in
+$\operatorname{Ext}^1(U_\tau(M),T_\tau(M))$. Since $U_\tau(M)$ is
+$\tau$-torsionfree and $T_\tau(M)$ is $\tau$-torsion, vanishing of all such
+Ext groups gives the splitting. Conversely, if every such sequence splits,
+we can apply this to the exact sequence above.
+
+\noindent\textbf{Exercise \ref{exer:3.8}.} For (1)$\Rightarrow$(2), write
+$W=M+T_\tau(W)$ and consider the quotient map $W\to W/M$; its kernel is $M$
+and its restriction to $T_\tau(W)$ is surjective. Using
+$T_\tau(E(M))\subseteq M$, one shows that the inclusion $M\subseteq W$
+splits. The implications (2)$\Rightarrow$(3) and (3)$\Rightarrow$(1) are
+formal consequences of the extension property.

@@ -1,0 +1,1189 @@
+\chapter{Perfect torsion theories}\label{chap:45}
+
+This chapter follows \cite[Chapter 45]{Golan1986}. We keep the notation of
+Chapters~\ref{chap:41}--\ref{chap:44}. Let \(\tau\) be a torsion theory on
+\(R\)-\(\mathbf{Mod}\). The prelocalization functor is
+\[
+  G_\tau(-)=R_\tau\otimes_R(-),
+\]
+and the localization functor is \(Q_\tau(-)\). There are natural
+transformations
+\[
+  \zeta^\tau\colon\mathrm{Id}\to G_\tau,\qquad
+  \eta^\tau\colon G_\tau\to Q_\tau,
+\]
+given on a left \(R\)-module \(M\) by
+\[
+  \zeta^\tau_M(m)=1\otimes m,\qquad
+  \eta^\tau_M\Bigl(\sum_iq_i\otimes m_i\Bigr)=\sum_iq_i\lambda^\tau_M(m_i).
+\]
+Then \(\lambda^\tau_M=\eta^\tau_M\circ\zeta^\tau_M\) for every \(M\).
+
+\begin{definition}[Perfect torsion theory]\label{def:45.1}
+A torsion theory \(\tau\) on \(R\)-\(\mathbf{Mod}\) is \emph{perfect} if,
+for every left \(R\)-module \(M\), the \(R\)-homomorphism
+\(\eta^\tau_M\colon G_\tau(M)\to Q_\tau(M)\) is an \(R_\tau\)-isomorphism.
+\end{definition}
+
+For a perfect torsion theory, the functors \(G_\tau(-)\) and \(Q_\tau(-)\)
+are naturally equivalent. Perfect torsion theories have many
+characterizations.
+
+\begin{proposition}[{\cite[Proposition 45.1]{Golan1986}}]\label{prop:45.2}
+For a torsion theory \(\tau\) on \(R\)-\(\mathbf{Mod}\), the following
+conditions are equivalent.
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \(\tau\) is perfect.
+  \item \(\ker(\zeta^\tau_M)=T_\tau(M)\) for every left \(R\)-module \(M\).
+  \item \(R_\tau\lambda^\tau(I)=R_\tau\) for every \(\tau\)-dense left ideal
+        \(I\) of \(R\).
+  \item Every left \(R_\tau\)-module is absolutely \(\tau\)-pure as a left
+        \(R\)-module.
+  \item Every left \(R_\tau\)-module is \(\tau\)-torsionfree as a left
+        \(R\)-module.
+  \item Every simple left \(R_\tau\)-module is \(\tau\)-torsionfree as a
+        left \(R\)-module.
+  \item There exists a cogenerator of \(R_\tau\)-\(\mathbf{Mod}\) that is
+        \(\tau\)-torsionfree as a left \(R\)-module.
+  \item \(\tau\) is exact and of finite type.
+  \item \(\tau\) is exact and noetherian.
+  \item Every \(\tau\)-torsionfree left \(R\)-module which is a homomorphic
+        image of a direct sum of copies of \(Q_\tau(R)\) is absolutely
+        \(\tau\)-pure.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\((1)\Rightarrow(2)\). By (1), \(\eta^\tau_M\) is an isomorphism for every
+\(M\). Since \(\lambda^\tau_M=\eta^\tau_M\circ\zeta^\tau_M\), we get
+\[
+  \ker(\zeta^\tau_M)=\ker(\lambda^\tau_M)=T_\tau(M).
+\]
+
+\((2)\Rightarrow(3)\). Let \(I\) be a \(\tau\)-dense left ideal of \(R\).
+Then \(R/I\) is \(\tau\)-torsion, so \((R/I)\zeta^\tau_{R/I}=0\) by (2).
+But
+\[
+  R_\tau\otimes_R(R/I)\cong R_\tau/R_\tau\lambda^\tau(I).
+\]
+Hence \(R_\tau/R_\tau\lambda^\tau(I)=0\), proving (3).
+
+\((3)\Rightarrow(4)\). Let \(N\) be a left \(R_\tau\)-module. First we show
+that \(N\) is \(\tau\)-torsionfree as a left \(R\)-module. Suppose that
+\(x\in T_\tau(N)\). Then there is a \(\tau\)-dense left ideal \(I\) of
+\(R\) with \(Ix=0\). Hence \(\lambda^\tau(I)x=0\). By (3), we can write
+\(1=\sum_iq_i\lambda^\tau(a_i)\) with \(q_i\in R_\tau\) and \(a_i\in I\).
+Then
+\[
+  x=1\cdot x=\sum_iq_i\lambda^\tau(a_i)x=0.
+\]
+Thus \(N\) is \(\tau\)-torsionfree.
+
+Next we show that \(N\) is \(\tau\)-injective. Let \(I\) be a
+\(\tau\)-dense left ideal of \(R\), and let \(\alpha\colon I\to N\) be an
+\(R\)-homomorphism. Since \(N\) is \(\tau\)-torsionfree, the restriction of
+\(\alpha\) to \(T_\tau(I)\) is zero. Hence \(\alpha\) induces an
+\(R\)-homomorphism \(\alpha'\colon\lambda^\tau(I)\to N\). By (3), we can
+write
+\[
+  1=\sum_iq_i\lambda^\tau(a_i),
+\]
+where \(q_i\in R_\tau\) and \(a_i\in I\). Put
+\[
+  H=I\cap\bigcap_i\bigl(U_\tau(R):q_i\bigr).
+\]
+This is a \(\tau\)-dense left ideal of \(R\). Set
+\[
+  x=\sum_iq_i\alpha'(\lambda^\tau(a_i))\in N.
+\]
+Define an \(R\)-homomorphism \(\beta\colon R\to N\) by \(\beta(r)=rx\). For
+\(h\in H\), the choice of \(H\) gives
+\[
+  h\beta=\sum_i hq_i\alpha'(\lambda^\tau(a_i))
+  =\alpha'\Bigl(\sum_i hq_i\lambda^\tau(a_i)\Bigr)
+  =\alpha'(\lambda^\tau(h))=h\alpha.
+\]
+Thus the restrictions of \(\beta\) and \(\alpha\) to \(H\) coincide. Hence
+\(\beta-\alpha\) induces an \(R\)-homomorphism from \(I/H\) to \(N\). Since
+\(H\) is \(\tau\)-dense in \(I\), the module \(I/H\) is \(\tau\)-torsion,
+while \(N\) is \(\tau\)-torsionfree. Thus \(\beta-\alpha=0\) on \(I\), so the
+restriction of \(\beta\) to \(I\) equals \(\alpha\). Therefore \(N\) is
+\(\tau\)-injective and absolutely \(\tau\)-pure.
+
+\((4)\Rightarrow(5)\Rightarrow(6)\). These implications are immediate.
+
+\((6)\Rightarrow(7)\). Let \(\{N_i\mid i\in\Omega\}\) be a complete set of
+representatives of the isomorphism classes of simple left \(R_\tau\)-modules.
+For each \(i\), let \(E'(N_i)\) be the injective hull of \(N_i\) in
+\(R_\tau\)-\(\mathbf{Mod}\). Then
+\[
+  E=\prod_{i\in\Omega}E'(N_i)
+\]
+is a cogenerator of \(R_\tau\)-\(\mathbf{Mod}\). By \cite[Corollary
+26.40]{Golan1986}, each \(E'(N_i)\) is also the injective hull of \(N_i\) in
+\(R\)-\(\mathbf{Mod}\). By (6), each \(N_i\) is \(\tau\)-torsionfree as a
+left \(R\)-module. The class \(\mathcal{F}_\tau\) is closed under injective
+hulls and products. Hence \(E\) is \(\tau\)-torsionfree as a left
+\(R\)-module, proving (7).
+
+\((7)\Rightarrow(3)\). Let \(I\) be a \(\tau\)-dense left ideal of \(R\).
+Then
+\[
+  \lambda^\tau(R)/\lambda^\tau(I)\cong U_\tau(R)/U_\tau(I)
+  \cong R/[I+T_\tau(R)]
+\]
+is \(\tau\)-torsion. Moreover, \(R_\tau/\lambda^\tau(R)\) is \(\tau\)-torsion.
+From the exact sequence
+\[
+  0\to\lambda^\tau(R)/\lambda^\tau(I)\to R_\tau/\lambda^\tau(I)
+  \to R_\tau/\lambda^\tau(R)\to 0,
+\]
+we see that \(I\) is \(\tau\)-dense in \(R_\tau\), and hence so is
+\(R_\tau\lambda^\tau(I)\). But \(R_\tau/R_\tau\lambda^\tau(I)\) is a left
+\(R_\tau\)-module. It embeds in a direct product of copies of any
+cogenerator of \(R_\tau\)-\(\mathbf{Mod}\). By (7), one such cogenerator is
+\(\tau\)-torsionfree, so \(R_\tau/R_\tau\lambda^\tau(I)\) is
+\(\tau\)-torsionfree as a left \(R\)-module. Since it is also
+\(\tau\)-torsion, it must be zero. Hence \(R_\tau\lambda^\tau(I)=R_\tau\),
+proving (3).
+
+\((4)\Rightarrow(1)\). Let \(M\) be a left \(R\)-module. Then
+\(G_\tau(M)\) is a left \(R_\tau\)-module, so by (4) it is absolutely
+\(\tau\)-pure; in particular, it is \(\tau\)-torsionfree. Therefore
+\(T_\tau(M)\subseteq\ker(\zeta^\tau_M)\). The reverse inclusion
+\(\ker(\zeta^\tau_M)\subseteq\ker(\lambda^\tau_M)=T_\tau(M)\) always
+holds, so \(\ker(\zeta^\tau_M)=T_\tau(M)\). Moreover,
+\(\operatorname{coker}(\zeta^\tau_M)\) is \(\tau\)-torsion. Indeed, the
+quotient \(R_\tau/\lambda^\tau(R)\) is \(\tau\)-torsion, and every element
+of \(G_\tau(M)\) is a sum of elements of the form \(q\otimes m\). Since
+\(G_\tau(M)\) is absolutely \(\tau\)-pure, it is \(\tau\)-pure in its
+injective hull. By \cite[Proposition 26.9]{Golan1986} applied to
+\(\zeta^\tau_M\), we conclude that \(\eta^\tau_M\) is an isomorphism. Thus
+\(\tau\) is perfect.
+
+\((1)\Rightarrow(8)\). Since \(\tau\) is perfect, the functors \(G_\tau\)
+and \(Q_\tau\) are naturally equivalent. The functor \(G_\tau\) is right
+exact, and \(Q_\tau\) is left exact. Hence \(Q_\tau\) is exact. Also
+\(G_\tau=R_\tau\otimes_R(-)\) commutes with direct limits, and so
+\(Q_\tau\) commutes with direct limits. By Proposition~\ref{prop:42.10},
+\(\tau\) is of finite type. Thus (8) holds.
+
+\((8)\Rightarrow(9)\). Every torsion theory of finite type is noetherian.
+
+\((9)\Rightarrow(3)\). Let \(I\) be a \(\tau\)-dense left ideal of \(R\).
+Then \(N=R_\tau\lambda^\tau(I)\) is a left \(R_\tau\)-module and hence a
+homomorphic image of a direct sum \(R_\tau^{(\Omega)}\). By (9) and
+Proposition~\ref{prop:41.2}, the direct sum \(R_\tau^{(\Omega)}\) is
+absolutely \(\tau\)-pure. Also \(N\) is a submodule of \(R_\tau\), so it is
+\(\tau\)-torsionfree. Let \(K\) be the kernel of the epimorphism
+\(R_\tau^{(\Omega)}\to N\). Then \(K\) is \(\tau\)-pure in
+\(R_\tau^{(\Omega)}\). Since \(\tau\) is exact, Proposition~\ref{prop:44.2}
+shows that \(N\) is absolutely \(\tau\)-pure. In the proof of
+\((7)\Rightarrow(3)\) we saw that \(N\) is \(\tau\)-dense in \(R_\tau\).
+Because \(N\) is \(\tau\)-injective, the identity map on \(N\) extends to
+an \(R\)-homomorphism from \(R_\tau\) to \(N\). Thus \(N\) is a direct
+summand of \(R_\tau\). Since \(R_\tau\) is \(\tau\)-torsionfree as a left
+\(R\)-module, this forces \(N=R_\tau\). Hence \(R_\tau\lambda^\tau(I)=R_\tau\),
+proving (3).
+
+\((9)\Rightarrow(10)\). By Proposition~\ref{prop:41.2}, any direct sum of
+copies of \(Q_\tau(R)\) is absolutely \(\tau\)-pure. By
+Proposition~\ref{prop:44.2}, every \(\tau\)-torsionfree homomorphic image
+of such a direct sum is absolutely \(\tau\)-pure.
+
+\((10)\Rightarrow(4)\). Every left \(R_\tau\)-module is a homomorphic image
+of a direct sum of copies of \(Q_\tau(R)=R_\tau\). Condition (10) therefore
+gives (4).
+\end{proof}
+
+\begin{corollary}[{\cite[Corollary 45.2]{Golan1986}}]\label{cor:45.3}
+Cohereditary torsion theories are perfect.
+\end{corollary}
+
+\begin{proof}
+Let \(\tau\) be a cohereditary torsion theory. If \(I\) is a
+\(\tau\)-dense left ideal of \(R\), then
+\cite[Proposition 23.13]{Golan1986} gives \(R=I+T_\tau(R)\). Thus there
+are \(a\in I\) and \(b\in T_\tau(R)\) with \(1=a+b\). Hence
+\[
+  1=\lambda^\tau(1)=\lambda^\tau(a)+\lambda^\tau(b)=\lambda^\tau(a),
+\]
+because \(b\in T_\tau(R)=\ker\lambda^\tau\). Therefore
+\(1\in\lambda^\tau(I)\), and so \(R_\tau\lambda^\tau(I)=R_\tau\).
+Proposition~\ref{prop:45.2} shows that \(\tau\) is perfect.
+\end{proof}
+
+\lean{TorsionBook.Chapter45.DenseImageSpans}
+\leancaption{Lean definition: tau-perfect ring quotient map}
+\begin{leancode}
+-- Lean definition: tau-perfect ring quotient map
+import Mathlib
+
+namespace TorsionBook.Chapter45
+
+universe u v
+
+structure GabrielFilter (R : Type u) [Ring R] where
+  dense : Submodule R R → Prop
+  top_dense : dense ⊤
+  upward : ∀ {I J : Submodule R R}, I ≤ J → dense I → dense J
+  inter : ∀ {I J : Submodule R R}, dense I → dense J → dense (I ⊓ J)
+
+/-- A ring homomorphism phi : R →+* S is τ-perfect if every τ-dense left ideal
+of R generates S as a left ideal after applying phi (condition (3) of
+Proposition 45.1). -/
+def DenseImageSpans {R : Type u} [Ring R] {S : Type v} [Ring S]
+    (F : GabrielFilter R) (phi : R →+* S) : Prop :=
+  ∀ I : Submodule R R, F.dense I →
+    Submodule.span S (phi '' (I : Set R)) = ⊤
+
+end TorsionBook.Chapter45
+\end{leancode}
+
+\lean{TorsionBook.Chapter45.CohereditaryCondition}
+\leancaption{Lean definition: cohereditary condition of Proposition 23.13}
+\begin{leancode}
+-- Lean definition: cohereditary condition of Proposition 23.13
+import Mathlib
+
+namespace TorsionBook.Chapter45
+
+universe u v
+
+structure GabrielFilter (R : Type u) [Ring R] where
+  dense : Submodule R R → Prop
+  top_dense : dense ⊤
+  upward : ∀ {I J : Submodule R R}, I ≤ J → dense I → dense J
+  inter : ∀ {I J : Submodule R R}, dense I → dense J → dense (I ⊓ J)
+
+/-- The cohereditary condition of Proposition 23.13(5): every τ-dense left
+ideal I satisfies 1 = a + b with a in I and b in the τ-torsion radical. -/
+def CohereditaryCondition {R : Type u} [Ring R] {S : Type v} [Ring S]
+    (F : GabrielFilter R) (phi : R →+* S) : Prop :=
+  ∀ I : Submodule R R, F.dense I →
+    ∃ a ∈ I, ∃ b : R, (1 : R) = a + b ∧ phi b = 0
+
+end TorsionBook.Chapter45
+\end{leancode}
+
+\lean{TorsionBook.Chapter45.denseImageSpans_of_cohereditary}
+\leancaption{Lean proof of Corollary 45.3 (cohereditary implies perfect)}
+\begin{leancode}
+-- Lean proof of Corollary 45.3 (cohereditary torsion theories are perfect)
+import Mathlib
+
+namespace TorsionBook.Chapter45
+
+universe u v
+
+structure GabrielFilter (R : Type u) [Ring R] where
+  dense : Submodule R R → Prop
+  top_dense : dense ⊤
+  upward : ∀ {I J : Submodule R R}, I ≤ J → dense I → dense J
+  inter : ∀ {I J : Submodule R R}, dense I → dense J → dense (I ⊓ J)
+
+def DenseImageSpans {R : Type u} [Ring R] {S : Type v} [Ring S]
+    (F : GabrielFilter R) (phi : R →+* S) : Prop :=
+  ∀ I : Submodule R R, F.dense I →
+    Submodule.span S (phi '' (I : Set R)) = ⊤
+
+def CohereditaryCondition {R : Type u} [Ring R] {S : Type v} [Ring S]
+    (F : GabrielFilter R) (phi : R →+* S) : Prop :=
+  ∀ I : Submodule R R, F.dense I →
+    ∃ a ∈ I, ∃ b : R, (1 : R) = a + b ∧ phi b = 0
+
+/-- Cohereditary torsion theories are perfect (Golan, Corollary 45.2), in the
+form that every dense left ideal generates the quotient ring as a left ideal. -/
+theorem denseImageSpans_of_cohereditary {R : Type u} [Ring R]
+    {S : Type v} [Ring S] (F : GabrielFilter R) (phi : R →+* S)
+    (h : CohereditaryCondition F phi) : DenseImageSpans F phi := by
+  intro I hI
+  obtain ⟨a, haI, b, h1, hb⟩ := h I hI
+  have hmem : (1 : S) ∈ Submodule.span S (phi '' (I : Set R)) := by
+    have h1S : (1 : S) = phi a := by
+      simpa [map_add, hb] using congrArg phi h1
+    rw [h1S]
+    exact Submodule.subset_span ⟨a, haI, rfl⟩
+  refine le_antisymm le_top ?_
+  intro q _
+  have hq : q = q • (1 : S) := by simp
+  rw [hq]
+  exact Submodule.smul_mem _ q hmem
+
+end TorsionBook.Chapter45
+\end{leancode}
+
+\begin{corollary}[{\cite[Corollary 45.3]{Golan1986}}]\label{cor:45.4}
+If \(\tau\) is a stable jansian torsion theory on \(R\)-\(\mathbf{Mod}\),
+then \(\tau^\perp\) is perfect.
+\end{corollary}
+
+\begin{proof}
+By \cite[Proposition 38.18]{Golan1986}, for every left \(R\)-module \(M\) we
+have \(Q_{\tau^\perp}(M)\cong M/C_\tau(M)\), which is \(M/L_\tau(R)M\).
+But
+\[
+  M/L_\tau(R)M\cong[R/L_\tau(R)]\otimes_RM=G_{\tau^\perp}(M).
+\]
+Thus \(\eta^{\tau^\perp}_M\) is an isomorphism for every \(M\), proving
+that \(\tau^\perp\) is perfect.
+\end{proof}
+
+\begin{corollary}[{\cite[Corollary 45.4]{Golan1986}}]\label{cor:45.5}
+If \(\tau\) is a torsion theory on \(R\)-\(\mathbf{Mod}\) such that
+\(R_\tau\) is completely reducible, then \(\tau\) is perfect.
+\end{corollary}
+
+\begin{proof}
+If \(R_\tau\) is completely reducible, then every left \(R_\tau\)-module is
+projective, and hence is a direct summand of a free left \(R_\tau\)-module.
+A free left \(R_\tau\)-module is a direct sum of copies of \(R_\tau\),
+which is \(\tau\)-torsionfree as a left \(R\)-module. Direct sums and
+direct summands of \(\tau\)-torsionfree modules are \(\tau\)-torsionfree.
+Thus every left \(R_\tau\)-module is \(\tau\)-torsionfree as a left
+\(R\)-module. By Proposition~\ref{prop:45.2}, \(\tau\) is perfect.
+\end{proof}
+
+\begin{corollary}[{\cite[Corollary 45.5]{Golan1986}}]\label{cor:45.6}
+If \(\tau\) is a perfect torsion theory on \(R\)-\(\mathbf{Mod}\), then
+there is a bijective correspondence between the lattice
+\(\mathcal{P}_\tau(R)\) of \(\tau\)-pure left ideals of \(R\) and the
+lattice of left ideals of \(R_\tau\), given by \(I\mapsto Q_\tau(I)\).
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{prop:45.2}, every left ideal of \(R_\tau\) is
+\(\tau\)-pure in \(R_\tau\) when considered as a left \(R\)-module. The
+result now follows from \cite[Proposition 26.20]{Golan1986}.
+\end{proof}
+
+\begin{corollary}[{\cite[Corollary 45.6]{Golan1986}}]\label{cor:45.7}
+If \(\tau\) is an exact torsion theory on \(R\)-\(\mathbf{Mod}\), then
+\(R_\tau\) is left noetherian if and only if \(R\) is \(\tau\)-noetherian.
+\end{corollary}
+
+\begin{proof}
+If \(R_\tau\) is left noetherian, then \(R\) is \(\tau\)-noetherian by
+\cite[Proposition 26.42]{Golan1986}. Conversely, if \(R\) is
+\(\tau\)-noetherian, then \(\tau\) is of finite type by \cite[Proposition
+20.1]{Golan1986}, and hence \(\tau\) is perfect by
+Proposition~\ref{prop:45.2}, because \(\tau\) is exact. The result follows
+directly from Corollary~\ref{cor:45.6}.
+\end{proof}
+
+\begin{example}[{\cite[Example 45.7]{Golan1986}, due to H. Sato}]
+\label{ex:45.8}
+If \(R\) is a left and right noetherian ring having Krull dimension \(1\),
+then there exists a perfect torsion theory \(\tau\) on
+\(R\)-\(\mathbf{Mod}\) defined by the condition that a left ideal \(I\) of
+\(R\) is \(\tau\)-dense in \(R\) if and only if \(R/I\) is an artinian
+left \(R\)-module.
+\end{example}
+
+\begin{example}[{\cite[Example 45.8]{Golan1986}}]\label{ex:45.9}
+The Lambek torsion theory \(\chi(R)\) is perfect if and only if
+\(R_{\chi(R)}\) is a right \(S\)-ring (Armendariz and McDonald). If
+\(R\) satisfies the condition that \(R_{\chi(R)}\) is left self-injective,
+then \(\chi(R)\) is perfect if and only if every finitely generated
+\(R\)-submodule of \(E_{\chi(R)}(R)\) can be embedded in a free left
+\(R\)-module (Masaike). Consequently, for such rings, every
+finitely generated \(\chi(R)\)-torsionfree left \(R\)-module can be
+embedded in a free left \(R\)-module if and only if \(\chi(R)\) is perfect
+and every annihilator right ideal of the complete ring of \(n\times n\)
+matrices over \(R_{\chi(R)}\) is finitely generated for all \(n>0\).
+
+The condition that \(R_{\chi(R)}\) is left self-injective is equivalent to
+the following condition: for each left ideal \(H\) of \(R\) and each
+\(R\)-homomorphism \(\alpha\colon H\to M\), there exist a
+\(\chi(R)\)-dense left ideal \(I\) of \(R\) containing \(H\) and an
+\(R\)-homomorphism \(\beta\colon I\to M\) extending \(\alpha\)
+(Izawa).
+\end{example}
+
+\begin{example}[{\cite[Example 45.9]{Golan1986}}]\label{ex:45.10}
+If \(A\) is a left Ore set in a ring \(R\) satisfying the additional
+condition that \(ra=0\) for some \(a\in A\) and \(r\in R\) implies that
+there is \(a'\in A\) with \(a'r=0\), then \(\mu(A)\) is perfect. A left Ore
+set \(A\) satisfies the above condition if \(R\) satisfies the ascending
+chain condition on left annihilators of elements \cite[Lemma
+1.30]{ChattersHajarnavis1980}, or if \(R\) has no nonzero nilpotent
+elements.
+\end{example}
+
+\begin{example}[{\cite[Example 45.10]{Golan1986}, due to Chatters and
+Heinicke}]\label{ex:45.11}
+Let \(R\) be a left and right hereditary noetherian ring, and let \(H\) be a
+prime ideal of \(R\). If \(\chi(R/H)\) is faithful, then it is perfect.
+This holds in particular when \(R\) is prime and \(H\) is nonzero, hence
+maximal.
+\end{example}
+
+\begin{example}[{\cite[Example 45.11]{Golan1986}}]\label{ex:45.12}
+Hattori defined a left \(R\)-module \(M\) to be
+torsionfree if and only if \(\operatorname{Tor}_1(R/aR,M)=0\) for every
+\(a\in R\). In general there is no torsion theory \(\tau\) on
+\(R\)-\(\mathbf{Mod}\) such that the class of all Hattori torsionfree left
+\(R\)-modules is precisely \(\mathcal{F}_\tau\). However,
+Evans establishes the equivalence of the following conditions:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item there exists a perfect torsion theory \(\tau\) on
+        \(R\)-\(\mathbf{Mod}\) such that a left \(R\)-module is
+        \(\tau\)-torsionfree if and only if it is Hattori torsionfree;
+  \item if \(\sigma=\bigvee\{\,\tau\in R\text{-}\mathbf{tors}\mid\tau
+        \text{ is perfect and }\tau\leq\chi(R)\,\}\), then
+        \(R_\sigma\) is regular in the sense of von Neumann and
+        \(\operatorname{Tor}_1(R/aR,R_\sigma)=0\) for all \(a\in R\).
+\end{enumerate}
+\end{example}
+
+\begin{example}[{\cite[Example 45.12]{Golan1986}, due to Rubin, Mohamed,
+Mueller and Singh}]\label{ex:45.13}
+Let \(R\) be a commutative noetherian ring. If the Krull dimension of \(R\)
+is less than \(2\), then every element of \(R\)-\(\mathbf{tors}\) is
+perfect. However, if \(R\) is a commutative noetherian unique factorization
+domain having Krull dimension at least \(2\), and if \(\tau\) is the
+torsion theory on \(R\)-\(\mathbf{Mod}\) uniquely defined by the condition
+that a prime ideal \(I\) is \(\tau\)-dense in \(R\) if and only if
+\(\operatorname{ht}(I)\ge2\), then \(\tau\) is not perfect. In particular,
+if \(R\) is a commutative noetherian integral domain, then every torsion
+theory on \(R\)-\(\mathbf{Mod}\) is perfect if and only if the Krull
+dimension of \(R\) is at most one. If \(R\) is a Krull domain, then every
+torsion theory on \(R\)-\(\mathbf{Mod}\) is perfect if and only if it is a
+Dedekind domain.
+\end{example}
+
+\begin{proposition}[{\cite[Proposition 45.13]{Golan1986}}]\label{prop:45.14}
+Let \(\tau\) be a generalization of \(\tau_G\) in \(R\)-\(\mathbf{tors}\).
+The following conditions are equivalent.
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \(\tau\) is perfect.
+  \item \(\tau\) is of finite type.
+  \item \(\tau\) is noetherian.
+  \item \(U_\tau(R)\) has finite uniform dimension.
+  \item \(R\) is \(\tau\)-noetherian.
+  \item \(R\) is \(\tau\)-artinian.
+  \item \(R_\tau\) is completely reducible.
+  \item Every \(\tau\)-torsionfree left \(R\)-module has a unique maximal
+        injective submodule.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\((1)\Leftrightarrow(2)\Leftrightarrow(3)\). This follows from
+Proposition~\ref{prop:45.2} and Corollary~\ref{cor:44.4}. In detail,
+\(\tau\) is exact by Corollary~\ref{cor:44.4}. Hence
+Proposition~\ref{prop:45.2} gives the equivalence of perfectness with
+exactness plus finite type, and with exactness plus noetherianness.
+Finite type implies noetherian; conversely, if \(\tau\) is noetherian, then
+\(\tau\) is exact and noetherian, hence perfect, hence of finite type.
+
+\((2)\Leftrightarrow(4)\Leftrightarrow(5)\). This follows from
+\cite[Proposition 20.19]{Golan1986}.
+
+\((4)\Leftrightarrow(6)\). By the choice of \(\tau\), every
+\(\tau\)-torsionfree left \(R\)-module is \(\tau\)-full. Therefore the
+equivalence follows from \cite[Proposition 21.9]{Golan1986}.
+
+\((2)\Leftrightarrow(7)\). This follows from
+Proposition~\ref{prop:42.18}.
+
+\((3)\Rightarrow(8)\). Let \(M\) be a \(\tau\)-torsionfree left
+\(R\)-module, and let \(\{E_i\mid i\in\Omega\}\) be the family of all
+injective submodules of \(M\). By \cite[Proposition 20.17]{Golan1986},
+\(\bigoplus_{i\in\Omega}E_i\) is injective. Hence by \cite[Proposition
+10.15]{Golan1986}, \(\sum_{i\in\Omega}E_i\) is injective, and it is
+clearly the unique maximal injective submodule of \(M\).
+
+\((8)\Rightarrow(3)\). Let \(\{E_i\mid i\in\Omega\}\) be a set of
+\(\tau\)-torsionfree injective left \(R\)-modules, and put
+\(M=\bigoplus_{i\in\Omega}E_i\). If \(M\) is not injective, then by (8) it
+is of the form \(M=M'\oplus M''\), where \(M'\) is an injective left
+\(R\)-module and \(M''\) has no nonzero injective submodules. Let
+\(\pi\colon M\to M''\) be the canonical surjection, and let \(x\) be a
+nonzero element of \(M''\). Then there is a finite subset \(\Lambda\) of
+\(\Omega\) such that \(x\in(\bigoplus_{i\in\Lambda}E_i)\pi\). But
+\(\bigoplus_{i\in\Lambda}E_i\) is injective and hence so is its image
+under \(\pi\) by \cite[Proposition 10.15]{Golan1986}. Thus \(M''\) has a
+nonzero injective submodule, a contradiction. This proves (3).
+\end{proof}
+
+\begin{proposition}[{\cite[Proposition 45.14]{Golan1986}}]\label{prop:45.15}
+For a faithful torsion theory \(\tau\) on \(R\)-\(\mathbf{Mod}\), the
+following conditions are equivalent.
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \(R_\tau\) is completely reducible.
+  \item \(\tau\) is perfect and equals \(\tau_G\).
+  \item \(R\) is \(\tau\)-noetherian and \(\tau\)-full.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\((1)\Rightarrow(2)\). By Corollary~\ref{cor:45.5}, \(\tau\) is perfect.
+Since \(R_\tau\) is completely reducible, every \(R_\tau\)-submodule of
+\(Q_\tau(R)\) is a direct summand of \(Q_\tau(R)\). Thus the lattice
+\(\mathcal{P}_\tau(Q_\tau(R))\) is complemented. Since \(R\) is
+\(\tau\)-dense in \(Q_\tau(R)\), the lattices \(\mathcal{P}_\tau(R)\) and
+\(\mathcal{P}_\tau(Q_\tau(R))\) are isomorphic. Therefore
+\(\mathcal{P}_\tau(R)\) is complemented, and so \(R\) is \(\tau\)-full by
+\cite[Proposition 15.5]{Golan1986}. Hence \(\tau\geq\tau_G\). In
+particular, \(\tau_G\) is faithful since \(\tau\) is faithful. But if
+\(\tau_G\) is faithful, then \(\tau_G=\chi(R)\), and so
+\(\tau=\tau_G=\chi(R)\).
+
+\((2)\Rightarrow(3)\). By (2), \(R\) is \(\tau\)-full. Moreover, since
+\(\tau\) is perfect, it is of finite type and exact by
+Proposition~\ref{prop:45.2}. Hence \(R\) is \(\tau\)-noetherian by
+\cite[Proposition 20.19]{Golan1986}.
+
+\((3)\Rightarrow(1)\). Since \(R\) is \(\tau\)-dense in \(Q_\tau(R)\), the
+lattices \(\mathcal{P}_\tau(R)\) and \(\mathcal{P}_\tau(Q_\tau(R))\) are
+isomorphic, so \(\mathcal{P}_\tau(Q_\tau(R))\) is complemented. By
+\cite[Proposition 15.6]{Golan1986}, \(R_\tau\) is regular in the sense of
+von Neumann. To show that it is completely reducible, it remains to show
+that it has no proper large left ideals. Let \(H\) be a large left ideal of
+\(R_\tau\). Then \(H\cap R\) is a large left ideal of \(R\). Since
+\(\mathcal{P}_\tau(R)\) is complemented and \(R\) is \(\tau\)-torsionfree,
+it follows that \(H\cap R\) is \(\tau\)-dense in \(R\). Because \(R\) is
+\(\tau\)-noetherian, \cite[Proposition 20.1]{Golan1986} shows that
+\(H\cap R\) has a finitely generated \(\tau\)-dense submodule \(I\). Thus
+\(I\) is a \(\tau\)-dense left ideal of \(R\). Hence \(R_\tau I\) is a
+finitely generated left ideal of the regular ring \(R_\tau\), so
+\(R_\tau I=R_\tau e\) for some idempotent \(e\in R_\tau\). In particular,
+\[
+  R_\tau=R_\tau e\oplus R_\tau(1-e).
+\]
+But \(I(1-e)\subseteq R_\tau I(1-e)=(0)\). Since \(R_\tau\) is
+\(\tau\)-torsionfree as a left \(R\)-module and \(I\) is \(\tau\)-dense,
+this implies \(1-e=0\). Therefore
+\[
+  R_\tau=R_\tau e=R_\tau I\subseteq R_\tau H\subseteq H,
+\]
+and so \(H=R_\tau\). Thus \(R_\tau\) is completely reducible.
+\end{proof}
+
+If \(\tau\) is a faithful torsion theory on \(R\)-\(\mathbf{Mod}\), then a
+submodule \(H\) of \(Q_\tau(R)\) is \emph{\(\tau\)-invertible} when there
+exist \(h_1,\ldots,h_n\in H\) and \(\theta_1,\ldots,\theta_n\in R_\tau\)
+such that \(H\theta_i\subseteq R\) for all \(1\le i\le n\) and
+\(\sum_i\theta_ih_i\) is the identity map on \(H\).
+
+\begin{proposition}[{\cite[Proposition 45.15]{Golan1986}}]\label{prop:45.16}
+If \(\tau\) is a faithful torsion theory on \(R\)-\(\mathbf{Mod}\) such that
+\(\mathcal{L}_\tau\) contains a cofinal subset of left ideals of \(R\) that
+are \(\tau\)-invertible as submodules of \(Q_\tau(R)\), then \(\tau\) is
+perfect.
+\end{proposition}
+
+\begin{proof}
+Let \(H\) be a left ideal of \(R\) that is \(\tau\)-invertible as a
+submodule of \(Q_\tau(R)\). Then there exist \(h_1,\ldots,h_n\in H\) and
+\(\theta_1,\ldots,\theta_n\in R_\tau\) such that
+\(H\theta_i\subseteq R\) for all \(i\) and
+\(\sum_i\theta_ih_i\) is the identity map on \(H\). This map extends
+uniquely to an endomorphism of \(Q_\tau(R)\), which must be the identity
+of \(R_\tau\). Thus \(1\in R_\tau H\), and so \(R_\tau H=R_\tau\).
+
+Now let \(I\) be an arbitrary \(\tau\)-dense left ideal of \(R\). By
+hypothesis, there is a \(\tau\)-dense left ideal \(H\subseteq I\) that is
+\(\tau\)-invertible as a submodule of \(Q_\tau(R)\). Therefore
+\[
+  R_\tau=R_\tau H\subseteq R_\tau I\subseteq R_\tau,
+\]
+so \(R_\tau I=R_\tau\). Proposition~\ref{prop:45.2} shows that \(\tau\) is
+perfect.
+\end{proof}
+
+\begin{proposition}[{\cite[Proposition 45.16]{Golan1986}}]\label{prop:45.17}
+For a faithful perfect torsion theory \(\tau\) on \(R\)-\(\mathbf{Mod}\),
+the following conditions are equivalent.
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item A left \(R\)-module is \(\tau\)-torsionfree if and only if it is
+        flat.
+  \item (i) \(R\) has weak global dimension at most \(1\); and (ii)
+        \(R_\tau\) is regular in the sense of von Neumann and is flat as a
+        left \(R\)-module.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let \(S=R_\tau\).
+
+\((1)\Rightarrow(2)\). Since \(\tau\) is perfect, \(S\) is
+\(\tau\)-torsionfree as a left \(R\)-module, and hence flat by (1). Also,
+since \(\tau\) is perfect, every left \(S\)-module is
+\(\tau\)-torsionfree as a left \(R\)-module and so flat by (1). The module
+\(S\otimes_RS\) is also flat. If \(N\) is a left \(S\)-module, then
+\[
+  N\cong S\otimes_SN\cong S\otimes_RS\otimes_SN\cong S\otimes_RN.
+\]
+Thus every left \(S\)-module is flat, and so \(S\) is regular in the sense
+of von Neumann. Since submodules of \(\tau\)-torsionfree left
+\(R\)-modules are \(\tau\)-torsionfree, the weak global dimension of \(R\)
+is at most \(1\).
+
+\((2)\Rightarrow(1)\). Let \(M\) be a \(\tau\)-torsionfree left
+\(R\)-module. Then \(M\) is a submodule of \(Q_\tau(M)\), which by (2)(ii)
+is a flat left \(S\)-module. Therefore \(Q_\tau(M)\) is a direct limit of
+projective left \(S\)-modules. Each projective left \(S\)-module is flat
+as a left \(R\)-module by (2)(ii), and so \(Q_\tau(M)\) is flat as a left
+\(R\)-module. By (2)(i), this implies that \(M\) is flat as a left
+\(R\)-module as well.
+
+Conversely, if \(M\) is a flat left \(R\)-module, then the sequence
+\[
+  0\to R\otimes_RM\to S\otimes_RM
+\]
+is exact, and so \(M\) embeds in \(S\otimes_RM\cong Q_\tau(M)\). Therefore
+\(M\) is a submodule of a \(\tau\)-torsionfree module, and hence
+\(\tau\)-torsionfree.
+\end{proof}
+
+\begin{proposition}[{\cite[Proposition 45.17]{Golan1986}}]\label{prop:45.18}
+A principal torsion theory \(\tau\) on \(R\)-\(\mathbf{Mod}\) is perfect if
+and only if, for every \(a\in A(\tau)\), there exists \(r\in R\)
+satisfying:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \(ra\in A(\tau)\);
+  \item if \(r'\in(0:ra)\), then there exists \(a''\in A(\tau)\) such
+        that \(a''r'\in(0:r)\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Assume that \(\tau\) is perfect. By Proposition~\ref{prop:45.2}, if
+\(a\in A(\tau)\), then \(Ra\) is \(\tau\)-dense, so there is
+\(q\in R_\tau\) with \(q\lambda^\tau(a)=1\). Write \(q=r'/a'\) with
+\(r'\in R\) and \(a'\in A(\tau)\). Since \(\lambda^\tau(a)=a/1\), we get
+\(q\lambda^\tau(a)=r'a/a'\), and \(q\lambda^\tau(a)=1\) implies that
+\((r'a,a')\sim(1,1)\). Hence there exist \(u,u'\in R\) with
+\[
+  ur'a=u',\qquad ua'=u'\in A(\tau).
+\]
+Put \(r=ur'\). Then \(ra=u'\in A(\tau)\), proving (1).
+
+If \(r''\in(0:ra)\), then
+\[
+  0=r''ra=r''ur'a,\qquad\text{so}\qquad r''ua'=r''u'=0.
+\]
+Since \((r',a')\in F(\tau,R)\), this implies that there is
+\(a''\in A(\tau)\) with \(a''(r''u)r'=0\), i.e.\ \(a''r''\in(0:r)\).
+This proves (2).
+
+Conversely, assume that the stated condition holds. Let \(I\) be a
+\(\tau\)-dense left ideal of \(R\). Since \(\tau\) is principal, there is
+\(a\in I\) such that \(Ra\) is \(\tau\)-dense in \(R\). By hypothesis, there
+is \(r\in R\) satisfying (1) and (2). Then \(q=r/ra\) is an element of
+\(R_\tau\). We compute
+\[
+  q\lambda^\tau(a)=(r/ra)(a/1)=r''a/a''ra,
+\]
+where \(r''\in R\) and \(a''\in A(\tau)\) satisfy \(a''r=r''\). Since
+\(r''a=a''ra\in A(\tau)\), we see that
+\[
+  q\lambda^\tau(a)=r''a/r''a=1/1=1.
+\]
+Therefore \(R_\tau\lambda^\tau(I)=R_\tau\), and so \(\tau\) is perfect by
+Proposition~\ref{prop:45.2}.
+\end{proof}
+
+\begin{proposition}[{\cite[Proposition 45.18]{Golan1986}}]\label{prop:45.19}
+If \(\tau\) is a principal generalization of \(\tau_G\) in
+\(R\)-\(\mathbf{tors}\), then it is perfect.
+\end{proposition}
+
+\begin{proof}
+This is an immediate consequence of Proposition~\ref{prop:45.14}.
+\end{proof}
+
+\begin{proposition}[{\cite[Proposition 45.19]{Golan1986}}]\label{prop:45.20}
+For a perfect torsion theory \(\tau\) on \(R\)-\(\mathbf{Mod}\), the
+following conditions are equivalent.
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \(R_\tau\) is left semiartinian, and \(R\) satisfies the ascending
+        chain condition on \(\tau\)-dense left ideals.
+  \item Every \(\tau\)-injective left \(R\)-module has a large submodule of
+        the form \(\bigoplus M_i\), where each \(M_i\) is the
+        \(\tau\)-injective hull of each of its nonzero submodules.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\((1)\Rightarrow(2)\). Let \(M\) be a \(\tau\)-injective left \(R\)-module.
+Since \(E_\tau(T_\tau(M))\subseteq M\), we see that
+\(E_\tau(T_\tau(M))=T_\tau(M)\). By Proposition~\ref{prop:41.7}, condition
+(1) implies that
+\[
+  T_\tau(M)=\bigoplus M_i,
+\]
+where each \(M_i\) is the \(\tau\)-injective hull of each of its nonzero
+submodules. If \(T_\tau(M)\) is large in \(M\), we are done. Suppose that
+this is not the case. Then there is a nonzero submodule \(N\) of \(M\)
+maximal with respect to \(N\cap T_\tau(M)=(0)\). Thus
+\(N\oplus T_\tau(M)\) is a large submodule of \(M\). Moreover, \(N\) is
+\(\tau\)-torsionfree and has no proper essential extensions in \(M\). This
+implies that \(E_\tau(N)=N\). Thus \(N\) is absolutely \(\tau\)-pure and
+hence is a left \(R_\tau\)-module.
+
+Since \(R_\tau\) is left semiartinian, \(N\) has a large submodule of the
+form \(\bigoplus N_j\), where each \(N_j\) is a simple left
+\(R_\tau\)-module. If \(N'\) is a nonzero \(R\)-submodule of \(N_j\), then
+\(R_\tau N'=N_j\), and so \(N'\) is \(\tau\)-dense in \(N_j\). On the other
+hand, by Proposition~\ref{prop:45.2}, each \(N_j\) is absolutely
+\(\tau\)-pure as a left \(R\)-module, and so \(N_j=E_\tau(N')\). Thus
+\((\bigoplus M_i)\oplus(\bigoplus N_j)\) is a large \(\tau\)-injective
+submodule of \(M\) of the desired form.
+
+\((2)\Rightarrow(1)\). Let \(M\) be a \(\tau\)-torsion \(\tau\)-injective
+left \(R\)-module. Since every \(\tau\)-injective submodule of \(M\) is a
+direct summand, (2) implies that \(M=\bigoplus M_i\), where each \(M_i\)
+is the \(\tau\)-injective hull of each of its nonzero submodules. By
+Proposition~\ref{prop:41.7}, this implies that \(R\) satisfies the
+ascending chain condition on \(\tau\)-dense left ideals.
+
+Now let \(N\) be a left \(R_\tau\)-module. By (2), \(N\) has a large
+submodule of the form \(\bigoplus N_j\), where each \(N_j\) is the
+\(\tau\)-injective hull of each of its nonzero submodules. Then each
+\(N_j\) is absolutely \(\tau\)-pure and so is a left \(R_\tau\)-module.
+Moreover, if \(N_j'\) is a nonzero submodule of \(N_j\), then
+\(N_j/N_j'\) is \(\tau\)-torsion, and so \(N_j\) is \(\tau\)-cocritical.
+Therefore, by Proposition~\ref{prop:45.2}, \(N_j\) is simple as a left
+\(R_\tau\)-module. This proves that \(R_\tau\) is left semiartinian.
+\end{proof}
+
+We denote the set of all perfect torsion theories on \(R\)-\(\mathbf{Mod}\)
+by \(R\text{-}\mathrm{perf}\).
+
+\begin{proposition}[{\cite[Proposition 45.20]{Golan1986}}]\label{prop:45.21}
+The set \(R\text{-}\mathrm{perf}\) is closed under taking arbitrary joins.
+\end{proposition}
+
+\begin{proof}
+Let \(\mathcal{U}\) be a nonempty subset of
+\(R\text{-}\mathrm{perf}\), and let \(M\) be a left
+\(R_{\bigvee\mathcal{U}}\)-module. By \cite[Proposition
+26.12]{Golan1986}, \(M\) is a left \(R_\tau\)-module for every
+\(\tau\in\mathcal{U}\). Therefore, by Proposition~\ref{prop:45.2}, \(M\)
+is \(\tau\)-torsionfree for every \(\tau\in\mathcal{U}\), and so \(M\) is
+\((\bigvee\mathcal{U})\)-torsionfree. The result now follows from
+Proposition~\ref{prop:45.2}.
+\end{proof}
+
+\begin{proposition}[{\cite[Proposition 45.21]{Golan1986}}]\label{prop:45.22}
+Every perfect torsion theory on \(R\)-\(\mathbf{Mod}\) is semiprime.
+\end{proposition}
+
+\begin{proof}
+Let \(\tau\) be a perfect torsion theory on \(R\)-\(\mathbf{Mod}\). If
+\(N\) is a simple left \(R_\tau\)-module, then by
+Proposition~\ref{prop:45.2}, \(N\) is absolutely \(\tau\)-pure as a left
+\(R\)-module, and so \(N=Q_\tau(RN)\). By \cite[Proposition
+26.20]{Golan1986}, it follows that \(N\) is cocritical as a left
+\(R\)-module. Therefore
+\[
+  \sigma=\bigvee\{\,\chi(N)\mid N\text{ is a simple left }
+  R_\tau\text{-module}\,\}
+\]
+is a semiprime generalization of \(\tau\) in \(R\)-\(\mathbf{tors}\).
+
+For each simple left \(R_\tau\)-module \(N\), let \(E'(N)\) be the
+injective hull of \(N\) in \(R_\tau\)-\(\mathbf{Mod}\). By \cite[Corollary
+26.40]{Golan1986}, \(E'(N)\) is also the injective hull of \(N\) in
+\(R\)-\(\mathbf{Mod}\). Let
+\[
+  E=\prod\{\,E'(N)\mid N\in R_\tau\text{-}\mathrm{simp}\,\}.
+\]
+Then \(E\) cogenerates \(R_\tau\)-\(\mathbf{Mod}\), and \(E\) is
+\(\sigma\)-torsionfree. If \(M\) is a \(\tau\)-torsionfree left
+\(R\)-module, then \(M\) embeds in \(Q_\tau(M)\), which, as a left
+\(R_\tau\)-module, in turn embeds in a direct product of copies of \(E\).
+Therefore \(M\) is \(\sigma\)-torsionfree, and so \(\sigma\leq\tau\).
+Hence \(\sigma=\tau\), proving that \(\tau\) is semiprime.
+\end{proof}
+
+\begin{proposition}[{\cite[Proposition 45.22]{Golan1986}}]\label{prop:45.23}
+If \(\tau\) is a perfect torsion theory on \(R\)-\(\mathbf{Mod}\), then a
+left \(R\)-module \(M\) is \(\tau\)-simple if and only if \(Q_\tau(M)\) is
+a simple left \(R_\tau\)-module. In particular, a left \(R\)-module is
+\(\tau\)-cocritical if and only if it is \(\tau\)-torsionfree and
+\(Q_\tau(M)\) is a simple left \(R_\tau\)-module.
+\end{proposition}
+
+\begin{proof}
+Since \(M\) is \(\tau\)-simple if and only if \(U_\tau(M)\) is
+\(\tau\)-cocritical, it suffices to prove the second part of the
+statement. Assume that \(M\) is a \(\tau\)-cocritical left \(R\)-module.
+Then \(M\) is \(\tau\)-torsionfree. If \(N\) is a nonzero proper
+\(R_\tau\)-submodule of \(Q_\tau(M)\), then by
+Proposition~\ref{prop:45.2}, \(Q_\tau(M)/N\) is \(\tau\)-torsionfree as a
+left \(R\)-module. This is impossible since, by \cite[Corollary
+14.5]{Golan1986}, \(Q_\tau(M)=E_\tau(M)\) is also \(\tau\)-cocritical.
+Therefore \(Q_\tau(M)\) must be simple as a left \(R_\tau\)-module.
+
+Conversely, assume that \(M\) is \(\tau\)-torsionfree but not
+\(\tau\)-cocritical, and let \(N\) be a \(\tau\)-pure proper submodule of
+\(M\). Then we have an exact sequence
+\[
+  0\to Q_\tau(N)\to Q_\tau(M)\to Q_\tau(M/N)\to 0
+\]
+in which \(Q_\tau(M/N)\) and \(Q_\tau(N)\) are both nonzero, since
+\(M/N\) and \(N\) are nonzero \(\tau\)-torsionfree left \(R\)-modules.
+Hence \(Q_\tau(N)\) is a proper nonzero \(R_\tau\)-submodule of
+\(Q_\tau(M)\), showing that \(Q_\tau(M)\) is not simple.
+\end{proof}
+
+\begin{corollary}[{\cite[Corollary 45.23]{Golan1986}}]\label{cor:45.24}
+If \(\tau\) is a perfect torsion theory on \(R\)-\(\mathbf{Mod}\), then
+\[
+  J(R_\tau)=R_\tau[\,\tau\text{-}\mathrm{rad}(R)\,].
+\]
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{prop:45.23}, a cyclic left \(R\)-module \(R/I\) is
+\(\tau\)-cocritical if and only if \(Q_\tau(R/I)\) is simple. Since
+\(J(R_\tau)\) is the intersection of all left annihilators of simple left
+\(R_\tau\)-modules, we see that
+\[
+  a+T_\tau(R)\in J(R_\tau)
+  \iff [a+T_\tau(R)]M=0
+\]
+for every \(\tau\)-cocritical cyclic left \(R\)-module \(M\). Since
+\(T_\tau(R)M=0\), this is equivalent to \(aM=0\) for every such \(M\),
+that is, to \(a\in\tau\text{-}\mathrm{rad}(R)\). Thus
+\(J(R_\tau)=R_\tau[\tau\text{-}\mathrm{rad}(R)]\).
+\end{proof}
+
+\begin{proposition}[{\cite[Proposition 45.24]{Golan1986}}]\label{prop:45.25}
+If \(\tau\) is a perfect torsion theory on \(R\)-\(\mathbf{Mod}\) and
+\(M\) is a projective left \(R\)-module, then \(Q_\tau(M)\) is a projective
+left \(R_\tau\)-module.
+\end{proposition}
+
+\begin{proof}
+Let \(\alpha\colon N\to N'\) be an epimorphism in \(R_\tau\)-\(\mathbf{Mod}\),
+and let \(\beta\colon Q_\tau(M)\to N'\) be an \(R_\tau\)-homomorphism. Then
+\(\alpha\) and \(\beta\) are also \(R\)-homomorphisms. Since \(M\) is
+projective, there exists an \(R\)-homomorphism \(\varphi\colon M\to N\) such
+that \(\varphi\alpha=\lambda^\tau_M\beta\). Since \(N\) and \(N'\) are
+absolutely \(\tau\)-pure as left \(R\)-modules by
+Proposition~\ref{prop:45.2}, the induced map \(Q_\tau(\varphi)\) is an
+\(R_\tau\)-homomorphism, and
+\[
+  Q_\tau(\varphi)\alpha=Q_\tau(\varphi)Q_\tau(\alpha)
+  =Q_\tau(\lambda^\tau_M)Q_\tau(\beta)=\beta.
+\]
+Thus \(Q_\tau(M)\) is projective in \(R_\tau\)-\(\mathbf{Mod}\).
+\end{proof}
+
+\begin{proposition}[{\cite[Proposition 45.25]{Golan1986}}]\label{prop:45.26}
+Let \(\tau\) be a perfect torsion theory on \(R\)-\(\mathbf{Mod}\), and let
+\(M\) be a \(\tau\)-torsionfree left \(R\)-module having a minimal
+injective resolution
+\[
+  0\to M\to E_0\to E_1\to\cdots
+\]
+in \(R\)-\(\mathbf{Mod}\). Then
+\[
+  0\to Q_\tau(M)\to E_0\to E_1\to\cdots
+\]
+is a minimal injective resolution of \(Q_\tau(M)\) in
+\(R_\tau\)-\(\mathbf{Mod}\).
+\end{proposition}
+
+\begin{proof}
+Since \(\tau\) is perfect, it is exact by Proposition~\ref{prop:45.2}.
+Hence
+\[
+  0\to Q_\tau(M)\to Q_\tau(E_0)\to Q_\tau(E_1)\to\cdots
+\]
+is exact in \(R\)-\(\mathbf{Mod}\). Since \(M\) is \(\tau\)-torsionfree,
+so is \(E_0\), and then \(Q_\tau(E_0)=E_0\). By
+Proposition~\ref{prop:44.2}, \(E_0/Q_\tau(M)\) is absolutely
+\(\tau\)-pure, and so \(E_1\) is also \(\tau\)-torsionfree. Therefore
+\(Q_\tau(E_1)=E_1\). Again by Proposition~\ref{prop:44.2}, the cokernel
+of the previous map is absolutely \(\tau\)-pure, and hence \(E_2\) is
+\(\tau\)-torsionfree. Continuing in this way, we get \(Q_\tau(E_i)=E_i\)
+for all \(i\ge0\). By \cite[Proposition 26.39]{Golan1986}, each \(E_i\) is
+injective as a left \(R_\tau\)-module. Thus the displayed sequence is an
+injective resolution of \(Q_\tau(M)\) in \(R_\tau\)-\(\mathbf{Mod}\). It is
+minimal by \cite[Corollary 26.40]{Golan1986}.
+\end{proof}
+
+\begin{example}[{\cite[Example 45.26]{Golan1986}, due to Sim}]\label{ex:45.27}
+Prime torsion theories need not be perfect, even when the ring \(R\) is
+very nice. For example, let \(S\) be the ring of \(3\times3\) matrices
+over a field \(F\), and let \(R\) be the subring of \(S\) consisting of
+those lower triangular matrices \([a_{ij}]\) with \(a_{11}=a_{33}\). This
+ring is left artinian. If \(H\) is the left ideal of \(R\) consisting of
+those matrices \([a_{ij}]\) with \(a_{11}=a_{33}=0\), then the torsion
+theory \(\chi(R/H)\) is simple, hence prime, but it is not perfect.
+\end{example}
+
+\begin{proposition}[{\cite[Proposition 45.27]{Golan1986}}]\label{prop:45.28}
+For a torsion theory \(\tau\) on \(R\)-\(\mathbf{Mod}\), the following
+conditions are equivalent.
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \(\tau\) is perfect and prime.
+  \item \(R_\tau\) is a left local ring, and if \(M\) is a left
+        \(R\)-module satisfying \(\tau=\chi(M)\), then \(Q_\tau(M)\) has a
+        nonzero socle in \(R_\tau\)-\(\mathbf{Mod}\).
+  \item \(\tau\) is perfect and \(R_\tau\) is left local.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\((1)\Rightarrow(2)\). Let \(M\) and \(N\) be simple left
+\(R_\tau\)-modules. By Proposition~\ref{prop:45.2}, they are both
+absolutely \(\tau\)-pure as left \(R\)-modules, and so, by
+Proposition~\ref{prop:45.23}, they are \(\tau\)-cocritical as left
+\(R\)-modules. Therefore they are isomorphic as left \(R\)-modules by
+\cite[Proposition 33.8(2)]{Golan1986}, and hence as left
+\(R_\tau\)-modules. This proves that \(R_\tau\) is left local. If \(M\) is
+a left \(R\)-module with \(\tau=\chi(M)\), then \(M\) has a
+\(\tau\)-cocritical submodule \(M'\) by \cite[Proposition 14.3]{Golan1986}.
+By Proposition~\ref{prop:45.23}, \(Q_\tau(M')\) is a simple left
+\(R_\tau\)-module. Therefore \(Q_\tau(M)\) has a nonzero socle in
+\(R_\tau\)-\(\mathbf{Mod}\).
+
+\((2)\Rightarrow(3)\). Since \(R_\tau\) is left local, all simple left
+\(R_\tau\)-modules are isomorphic. Let \(N\) be a simple left
+\(R_\tau\)-module, and let \(M\) be a left \(R\)-module with
+\(\tau=\chi(M)\). By (2), \(N\) is isomorphic to a submodule of
+\(Q_\tau(M)\), and so \(N\) is \(\tau\)-torsionfree as a left \(R\)-module.
+Therefore \(\tau\) is perfect by Proposition~\ref{prop:45.2}.
+
+\((3)\Rightarrow(1)\). Let \(M\) be a simple left \(R_\tau\)-module. Since
+\(\tau\) is perfect, \(M\) is absolutely \(\tau\)-pure as a left
+\(R\)-module. Since all simple left \(R_\tau\)-modules are isomorphic,
+\(E(M)\) is an injective cogenerator of \(R_\tau\)-\(\mathbf{Mod}\), and so
+every left \(R_\tau\)-module, considered as a left \(R\)-module, is
+\(\chi(M)\)-torsionfree. This implies that every \(\tau\)-torsionfree left
+\(R\)-module is \(\chi(M)\)-torsionfree, and so \(\chi(M)\leq\tau\). But
+\(M\) is \(\tau\)-torsionfree as a left \(R\)-module, so the reverse
+inequality also holds. Thus \(\tau=\chi(M)\), and by
+Proposition~\ref{prop:45.23}, \(M\) is a \(\tau\)-cocritical left
+\(R\)-module. Hence \(\tau\) is prime.
+\end{proof}
+
+\begin{proposition}[{\cite[Proposition 45.28]{Golan1986}}]\label{prop:45.29}
+For a torsion theory \(\tau\) on \(R\)-\(\mathbf{Mod}\), the following
+conditions are equivalent.
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \(\tau\) is perfect and jansian.
+  \item \(\tau\) is perfect, and \(R_\tau\) is finitely generated and
+        projective as a right \(R\)-module.
+  \item \(\tau\) is perfect, and \(Q_\tau(-)\) commutes with direct
+        products.
+  \item (i) \(\tau\) is jansian; (ii) \(L_\tau(R)\) is a finitely generated
+        left \(R\)-module; (iii) if \(\alpha\colon M\to M''\) is an
+        \(R\)-epimorphism from an absolutely \(\tau\)-pure left
+        \(R\)-module \(M\) to a \(\tau\)-torsionfree left \(R\)-module
+        \(M''\), then every \(R\)-homomorphism from \(L_\tau(R)\) to \(M''\)
+        lifts to an \(R\)-homomorphism from \(L_\tau(R)\) to \(M\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\((1)\Rightarrow(4)\). Since \(\tau\) is perfect, \(\mathcal{L}_\tau\) has
+a cofinal subset of finitely generated left ideals by
+Proposition~\ref{prop:45.2}. Since \(L_\tau(R)\) is the unique minimal
+element of \(\mathcal{L}_\tau\), this means that \(L_\tau(R)\) is finitely
+generated as a left \(R\)-module, proving (4)(ii). Moreover, by
+Proposition~\ref{prop:45.2}, \(\tau\) is exact, and so (4)(iii) follows
+from Proposition~\ref{prop:44.2}.
+
+\((4)\Rightarrow(3)\). By (4)(ii), \(\tau\) is of finite type. By
+\cite[Proposition 26.6]{Golan1986}, \(Q_\tau(-)\) commutes with direct
+products. It therefore remains to show, by
+Proposition~\ref{prop:45.2}, that \(\tau\) is exact. Let \(I\) be a
+\(\tau\)-dense left ideal of \(R\), and let \(\alpha\colon M\to M''\) be an
+\(R\)-epimorphism, where \(M\) is absolutely \(\tau\)-pure and \(M''\) is
+\(\tau\)-torsionfree. Let \(\beta\colon I\to M''\) be an \(R\)-homomorphism,
+and let \(\beta'\) be its restriction to \(L_\tau(R)\). By (4)(iii),
+\(\beta'\) lifts to an \(R\)-homomorphism \(\varphi\colon L_\tau(R)\to M\).
+Since \(L_\tau(R)\) is \(\tau\)-dense in \(I\) and \(M\) is absolutely
+\(\tau\)-pure, \(\varphi\) extends to an \(R\)-homomorphism
+\(\psi\colon I\to M\). Moreover, \(\beta-\psi\alpha\) induces an
+\(R\)-homomorphism from \(I/L_\tau(R)\) to \(M''\), which must be zero
+since \(M''\) is \(\tau\)-torsionfree. Therefore \(\beta=\psi\alpha\), so
+\(\psi\) lifts \(\beta\). Then \(\tau\) is exact by
+Proposition~\ref{prop:44.2}.
+
+\((3)\Rightarrow(2)\). Since \(\tau\) is perfect, \(R_\tau\) is flat as a
+right \(R\)-module. Moreover, \(Q_\tau(-)\) is naturally equivalent to
+\(R_\tau\otimes_R(-)\) and commutes with direct products. Therefore, by
+(Colby and Rutter), it is finitely presented as a right \(R\)-module.
+But finitely presented flat modules are projective Chase. Hence
+\(R_\tau\) is a finitely generated projective right \(R\)-module.
+
+\((2)\Rightarrow(1)\). Since \(\tau\) is perfect, Proposition~\ref{prop:45.2}
+gives
+\[
+  M\text{ is }\tau\text{-torsion}\iff Q_\tau(M)=0
+  \iff R_\tau\otimes_RM=0.
+\]
+Let \(I\) be the trace ideal of \((R_\tau)_R\) in \(R\). This is an
+idempotent ideal of \(R\), and a left \(R\)-module \(M\) is
+\(\tau\)-torsion if and only if \(IM=0\). Thus a left ideal \(H\) of \(R\)
+is \(\tau\)-dense in \(R\) if and only if it contains \(I\). Hence \(\tau\)
+is jansian with \(L_\tau(R)=I\).
+\end{proof}
+
+\begin{proposition}[{\cite[Proposition 45.29]{Golan1986}}]\label{prop:45.30}
+For a faithful torsion theory \(\tau\) on \(R\)-\(\mathbf{Mod}\), the
+following conditions are equivalent.
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \(\tau\) is perfect and jansian.
+  \item \(\tau\) is jansian, and \(L_\tau(R)\) is a finitely generated
+        projective left \(R\)-module.
+\end{enumerate}
+Moreover, in this case \(R_\tau\cong
+\operatorname{Hom}_R(L_\tau(R),L_\tau(R))\).
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:45.29}, (2) surely implies (1). Conversely,
+assume (1). Let \(\alpha\colon M\to L=L_\tau(R)\) be an \(R\)-epimorphism
+from a free left \(R\)-module \(M\) onto \(L\). Since \(\tau\) is faithful,
+\(M\) is \(\tau\)-torsionfree, and \(L\), being a submodule of \(R\), is
+also \(\tau\)-torsionfree. By Proposition~\ref{prop:45.2}, \(\tau\) is
+exact, so \(Q_\tau(\alpha)\colon Q_\tau(M)\to Q_\tau(L)\) is also an
+\(R\)-epimorphism. By Proposition~\ref{prop:44.2}, there exists an
+\(R\)-homomorphism \(\delta\colon L\to Q_\tau(M)\) satisfying
+\(\delta Q_\tau(\alpha)=\lambda^\tau_L\). Since \(Q_\tau(M)\) is
+\(\tau\)-injective, \(\delta\) extends to an \(R\)-homomorphism
+\(\psi\colon R\to Q_\tau(M)\). Let \(q=1\psi\in Q_\tau(M)\). Since \(M\) is
+\(\tau\)-dense in \(Q_\tau(M)\), \(Lq\subseteq M\). Hence
+\(\operatorname{im}(\delta)\subseteq M\). Therefore \(\delta\alpha\) is
+the identity map on \(L\), and so \(\alpha\) splits, proving that \(L\) is
+projective.
+
+As for the last statement, by the projectivity of \(L\) we have an exact
+sequence
+\[
+  0\to\operatorname{Hom}_R(L,L)\to\operatorname{Hom}_R(L,R)
+  \to\operatorname{Hom}_R(L,R/L)\to0.
+\]
+Since \(L\) is idempotent, \(\operatorname{Hom}_R(L,R/L)=0\). Therefore,
+by \cite[Proposition 26.4]{Golan1986},
+\[
+  R_\tau\cong Q_\tau(R)\cong\operatorname{Hom}_R(L,R)
+  \cong\operatorname{Hom}_R(L,L).
+\]
+\end{proof}
+
+In particular, if \(R\) is a right perfect ring, then every perfect torsion
+theory on \(R\)-\(\mathbf{Mod}\) is jansian.
+
+\begin{example}[{\cite[Example 45.30]{Golan1986}, due to Walker and
+Walker}]\label{ex:45.31}
+Let \(\Omega\) be a countable set, let \(R=\mathbb{Z}^\Omega\), and let
+\(H=\mathbb{Z}^{(\Omega)}\). Then \(H\) is an idempotent ideal of \(R\),
+and so there is a jansian torsion theory \(\tau\) on \(R\)-\(\mathbf{Mod}\)
+satisfying \(L_\tau(R)=H\). Since \(H\) is projective as a left ideal of
+\(R\), \(\tau\) is exact. But \(\tau\) is not noetherian, and so it is not
+perfect.
+\end{example}
+
+\section{Exercises}\label{sec:45.1}
+
+\begin{exercise}[{\cite[E45.1]{Golan1986}, due to Page}]\label{exe:45.1}
+Show that a sufficient condition for a torsion theory \(\tau\) on
+\(R\)-\(\mathbf{Mod}\) to be perfect is that \(R_\tau\) be a
+quasi-Frobenius ring.
+\end{exercise}
+
+\begin{exercise}[{\cite[E45.2]{Golan1986}, due to Page}]\label{exe:45.2}
+Let \(\tau\) be a perfect torsion theory on \(R\)-\(\mathbf{Mod}\). Show
+that a \(\tau\)-torsionfree left \(R\)-module \(M\) is prime if and only
+if \(Q_\tau(M)\) is prime.
+\end{exercise}
+
+\begin{exercise}[{\cite[E45.3]{Golan1986}, due to Desale and Nicholson}]
+\label{exe:45.3}
+Let \(\tau\) be a perfect torsion theory on \(R\)-\(\mathbf{Mod}\), and let
+\(M\) be a faithful \(\tau\)-torsionfree left \(R\)-module having no
+nonzero fully-invariant submodules. Show that \(Q_\tau(M)\) is a faithful
+left \(R_\tau\)-module having no fully-invariant \(R_\tau\)-submodules.
+\end{exercise}
+
+\begin{exercise}[{\cite[E45.4]{Golan1986}, due to Garcia}]\label{exe:45.4}
+If \(\tau\) is a perfect torsion theory on \(R\)-\(\mathbf{Mod}\), show
+that \(R\) is \(\tau\)-local if and only if \(R_\tau\) is a left local
+ring.
+\end{exercise}
+
+\begin{exercise}[{\cite[E45.5]{Golan1986}, due to Stenstrom}]\label{exe:45.5}
+Let \(H\) be a prime ideal of a commutative ring \(R\), and let \(\tau\) be
+the torsion theory on \(R\)-\(\mathbf{Mod}\) defined by the condition
+that an ideal \(I\) of \(R\) is \(\tau\)-dense if and only if it is not
+contained in \(H\). Show that \(\tau\) is perfect.
+\end{exercise}
+
+\begin{exercise}[{\cite[E45.6]{Golan1986}}]\label{exe:45.6}
+Let \(\tau\) be a faithful torsion theory on \(R\)-\(\mathbf{Mod}\)
+satisfying the condition that every proper left ideal of \(R_\tau\) has a
+nonzero right annihilator. Show that \(\tau\) is perfect.
+\end{exercise}
+
+\begin{exercise}[{\cite[E45.7]{Golan1986}, due to Helzer}]\label{exe:45.7}
+If \(\tau\) is a faithful torsion theory on \(R\)-\(\mathbf{Mod}\), show
+that a submodule \(H\) of \(Q_\tau(R)\) is \(\tau\)-invertible if and only
+if it is finitely generated, projective, and \(\tau\)-dense in
+\(Q_\tau(R)\).
+\end{exercise}
+
+\begin{exercise}[{\cite[E45.8]{Golan1986}}]\label{exe:45.8}
+Let \(p\) be a prime integer, and let \(\tau\) be the torsion theory on
+\(\mathbb{Z}\)-\(\mathbf{Mod}\) defined by the condition that an abelian
+group is \(\tau\)-torsionfree if and only if it has no elements of order
+\(p\). Show that \(\tau\) is perfect.
+\end{exercise}
+
+\begin{exercise}[{\cite[E45.9]{Golan1986}, due to Stenstrom}]\label{exe:45.9}
+Let \(\tau\) be a faithful torsion theory on \(R\)-\(\mathbf{Mod}\), and let
+\(H\) be a \(\tau\)-invertible submodule of \(Q_\tau(R)\). Show that the map
+\[
+  \Psi\colon\operatorname{Hom}_R(H,R)\otimes_RM\to
+  \operatorname{Hom}_R(H,M),\qquad
+  \Psi\Bigl(\sum_i\alpha_i\otimes m_i\Bigr)(h)=
+  \sum_i(h\alpha_i)m_i,
+\]
+is an isomorphism of abelian groups.
+\end{exercise}
+
+\begin{exercise}[{\cite[E45.10]{Golan1986}, due to Campbell}]\label{exe:45.10}
+Show that the following conditions are equivalent for a perfect torsion
+theory \(\tau\) on \(R\)-\(\mathbf{Mod}\):
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item any direct product of copies of \(R_\tau\) is flat as a right
+        \(R\)-module;
+  \item any direct product of copies of \(R_\tau\) is flat as a right
+        \(R_\tau\)-module;
+  \item every finitely generated left ideal of \(R\) is \(\tau\)-finitely
+        presented.
+\end{enumerate}
+\end{exercise}
+
+\subsection*{Answers to selected exercises}
+\addcontentsline{toc}{subsection}{Answers to selected exercises}
+
+\textbf{Exercise~\ref{exe:45.5}.} An ideal \(I\) not contained in \(H\)
+contains an element \(a\notin H\). The localization \(R_H\) is a ring
+homomorphism whose kernel is contained in \(H\). Check condition (3) of
+Proposition~\ref{prop:45.2}: if \(I\) is not contained in \(H\), then
+\(I\) contains an element regular modulo \(H\), and so its image in
+\(R_H\) is a unit. Hence \(R_H\lambda(I)=R_H\), and \(\tau\) is perfect.
+
+\textbf{Exercise~\ref{exe:45.8}.} The quotient ring is
+\(\mathbb{Z}_{(p)}\), the localization of \(\mathbb{Z}\) at \(p\). The
+\(\tau\)-dense ideals are the ideals \(p^n\mathbb{Z}\). Their images in
+\(\mathbb{Z}_{(p)}\) generate the unit ideal, so condition (3) of
+Proposition~\ref{prop:45.2} holds.
+
+\textbf{Exercise~\ref{exe:45.10}.} Use Proposition~\ref{prop:44.9} to
+relate flatness of right modules over \(R_\tau\) to \(\tau\)-finiteness
+of presentation. Products of copies of \(R_\tau\) are flat as right
+\(R_\tau\)-modules precisely when \(R_\tau\) is right coherent; the
+equivalence with (1) and (3) follows by applying
+Proposition~\ref{prop:44.9} to left ideals.

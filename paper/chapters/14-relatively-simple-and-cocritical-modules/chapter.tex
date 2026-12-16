@@ -1,0 +1,2103 @@
+\chapter{Relatively simple and cocritical modules}
+\label{chap:14}
+
+In this chapter we fix a torsion theory $\tau$ on the category
+$R$-$\mathbf{Mod}$ of left $R$-modules. We follow Golan
+\cite[Chapter 14]{Golan1986}. We write composition in the usual order.
+Recall that a submodule $N$ of a left $R$-module $M$ is
+\emph{$\tau$-pure} when $M/N$ is $\tau$-torsionfree, and
+\emph{$\tau$-dense} when $M/N$ is $\tau$-torsion. The
+$\tau$-purification of $N$ in $M$ is the smallest $\tau$-pure submodule
+of $M$ containing $N$; we denote it by $N'$ when the context is clear.
+We write $T_\tau(M)$ for the largest $\tau$-torsion submodule of $M$
+and $U_\tau(M)=M/T_\tau(M)$.
+
+\lean{TorsionBook.Chapter14.IsTauTorsion}
+\leancaption{Lean definition: $\tau$-torsion module}
+\begin{leancode}
+-- Lean definition of a tau-torsion module
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 14 of the torsion-theories rewrite: relatively simple and
+cocritical modules. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter14
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+end TorsionBook.Chapter14
+\end{leancode}
+\lean{TorsionBook.Chapter14.IsTauTorsionFree}
+\leancaption{Lean definition: $\tau$-torsionfree module}
+\begin{leancode}
+-- Lean definition of a tau-torsionfree module
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 14 of the torsion-theories rewrite: relatively simple and
+cocritical modules. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter14
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A module `M` is τ-torsionfree when nonzero elements of `M` are
+separated by maps to `E`. -/
+def IsTauTorsionFree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ∃ f : M →ₗ[R] E, f m ≠ 0
+
+end TorsionBook.Chapter14
+\end{leancode}
+\lean{TorsionBook.Chapter14.IsTauPure}
+\leancaption{Lean definition: $\tau$-pure submodule}
+\begin{leancode}
+-- Lean definition of a tau-pure submodule
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 14 of the torsion-theories rewrite: relatively simple and
+cocritical modules. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter14
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A module `M` is τ-torsionfree when nonzero elements of `M` are
+separated by maps to `E`. -/
+def IsTauTorsionFree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ∃ f : M →ₗ[R] E, f m ≠ 0
+
+/-- The τ-torsion submodule `T_τ(M)`: the intersection of the kernels of
+all linear maps from `M` to `E` (Proposition 3.11). -/
+def TorsionPart (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Submodule R M :=
+  ⨅ (f : M →ₗ[R] E), LinearMap.ker f
+
+/-- A submodule `N` of `M` is τ-pure when `M / N` is τ-torsionfree. -/
+def IsTauPure (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    {M : Type u} [AddCommGroup M] [Module R M] (N : Submodule R M) : Prop :=
+  IsTauTorsionFree R E (M ⧸ N)
+
+end TorsionBook.Chapter14
+\end{leancode}
+
+\section{Simple and cocritical modules}
+\label{sec:14.1}
+
+The next definitions imitate the usual notions of simple and critical
+modules, but only submodules with torsionfree quotient are allowed.
+
+\begin{definition}[$\tau$-simple and $\tau$-cocritical modules]
+\label{def:14.1}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. A left
+$R$-module $M$ is \emph{$\tau$-simple} if $M$ is not $\tau$-torsion
+and $T_\tau(M)$ is the unique proper $\tau$-pure submodule of $M$.
+It is \emph{$\tau$-cocritical} if it is $\tau$-simple and
+$\tau$-torsionfree.
+\end{definition}
+
+Equivalently, a left $R$-module $M$ is $\tau$-simple if and only if
+$U_\tau(M)$ is $\tau$-cocritical. Every submodule and every
+homomorphic image of a $\tau$-simple left $R$-module is either
+$\tau$-simple or $\tau$-torsion. A module is $\tau$-cocritical
+exactly when it is $\tau$-torsionfree and each nonzero submodule is
+$\tau$-dense.
+
+\begin{example}[Golan 14.1, Katayama 1977]
+\label{ex:14.1}
+If $p$ is a prime integer and $n$ is a positive integer, then
+$\mathbb{Z}/(p^n)$ is a $\tau_G$-simple left $\mathbb{Z}$-module
+which is not $\tau_G$-cocritical. Here $\tau_G$ is the Goldie torsion
+theory on $\mathbb{Z}$-$\mathbf{Mod}$.
+\end{example}
+
+\begin{example}[Golan 14.2, Garcia 1983a]
+\label{ex:14.2}
+Let $R$ be a commutative ring regular in the sense of von Neumann, and
+let $I$ be a maximal ideal of $R$. Then $R$ is
+$\chi(R/I)$-simple but not $\chi(R/I)$-cocritical.
+\end{example}
+
+It is not true that every proper torsion theory $\tau$ on
+$R$-$\mathbf{Mod}$ admits a $\tau$-cocritical left $R$-module. Rings
+over which this condition holds are studied in Chapter 51 of
+\cite{Golan1986}.
+
+\begin{proposition}[Golan 14.3]
+\label{prop:14.3}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$, then the
+following conditions on a left $R$-module $M$ are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $M$ is $\tau$-cocritical;
+  \item $M$ is uniform and has a $\tau$-dense $\tau$-cocritical
+  submodule;
+  \item $M$ is $\tau$-torsionfree and has a $\tau$-dense
+  $\tau$-cocritical submodule;
+  \item Every nonzero submodule of $M$ is $\tau$-cocritical;
+  \item $M$ is uniform and every nonzero cyclic submodule of $M$ is
+  $\tau$-cocritical.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2). If $N$ is a proper submodule of $M$, then $N$
+is $\tau$-dense in $M$. By Proposition 5.7 of
+\cite[Chapter 5]{Golan1986}, $N$ is large in $M$. Hence $M$ is
+uniform. Also $M$ is a $\tau$-dense submodule of itself, and $M$ is
+$\tau$-cocritical.
+
+(2)$\Rightarrow$(3). Let $N=T_\tau(M)$ and let $N'$ be a
+$\tau$-dense $\tau$-cocritical submodule of $M$. By uniformity, $N'$
+is large in $M$. If $N\neq0$, then $N\cap N'\neq0$. But $N\cap N'$
+is a nonzero $\tau$-torsion submodule of $N'$, contradicting the
+$\tau$-torsionfreeness of $N'$. Thus $N=0$, and $M$ is
+$\tau$-torsionfree.
+
+(3)$\Rightarrow$(1). Let $N$ be a $\tau$-dense $\tau$-cocritical
+submodule of $M$. By Proposition 5.7 of
+\cite[Chapter 5]{Golan1986}, $N$ is large in $M$. If $N'\neq0$ is a
+submodule of $M$, then $N'\cap N$ is a nonzero $\tau$-dense submodule
+of $N$. Since $N/[N\cap N']\cong [N+N']/N'$, the module
+$[N+N']/N'$ is $\tau$-torsion. Also $M/[N+N']$ is a homomorphic image
+of $M/N$, hence is $\tau$-torsion. From the exact sequence
+\[
+  (0)\longrightarrow [N+N']/N'\longrightarrow M/N'
+  \longrightarrow M/[N+N']\longrightarrow (0)
+\]
+we see that $N'$ is $\tau$-dense in $M$. This proves (1).
+
+(1)$\Rightarrow$(4). If $N$ is a nonzero submodule of $M$, then $N$ is
+$\tau$-torsionfree. If $N'$ is a nonzero submodule of $N$, then
+$N/N'$ is a submodule of $M/N'$ and hence is $\tau$-torsion. Thus $N$
+is $\tau$-cocritical.
+
+(4)$\Rightarrow$(5). This is immediate.
+
+(5)$\Rightarrow$(1). By (5), every cyclic submodule $Rm$ is
+$\tau$-torsionfree. Hence $M$ is $\tau$-torsionfree. If $M$ is not
+$\tau$-cocritical, then $M$ has a proper $\tau$-pure submodule $N$.
+Choose $m\in M\setminus N$. Then $Rm/[Rm\cap N]$ is canonically
+isomorphic to a submodule of $M/N$, so it is $\tau$-torsionfree. On
+the other hand, $M$ is uniform, so $Rm\cap N$ is a nonzero submodule
+of $Rm$. This contradicts the hypothesis that $Rm$ is
+$\tau$-cocritical. Thus $M$ is $\tau$-cocritical.
+\end{proof}
+
+\begin{proposition}[Golan 14.4]
+\label{prop:14.4}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $N$ be a
+submodule of a left $R$-module $M$ having $\tau$-purification $N'$ in
+$M$. Then $N$ is $\tau$-simple if and only if $N'$ is.
+\end{proposition}
+
+\begin{proof}
+Assume that $N$ is $\tau$-simple. Then $N$ is not $\tau$-torsion, and
+neither is $N'$. Let $K$ be a proper submodule of $N'$. Then
+\[
+  K/[N\cap K]\cong [K+N]/N\subseteq N'/N,
+\]
+and $N\cap K$ is $\tau$-dense in $K$. If $N\cap K$ is $\tau$-torsion,
+then the exact sequence
+\[
+  (0)\to N\cap K\to K\to K/[N\cap K]\to (0)
+\]
+shows that $K$ is $\tau$-torsion, hence $K\subseteq T_\tau(N')$. In
+this case, $K$ is $\tau$-pure in $N'$ exactly when $K=T_\tau(N')$.
+If $N\cap K$ is not $\tau$-torsion, then by $\tau$-simplicity of $N$
+it cannot be $\tau$-pure in $N$; moreover, it must be $\tau$-dense
+in $N$. Suppose it were not dense. Then its preimage of the torsion
+submodule of $N/(N\cap K)$ would be a proper $\tau$-pure submodule of
+$N$. It would strictly contain $N\cap K$. Hence it would equal
+$T_\tau(N)$, which is impossible because $N\cap K$ is not
+$\tau$-torsion. Then
+\[
+  [N+K]/K\cong N/[N\cap K]
+\]
+is $\tau$-torsion. Also $N'/[N+K]$ is a homomorphic image of $N'/N$
+and hence is $\tau$-torsion. Thus $N'/K$ is $\tau$-torsion, so $K$
+is $\tau$-dense in $N'$. This proves that $N'$ is $\tau$-simple.
+
+Conversely, assume that $N'$ is $\tau$-simple. Then $N'$ is not
+$\tau$-torsion, and the exact sequence
+\[
+  (0)\to N\to N'\to N'/N\to (0),
+\]
+with $N'/N$ $\tau$-torsion, implies that $N$ is not $\tau$-torsion.
+Let $K$ be a proper submodule of $N$. If $K\subseteq T_\tau(N)$, then
+$K$ is $\tau$-pure in $N$ exactly when $K=T_\tau(N)$. If $K$ is not
+$\tau$-torsion, then by $\tau$-simplicity of $N'$ we see that
+$N'/K$ is $\tau$-torsion, and hence so is $N/K$. Thus $K$ is
+$\tau$-dense in $N$, proving that $N$ is $\tau$-simple.
+\end{proof}
+
+\begin{corollary}[Golan 14.5]
+\label{cor:14.5}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. A submodule of
+a $\tau$-torsionfree left $R$-module $M$ is $\tau$-cocritical if and
+only if its $\tau$-purification in $M$ is $\tau$-cocritical.
+\end{corollary}
+
+\begin{proof}
+This is an immediate consequence of Proposition \ref{prop:14.4}.
+\end{proof}
+
+\begin{corollary}[Golan 14.6]
+\label{cor:14.6}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $M$ be a
+left $R$-module having a $\tau$-simple submodule $N$. If $K$ is a
+submodule of $N$ which is not $\tau$-torsion, then the
+$\tau$-purification of $N$ in $M$ and the $\tau$-purification of $K$
+in $M$ are equal.
+\end{corollary}
+
+\begin{proof}
+By Proposition \ref{prop:14.4}, the $\tau$-purification of $N$ in $M$
+is again $\tau$-simple. So we may assume that $N$ is $\tau$-pure in
+$M$. The $\tau$-purification $K'$ of $K$ in $M$ is a $\tau$-pure
+submodule of $N$. Since $N$ is $\tau$-simple, $K'=T_\tau(N)$ or
+$K'=N$. The first alternative is impossible because $K$ is not
+$\tau$-torsion. Thus $K'=N$.
+\end{proof}
+
+\begin{example}[Golan 14.7, M. Teply]
+\label{ex:14.7}
+While every $\tau$-cocritical left $R$-module is uniform, the
+converse fails. Let $F$ be a field and let $X$ be an indeterminate
+over $F$. Set $R=F[X]$ and let $I=RX^2$. Direct computation shows
+that $R/I$ is a uniform left $R$-module but is not $\tau$-cocritical
+for any torsion theory $\tau$ on $R$-$\mathbf{Mod}$.
+\end{example}
+
+\begin{proposition}[Golan 14.8]
+\label{prop:14.8}
+If $\tau$ is a jansian torsion theory, then every $\tau$-cocritical
+left $R$-module has a simple submodule.
+\end{proposition}
+
+\begin{proof}
+Let $M$ be a $\tau$-cocritical left $R$-module. Then $M$ is
+$\tau$-torsionfree, so $L_\tau(R)M\neq0$; otherwise $M$ would be
+$\tau$-torsion by Proposition 4.17 of
+\cite[Chapter 4]{Golan1986}. Let $N$ be a nonzero submodule of
+$L_\tau(R)M$. Since $M$ is $\tau$-cocritical, $M/N$ is
+$\tau$-torsion. Hence $L_\tau(R)[L_\tau(R)M/N]=0$. Because
+$L_\tau(R)$ is idempotent,
+\[
+  L_\tau(R)M/N=L_\tau(R)^2M/N=0,
+\]
+so $N=L_\tau(R)M$. Therefore $L_\tau(R)M$ is a simple submodule of
+$M$.
+\end{proof}
+
+\begin{proposition}[Golan 14.9]
+\label{prop:14.9}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $M$ be
+a $\tau$-injective $\tau$-cocritical left $R$-module. Then $M$ is the
+$\tau$-injective hull of each of its nonzero submodules.
+\end{proposition}
+
+\begin{proof}
+If $N$ is a nonzero submodule of $M$, then surely
+$E_\tau(N)\subseteq M$. Moreover, $M$ is uniform by Proposition
+\ref{prop:14.3}. Therefore $E(M)=E(N)$. Since $N$ is $\tau$-dense
+in $M$, we have
+\[
+  M/N\subseteq T_\tau(E(M)/N)=T_\tau(E(N)/N)=E_\tau(N)/N.
+\]
+Hence $M\subseteq E_\tau(N)$, proving equality.
+\end{proof}
+
+\begin{proposition}[Golan 14.10]
+\label{prop:14.10}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let
+$\{M_i\mid i\in\Omega\}$ be a set of $\tau$-cocritical submodules of
+$M$ such that $\sum_{i\in\Omega}M_i$ is $\tau$-dense in $M$. If $N$
+is a $\tau$-pure submodule of $M$, then there exists a subset
+$\Lambda$ of $\Omega$ such that:
+\begin{enumerate}[label=(\arabic*)]
+  \item The sum $\sum_{i\in\Lambda}M_i$ is direct; and
+  \item $N\oplus[\bigoplus_{i\in\Lambda}M_i]$ is $\tau$-dense in
+  $M$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+If $N=M$, we are done with $\Lambda=\varnothing$. Thus we may assume
+that $N$ is a proper submodule of $M$. Consider the family
+$\mathcal{A}$ of all subsets $\Lambda$ of $\Omega$ such that
+$\sum_{i\in\Lambda}M_i$ is direct and
+$N\cap[\sum_{i\in\Lambda}M_i]=0$. This family is nonempty since it
+contains $\varnothing$. It is partially ordered by inclusion. If
+$\{\Lambda_k\}$ is a chain of elements of $\mathcal{A}$, then
+$\bigcup_k\Lambda_k$ belongs to $\mathcal{A}$. By Zorn's Lemma,
+$\mathcal{A}$ has a maximal element $\Lambda$.
+
+We show that $N\oplus[\bigoplus_{i\in\Lambda}M_i]$ is $\tau$-dense
+in $M$. Suppose not. For $i\notin\Lambda$, the intersection
+$M_i\cap[N+\sum_{j\in\Lambda}M_j]$ is either zero or all of $M_i$.
+Indeed, $M_i$ is $\tau$-cocritical, $N$ is $\tau$-pure, and
+$\sum_{j\in\Lambda}M_j$ is a direct sum of $\tau$-cocritical
+submodules. By Proposition \ref{prop:14.13} below, a nonzero
+intersection would equal $M_i$. If this intersection were zero for
+some $i\notin\Lambda$, we could add $i$ to $\Lambda$, contradicting
+maximality. Hence $M_i\subseteq N+\sum_{j\in\Lambda}M_j$ for every
+$i\notin\Lambda$. Thus
+\[
+  \sum_{i\in\Omega}M_i\subseteq N+\sum_{j\in\Lambda}M_j,
+\]
+and since the left-hand sum is $\tau$-dense in $M$, so is the
+right-hand sum. Therefore (2) holds, and (1) holds by construction.
+\end{proof}
+
+\begin{proposition}[Golan 14.11]
+\label{prop:14.11}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let
+$M=\sum_{i\in\Omega}M_i$, where each $M_i$ is a $\tau$-injective
+$\tau$-cocritical left $R$-module. Then there exists a subset
+$\Lambda$ of $\Omega$ such that
+$M=\bigoplus_{i\in\Lambda}M_i$.
+\end{proposition}
+
+\begin{proof}
+Let $\{M_j\mid j\in\Lambda\}$ be a maximal independent subset of
+$\{M_i\mid i\in\Omega\}$. For each element $i$ of $\Omega$, the set
+$M_i\cap[\bigoplus_{j\in\Lambda}M_j]$ contains a nonzero element $x$:
+otherwise $i\notin\Lambda$ and we could enlarge the independent
+family. There exists a finite subset $\Lambda'$ of $\Lambda$ such
+that $E_\tau(Rx)\subseteq\bigoplus_{j\in\Lambda'}M_j$. But $x$ is
+an element of $M_i$, and $M_i$ is the $\tau$-injective hull of $Rx$
+by Proposition \ref{prop:14.9}. Therefore
+$M_i\subseteq\bigoplus_{j\in\Lambda'}M_j$. Thus
+$M_i\subseteq\bigoplus_{j\in\Lambda}M_j$ for every $i$, proving the
+equality.
+\end{proof}
+
+\begin{proposition}[Golan 14.12]
+\label{prop:14.12}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $M$ be
+a nonzero uniform left $R$-module. If $M$ has a $\tau$-cocritical
+submodule, then $M$ has a unique maximal $\tau$-cocritical submodule.
+\end{proposition}
+
+\begin{proof}
+Let $\{M_i\mid 1\leq i\leq n\}$ be the set of all
+$\tau$-cocritical submodules of $M$, where $n$ is some possibly
+infinite ordinal, and let $W=\sum M_i$. We show that $W$ is
+$\tau$-cocritical by transfinite induction on $n$. If $n=1$ the
+result is trivial. Assume that $n>1$ and that
+$M'=\sum_{i<n}M_i$ is $\tau$-cocritical. If $M_n\subseteq M'$, then
+$W=M'$ and $W$ is $\tau$-cocritical. Assume that this is not the
+case. Since $M$ is uniform and has a $\tau$-cocritical submodule, it
+follows that $M$ is $\tau$-torsionfree, and in particular $W$ is
+$\tau$-torsionfree. Let $N$ be a nonzero submodule of $W$. Then
+\[
+  [M'+N]/N\cong M'/[N\cap M'].
+\]
+Since $M$ is uniform, $N\cap M'\neq0$, and so
+$M'/[N\cap M']$ is $\tau$-torsion. Also
+\[
+  W/[M'+N]=[(M'+N)+M_n]/[M'+N]\cong M_n/[(M'+N)\cap M_n],
+\]
+and $(M'+N)\cap M_n\neq0$. Therefore $W/[M'+N]$ is
+$\tau$-torsion. The exact sequence
+\[
+  (0)\to [M'+N]/N\to W/N\to W/[M'+N]\to (0)
+\]
+is exact, so $W/N$ is $\tau$-torsion. Therefore $W$ is
+$\tau$-cocritical.
+\end{proof}
+
+\begin{proposition}[Golan 14.13]
+\label{prop:14.13}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. If $K$ is a
+$\tau$-simple submodule of a left $R$-module $M$ and $N$ is a
+$\tau$-pure submodule of $M$, then either $K\cap N$ is $\tau$-torsion
+or $K\subseteq N$.
+\end{proposition}
+
+\begin{proof}
+Assume that $K\cap N$ is not $\tau$-torsion. Then $K\cap N$ is
+$\tau$-dense in $K$, because $K$ is $\tau$-simple. Indeed, if it
+were not dense, its preimage of the torsion submodule of
+$K/(K\cap N)$ would be a proper $\tau$-pure submodule of $K$. It
+would strictly contain $K\cap N$, hence equal $T_\tau(K)$, which is
+impossible. Also
+\[
+  [K+N]/N\cong K/[K\cap N],
+\]
+so $N$ is $\tau$-dense in $K+N$. It is also $\tau$-pure there since
+it is $\tau$-pure in $M$. Thus $K+N=N$, and so $K\subseteq N$.
+\end{proof}
+
+\lean{TorsionBook.Chapter14.tauSimple_inter_eq_torsion_or_le}
+\leancaption{Lean proof of Proposition~\ref{prop:14.13}}
+\begin{leancode}
+-- Lean proof of Proposition 14.13
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 14 of the torsion-theories rewrite: relatively simple and
+cocritical modules. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter14
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A module `M` is τ-torsionfree when nonzero elements of `M` are
+separated by maps to `E`. -/
+def IsTauTorsionFree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ∃ f : M →ₗ[R] E, f m ≠ 0
+
+/-- The τ-torsion submodule `T_τ(M)`: the intersection of the kernels of
+all linear maps from `M` to `E` (Proposition 3.11). -/
+def TorsionPart (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Submodule R M :=
+  ⨅ (f : M →ₗ[R] E), LinearMap.ker f
+
+/-- A submodule `N` of `M` is τ-pure when `M / N` is τ-torsionfree. -/
+def IsTauPure (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    {M : Type u} [AddCommGroup M] [Module R M] (N : Submodule R M) : Prop :=
+  IsTauTorsionFree R E (M ⧸ N)
+
+/-- `M` is τ-simple when it is not τ-torsion and `T_τ(M)` is its unique
+proper τ-pure submodule. -/
+def IsTauSimple (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ¬ IsTauTorsion R E M ∧
+    ∀ P : Submodule R M, IsTauPure R E P →
+      P = TorsionPart R E M ∨ P = ⊤
+
+/-- `M` is τ-cocritical when it is τ-simple and τ-torsionfree. -/
+def IsTauCocritical (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  IsTauSimple R E M ∧ IsTauTorsionFree R E M
+
+/-- An element lies in `T_τ(M)` exactly when every map `M → E` kills it. -/
+theorem mem_torsionPart {E M : Type u} [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] {m : M} :
+    m ∈ TorsionPart R E M ↔ ∀ f : M →ₗ[R] E, f m = 0 := by
+  rw [TorsionPart, Submodule.mem_iInf]
+  constructor
+  · intro h f
+    exact LinearMap.mem_ker.mp (h f)
+  · intro h f
+    exact LinearMap.mem_ker.mpr (h f)
+
+/-- Every τ-torsion submodule of `M` lies in `T_τ(M)`. -/
+theorem le_torsionPart_of_isTauTorsion {E M : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup M] [Module R M]
+    (N : Submodule R M) (hN : IsTauTorsion R E N) :
+    N ≤ TorsionPart R E M := by
+  intro x hx
+  rw [mem_torsionPart]
+  intro f
+  have hres : f.comp N.subtype = 0 := hN (f.comp N.subtype)
+  have hx' := LinearMap.congr_fun hres ⟨x, hx⟩
+  change f x = 0 at hx'
+  exact hx'
+
+/-- `T_τ(M)` is τ-torsion when `E` is injective. -/
+theorem isTauTorsion_torsionPart {E M : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup M] [Module R M]
+    (hE : Module.Injective R E) :
+    IsTauTorsion R E (TorsionPart R E M) := by
+  intro f
+  obtain ⟨g, hg⟩ := hE.out (TorsionPart R E M).subtype
+    (TorsionPart R E M).subtype_injective f
+  apply LinearMap.ext
+  intro x
+  have hx : g (x : M) = f x := hg x
+  have hmem : (x : M) ∈ TorsionPart R E M := x.2
+  rw [mem_torsionPart] at hmem
+  have hzero := hmem g
+  rw [← hx]
+  exact hzero
+
+/-- A submodule of a τ-torsionfree module is τ-torsionfree. -/
+theorem isTauTorsionFree_submodule {E M : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup M] [Module R M]
+    (S : Submodule R M) (h : IsTauTorsionFree R E M) :
+    IsTauTorsionFree R E S := by
+  intro x hx
+  have hxM : (x : M) ≠ 0 := by
+    intro h0
+    apply hx
+    exact Subtype.ext h0
+  obtain ⟨f, hf⟩ := h (x : M) hxM
+  refine ⟨f.comp S.subtype, ?_⟩
+  change f x ≠ 0
+  exact hf
+
+/-- τ-torsion is preserved by linear isomorphisms. -/
+theorem isTauTorsion_of_linearEquiv {E A B : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup A] [Module R A]
+    [AddCommGroup B] [Module R B] (e : A ≃ₗ[R] B)
+    (hA : IsTauTorsion R E A) : IsTauTorsion R E B := by
+  intro g
+  apply LinearMap.ext
+  intro b
+  have h := LinearMap.congr_fun (hA (g.comp e.toLinearMap)) (e.symm b)
+  rw [LinearMap.comp_apply] at h
+  change g (e (e.symm b)) = 0 at h
+  rw [LinearEquiv.apply_symm_apply] at h
+  exact h
+
+/-- Proposition 14.13: if `K` is a τ-simple submodule of `M` and `N` is
+a τ-pure submodule of `M`, then `K ∩ N` is τ-torsion or `K ⊆ N`. -/
+theorem tauSimple_inter_eq_torsion_or_le {E M : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup M] [Module R M]
+    (hE : Module.Injective R E) (K N : Submodule R M)
+    (hK : IsTauSimple R E K) (hNpure : IsTauPure R E N) :
+    IsTauTorsion R E ↥(K ⊓ N) ∨ K ≤ N := by
+  let S : Submodule R K := N.comap K.subtype
+  have hSpure : IsTauPure R E S := by
+    intro z hz
+    obtain ⟨x, rfl⟩ := Submodule.mkQ_surjective S z
+    have hxnotS : x ∉ S := by
+      intro hmem
+      apply hz
+      rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
+      exact hmem
+    have hxN : (x : M) ∉ N := hxnotS
+    obtain ⟨g, hg⟩ := hNpure (N.mkQ (x : M))
+      (by
+        intro h0
+        apply hxN
+        rw [Submodule.mkQ_apply] at h0
+        exact (Submodule.Quotient.mk_eq_zero (p := N)).mp h0)
+    let h : (K ⧸ S) →ₗ[R] M ⧸ N :=
+      S.liftQ (N.mkQ.comp K.subtype) (by
+        intro y hy
+        rw [LinearMap.mem_ker]
+        change N.mkQ (y : M) = 0
+        rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
+        exact hy)
+    refine ⟨g.comp h, ?_⟩
+    have hz' : h (Submodule.Quotient.mk x) = N.mkQ (x : M) := by
+      change (N.mkQ.comp K.subtype) x = N.mkQ (x : M)
+      rfl
+    change g (h (Submodule.Quotient.mk x)) ≠ 0
+    rw [hz']
+    exact hg
+  have hCases := hK.2 S hSpure
+  rcases hCases with hSpart | hStop
+  · left
+    have hStors : IsTauTorsion R E S := by
+      rw [hSpart]
+      exact isTauTorsion_torsionPart hE
+    let e : S ≃ₗ[R] (K ⊓ N : Submodule R M) := by
+      let f : S →ₗ[R] (K ⊓ N : Submodule R M) :=
+        LinearMap.codRestrict (K ⊓ N)
+          (K.subtype.comp S.subtype) (by
+            intro y
+            exact ⟨y.1.2, y.2⟩)
+      have hf : Function.Bijective f := by
+        constructor
+        · intro a b hab
+          apply Subtype.ext
+          apply Subtype.ext
+          have hv := congrArg (fun z : (K ⊓ N : Submodule R M) => (z : M)) hab
+          exact hv
+        · intro y
+          refine ⟨⟨⟨y.1, y.2.1⟩, y.2.2⟩, ?_⟩
+          apply Subtype.ext
+          rfl
+      exact LinearEquiv.ofBijective f hf
+    exact isTauTorsion_of_linearEquiv e hStors
+  · right
+    intro m hm
+    have hx : (⟨m, hm⟩ : K) ∈ S := by
+      rw [hStop]
+      exact Submodule.mem_top
+    exact hx
+
+end TorsionBook.Chapter14
+\end{leancode}
+\lean{TorsionBook.Chapter14.IsTauSimple}
+\leancaption{Lean definition: $\tau$-simple module}
+\begin{leancode}
+-- Lean definition of a tau-simple module
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 14 of the torsion-theories rewrite: relatively simple and
+cocritical modules. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter14
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A module `M` is τ-torsionfree when nonzero elements of `M` are
+separated by maps to `E`. -/
+def IsTauTorsionFree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ∃ f : M →ₗ[R] E, f m ≠ 0
+
+/-- The τ-torsion submodule `T_τ(M)`: the intersection of the kernels of
+all linear maps from `M` to `E` (Proposition 3.11). -/
+def TorsionPart (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Submodule R M :=
+  ⨅ (f : M →ₗ[R] E), LinearMap.ker f
+
+/-- A submodule `N` of `M` is τ-pure when `M / N` is τ-torsionfree. -/
+def IsTauPure (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    {M : Type u} [AddCommGroup M] [Module R M] (N : Submodule R M) : Prop :=
+  IsTauTorsionFree R E (M ⧸ N)
+
+/-- `M` is τ-simple when it is not τ-torsion and `T_τ(M)` is its unique
+proper τ-pure submodule. -/
+def IsTauSimple (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ¬ IsTauTorsion R E M ∧
+    ∀ P : Submodule R M, IsTauPure R E P →
+      P = TorsionPart R E M ∨ P = ⊤
+
+end TorsionBook.Chapter14
+\end{leancode}
+\lean{TorsionBook.Chapter14.IsTauCocritical}
+\leancaption{Lean definition: $\tau$-cocritical module}
+\begin{leancode}
+-- Lean definition of a tau-cocritical module
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 14 of the torsion-theories rewrite: relatively simple and
+cocritical modules. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter14
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A module `M` is τ-torsionfree when nonzero elements of `M` are
+separated by maps to `E`. -/
+def IsTauTorsionFree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ∃ f : M →ₗ[R] E, f m ≠ 0
+
+/-- The τ-torsion submodule `T_τ(M)`: the intersection of the kernels of
+all linear maps from `M` to `E` (Proposition 3.11). -/
+def TorsionPart (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Submodule R M :=
+  ⨅ (f : M →ₗ[R] E), LinearMap.ker f
+
+/-- A submodule `N` of `M` is τ-pure when `M / N` is τ-torsionfree. -/
+def IsTauPure (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    {M : Type u} [AddCommGroup M] [Module R M] (N : Submodule R M) : Prop :=
+  IsTauTorsionFree R E (M ⧸ N)
+
+/-- `M` is τ-simple when it is not τ-torsion and `T_τ(M)` is its unique
+proper τ-pure submodule. -/
+def IsTauSimple (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ¬ IsTauTorsion R E M ∧
+    ∀ P : Submodule R M, IsTauPure R E P →
+      P = TorsionPart R E M ∨ P = ⊤
+
+/-- `M` is τ-cocritical when it is τ-simple and τ-torsionfree. -/
+def IsTauCocritical (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  IsTauSimple R E M ∧ IsTauTorsionFree R E M
+
+end TorsionBook.Chapter14
+\end{leancode}
+\lean{TorsionBook.Chapter14.TorsionPart}
+\leancaption{Lean definition: the $\tau$-torsion submodule $T_\tau(M)$}
+\begin{leancode}
+-- Lean definition of the tau-torsion submodule
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 14 of the torsion-theories rewrite: relatively simple and
+cocritical modules. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter14
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A module `M` is τ-torsionfree when nonzero elements of `M` are
+separated by maps to `E`. -/
+def IsTauTorsionFree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ∃ f : M →ₗ[R] E, f m ≠ 0
+
+/-- The τ-torsion submodule `T_τ(M)`: the intersection of the kernels of
+all linear maps from `M` to `E` (Proposition 3.11). -/
+def TorsionPart (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Submodule R M :=
+  ⨅ (f : M →ₗ[R] E), LinearMap.ker f
+
+end TorsionBook.Chapter14
+\end{leancode}
+\lean{TorsionBook.Chapter14.mem_torsionPart}
+\leancaption{Lean proof that $T_\tau(M)$ is the intersection of the kernels of maps to $E$}
+\begin{leancode}
+-- Lean proof for membership in the tau-torsion submodule
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 14 of the torsion-theories rewrite: relatively simple and
+cocritical modules. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter14
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A module `M` is τ-torsionfree when nonzero elements of `M` are
+separated by maps to `E`. -/
+def IsTauTorsionFree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ∃ f : M →ₗ[R] E, f m ≠ 0
+
+/-- The τ-torsion submodule `T_τ(M)`: the intersection of the kernels of
+all linear maps from `M` to `E` (Proposition 3.11). -/
+def TorsionPart (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Submodule R M :=
+  ⨅ (f : M →ₗ[R] E), LinearMap.ker f
+
+/-- A submodule `N` of `M` is τ-pure when `M / N` is τ-torsionfree. -/
+def IsTauPure (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    {M : Type u} [AddCommGroup M] [Module R M] (N : Submodule R M) : Prop :=
+  IsTauTorsionFree R E (M ⧸ N)
+
+/-- `M` is τ-simple when it is not τ-torsion and `T_τ(M)` is its unique
+proper τ-pure submodule. -/
+def IsTauSimple (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ¬ IsTauTorsion R E M ∧
+    ∀ P : Submodule R M, IsTauPure R E P →
+      P = TorsionPart R E M ∨ P = ⊤
+
+/-- `M` is τ-cocritical when it is τ-simple and τ-torsionfree. -/
+def IsTauCocritical (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  IsTauSimple R E M ∧ IsTauTorsionFree R E M
+
+/-- An element lies in `T_τ(M)` exactly when every map `M → E` kills it. -/
+theorem mem_torsionPart {E M : Type u} [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] {m : M} :
+    m ∈ TorsionPart R E M ↔ ∀ f : M →ₗ[R] E, f m = 0 := by
+  rw [TorsionPart, Submodule.mem_iInf]
+  constructor
+  · intro h f
+    exact LinearMap.mem_ker.mp (h f)
+  · intro h f
+    exact LinearMap.mem_ker.mpr (h f)
+
+end TorsionBook.Chapter14
+\end{leancode}
+\lean{TorsionBook.Chapter14.le_torsionPart_of_isTauTorsion}
+\leancaption{Lean proof that every $\tau$-torsion submodule lies in $T_\tau(M)$}
+\begin{leancode}
+-- Lean proof that tau-torsion submodules lie in T_tau(M)
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 14 of the torsion-theories rewrite: relatively simple and
+cocritical modules. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter14
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A module `M` is τ-torsionfree when nonzero elements of `M` are
+separated by maps to `E`. -/
+def IsTauTorsionFree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ∃ f : M →ₗ[R] E, f m ≠ 0
+
+/-- The τ-torsion submodule `T_τ(M)`: the intersection of the kernels of
+all linear maps from `M` to `E` (Proposition 3.11). -/
+def TorsionPart (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Submodule R M :=
+  ⨅ (f : M →ₗ[R] E), LinearMap.ker f
+
+/-- A submodule `N` of `M` is τ-pure when `M / N` is τ-torsionfree. -/
+def IsTauPure (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    {M : Type u} [AddCommGroup M] [Module R M] (N : Submodule R M) : Prop :=
+  IsTauTorsionFree R E (M ⧸ N)
+
+/-- `M` is τ-simple when it is not τ-torsion and `T_τ(M)` is its unique
+proper τ-pure submodule. -/
+def IsTauSimple (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ¬ IsTauTorsion R E M ∧
+    ∀ P : Submodule R M, IsTauPure R E P →
+      P = TorsionPart R E M ∨ P = ⊤
+
+/-- `M` is τ-cocritical when it is τ-simple and τ-torsionfree. -/
+def IsTauCocritical (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  IsTauSimple R E M ∧ IsTauTorsionFree R E M
+
+/-- An element lies in `T_τ(M)` exactly when every map `M → E` kills it. -/
+theorem mem_torsionPart {E M : Type u} [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] {m : M} :
+    m ∈ TorsionPart R E M ↔ ∀ f : M →ₗ[R] E, f m = 0 := by
+  rw [TorsionPart, Submodule.mem_iInf]
+  constructor
+  · intro h f
+    exact LinearMap.mem_ker.mp (h f)
+  · intro h f
+    exact LinearMap.mem_ker.mpr (h f)
+
+/-- Every τ-torsion submodule of `M` lies in `T_τ(M)`. -/
+theorem le_torsionPart_of_isTauTorsion {E M : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup M] [Module R M]
+    (N : Submodule R M) (hN : IsTauTorsion R E N) :
+    N ≤ TorsionPart R E M := by
+  intro x hx
+  rw [mem_torsionPart]
+  intro f
+  have hres : f.comp N.subtype = 0 := hN (f.comp N.subtype)
+  have hx' := LinearMap.congr_fun hres ⟨x, hx⟩
+  change f x = 0 at hx'
+  exact hx'
+
+end TorsionBook.Chapter14
+\end{leancode}
+\lean{TorsionBook.Chapter14.isTauTorsion_torsionPart}
+\leancaption{Lean proof that $T_\tau(M)$ is $\tau$-torsion when $E$ is injective}
+\begin{leancode}
+-- Lean proof that the tau-torsion submodule is tau-torsion
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 14 of the torsion-theories rewrite: relatively simple and
+cocritical modules. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter14
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A module `M` is τ-torsionfree when nonzero elements of `M` are
+separated by maps to `E`. -/
+def IsTauTorsionFree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ∃ f : M →ₗ[R] E, f m ≠ 0
+
+/-- The τ-torsion submodule `T_τ(M)`: the intersection of the kernels of
+all linear maps from `M` to `E` (Proposition 3.11). -/
+def TorsionPart (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Submodule R M :=
+  ⨅ (f : M →ₗ[R] E), LinearMap.ker f
+
+/-- A submodule `N` of `M` is τ-pure when `M / N` is τ-torsionfree. -/
+def IsTauPure (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    {M : Type u} [AddCommGroup M] [Module R M] (N : Submodule R M) : Prop :=
+  IsTauTorsionFree R E (M ⧸ N)
+
+/-- `M` is τ-simple when it is not τ-torsion and `T_τ(M)` is its unique
+proper τ-pure submodule. -/
+def IsTauSimple (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ¬ IsTauTorsion R E M ∧
+    ∀ P : Submodule R M, IsTauPure R E P →
+      P = TorsionPart R E M ∨ P = ⊤
+
+/-- `M` is τ-cocritical when it is τ-simple and τ-torsionfree. -/
+def IsTauCocritical (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  IsTauSimple R E M ∧ IsTauTorsionFree R E M
+
+/-- An element lies in `T_τ(M)` exactly when every map `M → E` kills it. -/
+theorem mem_torsionPart {E M : Type u} [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] {m : M} :
+    m ∈ TorsionPart R E M ↔ ∀ f : M →ₗ[R] E, f m = 0 := by
+  rw [TorsionPart, Submodule.mem_iInf]
+  constructor
+  · intro h f
+    exact LinearMap.mem_ker.mp (h f)
+  · intro h f
+    exact LinearMap.mem_ker.mpr (h f)
+
+/-- Every τ-torsion submodule of `M` lies in `T_τ(M)`. -/
+theorem le_torsionPart_of_isTauTorsion {E M : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup M] [Module R M]
+    (N : Submodule R M) (hN : IsTauTorsion R E N) :
+    N ≤ TorsionPart R E M := by
+  intro x hx
+  rw [mem_torsionPart]
+  intro f
+  have hres : f.comp N.subtype = 0 := hN (f.comp N.subtype)
+  have hx' := LinearMap.congr_fun hres ⟨x, hx⟩
+  change f x = 0 at hx'
+  exact hx'
+
+/-- `T_τ(M)` is τ-torsion when `E` is injective. -/
+theorem isTauTorsion_torsionPart {E M : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup M] [Module R M]
+    (hE : Module.Injective R E) :
+    IsTauTorsion R E (TorsionPart R E M) := by
+  intro f
+  obtain ⟨g, hg⟩ := hE.out (TorsionPart R E M).subtype
+    (TorsionPart R E M).subtype_injective f
+  apply LinearMap.ext
+  intro x
+  have hx : g (x : M) = f x := hg x
+  have hmem : (x : M) ∈ TorsionPart R E M := x.2
+  rw [mem_torsionPart] at hmem
+  have hzero := hmem g
+  rw [← hx]
+  exact hzero
+
+end TorsionBook.Chapter14
+\end{leancode}
+\lean{TorsionBook.Chapter14.isTauTorsionFree_submodule}
+\leancaption{Lean proof that submodules of $\tau$-torsionfree modules are $\tau$-torsionfree}
+\begin{leancode}
+-- Lean proof that submodules of tau-torsionfree modules are tau-torsionfree
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 14 of the torsion-theories rewrite: relatively simple and
+cocritical modules. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter14
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A module `M` is τ-torsionfree when nonzero elements of `M` are
+separated by maps to `E`. -/
+def IsTauTorsionFree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ∃ f : M →ₗ[R] E, f m ≠ 0
+
+/-- The τ-torsion submodule `T_τ(M)`: the intersection of the kernels of
+all linear maps from `M` to `E` (Proposition 3.11). -/
+def TorsionPart (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Submodule R M :=
+  ⨅ (f : M →ₗ[R] E), LinearMap.ker f
+
+/-- A submodule `N` of `M` is τ-pure when `M / N` is τ-torsionfree. -/
+def IsTauPure (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    {M : Type u} [AddCommGroup M] [Module R M] (N : Submodule R M) : Prop :=
+  IsTauTorsionFree R E (M ⧸ N)
+
+/-- `M` is τ-simple when it is not τ-torsion and `T_τ(M)` is its unique
+proper τ-pure submodule. -/
+def IsTauSimple (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ¬ IsTauTorsion R E M ∧
+    ∀ P : Submodule R M, IsTauPure R E P →
+      P = TorsionPart R E M ∨ P = ⊤
+
+/-- `M` is τ-cocritical when it is τ-simple and τ-torsionfree. -/
+def IsTauCocritical (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  IsTauSimple R E M ∧ IsTauTorsionFree R E M
+
+/-- An element lies in `T_τ(M)` exactly when every map `M → E` kills it. -/
+theorem mem_torsionPart {E M : Type u} [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] {m : M} :
+    m ∈ TorsionPart R E M ↔ ∀ f : M →ₗ[R] E, f m = 0 := by
+  rw [TorsionPart, Submodule.mem_iInf]
+  constructor
+  · intro h f
+    exact LinearMap.mem_ker.mp (h f)
+  · intro h f
+    exact LinearMap.mem_ker.mpr (h f)
+
+/-- Every τ-torsion submodule of `M` lies in `T_τ(M)`. -/
+theorem le_torsionPart_of_isTauTorsion {E M : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup M] [Module R M]
+    (N : Submodule R M) (hN : IsTauTorsion R E N) :
+    N ≤ TorsionPart R E M := by
+  intro x hx
+  rw [mem_torsionPart]
+  intro f
+  have hres : f.comp N.subtype = 0 := hN (f.comp N.subtype)
+  have hx' := LinearMap.congr_fun hres ⟨x, hx⟩
+  change f x = 0 at hx'
+  exact hx'
+
+/-- `T_τ(M)` is τ-torsion when `E` is injective. -/
+theorem isTauTorsion_torsionPart {E M : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup M] [Module R M]
+    (hE : Module.Injective R E) :
+    IsTauTorsion R E (TorsionPart R E M) := by
+  intro f
+  obtain ⟨g, hg⟩ := hE.out (TorsionPart R E M).subtype
+    (TorsionPart R E M).subtype_injective f
+  apply LinearMap.ext
+  intro x
+  have hx : g (x : M) = f x := hg x
+  have hmem : (x : M) ∈ TorsionPart R E M := x.2
+  rw [mem_torsionPart] at hmem
+  have hzero := hmem g
+  rw [← hx]
+  exact hzero
+
+/-- A submodule of a τ-torsionfree module is τ-torsionfree. -/
+theorem isTauTorsionFree_submodule {E M : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup M] [Module R M]
+    (S : Submodule R M) (h : IsTauTorsionFree R E M) :
+    IsTauTorsionFree R E S := by
+  intro x hx
+  have hxM : (x : M) ≠ 0 := by
+    intro h0
+    apply hx
+    exact Subtype.ext h0
+  obtain ⟨f, hf⟩ := h (x : M) hxM
+  refine ⟨f.comp S.subtype, ?_⟩
+  change f x ≠ 0
+  exact hf
+
+end TorsionBook.Chapter14
+\end{leancode}
+\lean{TorsionBook.Chapter14.isTauTorsion_of_linearEquiv}
+\leancaption{Lean proof that $\tau$-torsion is preserved by linear isomorphisms}
+\begin{leancode}
+-- Lean proof that tau-torsion is preserved by linear isomorphisms
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 14 of the torsion-theories rewrite: relatively simple and
+cocritical modules. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter14
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A module `M` is τ-torsionfree when nonzero elements of `M` are
+separated by maps to `E`. -/
+def IsTauTorsionFree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ∃ f : M →ₗ[R] E, f m ≠ 0
+
+/-- The τ-torsion submodule `T_τ(M)`: the intersection of the kernels of
+all linear maps from `M` to `E` (Proposition 3.11). -/
+def TorsionPart (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Submodule R M :=
+  ⨅ (f : M →ₗ[R] E), LinearMap.ker f
+
+/-- A submodule `N` of `M` is τ-pure when `M / N` is τ-torsionfree. -/
+def IsTauPure (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    {M : Type u} [AddCommGroup M] [Module R M] (N : Submodule R M) : Prop :=
+  IsTauTorsionFree R E (M ⧸ N)
+
+/-- `M` is τ-simple when it is not τ-torsion and `T_τ(M)` is its unique
+proper τ-pure submodule. -/
+def IsTauSimple (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ¬ IsTauTorsion R E M ∧
+    ∀ P : Submodule R M, IsTauPure R E P →
+      P = TorsionPart R E M ∨ P = ⊤
+
+/-- `M` is τ-cocritical when it is τ-simple and τ-torsionfree. -/
+def IsTauCocritical (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  IsTauSimple R E M ∧ IsTauTorsionFree R E M
+
+/-- An element lies in `T_τ(M)` exactly when every map `M → E` kills it. -/
+theorem mem_torsionPart {E M : Type u} [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] {m : M} :
+    m ∈ TorsionPart R E M ↔ ∀ f : M →ₗ[R] E, f m = 0 := by
+  rw [TorsionPart, Submodule.mem_iInf]
+  constructor
+  · intro h f
+    exact LinearMap.mem_ker.mp (h f)
+  · intro h f
+    exact LinearMap.mem_ker.mpr (h f)
+
+/-- Every τ-torsion submodule of `M` lies in `T_τ(M)`. -/
+theorem le_torsionPart_of_isTauTorsion {E M : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup M] [Module R M]
+    (N : Submodule R M) (hN : IsTauTorsion R E N) :
+    N ≤ TorsionPart R E M := by
+  intro x hx
+  rw [mem_torsionPart]
+  intro f
+  have hres : f.comp N.subtype = 0 := hN (f.comp N.subtype)
+  have hx' := LinearMap.congr_fun hres ⟨x, hx⟩
+  change f x = 0 at hx'
+  exact hx'
+
+/-- `T_τ(M)` is τ-torsion when `E` is injective. -/
+theorem isTauTorsion_torsionPart {E M : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup M] [Module R M]
+    (hE : Module.Injective R E) :
+    IsTauTorsion R E (TorsionPart R E M) := by
+  intro f
+  obtain ⟨g, hg⟩ := hE.out (TorsionPart R E M).subtype
+    (TorsionPart R E M).subtype_injective f
+  apply LinearMap.ext
+  intro x
+  have hx : g (x : M) = f x := hg x
+  have hmem : (x : M) ∈ TorsionPart R E M := x.2
+  rw [mem_torsionPart] at hmem
+  have hzero := hmem g
+  rw [← hx]
+  exact hzero
+
+/-- A submodule of a τ-torsionfree module is τ-torsionfree. -/
+theorem isTauTorsionFree_submodule {E M : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup M] [Module R M]
+    (S : Submodule R M) (h : IsTauTorsionFree R E M) :
+    IsTauTorsionFree R E S := by
+  intro x hx
+  have hxM : (x : M) ≠ 0 := by
+    intro h0
+    apply hx
+    exact Subtype.ext h0
+  obtain ⟨f, hf⟩ := h (x : M) hxM
+  refine ⟨f.comp S.subtype, ?_⟩
+  change f x ≠ 0
+  exact hf
+
+/-- τ-torsion is preserved by linear isomorphisms. -/
+theorem isTauTorsion_of_linearEquiv {E A B : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup A] [Module R A]
+    [AddCommGroup B] [Module R B] (e : A ≃ₗ[R] B)
+    (hA : IsTauTorsion R E A) : IsTauTorsion R E B := by
+  intro g
+  apply LinearMap.ext
+  intro b
+  have h := LinearMap.congr_fun (hA (g.comp e.toLinearMap)) (e.symm b)
+  rw [LinearMap.comp_apply] at h
+  change g (e (e.symm b)) = 0 at h
+  rw [LinearEquiv.apply_symm_apply] at h
+  exact h
+
+end TorsionBook.Chapter14
+\end{leancode}
+
+In particular, if $K$ is a $\tau$-cocritical submodule of $M$ and
+$N$ is a $\tau$-pure submodule of $M$, then $K\cap N=0$ or
+$K\subseteq N$.
+
+\begin{proposition}[Golan 14.14]
+\label{prop:14.14}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. Let $M$ be a
+left $R$-module which is not $\tau$-torsion and which has a family of
+$\tau$-cocritical submodules whose sum is $\tau$-dense in $M$. If
+$N$ is a proper $\tau$-pure submodule of $M$, then there exists a set
+$\{K_i\mid i\in\Omega\}$ of $\tau$-cocritical submodules of $M$
+such that:
+\begin{enumerate}[label=(\arabic*)]
+  \item The sum $\sum_{i\in\Omega}K_i$ is direct;
+  \item If $K'$ is the $\tau$-purification of
+  $\bigoplus_{i\in\Omega}K_i$ in $M$, then
+  $N\cap K'=T_\tau(M)$;
+  \item $N+K'$ is $\tau$-dense in $M$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Since $M$ is not $\tau$-torsion, it has some $\tau$-cocritical
+submodules. If $K$ is such a submodule, then by Proposition
+\ref{prop:14.13}, $K\cap N=0$ or $K\cap N=K$. If every
+$\tau$-cocritical submodule of $M$ were contained in $N$, then
+$N=M$ because $N$ is $\tau$-pure in $M$, contradicting that $N$ is
+proper. Thus there exists a $\tau$-cocritical submodule $K$ of $M$
+with $K\cap N=0$.
+
+Let $\mathcal{A}$ be the family of all sets $\{K_j\}$ of submodules
+of $M$ satisfying conditions (1) and (2) of the proposition. This
+family is nonempty. Assume that $\{D_u\}$ is a chain in
+$\mathcal{A}$, where $D_u=\{K_j\mid j\in\Lambda(u)\}$ for each $u$
+and where $\Lambda(u)\cap\Lambda(u')=\varnothing$ for $u\neq u'$.
+Set $D=\bigcup D_u$ and $\Lambda=\bigcup\Lambda(u)$. We claim that
+$D$ is also a member of $\mathcal{A}$.
+
+Let $h\in\Lambda$, let $K''=\sum\{K_j\mid h\neq j\in\Lambda\}$, and
+let $K^*$ be the $\tau$-purification of $K''$ in $M$. If
+$0\neq x\in K_h\cap K^*$, then $I=(K'':x)$ is a $\tau$-dense left
+ideal of $R$. For each $a\in I$, we have $ax\in K''$, so there exist
+a finite subset $\{j(1),\dots,j(t)\}$ of $\Lambda\setminus\{h\}$ and
+elements $y_{j(i)}\in K_{j(i)}$ such that
+$ax=\sum y_{j(i)}$. Moreover, there exists an index $u$ such that
+$\{h,j(1),\dots,j(t)\}\subseteq\Lambda(u)$, so
+$ax\in K_h\cap(\sum K_{j(i)})=0$. Then $(0:x)\supseteq I$, so
+$x\in T_\tau(M)$. Since $x\in K_h$, this means that $K_h$ is not
+$\tau$-torsionfree, contradicting that $K_h$ is $\tau$-cocritical.
+Therefore $D$ satisfies (1).
+
+Now let $K'$ be the $\tau$-purification of
+$\bigoplus_{j\in\Lambda}K_j$ in $M$. If $0\neq x\in N\cap K'$, then
+$(\bigoplus_{j\in\Lambda}K_j:x)$ is a $\tau$-dense left ideal of
+$R$. Moreover,
+\[
+  \Bigl(\bigoplus_{j\in\Lambda}K_j:x\Bigr)
+  \subseteq (T_\tau(K'):x)
+\]
+since $\bigoplus_{j\in\Lambda}K_j$ is $\tau$-pure in $K'$. Thus
+$(T_\tau(K'):x)$ is $\tau$-dense in $R$, so
+$[Rx+T_\tau(K')]/T_\tau(K')$ is $\tau$-torsion. This implies that
+$x\in T_\tau(M)$, and so (2) holds. Thus $D$ is a member of
+$\mathcal{A}$.
+
+By Zorn's Lemma, $\mathcal{A}$ has a maximal member
+$\{K_i\mid i\in\Omega\}$. Let $K'$ be the $\tau$-purification of
+$\bigoplus_{i\in\Omega}K_i$ in $M$. If $N+K'$ is not $\tau$-dense
+in $M$, then there exists a $\tau$-cocritical submodule $K_0$ of $M$
+satisfying $(N+K')\cap K_0=0$. This implies that
+$\{K_i\mid i\in\Omega\}\cup\{K_0\}$ is a member of $\mathcal{A}$,
+contradicting maximality. Thus (3) is satisfied as well.
+\end{proof}
+
+\begin{proposition}[Golan 14.15]
+\label{prop:14.15}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $M$ be
+a left $R$-module which is not $\tau$-torsion and which has a family
+of $\tau$-cocritical submodules whose sum is $\tau$-dense in $M$.
+Then $\wp_\tau(M)$ is a complemented lattice.
+\end{proposition}
+
+\begin{proof}
+Here $\wp_\tau(M)$ is the lattice of $\tau$-pure submodules of $M$,
+with infimum given by intersection and supremum by $\tau$-purification
+of sums. Let $N$ be a $\tau$-pure submodule of $M$. Let $\bigoplus K_i$ be
+the submodule defined in Proposition \ref{prop:14.14}. Then its
+$\tau$-purification in $M$ is the complement of $N$ in
+$\wp_\tau(M)$.
+\end{proof}
+
+If $\tau\leq\sigma$ are torsion theories on $R$-$\mathbf{Mod}$, then
+it is easy to see that every $\tau$-simple left $R$-module is either
+$\sigma$-simple or $\sigma$-torsion. We also note the following
+result.
+
+\begin{proposition}[Golan 14.16]
+\label{prop:14.16}
+If $\tau\leq\sigma$ are torsion theories on $R$-$\mathbf{Mod}$ and
+if $M$ is a $\tau$-cocritical left $R$-module which is not
+$\sigma$-torsion, then $M$ is $\sigma$-cocritical.
+\end{proposition}
+
+\begin{proof}
+Suppose that $T_\sigma(M)\neq0$. Since $M$ is $\tau$-cocritical,
+every nonzero submodule of $M$ is $\tau$-dense, so
+$M/T_\sigma(M)$ is $\tau$-torsion. On the other hand,
+$M/T_\sigma(M)=U_\sigma(M)$ is $\sigma$-torsionfree, and hence
+$\tau$-torsionfree because $\tau\leq\sigma$. Thus
+$M/T_\sigma(M)$ is both $\tau$-torsion and $\tau$-torsionfree, so
+it is zero. This means that $M$ is $\sigma$-torsion, contrary to the
+hypothesis. Hence $T_\sigma(M)=0$, and $M$ is $\sigma$-torsionfree.
+
+If $N$ is a proper $\sigma$-pure submodule of $M$, then $M/N$ is
+$\sigma$-torsionfree and hence $\tau$-torsionfree. Since $M$ is
+$\tau$-cocritical, $N$ must be zero. Thus the only $\sigma$-pure
+submodules of $M$ are $0$ and $M$, and $M$ is $\sigma$-cocritical.
+\end{proof}
+
+\begin{proposition}[Golan 14.17]
+\label{prop:14.17}
+If $\tau$ and $\sigma$ are torsion theories on $R$-$\mathbf{Mod}$ and
+if $M$ is a $(\tau\wedge\sigma)$-cocritical left $R$-module, then $M$
+is either $\tau$-cocritical or $\sigma$-cocritical.
+\end{proposition}
+
+\begin{proof}
+By Proposition \ref{prop:14.3}, $M$ is uniform. If $M$ were neither
+$\tau$-torsionfree nor $\sigma$-torsionfree, then
+$T_\tau(M)\neq0$ and $T_\sigma(M)\neq0$. Their intersection is
+nonzero by uniformity, and it is a $(\tau\wedge\sigma)$-torsion
+submodule of $M$, contradicting that $M$ is
+$(\tau\wedge\sigma)$-cocritical. Thus $M$ is either
+$\tau$-torsionfree or $\sigma$-torsionfree. Say that $M$ is
+$\tau$-torsionfree. Since $M$ is nonzero, it is not $\tau$-torsion.
+As $\tau\wedge\sigma\leq\tau$, Proposition \ref{prop:14.16} shows
+that $M$ is $\tau$-cocritical.
+\end{proof}
+
+\section{Cocritical modules and endomorphism rings}
+\label{sec:14.2}
+
+\begin{proposition}[Golan 14.18]
+\label{prop:14.18}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. Let $M$ be a
+$\tau$-cocritical left $R$-module, let $N$ be a $\tau$-torsionfree
+quasi-injective left $R$-module, and let $S$ be the endomorphism ring
+of $N$. Then $\operatorname{Hom}_R(M,N)$ is a simple right
+$S$-module.
+\end{proposition}
+
+\begin{proof}
+Any nonzero element of $\operatorname{Hom}_R(M,N)$ is monic. To see
+this, let $f\colon M\to N$ be nonzero. If its kernel were nonzero,
+the kernel would be $\tau$-dense in $M$. Then $M/\ker f$ would be
+both $\tau$-torsion and embedded in $N$, hence zero, a
+contradiction. Take nonzero elements $\alpha$ and $\beta$ of
+$\operatorname{Hom}_R(M,N)$. Since $N$ is quasi-injective, there is
+an element $\theta$ of $S$ with $\beta=\alpha\theta$ in the
+right-action notation. In our notation this is
+$\beta=\theta\circ\alpha$. In particular,
+$\beta\in\alpha S$. Thus $\alpha S=\operatorname{Hom}_R(M,N)$ for
+every such $\alpha$, which proves the proposition.
+\end{proof}
+
+\begin{proposition}[Golan 14.19]
+\label{prop:14.19}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $E$ be a
+member of $\tau$ having endomorphism ring $S$. If $M$ is a nonzero
+left $R$-module, then $M$ is $\tau$-simple if and only if
+$\operatorname{Hom}_R(M,E)$ is a simple right $S$-module.
+\end{proposition}
+
+\begin{proof}
+Applying $\operatorname{Hom}_R(-,E)$ to the exact sequence
+\[
+  (0)\to T_\tau(M)\to M\to U_\tau(M)\to 0
+\]
+gives $\operatorname{Hom}_R(M,E)\cong\operatorname{Hom}_R(U_\tau(M),E)$,
+so without loss of generality we may assume that $M$ is
+$\tau$-torsionfree. If $M$ is $\tau$-cocritical, then
+$\operatorname{Hom}_R(M,E)$ is a simple right $S$-module by
+Proposition \ref{prop:14.18}.
+
+Conversely, assume that $\operatorname{Hom}_R(M,E)$ is a simple right
+$S$-module, and let $N$ be a nonzero submodule of $M$. If $M/N$ is
+not $\tau$-torsion, then there exists a nonzero $R$-homomorphism from
+$M/N$ to $E$, and so there exists a nonzero element $\alpha$ of
+$\operatorname{Hom}_R(M,E)$ satisfying $N\alpha=0$. By simplicity,
+$\operatorname{Hom}_R(M,E)=\alpha S$, so $N\beta=0$ for all
+$\beta\in\operatorname{Hom}_R(M,E)$. This implies that $N$ is
+$\tau$-torsion, which contradicts the assumption that $M$ is
+$\tau$-torsionfree. Hence $M/N$ is $\tau$-torsion for every nonzero
+submodule $N$ of $M$, and $M$ is $\tau$-simple.
+\end{proof}
+
+\begin{corollary}[Golan 14.20]
+\label{cor:14.20}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. Let $E$ be a
+member of $\tau$ having endomorphism ring $S$. If $x\in E$, then $Rx$
+is $\tau$-cocritical if and only if $xS$ is a simple right
+$S$-module.
+\end{corollary}
+
+\begin{proof}
+Let $I=(0:x)$. Then
+\[
+  \operatorname{Hom}_R(Rx,E)\cong\operatorname{Hom}_R(R/I,E)
+  \cong\{y\in E\mid Iy=0\}=xS.
+\]
+The result now follows from Proposition \ref{prop:14.19}.
+\end{proof}
+
+\begin{proposition}[Golan 14.21]
+\label{prop:14.21}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. Let $E$ be a
+member of $\tau$ and let $S$ be the endomorphism ring of $E$. If $W$
+is a simple right $S$-module, then $\operatorname{Hom}_S(E,W)$ is
+either zero or a $\tau$-cocritical left $R$-module. (In
+\cite[Chapter 14]{Golan1986} the letter $R$ is misprinted as $S$ in
+this statement.)
+\end{proposition}
+
+\begin{proof}
+Assume that $M=\operatorname{Hom}_S(E,W)$ is nonzero. By Proposition
+10.8 of \cite[Chapter 10]{Golan1986}, it is absolutely $\tau$-pure
+and so, in particular, it is $\tau$-torsionfree. By Lemma 3.2 of
+\cite[Sandomierski 1972b]{Golan1986}, we know that
+$W\cong\operatorname{Hom}_R(M,E)$ as right $S$-modules. In
+particular, $\operatorname{Hom}_R(M,E)$ is a simple right
+$S$-module. Therefore, by Proposition \ref{prop:14.19}, $M$ is
+$\tau$-cocritical.
+\end{proof}
+
+\begin{proposition}[Golan 14.22]
+\label{prop:14.22}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. Let $E$ be a
+member of $\tau$ and let $S$ be the endomorphism ring of $E$. Let
+$W_1$ and $W_2$ be simple right $S$-modules such that
+$M_i=\operatorname{Hom}_S(W_i,E)$ is nonzero for $i=1,2$. Then the
+following conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $W_1$ and $W_2$ are isomorphic as right $S$-modules;
+  \item $\chi(M_1)=\chi(M_2)$ in $R$-$\mathbf{tors}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+It is clear that (1) implies (2). Conversely, assume (2). By
+Proposition \ref{prop:14.21}, $M_1$ and $M_2$ are
+$\tau$-cocritical left $R$-modules. Since $\chi(M_1)=\chi(M_2)$,
+there exists an $R$-monomorphism $\beta$ from $M_1$ to $E(M_2)$. By
+Lemma 3.2 of \cite[Sandomierski 1972b]{Golan1986},
+$W_i\cong\operatorname{Hom}_R(M_i,E)$ in $\mathbf{mod}$-$S$ for
+$i=1,2$. To prove (1), it suffices to show that
+$\operatorname{Hom}_R(M_1,E)\cong\operatorname{Hom}_R(M_2,E)$.
+Since these are simple right $S$-modules, it suffices to exhibit a
+nonzero $S$-homomorphism from one to the other.
+
+Let $\alpha$ be a nonzero element of $\operatorname{Hom}_R(M_1,E)$.
+Then $\alpha\circ\beta^{-1}$ is a nonzero $R$-homomorphism from
+$M_1\beta$ to $E$. Since $E$ is injective, it extends to an
+$R$-homomorphism $\alpha'$ from $M_2$ to $E$. Since $M_2$ is
+$\tau$-cocritical, $M_1\beta$ is $\tau$-dense in $M_2$, so by
+Proposition 10.1 of \cite[Chapter 10]{Golan1986} the map $\alpha'$
+is unique. Thus the function $\alpha\mapsto\alpha'$ is a
+well-defined map from $\operatorname{Hom}_R(M_1,E)$ to
+$\operatorname{Hom}_R(M_2,E)$, and it is easily seen to be an
+$S$-homomorphism.
+\end{proof}
+
+\begin{proposition}[Golan 14.23]
+\label{prop:14.23}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. Let $E$ be a
+member of $\tau$ and let $S$ be the endomorphism ring of $E$. If
+$M_1$ and $M_2$ are $\tau$-cocritical left $R$-modules, then the
+following conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $E(M_1)$ and $E(M_2)$ are isomorphic left $R$-modules;
+  \item $\operatorname{Hom}_R(M_1,E)$ and
+  $\operatorname{Hom}_R(M_2,E)$ are isomorphic right $S$-modules.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For $i=1,2$, $M_i$ is $\tau$-dense in $E_\tau(M_i)$, so
+$\operatorname{Hom}_R(E_\tau(M_i)/M_i,E)=0$. Therefore
+\[
+  \operatorname{Hom}_R(E_\tau(M_i),E)\cong
+  \operatorname{Hom}_R(M_i,E).
+\]
+We can replace $M_i$ by $E_\tau(M_i)$ in both (1) and (2) and assume
+that $M_i$ is absolutely $\tau$-pure. By Proposition 10.9 of
+\cite[Chapter 10]{Golan1986}, we have
+$M_i\cong B_E(M_i)$ for $i=1,2$. By Proposition \ref{prop:14.19},
+$\operatorname{Hom}_R(M_i,E)$ is a simple right $S$-module, and the
+result follows from Proposition \ref{prop:14.22}.
+\end{proof}
+
+A nonzero left $R$-module is \emph{cocritical} if it is
+$\tau$-cocritical for some torsion theory $\tau$ on
+$R$-$\mathbf{Mod}$.
+
+\begin{example}[Golan 14.24]
+\label{ex:14.24}
+Let $M$ be a left $R$-module having Krull dimension, as in
+\cite[Gordon \& Robson 1973]{Golan1986}, and let $k$ be an ordinal.
+Then $M$ is $k$-critical if and only if
+$\operatorname{K-dim}(M)=k$. This must also hold when we require
+$\operatorname{K-dim}(M')<k$ for every proper homomorphic image $M'$
+of $M$. Such modules are always cocritical, though the converse
+is not necessarily true. If $M$ is a uniform left $R$-module having a
+$k$-critical submodule $M'$ and an $h$-critical submodule $M''$, then
+$M'\cap M''\neq0$, and so we must have $k=h$.
+\end{example}
+
+\begin{proposition}[Golan 14.25]
+\label{prop:14.25}
+The following conditions on a nonzero left $R$-module $M$ are
+equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $M$ is cocritical;
+  \item $M$ is uniform and is contained in the kernel of every
+  element of the Jacobson radical of the endomorphism ring of its
+  injective hull;
+  \item Every nonzero $R$-homomorphism from a submodule of $M$ to
+  $M$ is an $R$-monomorphism;
+  \item If $m_1,m_2,m_3$ are distinct elements of $M$, then there
+  exists a subring $S$ of $R$ and a cocritical $S$-submodule $N$ of
+  $M$ containing $m_1,m_2,m_3$;
+  \item $M$ is $\chi(M)$-cocritical.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2). If $M$ is cocritical, then by Proposition
+\ref{prop:14.3} it is uniform. A theorem of Utumi states that the
+Jacobson radical of the endomorphism ring of $E(M)$ consists
+precisely of those endomorphisms whose kernel is large in $E(M)$. If
+$\alpha$ is such a map, then $N=\ker\alpha\cap M\neq0$ because
+$\ker\alpha$ is large, and $\operatorname{im}\alpha\cong M/N$. But
+$\operatorname{im}\alpha$ is $\tau$-torsionfree for the torsion
+theory $\tau$ relative to which $M$ is cocritical, while $M/N$ is
+$\tau$-torsion. This is a contradiction unless $N=M$, that is, unless
+$M\subseteq\ker\alpha$.
+
+(2)$\Rightarrow$(3). Let $\alpha\colon N\to M$ be a nonzero
+homomorphism from a submodule $N$ of $M$ to $M$ which is not monic.
+Since $M$ is uniform, $N$ is large in $M$, and so $E(N)=E(M)$. Thus
+$\alpha$ extends to an endomorphism $\beta$ of $E(M)$. Since
+$\alpha$ is not monic, $K=\ker\beta$ is nonzero, and so $K$ is large
+in $E(M)$ because $E(M)$ is uniform. By (2), this implies
+$M\subseteq K$, and so $\alpha=0$, a contradiction.
+
+(3)$\Rightarrow$(5). Clearly $M$ is $\chi(M)$-torsionfree. Assume
+that there is a submodule $N$ of $M$ which is not $\chi(M)$-dense in
+$M$. Then there exists a nonzero $R$-homomorphism $\alpha$ from
+$M/N$ to $E(M)$. Let $N'/N=M\alpha^{-1}$ and let
+$\beta\colon N'\to N'/N$ be the canonical projection. Then
+$\beta\alpha\colon N'\to M$ is not a monomorphism, contradicting (3).
+
+(5)$\Rightarrow$(1) and (1)$\Rightarrow$(4) are immediate.
+(4)$\Rightarrow$(3). Let $\alpha\colon N\to M$ be a nonzero
+homomorphism from a submodule $N$ of $M$ to $M$ which is not monic.
+Then there exist nonzero elements $m_1,m_2$ of $N$ satisfying
+$m_1\alpha\neq0$ and $m_2\alpha=0$. Apply (4) to the elements
+$m_1$, $m_2$, and $m_1\alpha$ (adding a third distinct element if
+necessary). We obtain a subring $S$ of $R$ and a cocritical
+$S$-submodule $N'$ of $M$ containing $m_1$, $m_2$, and
+$m_1\alpha$. Then $\alpha$ induces a nonzero $S$-homomorphism from
+$Sm_1+Sm_2$ to $N'$ defined by
+$s_1m_1+s_2m_2\mapsto s_1(m_1\alpha)$, and this map is not monic,
+contradicting the equivalence of (1) and (3). Thus $M$ must be
+cocritical.
+\end{proof}
+
+Because of condition (3) in Proposition \ref{prop:14.25}, many
+authors use the term ``monoform'' instead of ``cocritical''.
+
+\begin{proposition}[Golan 14.26]
+\label{prop:14.26}
+The endomorphism ring of a cocritical left $R$-module is embeddable
+in a division ring.
+\end{proposition}
+
+\begin{proof}
+Let $M$ be a cocritical left $R$-module with endomorphism ring $S$.
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ such that $M$ is
+$\tau$-cocritical. By Corollary \ref{cor:14.5}, $E_\tau(M)$ is also
+$\tau$-cocritical. If $N$ is a submodule of $E_\tau(M)$ and
+$\alpha\in\operatorname{Hom}_R(N,E_\tau(M))$, then $N$ is
+$\tau$-dense in $E_\tau(M)$, so by $\tau$-injectivity there exists an
+endomorphism $\beta$ of $E_\tau(M)$ extending $\alpha$. Thus
+$E_\tau(M)$ is quasi-injective, and so it contains the
+quasi-injective hull $M'$ of $M$. In particular, $M'$ is also
+$\tau$-cocritical.
+
+Let $S'$ be the endomorphism ring of $M'$. If $\alpha$ is a nonzero
+element of $S'$, then by Proposition \ref{prop:14.25}(3) it is a
+monomorphism. Moreover, we have an $R$-homomorphism
+$\beta\colon\operatorname{im}\alpha\to M'$ such that
+$\alpha\circ\beta=\mathrm{id}_{M'}$. Since $M'$ is quasi-injective,
+$\beta$ extends to an endomorphism $\beta'$ of $M'$. If $x\in M'$,
+then $x\beta'=(m\alpha)\beta$ for some $m\in M'$. By Proposition
+\ref{prop:14.25}, $\beta'$ is an $R$-monomorphism, so $x=m\alpha$.
+Therefore $\alpha$ is an $R$-epimorphism and hence an isomorphism.
+Thus $S'$ is a division ring.
+
+By Proposition 10.1(4) of \cite[Chapter 10]{Golan1986}, an
+endomorphism $\alpha$ of $M$ extends uniquely to an endomorphism
+$\alpha'$ of $E_\tau(M)$. The quasi-injective hull satisfies
+$M'\alpha'\subseteq M'$. Thus restriction of the extension to $M'$
+gives a function from $S$ to $S'$. This function is a ring
+homomorphism. Moreover, if $\beta$ is an
+endomorphism of $M'$ satisfying $M\beta=0$, then $\beta$ induces an
+$R$-homomorphism from $M'/M$ to $M'$. Since $M'$ is
+$\tau$-cocritical, $M'/M$ is $\tau$-torsion and $M'$ is
+$\tau$-torsionfree. Therefore $\beta=0$. This shows that $S$ embeds
+in $S'$.
+\end{proof}
+
+If $M$ is a cocritical left $R$-module, denote by $\mathcal{W}(M)$ the
+set of all torsion theories $\tau$ on $R$-$\mathbf{Mod}$ such that
+$M$ is $\tau$-cocritical. If $\tau\in\mathcal{W}(M)$, then $M$ is
+$\tau$-torsionfree, so $\tau\leq\chi(M)$. Thus $\chi(M)$ is the
+unique maximal element of $\mathcal{W}(M)$. Moreover, if $U$ is a
+nonempty subset of $\mathcal{W}(M)$, then $M$ is
+$(\bigwedge U)$-torsionfree since $\bigwedge U\leq\chi(M)$, and
+$M/N$ is $(\bigwedge U)$-torsion for every nonzero submodule $N$ of
+$M$. Thus $\bigwedge U\in\mathcal{W}(M)$. In particular,
+$\mathcal{W}(M)$ has a unique minimal element, namely
+$\xi(\{M/N\mid N\text{ a nonzero submodule of }M\})$. If $U$ is a
+nonempty subset of $\mathcal{W}(M)$, then $M$ is
+$(\bigvee U)$-torsionfree and $M/N$ is $(\bigvee U)$-torsion for
+every nonzero submodule $N$ of $M$. Thus $\bigvee U\in\mathcal{W}(M)$.
+This shows that $\mathcal{W}(M)$ is a complete sublattice of
+$R$-$\mathbf{tors}$.
+
+\begin{proposition}[Golan 14.27]
+\label{prop:14.27}
+If $M$ is a cocritical left $R$-module, then a sufficient condition
+for $E(M)$ to be cocritical is that $E(M)$ contain no proper nonzero
+quasi-injective submodules.
+\end{proposition}
+
+\begin{proof}
+Let $S$ be the endomorphism ring of $E(M)$. If $\alpha'$ is a
+nonzero homomorphism from a submodule of $E(M)$ to $E(M)$, then
+$\alpha'$ extends to an endomorphism $\alpha$ of $E(M)$. By
+Proposition \ref{prop:14.25}, it suffices to show that $\alpha$ is
+monic. Assume not. Then $\ker\alpha\neq0$, and so
+$M\cap\ker\alpha\neq0$. Since $\operatorname{im}\alpha$ is
+$\chi(M)$-torsionfree and $M/[M\cap\ker\alpha]$ is
+$\chi(M)$-torsion, we must have $M\subseteq\ker\alpha$. If $\beta$
+is a nonzero element of $S$, then
+$E(M)\beta\cap\ker\alpha\neq0$, and so
+$\ker(\beta\alpha)\neq0$. Thus $M$ is also contained in
+$\ker(\beta\alpha)$. The quasi-injective hull of $M$ in $E(M)$ is
+$MS$, and since $E(M)$ has no proper nonzero quasi-injective
+submodules, we must have $MS=E(M)$. By the above, $MS\alpha=0$, and
+so $E(M)\alpha=0$. Thus $\alpha=0$, a contradiction. Therefore
+$\alpha$ (and hence $\alpha'$) is monic.
+\end{proof}
+
+\begin{proposition}[Golan 14.28]
+\label{prop:14.28}
+An injective left $R$-module is cocritical if and only if its
+endomorphism ring is a division ring.
+\end{proposition}
+
+\begin{proof}
+Let $M$ be an injective left $R$-module with endomorphism ring $S$.
+If $S$ is a division ring and $\alpha$ is a nonzero
+$R$-homomorphism from a submodule of $M$ to $M$, then $\alpha$
+extends to an endomorphism $\beta$ of $M$. Since $S$ is a division
+ring, $\beta$ is monic, and hence $\alpha$ is monic. By Proposition
+\ref{prop:14.25}, $M$ is cocritical. Conversely, assume that $M$ is
+cocritical. Then the construction in Proposition \ref{prop:14.26}
+shows that $S$ is a division ring.
+\end{proof}
+
+\begin{corollary}[Golan 14.29]
+\label{cor:14.29}
+The following conditions on an injective left $R$-module $E$ are
+equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item The endomorphism ring of $E$ is a division ring.
+  \item $E$ is indecomposable and every cyclic submodule of $E$ is
+  cocritical.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+This is a direct consequence of Proposition \ref{prop:14.28} and
+Proposition \ref{prop:14.3}.
+\end{proof}
+
+\begin{corollary}[Golan 14.30]
+\label{cor:14.30}
+The following conditions on a ring $R$ are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item Every uniform left $R$-module is cocritical.
+  \item The endomorphism ring of every indecomposable injective left
+  $R$-module is a division ring.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Note that a left $R$-module $M$ is uniform if and only if $E(M)$ is
+an indecomposable injective left $R$-module. The result then follows
+from Proposition \ref{prop:14.28}.
+\end{proof}
+
+\section{Ore domains and examples}
+\label{sec:14.3}
+
+\begin{proposition}[Golan 14.31]
+\label{prop:14.31}
+If $I$ is an ideal of $R$, then $R/I$ is a cocritical left
+$R$-module if and only if it is a left Ore domain. In particular, $I$
+is completely prime.
+\end{proposition}
+
+\begin{proof}
+Assume that $R/I$ is a cocritical left $R$-module. Let $a,b\in R$
+with $ab\in I$ and $a\notin I$. Set $H=Ra+I$. Since $I\subset H$
+and $R/I$ is cocritical, the quotient $R/H$ is
+$\chi(R/I)$-torsion. In particular, there is no nonzero
+$R$-homomorphism from $R/H$ to $R/I$. The map
+$r+H\mapsto rb+I$ is well defined on $R/H$ because $ab\in I$ and
+$Ib\subseteq I$. It must therefore be the zero map, which implies
+that $b\in I$. Thus $I$ is completely prime, and $R/I$ is an
+integral domain.
+
+Let $D=R/I$. Since $R/I$ is cocritical, it is
+$\chi(R/I)$-cocritical by Proposition \ref{prop:14.25}. We show that
+$D$ is a left Ore domain. Let $a,b\in R\setminus I$ and let
+$H=Ra+I$. Then $D/Da\cong R/H$ is $\chi(D)$-torsion. Hence the
+element $b+Da$ is killed by a nonzero left ideal of $D$; in
+particular, there exists $u\in R\setminus I$ with $ub\in H=Ra+I$.
+Thus $u b=v a$ in $D$ for some $v\in D$. This is the left Ore
+condition for $D$. Therefore $R/I$ is a left Ore domain.
+
+Conversely, assume that $R/I$ is a left Ore domain. To show that
+$R/I$ is a cocritical left $R$-module, it suffices to show that
+every left ideal $H$ of $R$ properly containing $I$ is
+$\chi(R/I)$-dense in $R$. It is enough to consider left ideals of
+the form $H=Ra+I$ with $a\notin I$. Suppose that there exists a
+nonzero $R$-homomorphism $\alpha$ from $R/H$ to $E(R/I)$. Then
+there exists $b\in R\setminus H$ such that
+$0\neq(b+H)\alpha=c+I\in R/I$. This implies that
+$(H:b)\subseteq(I:c)$. Since $R/I$ is an integral domain and
+$c\notin I$, we have $(I:c)=I$. On the other hand, the left Ore
+condition in $R/I$ for the nonzero classes $a+I$ and $b+I$ gives
+$u,v\in R$ with $u\notin I$ and $ub=va$. Then $ub\in H$, so
+$u\in(H:b)$ and $u\notin I$, contradicting $(H:b)\subseteq I$.
+Thus $\operatorname{Hom}_R(R/H,E(R/I))=0$, and $R/I$ is
+cocritical.
+\end{proof}
+
+\begin{corollary}[Golan 14.32]
+\label{cor:14.32}
+The ring $R$ is cocritical as a left module over itself if and only
+if it is a left Ore domain.
+\end{corollary}
+
+\begin{proof}
+This is a direct consequence of Proposition \ref{prop:14.31} with
+$I=0$.
+\end{proof}
+
+\begin{corollary}[Golan 14.33]
+\label{cor:14.33}
+If $I$ is an ideal of a commutative ring $R$, then $R/I$ is a
+cocritical left $R$-module if and only if $I$ is prime.
+\end{corollary}
+
+\begin{proof}
+This follows directly from Proposition \ref{prop:14.31} since, for a
+commutative ring $R$, an ideal $I$ is prime if and only if $R/I$ is
+an integral domain.
+\end{proof}
+
+\begin{example}[Golan 14.34, Nishi \& Shinagawa 1975b]
+\label{ex:14.34}
+Let $K$ be a field and let $R$ be the ring of polynomials over $K$
+in countably many commuting indeterminates $X_1,X_2,\dots$ modulo the
+ideal generated by
+\[
+  \{X_1^2,\ X_2^2-X_1,\ X_3^2-X_2,\dots\}.
+\]
+Then $R$ is a local ring with maximal ideal $J=(X_1,X_2,\dots)$. The
+ideal $J$ is nil but not nilpotent; in fact, $J^2=J$. Moreover, $J$
+is the unique prime ideal of $R$. The ring $R$ has no minimal ideal
+and is uniform as a left $R$-module. Let $E=E(R)$. Then $E$ is an
+indecomposable injective left $R$-module which has no simple
+submodules. Since the only module of the form $R/H$, for $H$ prime,
+is simple, we see that $E$ has no submodules of that form. By
+Corollary \ref{cor:14.33}, this implies that $E$ has no cocritical
+submodules.
+\end{example}
+
+\begin{proposition}[Golan 14.35]
+\label{prop:14.35}
+The following conditions are equivalent for a left ideal $I$ of $R$:
+\begin{enumerate}[label=(\arabic*)]
+  \item $R/I$ is cocritical;
+  \item $R/I$ is uniform and $I$ is a maximal element of the set of
+  left ideals $H$ of $R$ such that $E(R/H)\cong E(R/I)$;
+  \item There exists an indecomposable injective left $R$-module $E$
+  for which $I$ is a maximal element of
+  $\{(0:x)\mid 0\neq x\in E\}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2). By Proposition \ref{prop:14.25}, $R/I$ is
+uniform. Now assume that $H$ is a left ideal of $R$ properly
+containing $I$. By (1), $R/H$ is $\chi(R/I)$-dense in $R$, and so
+$E(R/H)$ cannot possibly be isomorphic to $E(R/I)$. Thus we have
+(2).
+
+(2)$\Rightarrow$(3). By (2), $M=E(R/I)$ is an indecomposable
+injective left $R$-module and $I=(0:1+I)$. Suppose that
+$I\subset(0:m)$ for some nonzero element $m$ of $M$. Then, by
+indecomposability, $M=E(Rm)\cong E(R/(0:m))$, and so, by (2),
+$(0:m)=I$.
+
+(3)$\Rightarrow$(1). Let $H$ be a left ideal of $R$ properly containing $I$, and let
+$\alpha\in\operatorname{Hom}_R(R/H,M)$. Put $x=(1+H)\alpha$. Then
+$(0:x)\supseteq H\supsetneq I$. By (3), we must have $(0:x)=R$. Therefore $x=0$, and so $\alpha$ is the zero map. This
+shows that $R/H$ is $\chi(R/I)$-torsion, and so $R/I$ is
+cocritical.
+\end{proof}
+
+\begin{example}[Golan 14.36, Hudry 1970b]
+\label{ex:14.36}
+If $R$ is a left noetherian ring, then every nonzero left
+$R$-module has a cocritical submodule. Indeed, let $M$ be a nonzero
+left $R$-module and let $M'$ be a nonzero cyclic submodule of $M$.
+Then $M'$ is noetherian and so, in particular, has finite uniform
+dimension. Thus $M'$ has a uniform submodule $N$. Let $(0:y)$ be a
+maximal element of $\{(0:x)\mid 0\neq x\in E(N)\}$. By Proposition
+\ref{prop:14.35}, $Ry$ is a cocritical submodule of $E(N)$, and so,
+by Proposition \ref{prop:14.3}, $Ry\cap N$ is a cocritical submodule
+of $M$.
+\end{example}
+
+Let $I$ be a left ideal of $R$ such that $R/I$ is cocritical. Take
+$a\in R\setminus I$. Then $r+(I:a)\mapsto ra+I$ is a canonical
+$R$-monomorphism from $R/(I:a)$ to $R/I$. Hence $R/(I:a)$ is also cocritical, and
+indeed $\chi(R/(I:a))=\chi(R/I)$.
+
+\begin{example}[Golan 14.37, Goldston \& Mewborn 1978]
+\label{ex:14.37}
+Let $S$ be a commutative noetherian ring and let $A$ be a finite
+poset of order $k$. The incidence algebra $R$ of $A$ over $S$ is the
+free left $S$-module with basis $\{e_{a,b}\mid a\leq b\text{ in }A\}$
+on which multiplication is defined by
+\[
+  \Bigl(\sum s_{a,b}e_{a,b}\Bigr)\Bigl(\sum t_{c,d}e_{c,d}\Bigr)
+  =\sum \delta_{b,c}s_{a,b}t_{c,d}e_{a,d},
+\]
+where $\delta_{b,c}$ is Kronecker's delta. If $N$ is a left
+$S$-module, then $V(N)=\bigoplus_{a\in A}Nv_a$ is a left $R$-module
+with scalar multiplication
+\[
+  \Bigl(\sum s_{a,b}e_{a,b}\Bigr)\Bigl(\sum n_cv_c\Bigr)
+  =\sum\delta_{b,c}s_{a,b}n_cv_c.
+\]
+Enumerate the elements of $A$ in a way compatible with its partial
+order. Then $R$ identifies with a subring of the ring of $k\times k$
+upper triangular matrices over $S$. Each $e_{a,b}$ corresponds to a
+canonical matrix unit. In this case $V(N)$ identifies with column
+vectors with entries from $N$, and scalar multiplication by elements
+of $R$ corresponds to matrix multiplication.
+
+For each element $a$ of $A$ and each left $R$-module $N$, we can
+identify two canonical $R$-submodules of $V(N)$, namely
+\[
+  V_a(N)=\Bigl\{\sum n_bv_b\mid n_b=0\text{ if }b>a\Bigr\}
+\]
+and
+\[
+  W_a(N)=\Bigl\{\sum n_bv_b\mid n_b=0\text{ if }b\geq a\Bigr\}.
+\]
+Set $K_a(N)=V_a(N)/W_a(N)$. If $P$ is a prime ideal of $S$, then
+$K_a(S/P)$ is a cocritical left $R$-module for every element $a$ of
+$A$. Moreover, if $M$ is any cocritical left $R$-module, then there
+exist an element $a$ of $A$ and a prime ideal $P$ of $S$ such that
+$\chi(M)=\chi(K_a(S/P))$.
+\end{example}
+
+\section{Exercises}
+\label{sec:14.4}
+
+\begin{exercise}[Golan E14.1, Dauns 1976]
+\label{exr:14.1}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. A left
+$R$-module $M$ is \emph{weakly $\tau$-cocritical} when every nonzero
+$R$-homomorphism from a $\tau$-dense submodule of $M$ to $M$ is
+monic. Show that $\tau$-dense submodules of weakly
+$\tau$-cocritical left $R$-modules are weakly $\tau$-cocritical. If
+$M$ is a $\tau$-torsionfree left $R$-module having a large weakly
+$\tau$-cocritical submodule, show that $M$ is also weakly
+$\tau$-cocritical.
+\end{exercise}
+
+\begin{exercise}[Golan E14.2, Dauns 1976]
+\label{exr:14.2}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. A left
+$R$-module $M$ is \emph{almost $\tau$-cocritical} when the image of
+every nonzero $R$-homomorphism from a $\tau$-dense submodule of $M$
+to $M$ is $\tau$-dense in $M$. Show that $\tau$-dense
+submodules of almost $\tau$-cocritical submodules are almost
+$\tau$-cocritical. If $M$ is a $\tau$-torsionfree left $R$-module
+having a large almost $\tau$-cocritical submodule, show that $M$ is
+almost $\tau$-cocritical.
+\end{exercise}
+
+\begin{exercise}[Golan E14.3, Nicholson, Watters \& Zelmanowitz 1980]
+\label{exr:14.3}
+Let $R[X]$ be a polynomial ring over a ring $R$ and let $M$ be a
+cocritical left $R$-module. Show that $M[X]$ is a cocritical left
+$R[X]$-module.
+\end{exercise}
+
+\begin{exercise}[Golan E14.4, Garcia 1983a]
+\label{exr:14.4}
+Show that a left $R$-module $M$ is $\tau$-simple if and only if the
+following holds. In every exact sequence
+$(0)\to M'\to M\to M''\to(0)$, exactly one of $M'$ and $M''$ is
+$\tau$-torsion.
+\end{exercise}
+
+\begin{exercise}[Golan E14.5]
+\label{exr:14.5}
+Let $I$ and $H$ be left ideals of $R$ such that $R/I$ and $R/H$ are
+cocritical left $R$-modules satisfying $\chi(R/I)=\chi(R/H)$. Show
+that there exist elements $a\in R\setminus I$ and $b\in R\setminus H$
+satisfying $(I:a)=(H:b)$.
+\end{exercise}
+
+\begin{exercise}[Golan E14.6, Bland \& Riley 1981]
+\label{exr:14.6}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $M$ be
+a cyclic $\tau$-cocritical left $R$-module. Show that there exists a
+ring monomorphism from $R$ to a topological subring $S$ of the
+biendomorphism ring of $M$. If $M$ is quasiprojective, show that the
+image of this monomorphism is dense in $S$.
+\end{exercise}
+
+\begin{exercise}[Golan E14.7]
+\label{exr:14.7}
+Let $M$ be a cocritical left $R$-module and let
+$H=\sum\{(0:N)\mid N\text{ a nonzero submodule of }E(M)\}$. Show
+that $H$ is the sum of all ideals of $R$ which are
+$\chi(M)$-pure as left ideals.
+\end{exercise}
+
+\begin{exercise}[Golan E14.8, Katayama 1977]
+\label{exr:14.8}
+Let $\tau$ be a jansian torsion theory on $R$-$\mathbf{Mod}$ and let
+$M$ be a left $R$-module which is not $\tau$-torsion. Show that $M$
+is $(\tau\wedge\tau_G)$-simple if and only if it is
+subdirectly-irreducible and has a unique minimal nonzero submodule
+$L_\tau(R)M$.
+\end{exercise}
+
+\begin{exercise}[Golan E14.9, Nill 1973]
+\label{exr:14.9}
+Let $k_1$ and $k_2$ be ordinals, and let $M_i$ be a $k_i$-critical
+left $R$-module for each $i$. Show that $k_1<k_2$ implies that
+$\chi(M_1)$ is not a proper generalization of $\chi(M_2)$. Also show
+that $\chi(M_1)=\chi(M_2)$ whenever $k_1=k_2$.
+\end{exercise}
+
+\begin{exercise}[Golan E14.10, Sim 1973]
+\label{exr:14.10}
+Let $R$ be a commutative noetherian regular local ring of dimension
+$2$ having maximal ideal $K$. If $I$ is an ideal of $R$, show that
+$R/I$ is $\chi(R/K)$-cocritical if and only if $I$ is a nonzero
+principal prime ideal of $R$.
+\end{exercise}
+
+\begin{exercise}[Golan E14.11, Cozzens \& Sandomierski 1977]
+\label{exr:14.11}
+Let $I$ be a semiprime ideal of a ring $R$ satisfying the condition
+that $R/I$ is a left Goldie ring. Show that the following conditions
+are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\operatorname{Hom}_R(I,E(R/I))$ is
+  $\chi(R/I)$-torsionfree;
+  \item If $H$ is a $\chi(R/I)$-dense left ideal of $R$, then $IH$
+  is $\chi(R/I)$-dense in $H$;
+  \item If $R/H$ is a $\chi(R/I)$-cocritical left $R$-module, then
+  $I\subseteq H$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Golan E14.12]
+\label{exr:14.12}
+For a left $R$-module $M$, let $w(M)$ be the meet of those torsion
+theories $\tau$ on $R$-$\mathbf{Mod}$ for which every proper
+homomorphic image of $M$ is $\tau$-torsion. Show that
+the following conditions on a left $R$-module $M$ are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $M$ is cocritical;
+  \item $w(M)<\chi(M)$;
+  \item $w(M)\neq\xi(M)$.
+\end{enumerate}
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\textbf{Answer to Exercise \ref{exr:14.4}.}
+Suppose $M$ is $\tau$-simple, and consider
+$(0)\to M'\to M\to M''\to(0)$. Either $M'=T_\tau(M)$, in which case
+$M''$ is $\tau$-torsionfree and not torsion, or $M''$ is
+$\tau$-torsion. Both cannot be torsion because $M$ is not torsion.
+Conversely, assume every exact sequence has one torsion end. Take
+$M'=T_\tau(M)$. Then $M''=U_\tau(M)$ is not torsion. So every proper
+submodule $N$ with $M/N$ torsionfree must have $M/N=0$ or $N=0$.
+Hence $M$ is $\tau$-simple.
+
+\textbf{Answer to Exercise \ref{exr:14.5}.}
+Use the canonical monomorphism $R/(I:a)\to R/I$ given by
+$r+(I:a)\mapsto ra+I$ from the note after Example \ref{ex:14.36}.
+It shows that $R/(I:a)$ and $R/(H:b)$ are cocritical with the same
+$\chi$-theory, and choosing $a,b$ so that the images coincide gives
+$(I:a)=(H:b)$.
+
+\textbf{Answer to Exercise \ref{exr:14.12}.}
+The equivalence of (2) and (3) follows from the definition of
+$w(M)$. Suppose $M$ is cocritical for a torsion theory $\tau$. Then every
+proper homomorphic image of $M$ is $\tau$-torsion. Hence
+$w(M)\leq\tau<\chi(M)$, because $M$ is not $\chi(M)$-torsion in the
+nontrivial case. Conversely, if $w(M)<\chi(M)$, then $M$ is
+$w(M)$-torsionfree and every proper homomorphic image is
+$w(M)$-torsion, so $M$ is cocritical for $w(M)$.

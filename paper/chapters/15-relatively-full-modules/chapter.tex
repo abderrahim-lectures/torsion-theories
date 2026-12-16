@@ -1,0 +1,1664 @@
+\chapter{Relatively full modules}
+\label{chap:15}
+
+In this chapter we fix a torsion theory $\tau$ on the category
+$R$-$\mathbf{Mod}$ of left $R$-modules. We follow Golan
+\cite[Chapter 15]{Golan1986}. We continue to write composition in the
+usual order. Recall that a submodule $N$ of a left $R$-module $M$ is
+\emph{large} in $M$ when $N\cap N'\neq0$ for every nonzero submodule
+$N'$ of $M$. It is \emph{$\tau$-dense} in $M$ when $M/N$ is
+$\tau$-torsion. By Proposition 5.7 of
+\cite[Chapter 5]{Golan1986}, if $N$ is a $\tau$-dense submodule of a
+$\tau$-torsionfree left $R$-module $M$, then $N$ is large in $M$.
+
+\section{Relatively full modules}
+\label{sec:15.1}
+
+\begin{definition}[$\tau$-full module]
+\label{def:15.1}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. A left
+$R$-module $M$ is \emph{$\tau$-full} when $M$ is $\tau$-torsionfree
+and a submodule $N$ of $M$ is $\tau$-dense in $M$ if and only if
+$N$ is large in $M$.
+\end{definition}
+
+Clearly every $\tau$-cocritical left $R$-module is $\tau$-full. More precisely, let $M$ be $\tau$-cocritical. Then $M$ is
+$\tau$-torsionfree, every nonzero submodule is $\tau$-dense, and
+every large submodule is nonzero. Thus the two conditions coincide
+for submodules of $M$. A $\tau$-torsionfree module $M$ is
+$\tau$-full exactly when every large submodule is $\tau$-dense,
+because the converse direction holds for every $\tau$-torsionfree
+module by Proposition 5.7 of \cite[Chapter 5]{Golan1986}.
+
+\lean{TorsionBook.Chapter15.IsTauTorsion}
+\leancaption{Lean definition: $\tau$-torsion module}
+\begin{leancode}
+-- Lean definition of a tau-torsion module
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 15 of the torsion-theories rewrite: relatively full modules. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter15
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+end TorsionBook.Chapter15
+\end{leancode}
+\lean{TorsionBook.Chapter15.IsTauTorsionFree}
+\leancaption{Lean definition: $\tau$-torsionfree module}
+\begin{leancode}
+-- Lean definition of a tau-torsionfree module
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 15 of the torsion-theories rewrite: relatively full modules. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter15
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A module `M` is τ-torsionfree when nonzero elements of `M` are
+separated by maps to `E`. -/
+def IsTauTorsionFree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ∃ f : M →ₗ[R] E, f m ≠ 0
+
+end TorsionBook.Chapter15
+\end{leancode}
+\lean{TorsionBook.Chapter15.IsTauDense}
+\leancaption{Lean definition: $\tau$-dense submodule}
+\begin{leancode}
+-- Lean definition of a tau-dense submodule
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 15 of the torsion-theories rewrite: relatively full modules. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter15
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A module `M` is τ-torsionfree when nonzero elements of `M` are
+separated by maps to `E`. -/
+def IsTauTorsionFree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ∃ f : M →ₗ[R] E, f m ≠ 0
+
+/-- A submodule `N` of `M` is τ-dense when `M / N` is τ-torsion. -/
+def IsTauDense (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    {M : Type u} [AddCommGroup M] [Module R M] (N : Submodule R M) : Prop :=
+  IsTauTorsion R E (M ⧸ N)
+
+end TorsionBook.Chapter15
+\end{leancode}
+\lean{TorsionBook.Chapter15.IsTauPure}
+\leancaption{Lean definition: $\tau$-pure submodule}
+\begin{leancode}
+-- Lean definition of a tau-pure submodule
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 15 of the torsion-theories rewrite: relatively full modules. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter15
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A module `M` is τ-torsionfree when nonzero elements of `M` are
+separated by maps to `E`. -/
+def IsTauTorsionFree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ∃ f : M →ₗ[R] E, f m ≠ 0
+
+/-- A submodule `N` of `M` is τ-dense when `M / N` is τ-torsion. -/
+def IsTauDense (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    {M : Type u} [AddCommGroup M] [Module R M] (N : Submodule R M) : Prop :=
+  IsTauTorsion R E (M ⧸ N)
+
+/-- A submodule `N` of `M` is τ-pure when `M / N` is τ-torsionfree. -/
+def IsTauPure (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    {M : Type u} [AddCommGroup M] [Module R M] (N : Submodule R M) : Prop :=
+  IsTauTorsionFree R E (M ⧸ N)
+
+end TorsionBook.Chapter15
+\end{leancode}
+\lean{TorsionBook.Chapter15.IsLarge}
+\leancaption{Lean definition: large submodule}
+\begin{leancode}
+-- Lean definition of a large submodule
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 15 of the torsion-theories rewrite: relatively full modules. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter15
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A module `M` is τ-torsionfree when nonzero elements of `M` are
+separated by maps to `E`. -/
+def IsTauTorsionFree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ∃ f : M →ₗ[R] E, f m ≠ 0
+
+/-- A submodule `N` of `M` is τ-dense when `M / N` is τ-torsion. -/
+def IsTauDense (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    {M : Type u} [AddCommGroup M] [Module R M] (N : Submodule R M) : Prop :=
+  IsTauTorsion R E (M ⧸ N)
+
+/-- A submodule `N` of `M` is τ-pure when `M / N` is τ-torsionfree. -/
+def IsTauPure (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    {M : Type u} [AddCommGroup M] [Module R M] (N : Submodule R M) : Prop :=
+  IsTauTorsionFree R E (M ⧸ N)
+
+/-- A submodule `N` is large in `M` when it meets every nonzero submodule
+of `M`. -/
+def IsLarge {R : Type u} [Ring R] {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M) : Prop :=
+  ∀ W : Submodule R M, W ≠ ⊥ → N ⊓ W ≠ ⊥
+
+end TorsionBook.Chapter15
+\end{leancode}
+\lean{TorsionBook.Chapter15.IsTauFull}
+\leancaption{Lean definition: $\tau$-full module}
+\begin{leancode}
+-- Lean definition of a tau-full module
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 15 of the torsion-theories rewrite: relatively full modules. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter15
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A module `M` is τ-torsionfree when nonzero elements of `M` are
+separated by maps to `E`. -/
+def IsTauTorsionFree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ∃ f : M →ₗ[R] E, f m ≠ 0
+
+/-- A submodule `N` of `M` is τ-dense when `M / N` is τ-torsion. -/
+def IsTauDense (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    {M : Type u} [AddCommGroup M] [Module R M] (N : Submodule R M) : Prop :=
+  IsTauTorsion R E (M ⧸ N)
+
+/-- A submodule `N` of `M` is τ-pure when `M / N` is τ-torsionfree. -/
+def IsTauPure (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    {M : Type u} [AddCommGroup M] [Module R M] (N : Submodule R M) : Prop :=
+  IsTauTorsionFree R E (M ⧸ N)
+
+/-- A submodule `N` is large in `M` when it meets every nonzero submodule
+of `M`. -/
+def IsLarge {R : Type u} [Ring R] {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M) : Prop :=
+  ∀ W : Submodule R M, W ≠ ⊥ → N ⊓ W ≠ ⊥
+
+/-- `M` is τ-full when it is τ-torsionfree and a submodule of `M` is
+τ-dense if and only if it is large. -/
+def IsTauFull (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  IsTauTorsionFree R E M ∧
+    ∀ N : Submodule R M, IsTauDense R E N ↔ IsLarge N
+
+end TorsionBook.Chapter15
+\end{leancode}
+\lean{TorsionBook.Chapter15.dense_submodule_large_of_torsionFree}
+\leancaption{Lean proof of Proposition 5.7: a $\tau$-dense submodule of a $\tau$-torsionfree module is large}
+\begin{leancode}
+-- Lean proof that tau-dense submodules of tau-torsionfree modules are large
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 15 of the torsion-theories rewrite: relatively full modules. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter15
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A module `M` is τ-torsionfree when nonzero elements of `M` are
+separated by maps to `E`. -/
+def IsTauTorsionFree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ∃ f : M →ₗ[R] E, f m ≠ 0
+
+/-- A submodule `N` of `M` is τ-dense when `M / N` is τ-torsion. -/
+def IsTauDense (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    {M : Type u} [AddCommGroup M] [Module R M] (N : Submodule R M) : Prop :=
+  IsTauTorsion R E (M ⧸ N)
+
+/-- A submodule `N` of `M` is τ-pure when `M / N` is τ-torsionfree. -/
+def IsTauPure (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    {M : Type u} [AddCommGroup M] [Module R M] (N : Submodule R M) : Prop :=
+  IsTauTorsionFree R E (M ⧸ N)
+
+/-- A submodule `N` is large in `M` when it meets every nonzero submodule
+of `M`. -/
+def IsLarge {R : Type u} [Ring R] {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M) : Prop :=
+  ∀ W : Submodule R M, W ≠ ⊥ → N ⊓ W ≠ ⊥
+
+/-- `M` is τ-full when it is τ-torsionfree and a submodule of `M` is
+τ-dense if and only if it is large. -/
+def IsTauFull (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  IsTauTorsionFree R E M ∧
+    ∀ N : Submodule R M, IsTauDense R E N ↔ IsLarge N
+
+/-- A submodule of a τ-torsion module is τ-torsion when `E` is
+injective. -/
+theorem isTauTorsion_submodule_of_injective {E Q : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup Q] [Module R Q]
+    (hE : Module.Injective R E) (W : Submodule R Q)
+    (hQ : IsTauTorsion R E Q) : IsTauTorsion R E W := by
+  intro f
+  obtain ⟨g, hg⟩ := hE.out W.subtype W.subtype_injective f
+  have hg0 : g = 0 := hQ g
+  apply LinearMap.ext
+  intro x
+  have hx := hg x
+  change g (x : Q) = f x at hx
+  rw [hg0] at hx
+  exact hx.symm
+
+/-- A submodule of a τ-torsionfree module is τ-torsionfree. -/
+theorem isTauTorsionFree_submodule {E M : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup M] [Module R M]
+    (S : Submodule R M) (h : IsTauTorsionFree R E M) :
+    IsTauTorsionFree R E S := by
+  intro x hx
+  have hxM : (x : M) ≠ 0 := by
+    intro h0
+    apply hx
+    exact Subtype.ext h0
+  obtain ⟨f, hf⟩ := h (x : M) hxM
+  refine ⟨f.comp S.subtype, ?_⟩
+  change f x ≠ 0
+  exact hf
+
+/-- A module that is both τ-torsion and τ-torsionfree is zero. -/
+theorem eq_zero_of_isTauTorsion_of_isTauTorsionFree {E M : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup M] [Module R M]
+    (hT : IsTauTorsion R E M) (hF : IsTauTorsionFree R E M) (m : M) :
+    m = 0 := by
+  by_contra hm
+  obtain ⟨f, hf⟩ := hF m hm
+  have hf0 : f = 0 := hT f
+  exact hf (by rw [hf0]; rfl)
+
+/-- τ-torsion is preserved by linear isomorphisms. -/
+theorem isTauTorsion_of_linearEquiv {E A B : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup A] [Module R A]
+    [AddCommGroup B] [Module R B] (e : A ≃ₗ[R] B)
+    (hA : IsTauTorsion R E A) : IsTauTorsion R E B := by
+  intro g
+  apply LinearMap.ext
+  intro b
+  have h := LinearMap.congr_fun (hA (g.comp e.toLinearMap)) (e.symm b)
+  rw [LinearMap.comp_apply] at h
+  change g (e (e.symm b)) = 0 at h
+  rw [LinearEquiv.apply_symm_apply] at h
+  exact h
+
+/-- Proposition 5.7, used in the proof of Proposition 15.2: a τ-dense
+submodule of a τ-torsionfree module is large. -/
+theorem dense_submodule_large_of_torsionFree {E Q : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup Q] [Module R Q]
+    (hE : Module.Injective R E) (hQ : IsTauTorsionFree R E Q)
+    (L : Submodule R Q) (hL : IsTauDense R E L) : IsLarge L := by
+  intro W hW
+  by_contra hne
+  have hdis : L ⊓ W = ⊥ := hne
+  let i : W →ₗ[R] Q ⧸ L := L.mkQ.comp W.subtype
+  have hi : Function.Injective i := by
+    intro a b hab
+    apply Subtype.ext
+    have hmemW : (a : Q) - (b : Q) ∈ W := W.sub_mem a.2 b.2
+    have hmemL : (a : Q) - (b : Q) ∈ L := by
+      rw [← Submodule.ker_mkQ L]
+      rw [LinearMap.mem_ker]
+      change L.mkQ (a : Q) - L.mkQ (b : Q) = 0
+      have hab' : L.mkQ (a : Q) = L.mkQ (b : Q) := hab
+      rw [hab', sub_self]
+    have hmem : (a : Q) - (b : Q) ∈ L ⊓ W := ⟨hmemL, hmemW⟩
+    rw [hdis, Submodule.mem_bot] at hmem
+    exact sub_eq_zero.mp hmem
+  have hWtors : IsTauTorsion R E W := by
+    intro f
+    obtain ⟨g, hg⟩ := hE.out i hi f
+    have hg0 : g = 0 := hL g
+    apply LinearMap.ext
+    intro x
+    have hx := hg x
+    change g (i x) = f x at hx
+    rw [hg0] at hx
+    exact hx.symm
+  have hWfree : IsTauTorsionFree R E W :=
+    isTauTorsionFree_submodule W hQ
+  obtain ⟨x, hx, hx0⟩ := (Submodule.ne_bot_iff W).mp hW
+  have hxzero : (⟨x, hx⟩ : W) = 0 :=
+    eq_zero_of_isTauTorsion_of_isTauTorsionFree hWtors hWfree ⟨x, hx⟩
+  exact hx0 (congrArg Subtype.val hxzero)
+
+end TorsionBook.Chapter15
+\end{leancode}
+\lean{TorsionBook.Chapter15.isTauFull_of_dense_cocritical}
+\leancaption{Lean proof that a $\tau$-cocritical module is $\tau$-full}
+\begin{leancode}
+-- Lean proof that tau-cocritical modules are tau-full
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 15 of the torsion-theories rewrite: relatively full modules. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter15
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A module `M` is τ-torsionfree when nonzero elements of `M` are
+separated by maps to `E`. -/
+def IsTauTorsionFree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ∃ f : M →ₗ[R] E, f m ≠ 0
+
+/-- A submodule `N` of `M` is τ-dense when `M / N` is τ-torsion. -/
+def IsTauDense (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    {M : Type u} [AddCommGroup M] [Module R M] (N : Submodule R M) : Prop :=
+  IsTauTorsion R E (M ⧸ N)
+
+/-- A submodule `N` of `M` is τ-pure when `M / N` is τ-torsionfree. -/
+def IsTauPure (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    {M : Type u} [AddCommGroup M] [Module R M] (N : Submodule R M) : Prop :=
+  IsTauTorsionFree R E (M ⧸ N)
+
+/-- A submodule `N` is large in `M` when it meets every nonzero submodule
+of `M`. -/
+def IsLarge {R : Type u} [Ring R] {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M) : Prop :=
+  ∀ W : Submodule R M, W ≠ ⊥ → N ⊓ W ≠ ⊥
+
+/-- `M` is τ-full when it is τ-torsionfree and a submodule of `M` is
+τ-dense if and only if it is large. -/
+def IsTauFull (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  IsTauTorsionFree R E M ∧
+    ∀ N : Submodule R M, IsTauDense R E N ↔ IsLarge N
+
+/-- A submodule of a τ-torsion module is τ-torsion when `E` is
+injective. -/
+theorem isTauTorsion_submodule_of_injective {E Q : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup Q] [Module R Q]
+    (hE : Module.Injective R E) (W : Submodule R Q)
+    (hQ : IsTauTorsion R E Q) : IsTauTorsion R E W := by
+  intro f
+  obtain ⟨g, hg⟩ := hE.out W.subtype W.subtype_injective f
+  have hg0 : g = 0 := hQ g
+  apply LinearMap.ext
+  intro x
+  have hx := hg x
+  change g (x : Q) = f x at hx
+  rw [hg0] at hx
+  exact hx.symm
+
+/-- A submodule of a τ-torsionfree module is τ-torsionfree. -/
+theorem isTauTorsionFree_submodule {E M : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup M] [Module R M]
+    (S : Submodule R M) (h : IsTauTorsionFree R E M) :
+    IsTauTorsionFree R E S := by
+  intro x hx
+  have hxM : (x : M) ≠ 0 := by
+    intro h0
+    apply hx
+    exact Subtype.ext h0
+  obtain ⟨f, hf⟩ := h (x : M) hxM
+  refine ⟨f.comp S.subtype, ?_⟩
+  change f x ≠ 0
+  exact hf
+
+/-- A module that is both τ-torsion and τ-torsionfree is zero. -/
+theorem eq_zero_of_isTauTorsion_of_isTauTorsionFree {E M : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup M] [Module R M]
+    (hT : IsTauTorsion R E M) (hF : IsTauTorsionFree R E M) (m : M) :
+    m = 0 := by
+  by_contra hm
+  obtain ⟨f, hf⟩ := hF m hm
+  have hf0 : f = 0 := hT f
+  exact hf (by rw [hf0]; rfl)
+
+/-- τ-torsion is preserved by linear isomorphisms. -/
+theorem isTauTorsion_of_linearEquiv {E A B : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup A] [Module R A]
+    [AddCommGroup B] [Module R B] (e : A ≃ₗ[R] B)
+    (hA : IsTauTorsion R E A) : IsTauTorsion R E B := by
+  intro g
+  apply LinearMap.ext
+  intro b
+  have h := LinearMap.congr_fun (hA (g.comp e.toLinearMap)) (e.symm b)
+  rw [LinearMap.comp_apply] at h
+  change g (e (e.symm b)) = 0 at h
+  rw [LinearEquiv.apply_symm_apply] at h
+  exact h
+
+/-- Proposition 5.7, used in the proof of Proposition 15.2: a τ-dense
+submodule of a τ-torsionfree module is large. -/
+theorem dense_submodule_large_of_torsionFree {E Q : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup Q] [Module R Q]
+    (hE : Module.Injective R E) (hQ : IsTauTorsionFree R E Q)
+    (L : Submodule R Q) (hL : IsTauDense R E L) : IsLarge L := by
+  intro W hW
+  by_contra hne
+  have hdis : L ⊓ W = ⊥ := hne
+  let i : W →ₗ[R] Q ⧸ L := L.mkQ.comp W.subtype
+  have hi : Function.Injective i := by
+    intro a b hab
+    apply Subtype.ext
+    have hmemW : (a : Q) - (b : Q) ∈ W := W.sub_mem a.2 b.2
+    have hmemL : (a : Q) - (b : Q) ∈ L := by
+      rw [← Submodule.ker_mkQ L]
+      rw [LinearMap.mem_ker]
+      change L.mkQ (a : Q) - L.mkQ (b : Q) = 0
+      have hab' : L.mkQ (a : Q) = L.mkQ (b : Q) := hab
+      rw [hab', sub_self]
+    have hmem : (a : Q) - (b : Q) ∈ L ⊓ W := ⟨hmemL, hmemW⟩
+    rw [hdis, Submodule.mem_bot] at hmem
+    exact sub_eq_zero.mp hmem
+  have hWtors : IsTauTorsion R E W := by
+    intro f
+    obtain ⟨g, hg⟩ := hE.out i hi f
+    have hg0 : g = 0 := hL g
+    apply LinearMap.ext
+    intro x
+    have hx := hg x
+    change g (i x) = f x at hx
+    rw [hg0] at hx
+    exact hx.symm
+  have hWfree : IsTauTorsionFree R E W :=
+    isTauTorsionFree_submodule W hQ
+  obtain ⟨x, hx, hx0⟩ := (Submodule.ne_bot_iff W).mp hW
+  have hxzero : (⟨x, hx⟩ : W) = 0 :=
+    eq_zero_of_isTauTorsion_of_isTauTorsionFree hWtors hWfree ⟨x, hx⟩
+  exact hx0 (congrArg Subtype.val hxzero)
+
+/-- If the zero submodule is large in `M`, then `M` is zero. -/
+theorem subsingleton_of_bot_large {M : Type u} [AddCommGroup M] [Module R M]
+    (h : IsLarge (⊥ : Submodule R M)) : Subsingleton M := by
+  constructor
+  intro x y
+  by_contra hxy
+  have hx0 : x - y ≠ 0 := sub_ne_zero.mpr hxy
+  have htopne : (⊤ : Submodule R M) ≠ ⊥ := by
+    intro htop
+    have hmem : x - y ∈ (⊥ : Submodule R M) := by
+      rw [← htop]
+      exact Submodule.mem_top
+    rw [Submodule.mem_bot] at hmem
+    exact hx0 hmem
+  have hne := h (⊤ : Submodule R M) htopne
+  exact hne (by rw [bot_inf_eq])
+
+/-- A τ-cocritical module (described by Proposition 14.3 as a
+τ-torsionfree module whose nonzero submodules are τ-dense) is τ-full. -/
+theorem isTauFull_of_dense_cocritical {E M : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup M] [Module R M]
+    (hE : Module.Injective R E) (hTF : IsTauTorsionFree R E M)
+    (hdense : ∀ N : Submodule R M, N ≠ ⊥ → IsTauDense R E N) :
+    IsTauFull R E M := by
+  refine ⟨hTF, ?_⟩
+  intro N
+  constructor
+  · intro hNdense
+    exact dense_submodule_large_of_torsionFree hE hTF N hNdense
+  · intro hNlarge
+    by_cases hNbot : N = ⊥
+    · rw [hNbot] at hNlarge ⊢
+      have hsub : Subsingleton M := subsingleton_of_bot_large hNlarge
+      intro f
+      apply LinearMap.ext
+      intro z
+      have hz0 : z = 0 := by
+        refine Submodule.Quotient.induction_on (⊥ : Submodule R M) z ?_
+        intro m
+        have hm0 : m = 0 := @Subsingleton.elim M hsub m 0
+        change (⊥ : Submodule R M).mkQ m = 0
+        rw [hm0]
+        exact map_zero (Submodule.mkQ (⊥ : Submodule R M))
+      rw [hz0]
+      exact map_zero f
+    · exact hdense N hNbot
+
+end TorsionBook.Chapter15
+\end{leancode}
+\lean{TorsionBook.Chapter15.subsingleton_of_bot_large}
+\leancaption{Lean proof that a module with large zero submodule is zero}
+\begin{leancode}
+-- Lean proof that the zero submodule is large only in the zero module
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 15 of the torsion-theories rewrite: relatively full modules. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter15
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A module `M` is τ-torsionfree when nonzero elements of `M` are
+separated by maps to `E`. -/
+def IsTauTorsionFree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ∃ f : M →ₗ[R] E, f m ≠ 0
+
+/-- A submodule `N` of `M` is τ-dense when `M / N` is τ-torsion. -/
+def IsTauDense (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    {M : Type u} [AddCommGroup M] [Module R M] (N : Submodule R M) : Prop :=
+  IsTauTorsion R E (M ⧸ N)
+
+/-- A submodule `N` of `M` is τ-pure when `M / N` is τ-torsionfree. -/
+def IsTauPure (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    {M : Type u} [AddCommGroup M] [Module R M] (N : Submodule R M) : Prop :=
+  IsTauTorsionFree R E (M ⧸ N)
+
+/-- A submodule `N` is large in `M` when it meets every nonzero submodule
+of `M`. -/
+def IsLarge {R : Type u} [Ring R] {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M) : Prop :=
+  ∀ W : Submodule R M, W ≠ ⊥ → N ⊓ W ≠ ⊥
+
+/-- `M` is τ-full when it is τ-torsionfree and a submodule of `M` is
+τ-dense if and only if it is large. -/
+def IsTauFull (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  IsTauTorsionFree R E M ∧
+    ∀ N : Submodule R M, IsTauDense R E N ↔ IsLarge N
+
+/-- A submodule of a τ-torsion module is τ-torsion when `E` is
+injective. -/
+theorem isTauTorsion_submodule_of_injective {E Q : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup Q] [Module R Q]
+    (hE : Module.Injective R E) (W : Submodule R Q)
+    (hQ : IsTauTorsion R E Q) : IsTauTorsion R E W := by
+  intro f
+  obtain ⟨g, hg⟩ := hE.out W.subtype W.subtype_injective f
+  have hg0 : g = 0 := hQ g
+  apply LinearMap.ext
+  intro x
+  have hx := hg x
+  change g (x : Q) = f x at hx
+  rw [hg0] at hx
+  exact hx.symm
+
+/-- A submodule of a τ-torsionfree module is τ-torsionfree. -/
+theorem isTauTorsionFree_submodule {E M : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup M] [Module R M]
+    (S : Submodule R M) (h : IsTauTorsionFree R E M) :
+    IsTauTorsionFree R E S := by
+  intro x hx
+  have hxM : (x : M) ≠ 0 := by
+    intro h0
+    apply hx
+    exact Subtype.ext h0
+  obtain ⟨f, hf⟩ := h (x : M) hxM
+  refine ⟨f.comp S.subtype, ?_⟩
+  change f x ≠ 0
+  exact hf
+
+/-- A module that is both τ-torsion and τ-torsionfree is zero. -/
+theorem eq_zero_of_isTauTorsion_of_isTauTorsionFree {E M : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup M] [Module R M]
+    (hT : IsTauTorsion R E M) (hF : IsTauTorsionFree R E M) (m : M) :
+    m = 0 := by
+  by_contra hm
+  obtain ⟨f, hf⟩ := hF m hm
+  have hf0 : f = 0 := hT f
+  exact hf (by rw [hf0]; rfl)
+
+/-- τ-torsion is preserved by linear isomorphisms. -/
+theorem isTauTorsion_of_linearEquiv {E A B : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup A] [Module R A]
+    [AddCommGroup B] [Module R B] (e : A ≃ₗ[R] B)
+    (hA : IsTauTorsion R E A) : IsTauTorsion R E B := by
+  intro g
+  apply LinearMap.ext
+  intro b
+  have h := LinearMap.congr_fun (hA (g.comp e.toLinearMap)) (e.symm b)
+  rw [LinearMap.comp_apply] at h
+  change g (e (e.symm b)) = 0 at h
+  rw [LinearEquiv.apply_symm_apply] at h
+  exact h
+
+/-- Proposition 5.7, used in the proof of Proposition 15.2: a τ-dense
+submodule of a τ-torsionfree module is large. -/
+theorem dense_submodule_large_of_torsionFree {E Q : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup Q] [Module R Q]
+    (hE : Module.Injective R E) (hQ : IsTauTorsionFree R E Q)
+    (L : Submodule R Q) (hL : IsTauDense R E L) : IsLarge L := by
+  intro W hW
+  by_contra hne
+  have hdis : L ⊓ W = ⊥ := hne
+  let i : W →ₗ[R] Q ⧸ L := L.mkQ.comp W.subtype
+  have hi : Function.Injective i := by
+    intro a b hab
+    apply Subtype.ext
+    have hmemW : (a : Q) - (b : Q) ∈ W := W.sub_mem a.2 b.2
+    have hmemL : (a : Q) - (b : Q) ∈ L := by
+      rw [← Submodule.ker_mkQ L]
+      rw [LinearMap.mem_ker]
+      change L.mkQ (a : Q) - L.mkQ (b : Q) = 0
+      have hab' : L.mkQ (a : Q) = L.mkQ (b : Q) := hab
+      rw [hab', sub_self]
+    have hmem : (a : Q) - (b : Q) ∈ L ⊓ W := ⟨hmemL, hmemW⟩
+    rw [hdis, Submodule.mem_bot] at hmem
+    exact sub_eq_zero.mp hmem
+  have hWtors : IsTauTorsion R E W := by
+    intro f
+    obtain ⟨g, hg⟩ := hE.out i hi f
+    have hg0 : g = 0 := hL g
+    apply LinearMap.ext
+    intro x
+    have hx := hg x
+    change g (i x) = f x at hx
+    rw [hg0] at hx
+    exact hx.symm
+  have hWfree : IsTauTorsionFree R E W :=
+    isTauTorsionFree_submodule W hQ
+  obtain ⟨x, hx, hx0⟩ := (Submodule.ne_bot_iff W).mp hW
+  have hxzero : (⟨x, hx⟩ : W) = 0 :=
+    eq_zero_of_isTauTorsion_of_isTauTorsionFree hWtors hWfree ⟨x, hx⟩
+  exact hx0 (congrArg Subtype.val hxzero)
+
+/-- If the zero submodule is large in `M`, then `M` is zero. -/
+theorem subsingleton_of_bot_large {M : Type u} [AddCommGroup M] [Module R M]
+    (h : IsLarge (⊥ : Submodule R M)) : Subsingleton M := by
+  constructor
+  intro x y
+  by_contra hxy
+  have hx0 : x - y ≠ 0 := sub_ne_zero.mpr hxy
+  have htopne : (⊤ : Submodule R M) ≠ ⊥ := by
+    intro htop
+    have hmem : x - y ∈ (⊥ : Submodule R M) := by
+      rw [← htop]
+      exact Submodule.mem_top
+    rw [Submodule.mem_bot] at hmem
+    exact hx0 hmem
+  have hne := h (⊤ : Submodule R M) htopne
+  exact hne (by rw [bot_inf_eq])
+
+end TorsionBook.Chapter15
+\end{leancode}
+\lean{TorsionBook.Chapter15.isTauTorsion_submodule_of_injective}
+\leancaption{Lean proof that a submodule of a $\tau$-torsion module is $\tau$-torsion}
+\begin{leancode}
+-- Lean proof that submodules of tau-torsion modules are tau-torsion
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 15 of the torsion-theories rewrite: relatively full modules. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter15
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A module `M` is τ-torsionfree when nonzero elements of `M` are
+separated by maps to `E`. -/
+def IsTauTorsionFree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ∃ f : M →ₗ[R] E, f m ≠ 0
+
+/-- A submodule `N` of `M` is τ-dense when `M / N` is τ-torsion. -/
+def IsTauDense (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    {M : Type u} [AddCommGroup M] [Module R M] (N : Submodule R M) : Prop :=
+  IsTauTorsion R E (M ⧸ N)
+
+/-- A submodule `N` of `M` is τ-pure when `M / N` is τ-torsionfree. -/
+def IsTauPure (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    {M : Type u} [AddCommGroup M] [Module R M] (N : Submodule R M) : Prop :=
+  IsTauTorsionFree R E (M ⧸ N)
+
+/-- A submodule `N` is large in `M` when it meets every nonzero submodule
+of `M`. -/
+def IsLarge {R : Type u} [Ring R] {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M) : Prop :=
+  ∀ W : Submodule R M, W ≠ ⊥ → N ⊓ W ≠ ⊥
+
+/-- `M` is τ-full when it is τ-torsionfree and a submodule of `M` is
+τ-dense if and only if it is large. -/
+def IsTauFull (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  IsTauTorsionFree R E M ∧
+    ∀ N : Submodule R M, IsTauDense R E N ↔ IsLarge N
+
+/-- A submodule of a τ-torsion module is τ-torsion when `E` is
+injective. -/
+theorem isTauTorsion_submodule_of_injective {E Q : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup Q] [Module R Q]
+    (hE : Module.Injective R E) (W : Submodule R Q)
+    (hQ : IsTauTorsion R E Q) : IsTauTorsion R E W := by
+  intro f
+  obtain ⟨g, hg⟩ := hE.out W.subtype W.subtype_injective f
+  have hg0 : g = 0 := hQ g
+  apply LinearMap.ext
+  intro x
+  have hx := hg x
+  change g (x : Q) = f x at hx
+  rw [hg0] at hx
+  exact hx.symm
+
+end TorsionBook.Chapter15
+\end{leancode}
+\lean{TorsionBook.Chapter15.isTauTorsionFree_submodule}
+\leancaption{Lean proof that a submodule of a $\tau$-torsionfree module is $\tau$-torsionfree}
+\begin{leancode}
+-- Lean proof that submodules of tau-torsionfree modules are tau-torsionfree
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 15 of the torsion-theories rewrite: relatively full modules. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter15
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A module `M` is τ-torsionfree when nonzero elements of `M` are
+separated by maps to `E`. -/
+def IsTauTorsionFree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ∃ f : M →ₗ[R] E, f m ≠ 0
+
+/-- A submodule `N` of `M` is τ-dense when `M / N` is τ-torsion. -/
+def IsTauDense (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    {M : Type u} [AddCommGroup M] [Module R M] (N : Submodule R M) : Prop :=
+  IsTauTorsion R E (M ⧸ N)
+
+/-- A submodule `N` of `M` is τ-pure when `M / N` is τ-torsionfree. -/
+def IsTauPure (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    {M : Type u} [AddCommGroup M] [Module R M] (N : Submodule R M) : Prop :=
+  IsTauTorsionFree R E (M ⧸ N)
+
+/-- A submodule `N` is large in `M` when it meets every nonzero submodule
+of `M`. -/
+def IsLarge {R : Type u} [Ring R] {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M) : Prop :=
+  ∀ W : Submodule R M, W ≠ ⊥ → N ⊓ W ≠ ⊥
+
+/-- `M` is τ-full when it is τ-torsionfree and a submodule of `M` is
+τ-dense if and only if it is large. -/
+def IsTauFull (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  IsTauTorsionFree R E M ∧
+    ∀ N : Submodule R M, IsTauDense R E N ↔ IsLarge N
+
+/-- A submodule of a τ-torsion module is τ-torsion when `E` is
+injective. -/
+theorem isTauTorsion_submodule_of_injective {E Q : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup Q] [Module R Q]
+    (hE : Module.Injective R E) (W : Submodule R Q)
+    (hQ : IsTauTorsion R E Q) : IsTauTorsion R E W := by
+  intro f
+  obtain ⟨g, hg⟩ := hE.out W.subtype W.subtype_injective f
+  have hg0 : g = 0 := hQ g
+  apply LinearMap.ext
+  intro x
+  have hx := hg x
+  change g (x : Q) = f x at hx
+  rw [hg0] at hx
+  exact hx.symm
+
+/-- A submodule of a τ-torsionfree module is τ-torsionfree. -/
+theorem isTauTorsionFree_submodule {E M : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup M] [Module R M]
+    (S : Submodule R M) (h : IsTauTorsionFree R E M) :
+    IsTauTorsionFree R E S := by
+  intro x hx
+  have hxM : (x : M) ≠ 0 := by
+    intro h0
+    apply hx
+    exact Subtype.ext h0
+  obtain ⟨f, hf⟩ := h (x : M) hxM
+  refine ⟨f.comp S.subtype, ?_⟩
+  change f x ≠ 0
+  exact hf
+
+end TorsionBook.Chapter15
+\end{leancode}
+\lean{TorsionBook.Chapter15.eq_zero_of_isTauTorsion_of_isTauTorsionFree}
+\leancaption{Lean proof that a module both $\tau$-torsion and $\tau$-torsionfree is zero}
+\begin{leancode}
+-- Lean proof that a module both tau-torsion and tau-torsionfree is zero
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 15 of the torsion-theories rewrite: relatively full modules. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter15
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A module `M` is τ-torsionfree when nonzero elements of `M` are
+separated by maps to `E`. -/
+def IsTauTorsionFree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ∃ f : M →ₗ[R] E, f m ≠ 0
+
+/-- A submodule `N` of `M` is τ-dense when `M / N` is τ-torsion. -/
+def IsTauDense (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    {M : Type u} [AddCommGroup M] [Module R M] (N : Submodule R M) : Prop :=
+  IsTauTorsion R E (M ⧸ N)
+
+/-- A submodule `N` of `M` is τ-pure when `M / N` is τ-torsionfree. -/
+def IsTauPure (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    {M : Type u} [AddCommGroup M] [Module R M] (N : Submodule R M) : Prop :=
+  IsTauTorsionFree R E (M ⧸ N)
+
+/-- A submodule `N` is large in `M` when it meets every nonzero submodule
+of `M`. -/
+def IsLarge {R : Type u} [Ring R] {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M) : Prop :=
+  ∀ W : Submodule R M, W ≠ ⊥ → N ⊓ W ≠ ⊥
+
+/-- `M` is τ-full when it is τ-torsionfree and a submodule of `M` is
+τ-dense if and only if it is large. -/
+def IsTauFull (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  IsTauTorsionFree R E M ∧
+    ∀ N : Submodule R M, IsTauDense R E N ↔ IsLarge N
+
+/-- A submodule of a τ-torsion module is τ-torsion when `E` is
+injective. -/
+theorem isTauTorsion_submodule_of_injective {E Q : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup Q] [Module R Q]
+    (hE : Module.Injective R E) (W : Submodule R Q)
+    (hQ : IsTauTorsion R E Q) : IsTauTorsion R E W := by
+  intro f
+  obtain ⟨g, hg⟩ := hE.out W.subtype W.subtype_injective f
+  have hg0 : g = 0 := hQ g
+  apply LinearMap.ext
+  intro x
+  have hx := hg x
+  change g (x : Q) = f x at hx
+  rw [hg0] at hx
+  exact hx.symm
+
+/-- A submodule of a τ-torsionfree module is τ-torsionfree. -/
+theorem isTauTorsionFree_submodule {E M : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup M] [Module R M]
+    (S : Submodule R M) (h : IsTauTorsionFree R E M) :
+    IsTauTorsionFree R E S := by
+  intro x hx
+  have hxM : (x : M) ≠ 0 := by
+    intro h0
+    apply hx
+    exact Subtype.ext h0
+  obtain ⟨f, hf⟩ := h (x : M) hxM
+  refine ⟨f.comp S.subtype, ?_⟩
+  change f x ≠ 0
+  exact hf
+
+/-- A module that is both τ-torsion and τ-torsionfree is zero. -/
+theorem eq_zero_of_isTauTorsion_of_isTauTorsionFree {E M : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup M] [Module R M]
+    (hT : IsTauTorsion R E M) (hF : IsTauTorsionFree R E M) (m : M) :
+    m = 0 := by
+  by_contra hm
+  obtain ⟨f, hf⟩ := hF m hm
+  have hf0 : f = 0 := hT f
+  exact hf (by rw [hf0]; rfl)
+
+end TorsionBook.Chapter15
+\end{leancode}
+\lean{TorsionBook.Chapter15.isTauTorsion_of_linearEquiv}
+\leancaption{Lean proof that $\tau$-torsion is preserved by linear isomorphisms}
+\begin{leancode}
+-- Lean proof that tau-torsion is preserved by linear isomorphisms
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 15 of the torsion-theories rewrite: relatively full modules. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter15
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A module `M` is τ-torsionfree when nonzero elements of `M` are
+separated by maps to `E`. -/
+def IsTauTorsionFree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ∃ f : M →ₗ[R] E, f m ≠ 0
+
+/-- A submodule `N` of `M` is τ-dense when `M / N` is τ-torsion. -/
+def IsTauDense (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    {M : Type u} [AddCommGroup M] [Module R M] (N : Submodule R M) : Prop :=
+  IsTauTorsion R E (M ⧸ N)
+
+/-- A submodule `N` of `M` is τ-pure when `M / N` is τ-torsionfree. -/
+def IsTauPure (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    {M : Type u} [AddCommGroup M] [Module R M] (N : Submodule R M) : Prop :=
+  IsTauTorsionFree R E (M ⧸ N)
+
+/-- A submodule `N` is large in `M` when it meets every nonzero submodule
+of `M`. -/
+def IsLarge {R : Type u} [Ring R] {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M) : Prop :=
+  ∀ W : Submodule R M, W ≠ ⊥ → N ⊓ W ≠ ⊥
+
+/-- `M` is τ-full when it is τ-torsionfree and a submodule of `M` is
+τ-dense if and only if it is large. -/
+def IsTauFull (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  IsTauTorsionFree R E M ∧
+    ∀ N : Submodule R M, IsTauDense R E N ↔ IsLarge N
+
+/-- A submodule of a τ-torsion module is τ-torsion when `E` is
+injective. -/
+theorem isTauTorsion_submodule_of_injective {E Q : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup Q] [Module R Q]
+    (hE : Module.Injective R E) (W : Submodule R Q)
+    (hQ : IsTauTorsion R E Q) : IsTauTorsion R E W := by
+  intro f
+  obtain ⟨g, hg⟩ := hE.out W.subtype W.subtype_injective f
+  have hg0 : g = 0 := hQ g
+  apply LinearMap.ext
+  intro x
+  have hx := hg x
+  change g (x : Q) = f x at hx
+  rw [hg0] at hx
+  exact hx.symm
+
+/-- A submodule of a τ-torsionfree module is τ-torsionfree. -/
+theorem isTauTorsionFree_submodule {E M : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup M] [Module R M]
+    (S : Submodule R M) (h : IsTauTorsionFree R E M) :
+    IsTauTorsionFree R E S := by
+  intro x hx
+  have hxM : (x : M) ≠ 0 := by
+    intro h0
+    apply hx
+    exact Subtype.ext h0
+  obtain ⟨f, hf⟩ := h (x : M) hxM
+  refine ⟨f.comp S.subtype, ?_⟩
+  change f x ≠ 0
+  exact hf
+
+/-- A module that is both τ-torsion and τ-torsionfree is zero. -/
+theorem eq_zero_of_isTauTorsion_of_isTauTorsionFree {E M : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup M] [Module R M]
+    (hT : IsTauTorsion R E M) (hF : IsTauTorsionFree R E M) (m : M) :
+    m = 0 := by
+  by_contra hm
+  obtain ⟨f, hf⟩ := hF m hm
+  have hf0 : f = 0 := hT f
+  exact hf (by rw [hf0]; rfl)
+
+/-- τ-torsion is preserved by linear isomorphisms. -/
+theorem isTauTorsion_of_linearEquiv {E A B : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup A] [Module R A]
+    [AddCommGroup B] [Module R B] (e : A ≃ₗ[R] B)
+    (hA : IsTauTorsion R E A) : IsTauTorsion R E B := by
+  intro g
+  apply LinearMap.ext
+  intro b
+  have h := LinearMap.congr_fun (hA (g.comp e.toLinearMap)) (e.symm b)
+  rw [LinearMap.comp_apply] at h
+  change g (e (e.symm b)) = 0 at h
+  rw [LinearEquiv.apply_symm_apply] at h
+  exact h
+
+end TorsionBook.Chapter15
+\end{leancode}
+\lean{TorsionBook.Chapter15.isTauFull_quotient_of_isTauPure}
+\leancaption{Lean proof of Proposition~\ref{prop:15.2}, part (2)}
+\begin{leancode}
+-- Lean proof of Proposition 15.2, part (2)
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Isomorphisms
+
+/-! Chapter 15 of the torsion-theories rewrite: relatively full modules. -/
+
+noncomputable section
+universe u
+namespace TorsionBook.Chapter15
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion when every linear map `M → E` is zero. -/
+def IsTauTorsion (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- A module `M` is τ-torsionfree when nonzero elements of `M` are
+separated by maps to `E`. -/
+def IsTauTorsionFree (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ∃ f : M →ₗ[R] E, f m ≠ 0
+
+/-- A submodule `N` of `M` is τ-dense when `M / N` is τ-torsion. -/
+def IsTauDense (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    {M : Type u} [AddCommGroup M] [Module R M] (N : Submodule R M) : Prop :=
+  IsTauTorsion R E (M ⧸ N)
+
+/-- A submodule `N` of `M` is τ-pure when `M / N` is τ-torsionfree. -/
+def IsTauPure (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    {M : Type u} [AddCommGroup M] [Module R M] (N : Submodule R M) : Prop :=
+  IsTauTorsionFree R E (M ⧸ N)
+
+/-- A submodule `N` is large in `M` when it meets every nonzero submodule
+of `M`. -/
+def IsLarge {R : Type u} [Ring R] {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M) : Prop :=
+  ∀ W : Submodule R M, W ≠ ⊥ → N ⊓ W ≠ ⊥
+
+/-- `M` is τ-full when it is τ-torsionfree and a submodule of `M` is
+τ-dense if and only if it is large. -/
+def IsTauFull (R : Type u) [Ring R] (E M : Type u) [AddCommGroup E] [Module R E]
+    [AddCommGroup M] [Module R M] : Prop :=
+  IsTauTorsionFree R E M ∧
+    ∀ N : Submodule R M, IsTauDense R E N ↔ IsLarge N
+
+/-- A submodule of a τ-torsion module is τ-torsion when `E` is
+injective. -/
+theorem isTauTorsion_submodule_of_injective {E Q : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup Q] [Module R Q]
+    (hE : Module.Injective R E) (W : Submodule R Q)
+    (hQ : IsTauTorsion R E Q) : IsTauTorsion R E W := by
+  intro f
+  obtain ⟨g, hg⟩ := hE.out W.subtype W.subtype_injective f
+  have hg0 : g = 0 := hQ g
+  apply LinearMap.ext
+  intro x
+  have hx := hg x
+  change g (x : Q) = f x at hx
+  rw [hg0] at hx
+  exact hx.symm
+
+/-- A submodule of a τ-torsionfree module is τ-torsionfree. -/
+theorem isTauTorsionFree_submodule {E M : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup M] [Module R M]
+    (S : Submodule R M) (h : IsTauTorsionFree R E M) :
+    IsTauTorsionFree R E S := by
+  intro x hx
+  have hxM : (x : M) ≠ 0 := by
+    intro h0
+    apply hx
+    exact Subtype.ext h0
+  obtain ⟨f, hf⟩ := h (x : M) hxM
+  refine ⟨f.comp S.subtype, ?_⟩
+  change f x ≠ 0
+  exact hf
+
+/-- A module that is both τ-torsion and τ-torsionfree is zero. -/
+theorem eq_zero_of_isTauTorsion_of_isTauTorsionFree {E M : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup M] [Module R M]
+    (hT : IsTauTorsion R E M) (hF : IsTauTorsionFree R E M) (m : M) :
+    m = 0 := by
+  by_contra hm
+  obtain ⟨f, hf⟩ := hF m hm
+  have hf0 : f = 0 := hT f
+  exact hf (by rw [hf0]; rfl)
+
+/-- τ-torsion is preserved by linear isomorphisms. -/
+theorem isTauTorsion_of_linearEquiv {E A B : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup A] [Module R A]
+    [AddCommGroup B] [Module R B] (e : A ≃ₗ[R] B)
+    (hA : IsTauTorsion R E A) : IsTauTorsion R E B := by
+  intro g
+  apply LinearMap.ext
+  intro b
+  have h := LinearMap.congr_fun (hA (g.comp e.toLinearMap)) (e.symm b)
+  rw [LinearMap.comp_apply] at h
+  change g (e (e.symm b)) = 0 at h
+  rw [LinearEquiv.apply_symm_apply] at h
+  exact h
+
+/-- Proposition 5.7, used in the proof of Proposition 15.2: a τ-dense
+submodule of a τ-torsionfree module is large. -/
+theorem dense_submodule_large_of_torsionFree {E Q : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup Q] [Module R Q]
+    (hE : Module.Injective R E) (hQ : IsTauTorsionFree R E Q)
+    (L : Submodule R Q) (hL : IsTauDense R E L) : IsLarge L := by
+  intro W hW
+  by_contra hne
+  have hdis : L ⊓ W = ⊥ := hne
+  let i : W →ₗ[R] Q ⧸ L := L.mkQ.comp W.subtype
+  have hi : Function.Injective i := by
+    intro a b hab
+    apply Subtype.ext
+    have hmemW : (a : Q) - (b : Q) ∈ W := W.sub_mem a.2 b.2
+    have hmemL : (a : Q) - (b : Q) ∈ L := by
+      rw [← Submodule.ker_mkQ L]
+      rw [LinearMap.mem_ker]
+      change L.mkQ (a : Q) - L.mkQ (b : Q) = 0
+      have hab' : L.mkQ (a : Q) = L.mkQ (b : Q) := hab
+      rw [hab', sub_self]
+    have hmem : (a : Q) - (b : Q) ∈ L ⊓ W := ⟨hmemL, hmemW⟩
+    rw [hdis, Submodule.mem_bot] at hmem
+    exact sub_eq_zero.mp hmem
+  have hWtors : IsTauTorsion R E W := by
+    intro f
+    obtain ⟨g, hg⟩ := hE.out i hi f
+    have hg0 : g = 0 := hL g
+    apply LinearMap.ext
+    intro x
+    have hx := hg x
+    change g (i x) = f x at hx
+    rw [hg0] at hx
+    exact hx.symm
+  have hWfree : IsTauTorsionFree R E W :=
+    isTauTorsionFree_submodule W hQ
+  obtain ⟨x, hx, hx0⟩ := (Submodule.ne_bot_iff W).mp hW
+  have hxzero : (⟨x, hx⟩ : W) = 0 :=
+    eq_zero_of_isTauTorsion_of_isTauTorsionFree hWtors hWfree ⟨x, hx⟩
+  exact hx0 (congrArg Subtype.val hxzero)
+
+/-- If the zero submodule is large in `M`, then `M` is zero. -/
+theorem subsingleton_of_bot_large {M : Type u} [AddCommGroup M] [Module R M]
+    (h : IsLarge (⊥ : Submodule R M)) : Subsingleton M := by
+  constructor
+  intro x y
+  by_contra hxy
+  have hx0 : x - y ≠ 0 := sub_ne_zero.mpr hxy
+  have htopne : (⊤ : Submodule R M) ≠ ⊥ := by
+    intro htop
+    have hmem : x - y ∈ (⊥ : Submodule R M) := by
+      rw [← htop]
+      exact Submodule.mem_top
+    rw [Submodule.mem_bot] at hmem
+    exact hx0 hmem
+  have hne := h (⊤ : Submodule R M) htopne
+  exact hne (by rw [bot_inf_eq])
+
+/-- A τ-cocritical module (described by Proposition 14.3 as a
+τ-torsionfree module whose nonzero submodules are τ-dense) is τ-full. -/
+theorem isTauFull_of_dense_cocritical {E M : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup M] [Module R M]
+    (hE : Module.Injective R E) (hTF : IsTauTorsionFree R E M)
+    (hdense : ∀ N : Submodule R M, N ≠ ⊥ → IsTauDense R E N) :
+    IsTauFull R E M := by
+  refine ⟨hTF, ?_⟩
+  intro N
+  constructor
+  · intro hNdense
+    exact dense_submodule_large_of_torsionFree hE hTF N hNdense
+  · intro hNlarge
+    by_cases hNbot : N = ⊥
+    · rw [hNbot] at hNlarge ⊢
+      have hsub : Subsingleton M := subsingleton_of_bot_large hNlarge
+      intro f
+      apply LinearMap.ext
+      intro z
+      have hz0 : z = 0 := by
+        refine Submodule.Quotient.induction_on (⊥ : Submodule R M) z ?_
+        intro m
+        have hm0 : m = 0 := @Subsingleton.elim M hsub m 0
+        change (⊥ : Submodule R M).mkQ m = 0
+        rw [hm0]
+        exact map_zero (Submodule.mkQ (⊥ : Submodule R M))
+      rw [hz0]
+      exact map_zero f
+    · exact hdense N hNbot
+
+/-- Proposition 15.2, part (2): a τ-pure quotient of a τ-full module is
+τ-full. -/
+theorem isTauFull_quotient_of_isTauPure {E M : Type u}
+    [AddCommGroup E] [Module R E] [AddCommGroup M] [Module R M]
+    (hE : Module.Injective R E) (N : Submodule R M)
+    (hM : IsTauFull R E M) (hN : IsTauPure R E N) :
+    IsTauFull R E (M ⧸ N) := by
+  rcases hM with ⟨hMfree, hMfull⟩
+  refine ⟨hN, ?_⟩
+  intro L
+  constructor
+  · intro hLdense
+    exact dense_submodule_large_of_torsionFree hE hN L hLdense
+  · intro hLlarge
+    let P : Submodule R M := L.comap N.mkQ
+    have hNP : N ≤ P := Submodule.le_comap_mkQ N L
+    have hPlarge : IsLarge P := by
+      intro W hW
+      by_contra hne
+      have hdis : P ⊓ W = ⊥ := hne
+      by_cases hWN : W ≤ N
+      · have hWP : W ≤ P := le_trans hWN hNP
+        have hinf : P ⊓ W = W := inf_eq_right.mpr hWP
+        exact hW (by rw [← hinf]; exact hdis)
+      · have hex : ∃ w ∈ W, w ∉ N := by
+          by_contra h
+          apply hWN
+          intro x hx
+          by_contra hxN
+          exact h ⟨x, hx, hxN⟩
+        obtain ⟨w, hwW, hwN⟩ := hex
+        have himg_ne : W.map N.mkQ ≠ ⊥ := by
+          intro hbot
+          have hmem : N.mkQ w ∈ (⊥ : Submodule R (M ⧸ N)) := by
+            rw [← hbot]
+            exact Submodule.mem_map.mpr ⟨w, hwW, rfl⟩
+          rw [Submodule.mem_bot] at hmem
+          apply hwN
+          rw [Submodule.mkQ_apply] at hmem
+          exact (Submodule.Quotient.mk_eq_zero (p := N)).mp hmem
+        have hint := hLlarge (W.map N.mkQ) himg_ne
+        obtain ⟨y, hy, hy0⟩ :=
+          (Submodule.ne_bot_iff (L ⊓ (W.map N.mkQ))).mp hint
+        have hyL : y ∈ L := hy.1
+        have hyMap : y ∈ W.map N.mkQ := hy.2
+        obtain ⟨x, hxW, hxy⟩ := Submodule.mem_map.mp hyMap
+        have hxP : x ∈ P := by
+          change N.mkQ x ∈ L
+          rw [hxy]
+          exact hyL
+        have hx0 : x ≠ 0 := by
+          intro hx0
+          apply hy0
+          rw [← hxy, hx0]
+          exact map_zero N.mkQ
+        have hmem : x ∈ P ⊓ W := ⟨hxP, hxW⟩
+        rw [hdis, Submodule.mem_bot] at hmem
+        exact hx0 hmem
+    have hPdense : IsTauDense R E P := (hMfull P).mpr hPlarge
+    have hmap : Submodule.map N.mkQ P = L :=
+      Submodule.map_comap_eq_self (f := N.mkQ) (q := L) (by
+        have hrange : N.mkQ.range = ⊤ :=
+          LinearMap.range_eq_top.mpr (Submodule.mkQ_surjective N)
+        rw [hrange]
+        exact le_top)
+    let e : ((M ⧸ N) ⧸ L) ≃ₗ[R] M ⧸ P :=
+      (Submodule.quotEquivOfEq (P.map N.mkQ) L hmap).symm.trans
+        (Submodule.quotientQuotientEquivQuotient N P hNP)
+    exact isTauTorsion_of_linearEquiv e.symm hPdense
+
+end TorsionBook.Chapter15
+\end{leancode}
+
+\begin{example}[Golan 15.1]
+\label{ex:15.1}
+The ring $R$ is $\chi(R)$-full as a left $R$-module if and only if it
+is nonsingular. Here $\chi(R)$ is the Lambek torsion theory, that is,
+the equivalence class of $E(R)$.
+\end{example}
+
+\begin{proposition}[Golan 15.2]
+\label{prop:15.2}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $M$ be a
+$\tau$-torsionfree left $R$-module.
+\begin{enumerate}[label=(\arabic*)]
+  \item If $M$ is $\tau$-full and $N$ is a submodule of $M$, then $N$
+  is also $\tau$-full.
+  \item If $M$ is $\tau$-full and $N$ is a $\tau$-pure submodule of
+  $M$, then $M/N$ is $\tau$-full.
+  \item If $N$ is a $\tau$-pure submodule of $M$ having no proper
+  essential extensions in $M$, and if $N$ and $M/N$ are both
+  $\tau$-full, then $M$ is $\tau$-full.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Let $N'$ be a large submodule of $N$ and let $M'$ be a complement
+of $N$ in $M$, that is, a submodule maximal with respect to
+$N\cap M'=0$. Then $N\oplus M'$ is a large submodule of $M$, and
+$N'\oplus M'$ is a large submodule of $N\oplus M'$. Hence
+$N'\oplus M'$ is a large submodule of $M$, and is therefore
+$\tau$-dense in $M$. Thus it is also $\tau$-dense in $N\oplus M'$,
+and so $N'$ is $\tau$-dense in $N$. This proves that $N$ is
+$\tau$-full.
+
+(2) If $N'/N$ is a large submodule of $M/N$, then $N'$ is a large
+submodule of $M$, and hence is $\tau$-dense in $M$. Thus $N'/N$ is
+$\tau$-dense in $M/N$, and so $M/N$ is $\tau$-full.
+
+(3) Let $N'$ be a large submodule of $M$. Since $N$ has no proper
+essential extensions in $M$, the module $(N'+N)/N$ is large in $M/N$
+(see \cite[Renault 1975, p.~25]{Golan1986}), and so is $\tau$-dense
+in $M/N$. Thus $N'+N$ is $\tau$-dense in $M$. Moreover, $N'\cap N$
+is large in $N$, and so is $\tau$-dense there. By the exactness of
+the sequence
+\[
+  (0)\to (N'+N)/N'\to M/N'\to M/(N'+N)\to (0)
+\]
+and by the canonical isomorphism
+$(N+N')/N'\cong N/(N\cap N')$, we see that $N'$ is $\tau$-dense in
+$M$. Therefore $M$ is $\tau$-full.
+\end{proof}
+
+\begin{proposition}[Golan 15.3]
+\label{prop:15.3}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $M$ be a
+$\tau$-torsionfree left $R$-module. If $M=\sum_{i\in\Omega}M_i$,
+where each $M_i$ is $\tau$-full, then $M$ is $\tau$-full.
+\end{proposition}
+
+\begin{proof}
+Let $N$ be a large submodule of $M$. Then $N\cap M_i$ is large in
+$M_i$ for each $i\in\Omega$, and hence $N\cap M_i$ is $\tau$-dense
+in $M_i$ for each such $i$. Thus
+\[
+  M'=\bigoplus_{i\in\Omega}M_i/[N\cap M_i]
+\]
+is a $\tau$-torsion left $R$-module. But there is a canonical
+$R$-epimorphism from $M'$ to $M/N$ given by
+\[
+  \langle m_i+[N\cap M_i]\rangle\longmapsto
+  \Bigl(\sum_{i\in\Omega}m_i\Bigr)+N .
+\]
+Hence $M/N$ is also $\tau$-torsion, and $N$ is $\tau$-dense in $M$.
+This proves that $M$ is $\tau$-full.
+\end{proof}
+
+\begin{proposition}[Golan 15.4]
+\label{prop:15.4}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $N$ be a
+$\tau$-dense submodule of a $\tau$-torsionfree left $R$-module $M$.
+If $N$ is $\tau$-full, then so is $M$.
+\end{proposition}
+
+\begin{proof}
+Let $N'$ be a large submodule of $M$. Then $N'\cap N$ is a large
+submodule of $N$, and so is $\tau$-dense in $N$. Thus
+\[
+  N/(N'\cap N)\cong (N+N')/N'
+\]
+is $\tau$-torsion. But $M/N$ is $\tau$-torsion, and hence so is
+$M/(N+N')$. Therefore, by the exactness of the sequence
+\[
+  (0)\to (N+N')/N'\to M/N'\to M/(N+N')\to (0),
+\]
+we see that $N'$ is $\tau$-dense in $M$. This proves that $M$ is
+$\tau$-full.
+\end{proof}
+
+\begin{proposition}[Golan 15.5]
+\label{prop:15.5}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. Then a
+$\tau$-torsionfree left $R$-module $M$ is $\tau$-full if and only if
+the lattice $\wp_\tau(M)$ of $\tau$-pure submodules of $M$ is
+complemented.
+\end{proposition}
+
+\begin{proof}
+Assume that $M$ is $\tau$-full. Let $N$ be a $\tau$-pure submodule of
+$M$ and let $K$ be a submodule of $M$ maximal with respect to
+$K\cap N=0$. Then $K+N$ is a large submodule of $M$, and so is
+$\tau$-dense in $M$. Moreover, $N$ is isomorphic to a large submodule of $M/K$. Hence
+$M/K$ must be $\tau$-torsionfree. Otherwise $M/K$ would have a
+nonzero $\tau$-torsion submodule. It would meet the large submodule
+$(K+N)/K\cong N$ nontrivially, contradicting that $N$ is
+$\tau$-torsionfree. Thus $K\in\wp_\tau(M)$,
+and indeed $K$ is the complement of $N$ in $\wp_\tau(M)$.
+
+Conversely, assume that the lattice $\wp_\tau(M)$ is complemented.
+Let $N$ be a large submodule of $M$ and let $N'$ be the
+$\tau$-purification of $N$ in $M$. Since $\wp_\tau(M)$ is
+complemented, there exists a submodule $K$ of $M$ such that
+$N'\cap K=0$ and such that $N'+K$ is $\tau$-dense in $M$. But $N'$
+is large in $M$ because $N$ is large, whence $K=0$. Therefore $N'$ is
+$\tau$-dense in $M$. Since $N'$ is $\tau$-pure, this can happen only
+if $N'=M$. By Proposition 6.4 of \cite[Chapter 6]{Golan1986},
+$N'/N=T_\tau(M/N)$. Thus $N'=M$ means that $M/N$ is
+$\tau$-torsion, so $N$ is $\tau$-dense in $M$. Hence $M$ is
+$\tau$-full.
+\end{proof}
+
+Proposition 10.14 of \cite[Chapter 10]{Golan1986} gives a
+consequence. The lattice $\wp_\tau(R)$ is complemented if and only
+if $\tau$ is a generalization of the Goldie torsion theory.
+
+\begin{proposition}[Golan 15.6]
+\label{prop:15.6}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $M$ be
+a $\tau$-full absolutely $\tau$-pure left $R$-module. Then:
+\begin{enumerate}[label=(\arabic*)]
+  \item Every $\tau$-pure submodule of $M$ is a direct summand of
+  $M$; and
+  \item The endomorphism ring of $M$ is regular in the sense of von
+  Neumann.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+If $N$ is a submodule of $M$, denote by $N'$ the $\tau$-purification
+of $N$ in $M$.
+
+(1) Let $W$ be a $\tau$-pure submodule of $M$. By Proposition
+\ref{prop:15.5}, $\wp_\tau(M)$ is complemented, so there exists a
+submodule $K$ of $M$ satisfying $K\cap W=0$ and $(K+W)'=M$. The
+equality $(K+W)'=M$ means that $M/(K+W)$ is $\tau$-torsion. Since $M$
+is $\tau$-injective, there exists an endomorphism $\alpha$ of $M$
+which extends the canonical projection
+$\nu\colon K+W\to W$. Moreover, $\alpha$ induces an $R$-homomorphism
+$\alpha'\colon M/[K+W]\to M/W$, and, since $M/W$ is
+$\tau$-torsionfree, it follows that $M\alpha\subseteq W$. Thus
+$\alpha$ is an $R$-epimorphism from $M$ onto $W$. If $m\in M$, then
+$m\alpha\in W$ and
+\[
+  m\alpha^2=(m\alpha)\nu=m\alpha,
+\]
+so $\alpha^2=\alpha$. Therefore
+\[
+  M=\ker(\alpha)\oplus\operatorname{im}(\alpha)
+  =\ker(\alpha)\oplus W,
+\]
+proving (1).
+
+(2) Let $\alpha$ be an endomorphism of $M$ having kernel $W$. If
+$x\in W'$ and if $I=(W:x)$, then $I$ is a $\tau$-dense left ideal of
+$R$ and $I(x\alpha)=(Ix)\alpha=(0)$. Thus
+$x\alpha\in T_\tau(M)=(0)$. This shows that $x\in W$ and so
+$W'=W$, proving that $W$ is $\tau$-pure in $M$. By (1), $W$ is a
+direct summand of $M$, say $M=W\oplus K$. Since $M$ is
+$\tau$-torsionfree and $W\cap K=0$, we have
+\[
+  (0)=(0)'=(W\cap K)'=W'\cap K'=W\cap K'.
+\]
+If $x\in K'$, then $x=w+k$ for some elements $w$ of $W$ and $k$ of
+$K$. But then $w=x-k\in W\cap K'=(0)$ and so $w=0$. This implies
+that $x$ is in $K$, proving that $K$ is $\tau$-pure in $M$.
+Therefore, by restriction, $\alpha$ induces an isomorphism
+$\beta\colon K\to M\alpha$. Since $K$ is $\tau$-pure in $M$, $M\alpha$
+is also $\tau$-pure in $M$, and so, by (1), $M\alpha$ is a direct
+summand of $M$. Therefore $\beta^{-1}\colon M\alpha\to K$ extends to
+an $R$-endomorphism $\beta'$ of $M$ satisfying
+$\alpha\circ\beta'\circ\alpha=\alpha$. This proves (2).
+\end{proof}
+
+\begin{corollary}[Golan 15.7]
+\label{cor:15.7}
+The following conditions are equivalent for a torsion theory $\tau$
+on $R$-$\mathbf{Mod}$:
+\begin{enumerate}[label=(\arabic*)]
+  \item Every $\tau$-torsionfree left $R$-module is $\tau$-full.
+  \item $\wp_\tau(M)$ is complemented for every $\tau$-torsionfree
+  left $R$-module $M$.
+  \item Every absolutely $\tau$-pure left $R$-module is injective.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Proposition \ref{prop:15.6} gives (1)$\Rightarrow$(2). For
+(3)$\Rightarrow$(1), let $M$ be a $\tau$-torsionfree left
+$R$-module. By Proposition 10.16 of \cite[Chapter 10]{Golan1986}, $M$
+is $\tau$-dense in $E(M)$. Let $N$ be a large submodule of $M$. Then
+$N$ is large in $E(M)$, so $E(N)=E(M)$ and $N$ is $\tau$-dense in
+$E(N)=E(M)$. Hence $M/N$ is a submodule of the $\tau$-torsion module
+$E(M)/N$, and so $M/N$ is $\tau$-torsion. Thus $N$ is $\tau$-dense
+in $M$, and $M$ is $\tau$-full.
+
+It remains to show that (2) implies (3). Assume (2) and let $M$ be an
+absolutely $\tau$-pure left $R$-module. Then $M$ is large in $E(M)$,
+and $E(M)$ is $\tau$-torsionfree. If $M\neq E(M)$, then by (2) the
+$\tau$-pure submodule $M$ of $E(M)$ has a nonzero complement. This
+contradicts that $M$ is large in $E(M)$. Thus $M=E(M)$, and $M$ is
+injective.
+\end{proof}
+
+\section{The functor \texorpdfstring{$F_\tau$}{F\_tau}}
+\label{sec:15.2}
+
+For any left $R$-module $M$ and any torsion theory $\tau$ on
+$R$-$\mathbf{Mod}$, define the submodule $F_\tau(M)$ of $M$ by
+\[
+  F_\tau(M)/T_\tau(M)
+  =\sum\bigl\{N'\subseteq U_\tau(M)\mid N'\text{ is }\tau\text{-full}\bigr\}.
+\]
+If $\alpha\colon M\to M'$ is an $R$-homomorphism of left
+$R$-modules, then $T_\tau(M)\alpha\subseteq T_\tau(M')$, and so
+$\alpha$ induces an $R$-homomorphism $\alpha'$ from $U_\tau(M)$ to
+$U_\tau(M')$. By Proposition \ref{prop:15.2}, the image of
+$F_\tau(M)/T_\tau(M)$ under $\alpha'$ is contained in
+$F_\tau(M')/T_\tau(M')$, and so
+$F_\tau(M)\alpha\subseteq F_\tau(M')$. Thus $F_\tau()$ is a
+subfunctor of the identity functor on $R$-$\mathbf{Mod}$, which is
+clearly idempotent. Moreover, by Proposition \ref{prop:15.3} we see
+that if $N$ is a submodule of a left $R$-module $M$, then
+$F_\tau(N)=F_\tau(M)\cap N$, so the functor $F_\tau()$ is left exact.
+
+\section{Exercises}
+\label{sec:15.3}
+
+\begin{exercise}
+\label{exr:15.1}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $M$ be a
+$\tau$-full left $R$-module. Show that every direct summand of $M$ is
+$\tau$-full and $\tau$-torsionfree.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:15.2}
+Show that a $\tau$-torsionfree left $R$-module $M$ is $\tau$-full
+if and only if every large submodule of $M$ is $\tau$-dense.
+\end{exercise}
+
+\begin{exercise}
+\label{exr:15.3}
+Let $M$ be a left $R$-module. Suppose $M$ is $\tau$-full and absolutely $\tau$-pure. Show that
+every idempotent of the endomorphism ring of $M$ comes from a direct
+summand. Show also that this summand is a $\tau$-pure submodule of
+$M$.
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\textbf{Answer to Exercise \ref{exr:15.1}.}
+A direct summand $N$ of a $\tau$-torsionfree module $M$ is
+$\tau$-torsionfree, because it is a submodule of $M$. Large
+submodules of $N$ are large in $M$ after adding the complementary
+summand, and conversely large submodules of $M$ meet $N$ in large
+submodules of $N$. Since $\tau$-density is preserved when passing to
+submodules and quotients by the proofs of Proposition
+\ref{prop:15.2}, $N$ is $\tau$-full.
+
+\textbf{Answer to Exercise \ref{exr:15.2}.}
+This is exactly the definition of $\tau$-full together with
+Proposition 5.7 of \cite[Chapter 5]{Golan1986}, which says that
+``large'' implies ``$\tau$-dense'' for submodules of a
+$\tau$-torsionfree module.
+
+\textbf{Answer to Exercise \ref{exr:15.3}.}
+Let $e$ be an idempotent endomorphism of $M$. Then
+$M=\ker e\oplus M e$. Both summands are images of $e$ and $1-e$.
+Since $M$ is absolutely $\tau$-pure, every direct summand is
+$\tau$-pure, and Proposition \ref{prop:15.6}(1) says that every
+$\tau$-pure submodule is a direct summand. Applying this to
+$\ker e$ and $Me$ gives the claim.

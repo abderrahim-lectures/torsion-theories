@@ -1,0 +1,1168 @@
+\chapter{Relatively injective modules}\label{chap:8}
+
+In this chapter we relativize injectivity with respect to a torsion theory
+$\tau$. A module is $\tau$-injective when it has the extension property for
+maps defined on a submodule with $\tau$-torsion quotient. The resulting
+class of modules behaves much like injective modules. We follow Golan
+\cite[Chapter 8]{Golan1986}.
+
+\section{Definition and characterizations}\label{sec:8.1}
+
+For the trivial torsion theory $\xi$, a submodule $N'$ of $N$ has
+$\xi$-torsion quotient only when $N'=N$. Every module is injective with
+respect to isomorphisms, so every module is $\xi$-injective. For the opposite
+torsion theory $\chi$, in which every module is torsion, every monomorphism
+has torsion cokernel. Hence a module is $\chi$-injective exactly when it is
+injective in the usual sense. The definition below interpolates between
+these two extremes.
+
+\begin{definition}[$\tau$-injective]\label{def:8.1-injective}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. A left $R$-module $M$
+is \emph{$\tau$-injective} when it is injective with respect to every
+$R$-monomorphism whose cokernel is $\tau$-torsion. Equivalently, for every
+submodule $N'$ of a left $R$-module $N$ such that $N/N'$ is $\tau$-torsion,
+every $R$-homomorphism $N'\to M$ extends to an $R$-homomorphism $N\to M$.
+\end{definition}
+
+\begin{example}\label{ex:8.1}
+Since every large left ideal of $R$ is $\tau_G$-dense in $R$, we see that a
+left $R$-module is $\tau_G$-injective if and only if it is injective. This
+follows from the Baer criterion for injectivity, using that an extension from
+every large left ideal is enough to test injectivity.
+\end{example}
+
+\begin{proposition}\label{prop:8.2}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. Then the following
+conditions on a left $R$-module $M$ are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $M$ is $\tau$-injective;
+  \item any $R$-homomorphism from a $\tau$-dense left ideal of $R$ to $M$
+  can be extended to an $R$-homomorphism from $R$ to $M$;
+  \item $M$ is a $\tau$-pure submodule of its injective hull $E(M)$;
+  \item $\operatorname{Ext}^1(N,M)=(0)$ for every $\tau$-torsion left
+  $R$-module $N$;
+  \item if $\alpha\colon M\to M'$ is an $R$-monomorphism, then there exists
+  a submodule $N$ of $M'$ such that $\operatorname{im}(\alpha)\oplus N$ is a
+  $\tau$-pure submodule of $M'$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$(1)\Rightarrow(3)$. Let $N$ be the $\tau$-purification of $M$ in $E(M)$.
+By (1), the identity automorphism of $M$ can be extended to an
+$R$-homomorphism $\beta\colon N\to M$, because $N/M$ is $\tau$-torsion.
+Since $M$ is large in $E(M)$, it is large in $N$, and so $\beta$ must be
+monic. Indeed, a nonzero kernel would be a submodule of $N$ disjoint from
+$M$. Since the restriction of $\beta$ to $M$ is the identity map, it follows
+that the inclusion map $M\to N$ is an epimorphism. Thus $M=N$, and $M$ is
+$\tau$-pure in $E(M)$.
+
+$(3)\Rightarrow(2)$. Let $I$ be a $\tau$-dense left ideal of $R$ and let
+$\alpha\colon I\to M$ be an $R$-homomorphism. By the injectivity of $E(M)$,
+there exists an $R$-homomorphism $\varphi\colon R\to E(M)$ the restriction of
+which to $I$ is $\alpha$. Set $x=1\varphi$. Then
+$[Rx+M]/M\cong R/(M:x)$, and $(M:x)$ is $\tau$-dense in $R$ since it contains
+$I$. Therefore $[Rx+M]/M$ is $\tau$-torsion. By (3), the quotient $E(M)/M$
+is $\tau$-torsionfree, so the image of $Rx+M$ in $E(M)/M$ is both torsion
+and torsionfree, and hence is zero. This implies that $x\in M$ and so
+$R\varphi\subseteq M$, proving (2).
+
+$(2)\Rightarrow(1)$. Let $N'$ be a $\tau$-dense submodule of a left
+$R$-module $N$ and let $\alpha\colon N'\to M$ be an $R$-homomorphism.
+Consider the set of all pairs $(W,\beta)$, where $W$ is a submodule of $N$
+containing $N'$ and $\beta$ is an $R$-homomorphism from $W$ to $M$ extending
+$\alpha$. Partially order this set by setting $(W,\beta)\leq(W',\beta')$ if
+and only if $W\subseteq W'$ and $\beta$ is the restriction of $\beta'$ to
+$W$. This set is inductive, so by Zorn's Lemma it has a maximal element
+$(W_0,\beta_0)$. We claim that $W_0=N$. Assume that $W_0\neq N$ and let
+$x\in N\setminus W_0$. Set $I=(W_0:x)$. Then $I$ contains $(N':x)$ and so
+$I$ is a $\tau$-dense left ideal of $R$. Consider the $R$-homomorphism
+$\varphi\colon I\to M$ defined by $\varphi\colon a\mapsto(ax)\beta_0$. By
+(2), $\varphi$ can be extended to an $R$-homomorphism $\psi\colon R\to M$.
+Now define the $R$-homomorphism $\beta_1\colon W_0+Rx\to M$ by
+$\beta_1\colon w_0+rx\mapsto w_0\beta_0+r\psi$. This is well defined, and it
+is an $R$-homomorphism which properly extends $\beta_0$. This contradicts the
+maximality of $(W_0,\beta_0)$. Thus $W_0=N$.
+
+$(3)\Rightarrow(4)$. By (3), $E(M)/M$ is $\tau$-torsionfree. From the exact
+sequence $(0)\to M\to E(M)\to E(M)/M\to(0)$ we therefore obtain, for every
+$\tau$-torsion left $R$-module $N$, an exact sequence
+\[
+  \operatorname{Hom}_R(N,E(M)/M)\to\operatorname{Ext}^1(N,M)
+  \to\operatorname{Ext}^1(N,E(M)).
+\]
+The left-hand term is $(0)$ since $N$ is $\tau$-torsion and $E(M)/M$ is
+$\tau$-torsionfree. The right-hand term is $(0)$ since $E(M)$ is injective.
+Therefore $\operatorname{Ext}^1(N,M)=(0)$.
+
+$(4)\Rightarrow(1)$. Let $N'$ be a submodule of a left $R$-module $N$ with
+$N/N'$ $\tau$-torsion. Apply the functor $\operatorname{Hom}_R(-,M)$ to the
+exact sequence $(0)\to N'\to N\to N/N'\to(0)$. This gives an exact sequence
+\[
+  \operatorname{Hom}_R(N,M)\to\operatorname{Hom}_R(N',M)
+  \to\operatorname{Ext}^1(N/N',M).
+\]
+The last term is $(0)$ by (4), so every map $N'\to M$ extends to $N\to M$.
+Thus $M$ is $\tau$-injective.
+
+$(3)\Rightarrow(5)$. Let $M'$ be a left $R$-module and let $M$ be a
+submodule of $M'$. Then $E(M')=E(M)\oplus N$ for some submodule $N$ of
+$E(M')$. Set $N'=M'\cap N$. Then $M'/[M\oplus N']$ is isomorphic to a
+submodule of $E(M')/[M\oplus N]$. Moreover,
+\[
+  E(M')/[M\oplus N]\cong[E(M)\oplus N]/[M\oplus N]\cong E(M)/M.
+\]
+This last module is $\tau$-torsionfree by (3). Therefore $M\oplus N'$ is
+$\tau$-pure in $M'$.
+
+$(5)\Rightarrow(3)$. By (5), there exists a submodule $N$ of $E(M)$ such that
+$M\oplus N$ is $\tau$-pure in $E(M)$. But $M$ is large in $E(M)$, and so we
+must have $N=(0)$, yielding (3).
+\end{proof}
+
+\lean{TorsionBook.Chapter8.IsInjective}
+\leancaption{Lean definition: $\tau$-injective module (Definition~\ref{def:8.1-injective})}
+\begin{leancode}
+-- Lean definition: τ-injective module.
+import Mathlib.Algebra.Module.Submodule.Basic
+import Mathlib.Algebra.Module.Submodule.Ker
+import Mathlib.Algebra.Module.Submodule.Lattice
+import Mathlib.Algebra.Module.Submodule.Map
+import Mathlib.Algebra.Module.Submodule.Range
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Quotient.Defs
+
+universe u
+
+namespace TorsionBook.Chapter8
+
+structure TorsionTheory (R : Type u) [Ring R] where
+  T : ∀ (M : Type u) [AddCommGroup M] [Module R M], Submodule R M
+  map_le : ∀ {M N : Type u} [AddCommGroup M] [AddCommGroup N]
+    [Module R M] [Module R N] (f : M →ₗ[R] N), (T M).map f ≤ T N
+  idem : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (T M) = ⊤
+  quot : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (M ⧸ T M) = ⊥
+  comap_subtype : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = (T M).comap N.subtype
+  extension : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = ⊤ → T (M ⧸ N) = ⊤ → T M = ⊤
+
+variable {R : Type u} [Ring R]
+
+/-- A module is τ-torsion when it equals its torsion submodule. -/
+def IsTorsion (τ : TorsionTheory R) (M : Type u) [AddCommGroup M]
+    [Module R M] : Prop :=
+  τ.T M = ⊤
+
+/-- A module `M` is τ-injective when every map from a submodule `N'` of
+`N` with τ-torsion quotient `N / N'` extends to a map from `N` to `M`. -/
+def IsInjective (τ : TorsionTheory R) (M : Type u) [AddCommGroup M]
+    [Module R M] : Prop :=
+  ∀ {N : Type u} [AddCommGroup N] [Module R N] (N' : Submodule R N),
+    IsTorsion τ (N ⧸ N') → ∀ g : N' →ₗ[R] M,
+      ∃ h : N →ₗ[R] M, h.comp N'.subtype = g
+
+end TorsionBook.Chapter8
+\end{leancode}
+
+\lean{TorsionBook.Chapter8.extends_from_dense_leftIdeal}
+\leancaption{Lean proof of Proposition~\ref{prop:8.2}: (1) implies (2)}
+\begin{leancode}
+-- Lean proof of Proposition 8.2: injective modules extend maps from ideals.
+import Mathlib.Algebra.Module.Submodule.Basic
+import Mathlib.Algebra.Module.Submodule.Ker
+import Mathlib.Algebra.Module.Submodule.Lattice
+import Mathlib.Algebra.Module.Submodule.Map
+import Mathlib.Algebra.Module.Submodule.Range
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Quotient.Defs
+
+universe u
+
+namespace TorsionBook.Chapter8
+
+structure TorsionTheory (R : Type u) [Ring R] where
+  T : ∀ (M : Type u) [AddCommGroup M] [Module R M], Submodule R M
+  map_le : ∀ {M N : Type u} [AddCommGroup M] [AddCommGroup N]
+    [Module R M] [Module R N] (f : M →ₗ[R] N), (T M).map f ≤ T N
+  idem : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (T M) = ⊤
+  quot : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (M ⧸ T M) = ⊥
+  comap_subtype : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = (T M).comap N.subtype
+  extension : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = ⊤ → T (M ⧸ N) = ⊤ → T M = ⊤
+
+variable {R : Type u} [Ring R]
+
+def IsTorsion (τ : TorsionTheory R) (M : Type u) [AddCommGroup M]
+    [Module R M] : Prop :=
+  τ.T M = ⊤
+
+def IsInjective (τ : TorsionTheory R) (M : Type u) [AddCommGroup M]
+    [Module R M] : Prop :=
+  ∀ {N : Type u} [AddCommGroup N] [Module R N] (N' : Submodule R N),
+    IsTorsion τ (N ⧸ N') → ∀ g : N' →ₗ[R] M,
+      ∃ h : N →ₗ[R] M, h.comp N'.subtype = g
+
+/-- Proposition 8.2(1) implies 8.2(2): a τ-injective module receives every
+map from a τ-dense left ideal of `R`. -/
+theorem extends_from_dense_leftIdeal (τ : TorsionTheory R) {M : Type u}
+    [AddCommGroup M] [Module R M] (hM : IsInjective τ M)
+    (I : Submodule R R) (hI : IsTorsion τ (R ⧸ I)) (g : I →ₗ[R] M) :
+    ∃ h : R →ₗ[R] M, h.comp I.subtype = g :=
+  hM I hI g
+
+end TorsionBook.Chapter8
+\end{leancode}
+
+\begin{proposition}\label{prop:8.3}
+Let $M$ be a left $R$-module.
+\begin{enumerate}[label=(\arabic*)]
+  \item If $\tau\leqslant\sigma$ are torsion theories on
+  $R$-$\mathbf{Mod}$ and if $M$ is $\sigma$-injective, then $M$ is
+  $\tau$-injective.
+  \item If $U$ is a nonempty set of torsion theories on $R$-$\mathbf{Mod}$,
+  then $M$ is $(\bigvee U)$-injective if and only if it is
+  $\tau$-injective for every element $\tau$ of $U$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) This is an immediate consequence of the definition, since every
+$\tau$-torsion left $R$-module is $\sigma$-torsion.
+
+(2) By (1), we see that if $M$ is $(\bigvee U)$-injective then it is
+$\tau$-injective for every $\tau\in U$. Conversely, assume that $M$ is
+$\tau$-injective for every $\tau\in U$. Let $I$ be a $(\bigvee U)$-dense
+left ideal of $R$ and let $\alpha\colon I\to M$ be an $R$-homomorphism.
+Consider the set of all pairs $(H,\beta)$, where $H$ is a left ideal of $R$
+containing $I$ (and hence $\tau$-dense in $R$ for every $\tau$) and
+$\beta\colon H\to M$ is an $R$-homomorphism which extends $\alpha$.
+Partially order this set by inclusion and restriction. This set is
+inductive, so by Zorn's Lemma it has a maximal element $(H_0,\beta_0)$. We
+claim that $H_0=R$. Assume not. Then $H_0$ is a proper $(\bigvee U)$-dense
+left ideal of $R$. If $H_0$ were $\tau$-pure in $R$ for every $\tau\in U$,
+then $R/H_0$ would be $\tau$-torsionfree for every $\tau\in U$, hence
+$(\bigvee U)$-torsionfree, contradicting that it is nonzero and
+$(\bigvee U)$-torsion. Therefore there exists an element $\tau$ of $U$ such
+that $H_0$ is not $\tau$-pure in $R$. Let $H_1$ be the $\tau$-purification
+of $H_0$ in $R$. Then $M$ is $\tau$-injective, and so $\beta_0$ can be
+extended to an $R$-homomorphism from $H_1$ to $M$, contradicting the
+maximality of $H_0$. Thus $M$ is $(\bigvee U)$-injective by
+Proposition~\ref{prop:8.2}.
+\end{proof}
+
+\lean{TorsionBook.Chapter8.isInjective_of_le}
+\leancaption{Lean proof of Proposition~\ref{prop:8.3}(1) (monotonicity in $\tau$)}
+\begin{leancode}
+-- Lean proof of Proposition 8.3(1): injectivity is monotone in τ.
+import Mathlib.Algebra.Module.Submodule.Basic
+import Mathlib.Algebra.Module.Submodule.Ker
+import Mathlib.Algebra.Module.Submodule.Lattice
+import Mathlib.Algebra.Module.Submodule.Map
+import Mathlib.Algebra.Module.Submodule.Range
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Quotient.Defs
+
+universe u
+
+namespace TorsionBook.Chapter8
+
+structure TorsionTheory (R : Type u) [Ring R] where
+  T : ∀ (M : Type u) [AddCommGroup M] [Module R M], Submodule R M
+  map_le : ∀ {M N : Type u} [AddCommGroup M] [AddCommGroup N]
+    [Module R M] [Module R N] (f : M →ₗ[R] N), (T M).map f ≤ T N
+  idem : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (T M) = ⊤
+  quot : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (M ⧸ T M) = ⊥
+  comap_subtype : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = (T M).comap N.subtype
+  extension : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = ⊤ → T (M ⧸ N) = ⊤ → T M = ⊤
+
+variable {R : Type u} [Ring R]
+
+def IsTorsion (τ : TorsionTheory R) (M : Type u) [AddCommGroup M]
+    [Module R M] : Prop :=
+  τ.T M = ⊤
+
+def IsInjective (τ : TorsionTheory R) (M : Type u) [AddCommGroup M]
+    [Module R M] : Prop :=
+  ∀ {N : Type u} [AddCommGroup N] [Module R N] (N' : Submodule R N),
+    IsTorsion τ (N ⧸ N') → ∀ g : N' →ₗ[R] M,
+      ∃ h : N →ₗ[R] M, h.comp N'.subtype = g
+
+/-- Proposition 8.3(1): σ-injectivity implies τ-injectivity when τ ≤ σ. -/
+theorem isInjective_of_le {τ σ : TorsionTheory R}
+    (hle : ∀ {M : Type u} [AddCommGroup M] [Module R M],
+      IsTorsion τ M → IsTorsion σ M)
+    {M : Type u} [AddCommGroup M] [Module R M] (hM : IsInjective σ M) :
+    IsInjective τ M := by
+  intro N _ _ N' hN' g
+  exact hM N' (hle hN') g
+
+end TorsionBook.Chapter8
+\end{leancode}
+
+\begin{proposition}\label{prop:8.4}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. The class of all
+$\tau$-injective left $R$-modules is closed under taking direct products,
+direct summands, extensions, and $\tau$-pure submodules.
+\end{proposition}
+
+\begin{proof}
+It is immediate from the definitions that the class of all $\tau$-injective
+left $R$-modules is closed under taking direct products and direct
+summands: a map into a product is a family of maps, and a direct summand is
+retracted by a projection.
+
+Let $(0)\to M'\to M\to M''\to(0)$ be an exact sequence of left $R$-modules
+with $M'$ and $M''$ both $\tau$-injective. If $N$ is a $\tau$-torsion left
+$R$-module, then by Proposition~\ref{prop:8.2} we have an exact sequence of
+abelian groups
+\[
+  (0)=\operatorname{Ext}^1(N,M')\to\operatorname{Ext}^1(N,M)
+  \to\operatorname{Ext}^1(N,M'')=(0),
+\]
+and so $\operatorname{Ext}^1(N,M)=(0)$ for every $\tau$-torsion left
+$R$-module $N$. By Proposition~\ref{prop:8.2}, $M$ is also $\tau$-injective.
+
+Finally, let $M$ be a $\tau$-injective left $R$-module and let $N$ be a
+$\tau$-pure submodule of $M$. Embed $N$ into an injective hull $E(N)$ and
+choose an injective hull $E(M)$ containing $M$. Since $N$ is large in $E(N)$
+and $M$ is large in $E(M)$, we may take $E(N)$ to be a direct summand of
+$E(M)$ containing $N$. From the exact sequence
+\[
+  (0)\to M/N\to E(M)/N\to E(M)/M\to(0)
+\]
+and the fact that both $M/N$ and $E(M)/M$ are $\tau$-torsionfree, we see
+that $E(M)/N$ is $\tau$-torsionfree. Hence $N$ is $\tau$-pure in $E(M)$, and
+therefore also in $E(N)$. By Proposition~\ref{prop:8.2}, this implies that
+$N$ is $\tau$-injective.
+\end{proof}
+
+\lean{TorsionBook.Chapter8.isInjective_of_directSummand}
+\leancaption{Lean proof of Proposition~\ref{prop:8.4} (direct summands)}
+\begin{leancode}
+-- Lean proof of Proposition 8.4: direct summands of injective modules.
+import Mathlib.Algebra.Module.Submodule.Basic
+import Mathlib.Algebra.Module.Submodule.Ker
+import Mathlib.Algebra.Module.Submodule.Lattice
+import Mathlib.Algebra.Module.Submodule.Map
+import Mathlib.Algebra.Module.Submodule.Range
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Quotient.Defs
+
+universe u
+
+namespace TorsionBook.Chapter8
+
+structure TorsionTheory (R : Type u) [Ring R] where
+  T : ∀ (M : Type u) [AddCommGroup M] [Module R M], Submodule R M
+  map_le : ∀ {M N : Type u} [AddCommGroup M] [AddCommGroup N]
+    [Module R M] [Module R N] (f : M →ₗ[R] N), (T M).map f ≤ T N
+  idem : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (T M) = ⊤
+  quot : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (M ⧸ T M) = ⊥
+  comap_subtype : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = (T M).comap N.subtype
+  extension : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = ⊤ → T (M ⧸ N) = ⊤ → T M = ⊤
+
+variable {R : Type u} [Ring R]
+
+def IsTorsion (τ : TorsionTheory R) (M : Type u) [AddCommGroup M]
+    [Module R M] : Prop :=
+  τ.T M = ⊤
+
+def IsInjective (τ : TorsionTheory R) (M : Type u) [AddCommGroup M]
+    [Module R M] : Prop :=
+  ∀ {N : Type u} [AddCommGroup N] [Module R N] (N' : Submodule R N),
+    IsTorsion τ (N ⧸ N') → ∀ g : N' →ₗ[R] M,
+      ∃ h : N →ₗ[R] M, h.comp N'.subtype = g
+
+/-- Proposition 8.4: a direct summand of a τ-injective module is
+τ-injective. -/
+theorem isInjective_of_directSummand (τ : TorsionTheory R) {M N : Type u}
+    [AddCommGroup M] [AddCommGroup N] [Module R M] [Module R N]
+    (hM : IsInjective τ M) (i : N →ₗ[R] M) (q : M →ₗ[R] N)
+    (hqi : q.comp i = LinearMap.id) : IsInjective τ N := by
+  intro P _ _ P' hP' g
+  obtain ⟨h, hh⟩ := hM P' hP' (i.comp g)
+  refine ⟨q.comp h, ?_⟩
+  rw [LinearMap.comp_assoc, hh, ← LinearMap.comp_assoc, hqi,
+    LinearMap.id_comp]
+
+end TorsionBook.Chapter8
+\end{leancode}
+
+\begin{proposition}\label{prop:8.5}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. For a $\tau$-torsion
+left $R$-module $M$ the following conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $M$ is $\tau$-injective;
+  \item no submodule of $E(M)$ properly containing $M$ is $\tau$-torsion;
+  \item (i) $M$ is quasi-injective; and (ii) if $I$ is a $\tau$-dense left
+  ideal of $R$ containing a left ideal $H$ of $R$ such that $I/H$ is
+  isomorphic to a submodule of $M$, then $H=I\cap(0:m)$ for some element
+  $m$ of $M$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$(1)\Rightarrow(2)$. Assume (1). By Proposition~\ref{prop:8.2}, $M$ is
+$\tau$-pure in $E(M)$, and so $T_\tau(E(M))$ is a submodule of $M$. But $M$
+is also $\tau$-torsion by hypothesis, and so the reverse containment holds.
+This proves equality, and we have (2).
+
+$(2)\Rightarrow(3)$. By (2), $M$ is a fully invariant submodule of an
+injective left $R$-module and so is quasi-injective, proving (3i). As for
+(3ii), let $I$ be a $\tau$-dense left ideal of $R$ and let $H$ be a subideal
+of $I$ such that $I/H$ is isomorphic to a submodule of $M$. Then there exists
+an $R$-homomorphism $\alpha\colon I\to M$ the kernel of which is $H$. We have
+already seen that (2) implies (1), and so $\alpha$ can be extended to an
+$R$-homomorphism $\beta\colon R\to M$. Then $\ker(\beta)=(0:1\beta)$ and
+$H=I\cap(0:1\beta)$.
+
+$(3)\Rightarrow(1)$. Let $I$ be a $\tau$-dense left ideal of $R$ and let
+$\alpha\colon I\to M$ be an $R$-homomorphism with kernel $H$. Then $I/H$ is
+isomorphic to a submodule of $M$, and so, by (3), there exists an element
+$m\in M$ with $H=I\cap(0:m)$. Then $\alpha$ clearly has an extension
+$\alpha'\colon I+(0:m)\to M$ the kernel of which is $(0:m)$. By [Fuchs,
+1969a, Lemma 2], the quasi-injectivity of $M$ implies that $\alpha'$ can be
+extended to an $R$-homomorphism from $R$ to $M$, proving (1).
+\end{proof}
+
+\begin{proposition}\label{prop:8.6}
+For a torsion theory $\tau$ on $R$-$\mathbf{Mod}$ the following conditions
+are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\tau$ is stable;
+  \item $T_\tau(M)$ is a direct summand of every injective left $R$-module
+  $M$;
+  \item $T_\tau(M)$ is a direct summand of every $\tau$-injective left
+  $R$-module $M$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$(1)\Rightarrow(2)$. If $M$ is an injective left $R$-module, then
+$E(T_\tau(M))$ is a direct summand of $M$. Since $\tau$ is stable,
+$E(T_\tau(M))$ is $\tau$-torsion and so equals $T_\tau(M)$, proving (2).
+
+$(2)\Rightarrow(3)$. If $M$ is a $\tau$-injective left $R$-module, then it
+is $\tau$-pure in $E(M)$ and so $T_\tau(E(M))\subseteq M$. Thus
+$T_\tau(E(M))=T_\tau(M)$. By (2), this module is a direct summand of $E(M)$
+and so it is injective. Therefore it is a direct summand of $M$.
+
+$(3)\Rightarrow(1)$. If $M$ is a $\tau$-torsion left $R$-module, then, by
+(3), $T_\tau(E(M))$ is a direct summand of $E(M)$ which contains $M$. But $M$
+is large in $E(M)$ and so $T_\tau(E(M))=E(M)$. Thus $E(M)$ is
+$\tau$-torsion, proving (1).
+\end{proof}
+
+\begin{corollary}\label{cor:8.7}
+If $\tau$ is a stable torsion theory on $R$-$\mathbf{Mod}$, then any
+$\tau$-torsion $\tau$-injective left $R$-module is injective.
+\end{corollary}
+
+\begin{proof}
+If $M$ is a $\tau$-torsion $\tau$-injective left $R$-module, then by
+Proposition~\ref{prop:8.6} we have $M=T_\tau(E(M))=E(M)$.
+\end{proof}
+
+\begin{proposition}\label{prop:8.8}
+For a torsion theory $\tau$ on $R$-$\mathbf{Mod}$ the following conditions
+are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item every $\tau$-torsion simple left $R$-module is $\tau$-injective;
+  \item $J(M)=(0)$ for every $\tau$-torsion left $R$-module $M$;
+  \item $J(R/I)=(0)$ for every $\tau$-dense left ideal $I$ of $R$;
+  \item every $\tau$-dense left ideal of $R$ is the intersection of
+  maximal left ideals of $R$;
+  \item every $\tau$-dense submodule of a left $R$-module $M$ is the
+  intersection of maximal submodules of $M$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$(1)\Rightarrow(2)$. Let $M$ be a $\tau$-torsion left $R$-module and let $m$
+be a nonzero element of $M$. Among those submodules of $M$ not containing
+$m$ there exists, by Zorn's Lemma, a maximal submodule $N$. Let $N'$ be the
+intersection of all those submodules of $M$ properly containing $N$. Then
+$m\in N'$ and $N'/N$ is a simple left $R$-module. Thus, by (1), $N'/N$ is
+$\tau$-injective. Since $N'/N$ is also a $\tau$-dense submodule of $M/N$,
+the exact sequence $(0)\to N'/N\to M/N\to M/N'\to(0)$ splits, and so there
+exists a submodule $N''/N$ of $M/N$ such that $M/N=N'/N\oplus N''/N$. Since
+$m\in N'$, we know that $m\notin N''$, and so, by the maximality of $N$, we
+have $N''=N$. Thus $N'=M$, and so $N$ is a maximal submodule of $M$ which
+does not contain $m$. This implies that $m$ does not belong to $J(M)$. Since
+$m$ was an arbitrary nonzero element of $M$, we conclude that $J(M)=(0)$.
+
+$(2)\Rightarrow(3)\Rightarrow(4)$ and $(2)\Rightarrow(5)\Rightarrow(4)$ are
+immediate.
+
+$(4)\Rightarrow(1)$. Let $M$ be a simple $\tau$-torsion left $R$-module. If
+$I$ is a $\tau$-dense left ideal of $R$ and if $\alpha\colon I\to M$ is a
+nonzero $R$-homomorphism with kernel $K$, then $I/K$ is $\tau$-torsion and
+so, by the exactness of the sequence $(0)\to I/K\to R/K\to R/I\to(0)$, we
+see that $K$ is also $\tau$-dense in $R$. By (4), there exists a maximal left
+ideal $H$ of $R$ containing $K$ but not containing $I$. Then $R=I+H$ and
+$K=I\cap H$. Define a function $\beta\colon R\to M$ by
+$\beta\colon a+b\mapsto a\alpha$ for all $a\in I$ and all $b\in H$. This
+function is well defined: if $a+b=a'+b'$, then $a-a'=b'-b\in K$, and so
+$(a+b)\beta-(a'+b')\beta=a\alpha-a'\alpha=(a-a')\alpha=0$. Moreover,
+$\beta$ is clearly an $R$-homomorphism extending $\alpha$. This proves (1).
+\end{proof}
+
+\begin{corollary}\label{cor:8.9}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$ satisfying the condition
+that every $\tau$-torsion simple left $R$-module is $\tau$-injective, then
+every $\tau$-dense ideal of $R$ is idempotent.
+\end{corollary}
+
+\begin{proof}
+Let $I$ be a $\tau$-dense ideal of $R$ and assume that $I^2\neq I$. Then
+$I^2$ is a $\tau$-dense ideal of $R$ properly contained in $I$. By
+Proposition~\ref{prop:8.8}(4), there exists a maximal left ideal $H$ of $R$
+which contains $I^2$ but not $I$. In particular, $R=I+H$, and so there exist
+elements $a\in I$ and $b\in H$ satisfying $1=a+b$. Then
+$a=a^2+ab\in H$, which implies that $1\in H$. This is a contradiction, from
+which we deduce that $I$ must be idempotent.
+\end{proof}
+
+\begin{proposition}\label{prop:8.10}
+For a torsion theory $\tau$ on $R$-$\mathbf{Mod}$ the following conditions
+are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item every left $R$-module is $\tau$-injective;
+  \item every $\tau$-torsion left $R$-module is projective;
+  \item every $\tau$-dense left ideal of $R$ is a direct summand of $R$;
+  \item $\tau$ is cohereditary and every $\tau$-torsion left $R$-module is
+  completely reducible;
+  \item every simple $\tau$-torsion left $R$-module is projective;
+  \item every nonzero finitely generated $\tau$-torsion left $R$-module is
+  completely reducible and projective.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$(1)\Rightarrow(2)$. Let $M$ be a $\tau$-torsion left $R$-module and let
+$\alpha\colon P\to M$ be an epimorphism from a projective left $R$-module
+$P$ onto $M$. Set $K=\ker(\alpha)$. Then $P/K\cong M$ is $\tau$-torsion,
+so the monomorphism $K\to P$ has $\tau$-torsion cokernel. By (1), the
+module $K$ is $\tau$-injective. Therefore the identity map of $K$ extends
+to an $R$-homomorphism $P\to K$, and this retraction shows that the
+inclusion $K\to P$ splits. Hence $M$ is isomorphic to a direct summand of
+the projective module $P$, and so $M$ is projective.
+
+$(2)\Rightarrow(3)$. This is immediate since if $I$ is a $\tau$-dense left
+ideal of $R$, then $R/I$ is $\tau$-torsion, hence projective, so
+$0\to I\to R\to R/I\to0$ splits.
+
+$(3)\Rightarrow(1)$. If $I$ is a $\tau$-dense left ideal of $R$ and if $M$
+is an arbitrary left $R$-module, then, by (3), any $R$-homomorphism from $I$
+to $M$ is the restriction of an $R$-homomorphism from $R$ to $M$. By
+Proposition~\ref{prop:8.2}, $M$ is therefore $\tau$-injective.
+
+$(2)\Rightarrow(4)$. Since the class of $\tau$-torsion left $R$-modules is
+closed under taking homomorphic images, it follows that if
+$(0)\to M'\to M\to M''\to(0)$ is an exact sequence with $M$ being
+$\tau$-torsion, then $M''$ is projective by (2) and so the sequence splits.
+Thus every $\tau$-torsion left $R$-module is completely reducible. Now let
+$M$ be a $\tau$-torsionfree left $R$-module having a submodule $N$ which is
+not $\tau$-pure in it. Let $M'$ be the $\tau$-purification of $N$ in $M$.
+Then we have a canonical $R$-epimorphism from $M'$ to $M'/N$, which splits by
+(2) because $M'/N$ is $\tau$-torsion. Therefore $M'$ (and hence $M$) has a
+nonzero $\tau$-torsion submodule, which is a contradiction. Thus every
+submodule of $M$ must be $\tau$-pure in it, proving that $\tau$ is
+cohereditary.
+
+$(4)\Rightarrow(5)$. Let $M''$ be a simple $\tau$-torsion left $R$-module
+and let $\beta\colon M\to M''$ be an $R$-epimorphism with kernel $M'$. If
+$T_\tau(M')=T_\tau(M)$, then we have an induced exact sequence
+$(0)\to U_\tau(M')\to U_\tau(M)\to M''\to(0)$, and so $M''$ is a
+$\tau$-torsion homomorphic image of a $\tau$-torsionfree left $R$-module,
+contradicting (4). Thus $T_\tau(M')$ must be properly contained in
+$T_\tau(M)$, and so we have the induced exact sequence
+$(0)\to T_\tau(M')\to T_\tau(M)\to M''\to(0)$, which splits since, by (4),
+all of its entries are completely reducible modules. Therefore the sequence
+$(0)\to M'\to M\to M''\to(0)$ splits, proving that $M''$ is projective.
+
+$(5)\Rightarrow(6)$. Let $M$ be a nonzero finitely generated $\tau$-torsion
+left $R$-module. Then there exists a submodule $M'$ of $M$ such that
+$M''=M/M'$ is $\tau$-torsion and simple. By (5), $M''$ is projective and so
+$M\cong M'\oplus M''$. Thus we know that $\operatorname{soc}(M)\neq(0)$.
+Now assume that $\operatorname{soc}(M)\neq M$. Then
+$M^*=M/\operatorname{soc}(M)$ is a finitely generated $\tau$-torsion left
+$R$-module and so, by the above argument, there exists a simple projective
+$\tau$-torsion left $R$-module $N$ and an $R$-monomorphism
+$\lambda\colon N\to M^*$. If $\nu\colon M\to M^*$ is the canonical
+projection, then, by the projectivity of $N$, there exists an
+$R$-homomorphism $\alpha$ from $N$ to $M$ satisfying $\lambda=\alpha\nu$.
+Since $N$ is simple, $N\alpha$ is contained in $\operatorname{soc}(M)$ and
+so $N\alpha\nu=(0)$, yielding a contradiction. Thus we must have
+$M=\operatorname{soc}(M)$ and so $M$ is completely reducible. By (5), it is
+also projective.
+
+$(6)\Rightarrow(3)$. This follows immediately.
+\end{proof}
+
+\begin{example}\label{ex:8.11}
+Let $K$ be a field and let $R=K^\Omega$ for some infinite set $\Omega$.
+Define a torsion theory $\tau$ on $R$-$\mathbf{Mod}$ by the condition that a
+left ideal $I$ of $R$ is $\tau$-dense in $R$ if and only if there exists a
+cofinite subset $A$ of $\Omega$ such that $K^A\subseteq I$. Then $R$ is not
+a noetherian ring but every left $R$-module is $\tau$-injective.
+\end{example}
+
+Indeed, a $\tau$-dense ideal contains a direct summand $K^A$ with
+$\Omega\setminus A$ finite, and the quotient of $R$ by a dense ideal is a
+quotient of the finite-dimensional semisimple ring $K^{\Omega\setminus A}$.
+Hence dense ideals are direct summands of $R$, and
+Proposition~\ref{prop:8.10} gives the claim.
+
+\begin{proposition}\label{prop:8.12}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let
+$\{M_i\mid i\in\Omega\}$ be a set of left $R$-modules. Then
+$M=\bigoplus_{i\in\Omega}M_i$ is a $\tau$-injective left $R$-module if and
+only if the following conditions are satisfied:
+\begin{enumerate}[label=(\arabic*)]
+  \item each $M_i$ is $\tau$-injective; and
+  \item if $x=\langle x_i\rangle$ is an element of $\prod_{i\in\Omega}M_i$
+  for which $(M:x)$ is a $\tau$-dense left ideal of $R$, then
+  $(M:x)\subseteq(0:x_i)$ for all but finitely many indices $i$ in $\Omega$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$(1)\Rightarrow(2)$. If $M$ is $\tau$-injective then each $M_i$ is a direct
+summand of $M$ and so is also $\tau$-injective. Now let
+$x=\langle x_i\rangle$ be an element of $\prod M_i$ and assume that
+$(M:x)$ is a $\tau$-dense left ideal of $R$. Define an $R$-homomorphism
+$\alpha\colon(M:x)\to M$ by $\alpha\colon a\mapsto ax$. Since $M$ is
+$\tau$-injective, this map can be extended to an $R$-homomorphism $\beta$
+from $R$ to $M$. If $\langle y_i\rangle=1\beta$, then there exists a finite
+subset $\Lambda$ of $\Omega$ such that $y_i=0$ for all $i\in\Omega\setminus
+\Lambda$. For $a\in(M:x)$ we then have $\langle ax_i\rangle=ax=a\beta
+=a\langle y_i\rangle$, and so $ax_i=0$ for all $i\in\Omega\setminus\Lambda$.
+Thus $(M:x)\subseteq(0:x_i)$ for all but finitely many $i$.
+
+$(2)\Rightarrow(1)$. Let $I$ be a $\tau$-dense left ideal of $R$ and let
+$\alpha$ be an $R$-homomorphism from $I$ to $M$. Since each $M_i$ is
+$\tau$-injective, by Proposition~\ref{prop:8.4} the direct product
+$\prod_{i\in\Omega}M_i$ is $\tau$-injective, and so $\alpha$ can be
+extended to an $R$-homomorphism $\beta$ from $R$ to $\prod_{i\in\Omega}M_i$.
+Let $x=\langle x_i\rangle=1\beta$. Then $a\alpha=ax$ for all $a\in I$. In
+particular, $Ix\subseteq M$, and so $I\subseteq(M:x)$. Then the
+$R$-homomorphism $\varphi$ from $R$ to $[\prod_iM_i]/M$ defined by
+$a\varphi=a(x+M)=ax+M$ satisfies $I\varphi=(0)$ and so induces an
+$R$-homomorphism $\varphi'$ from $R/I$ to $[\prod_iM_i]/M$. Therefore
+$x+M\in T_\tau([\prod_iM_i]/M)$. By (2), this implies that there exists a
+finite subset $\Lambda$ of $\Omega$ such that $ax\in M$ implies $ax_i=0$
+for all $i\in\Omega\setminus\Lambda$. Hence, in particular, $Ix_i=(0)$ for
+all such $i$. Let $y=\langle y_i\rangle$ be the element of $M$ defined by
+$y_i=x_i$ if $i\in\Lambda$ and $y_i=0$ otherwise. Then $ax=ay$ for all
+$a\in I$, and so the $R$-homomorphism $\beta''\colon R\to M$ defined by
+$\beta''\colon a\mapsto ay$ extends $\alpha$. This proves that $M$ is
+$\tau$-injective.
+\end{proof}
+
+\begin{proposition}\label{prop:8.13}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and suppose that
+$\{M_i\mid i\in\Omega\}$ is a family of left $R$-modules satisfying the
+condition that $\bigoplus_{i\in\Lambda}M_i$ is $\tau$-injective for each
+countable subset $\Lambda$ of $\Omega$. Then $\bigoplus_{i\in\Omega}M_i$ is
+$\tau$-injective.
+\end{proposition}
+
+\begin{proof}
+Let $M=\prod_{i\in\Omega}M_i$ and let $N=\bigoplus_{i\in\Omega}M_i$.
+Assume that $N$ is not $\tau$-injective. By Proposition~\ref{prop:8.12},
+there exists an element $x=\langle x_i\rangle$ of $M$ such that
+$x+N\in T_\tau(M/N)$ and such that $(N:x)x_i\neq(0)$ for countably many
+indices $i$ in $\Omega$. Let $\Lambda$ be a countable subset of elements $i$
+of $\Omega$ such that $(N:x)x_i\neq(0)$. Set
+$M'=\prod_{i\in\Omega\setminus\Lambda}M_i$ and
+$N'=\bigoplus_{i\in\Lambda}M_i$. Pick an element $y$ in $M'$ such that
+$y_i=x_i$ for all $i\in\Lambda$. Then $(N:x)\subseteq(N':y)$. Therefore
+$(N':y)$ is $\tau$-dense in $R$ and for each $i\in\Lambda$ we have
+$(N':y)y_i\supseteq(N:x)x_i\neq(0)$, proving that $N'$ is not
+$\tau$-injective. This contradicts the hypothesis of the proposition,
+proving our result.
+\end{proof}
+
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. By
+Proposition~\ref{prop:8.2} we see that for any left $R$-module $M$ the
+$\tau$-purification of $M$ in $E(M)$ is a $\tau$-injective submodule of
+$E(M)$ containing $M$ as a large submodule, and indeed is the minimal such
+submodule of $E(M)$. We therefore call the $\tau$-purification of $M$ in
+$E(M)$ the \emph{$\tau$-injective hull} of $M$ and denote it by $E_\tau(M)$.
+If the left $R$-module $M$ is $\tau$-torsion, then $E_\tau(M)$ is also
+$\tau$-torsion. Indeed, we have an exact sequence
+$(0)\to M\to E_\tau(M)\to E_\tau(M)/M\to(0)$, in which $M$ is
+$\tau$-torsion by assumption and $E_\tau(M)/M$ is $\tau$-torsion by
+construction. Therefore $E_\tau(M)$ is $\tau$-torsion by
+Proposition 1.7 of \cite[Chapter 1]{Golan1986}.
+
+\begin{example}\label{ex:8.14}
+If $M$ is a left $R$-module then $E_{\chi(M)}(M)$ is the rational
+completion of $M$. The module $M$ is rationally complete if and only if it
+equals its rational completion. The following conditions on a ring are
+equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item every left or right $R$-module is rationally complete;
+  \item $R$ is left perfect and every left $R$-module is rationally
+  complete;
+  \item $R$ is right perfect and every right $R$-module is rationally
+  complete;
+  \item $R$ is the direct sum of a finite set of ideals $R_j$, where each
+  $R_j$ is a right and left perfect ring and $R/J(R_j)$ is a simple
+  artinian ring;
+  \item $R$ is the direct sum of a finite set of ideals $R_j$ each of
+  which satisfies the condition that there exists a positive integer $n(j)$
+  and a left and right perfect completely primary ring $S_j$ such that $R_j$
+  is isomorphic to the full ring of $n(j)\times n(j)$ matrices over $S_j$.
+\end{enumerate}
+See [Courter, 1969], [Dlab, 1970b], [Findley and Lambek, 1958a],
+[Lawrence, 1976], [Shock, 1971] and [Utumi, 1956] for details. Rings over
+which every simple left $R$-module is rationally complete are studied in
+[Brown, 1973].
+\end{example}
+
+\begin{proposition}\label{prop:8.15}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$ then the following
+conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item every $\tau$-torsion left $R$-module is completely reducible;
+  \item every $\tau$-torsion left $R$-module is $\tau$-injective.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$(1)\Rightarrow(2)$. Let $M$ be a $\tau$-torsion left $R$-module having
+$\tau$-injective hull $E_\tau(M)$. Then, as previously observed,
+$E_\tau(M)$ is also $\tau$-torsion and hence, by (1), is completely
+reducible. Thus $M$ is a direct summand of $E_\tau(M)$. On the other hand,
+$M$ is large in $E_\tau(M)$ by construction and so $M=E_\tau(M)$. This
+proves (2).
+
+$(2)\Rightarrow(1)$. Let $N$ be a submodule of a $\tau$-torsion left
+$R$-module $M$. By (2), $N$ is $\tau$-injective and so the exact sequence
+$(0)\to N\to M\to M/N\to(0)$ splits. Thus $N$ is a direct summand of $M$,
+proving (1).
+\end{proof}
+
+\begin{proposition}\label{prop:8.16}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $M$ be a left
+$R$-module which is the $\tau$-injective hull of each of its nonzero
+submodules. Then the endomorphism ring of $M$ is local.
+\end{proposition}
+
+\begin{proof}
+Let $\alpha$ be a nonzero endomorphism of $M$. Every nonzero submodule of
+$M$ is large in $M$ and so $M$ is uniform. On the other hand,
+$\ker(\alpha)\cap\ker(\mathrm{id}_M-\alpha)=(0)$ and so
+$\ker(\alpha)=(0)$ or $\ker(\mathrm{id}_M-\alpha)=(0)$. Thus either
+$\alpha$ or $\mathrm{id}_M-\alpha$ is a monomorphism. Call this map $\beta$.
+Since $\operatorname{im}(\beta)$ is also $\tau$-injective, it must be all of
+$M$, and so $\beta$ is an automorphism of $M$.
+\end{proof}
+
+\begin{proposition}\label{prop:8.17}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. Let $N$ be a submodule
+of a left $R$-module $M$ and let $N=\bigoplus_{i\in\Omega}N_i$ and
+$M=\bigoplus_{j\in\Lambda}M_j$ be direct sum decompositions satisfying the
+condition that each $N_i$ and each $M_j$ is the $\tau$-injective hull of
+every nonzero submodule. If $\Omega$ is finite or countably infinite, then
+there exists a subset $\Lambda'$ of $\Lambda$ such that
+$N\cong\bigoplus_{k\in\Lambda'}M_k$.
+\end{proposition}
+
+\begin{proof}
+For each $i\in\Omega$ set
+$\Omega(i)=\{h\in\Omega\mid N_h\cong N_i\}$ and
+$\Lambda(i)=\{j\in\Lambda\mid M_j\cong N_i\}$. It suffices to show that
+$|\Omega(i)|\leq|\Lambda(i)|$. Let $h(1),\ldots,h(n)$ be distinct elements
+of $\Omega(i)$ and for each $1\leq p\leq n$ let $x_p$ be a nonzero element
+of $N_{h(p)}$. Then
+$\bigoplus_pN_{h(p)}=E_\tau\big(\bigoplus_pRx_p\big)$, and this is
+contained in a direct sum of a finite number of the $M_j$. Let
+$j(1),\ldots,j(t)$ be elements of $\Lambda$ such that there is an
+$R$-monomorphism $\alpha$ from $\bigoplus_pN_{h(p)}$ to
+$\bigoplus_qM_{j(q)}$ and such that there is no such monomorphism from
+$\bigoplus_pN_{h(p)}$ to any direct sum of a proper subset of
+$\{M_{j(1)},\ldots,M_{j(t)}\}$. Let $\nu_{j(q)}$ be the canonical projection
+from $M$ to $M_{j(q)}$. Then for each $1\leq q\leq t$ we can pick an element
+$y_q$ of $\bigoplus_pN_{h(p)}$ such that
+$y_q\alpha\nu_{j(q)}\neq0$ and $y_q\alpha\nu_{j(s)}=0$ if $s\neq q$. Set
+$N'=Ry_1\oplus\cdots\oplus Ry_t$. Since
+$N'\alpha=Ry_1\alpha\oplus\cdots\oplus Ry_t\alpha\subseteq
+M_{j(1)}\oplus\cdots\oplus M_{j(t)}$, we have
+$E_\tau(\bigoplus_qRy_q)=M_{j(1)}\oplus\cdots\oplus M_{j(t)}$. Therefore
+$\bigoplus_pN_{h(p)}\cong\bigoplus_{q=1}^tM_{j(q)}$. By
+Proposition~\ref{prop:8.16} and a theorem of Azumaya, we have
+$n=t$ and every $M_{j(q)}$ is isomorphic to $N_i$. This proves
+$|\Omega(i)|\leq|\Lambda(i)|$ if $|\Omega(i)|$ is finite. If it is infinite,
+then this shows that $|\Lambda(i)|$ is also infinite, and so the result
+follows from the hypothesis that $|\Omega|$ is countably infinite.
+\end{proof}
+
+\begin{proposition}\label{prop:8.18}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. Then the following
+conditions on a finitely generated left $R$-module $M$ are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $E_\tau(M)$ is a finite direct sum of uniform submodules;
+  \item there exist submodules $N_1,\ldots,N_k$ of $M$ such that
+  \begin{enumerate}[label=(\roman*)]
+    \item $\bigcap_iN_i=(0)$;
+    \item for each $i$, $N_i\supsetneq W_i=\bigcap\{N_j\mid j\neq i\}$;
+    \item for each $i$, $M/N_i$ is uniform and $M/[N_i+W_i]$ is
+    $\tau$-torsion.
+  \end{enumerate}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$(1)\Rightarrow(2)$. Assume that $E_\tau(M)=M_1\oplus\cdots\oplus M_k$,
+where each $M_i$ is uniform. For each $1\leq i\leq k$, let
+$W_i=M_i\cap M$ and let $N_i=M\cap\big(\sum_{j\neq i}M_j\big)$. Then $W_i$
+and $N_i$ are nonzero and $W_i=\bigcap\{N_j\mid j\neq i\}$. Clearly (2i) is
+satisfied. Since $M/N_i$ is embeddable in $M_i$, it must be uniform.
+Moreover, $M$ is $\tau$-dense in $E_\tau(M)$, so
+$M/W_i\cong[M_i+M]/M\subseteq E_\tau(M)/M$, which proves that $W_i$ is
+$\tau$-dense in $M_i$. Thus $\sum W_j$ is $\tau$-dense in $E_\tau(M)$ and
+hence in $M$. But $\sum W_j\subseteq W_i+N_i$, so $W_i+N_i$ is
+$\tau$-dense in $M$.
+
+$(2)\Rightarrow(1)$. By (2i), we have a canonical $R$-homomorphism $\alpha$
+from $M$ to $\bigoplus_iM/N_i$. Since $[W_i+N_i]/N_i$ is a nonzero
+submodule of $\operatorname{im}(\alpha)\cap(M/N_i)$ for each $i$, we see
+that $\operatorname{im}(\alpha)$ is large in $\bigoplus_iM/N_i$. Moreover,
+$W_i+N_i$ is $\tau$-dense in $M$, so $\operatorname{im}(\alpha)$ is
+$\tau$-dense in $\bigoplus_iM/N_i$. Therefore
+\[
+  E_\tau(M)=E_\tau(\operatorname{im}(\alpha))
+  \cong\bigoplus_iE_\tau(M/N_i),
+\]
+where each $E_\tau(M/N_i)$ is uniform.
+\end{proof}
+
+\begin{proposition}\label{prop:8.19}
+If $\tau$ is a stable torsion theory on $R$-$\mathbf{Mod}$ and if $\sigma$
+is any torsion theory on $R$-$\mathbf{Mod}$ then
+$T_\tau(E_\sigma(M))=E_\sigma(T_\tau(M))$ for any left $R$-module $M$.
+\end{proposition}
+
+\begin{proof}
+By definition, we have
+\begin{align*}
+  T_\tau(E_\sigma(M))&=E_\sigma(M)\cap T_\tau(E(M))\\
+  &=E_\sigma(M)\cap E(T_\tau(M))\\
+  &=\{x\in E(T_\tau(M))\mid(M\cap E(T_\tau(M)):x)\in\mathcal{L}_\sigma\}\\
+  &=\{x\in E(T_\tau(M))\mid(M\cap T_\tau(E(M)):x)\in\mathcal{L}_\sigma\}\\
+  &=\{x\in E(T_\tau(M))\mid(T_\tau(M):x)\in\mathcal{L}_\sigma\}\\
+  &=E_\sigma(T_\tau(M)).
+\end{align*}
+The first equality is Proposition 3.12(2) applied to the submodule
+$E_\sigma(M)$ of $E(M)$. The second equality uses
+$T_\tau(E(M))=E(T_\tau(M))$, which holds because $\tau$ is stable. The
+remaining equalities follow from the description of the purification as the
+preimage of the torsion submodule.
+\end{proof}
+
+\begin{proposition}\label{prop:8.20}
+Let $\tau$ be a stable torsion theory on $R$-$\mathbf{Mod}$ and let $M$ be a
+left $R$-module. Then there exists an $R$-monomorphism $\alpha$ from $M$ to
+$W=E(T_\tau(M))\oplus U_\tau(M)$ such that the following conditions hold:
+\begin{enumerate}[label=(\arabic*)]
+  \item if $N_1$ is a $\tau$-torsion submodule of a left $R$-module $N_2$
+  then any $R$-homomorphism from $N_1$ to $W$ can be extended to an
+  $R$-homomorphism from $N_2$ to $W$;
+  \item if $\alpha'\colon M\to W'$ is an $R$-monomorphism and $W'$
+  satisfies (1) then there exists an $R$-monomorphism $\theta$ from $W$ to
+  $W'$ satisfying $\alpha'=\alpha\theta$;
+  \item if $\psi\colon W\to W''$ is an $R$-monomorphism such that
+  $\alpha\psi\colon M\to W''$ satisfies (2) then there exists an
+  $R$-isomorphism $\theta\colon W''\to W$ satisfying
+  $\alpha=\alpha\psi\theta$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:8.19} we note that
+$E(T_\tau(M))=T_\tau(E(M))$ and that this is a direct summand of $E(M)$.
+Set $W=E(T_\tau(M))\oplus U_\tau(M)$. Then we have canonical
+$R$-monomorphisms $\lambda\colon M\to E(M)$,
+$\eta_1\colon E(T_\tau(M))\to W$, and
+$\eta_2\colon U_\tau(M)\to W$. We also have canonical surjections
+$\delta\colon E(M)\to E(T_\tau(M))$, $\delta_1\colon W\to E(T_\tau(M))$,
+$\delta_2\colon W\to U_\tau(M)$, and $\nu\colon M\to U_\tau(M)$. Define the
+$R$-homomorphism $\alpha$ from $M$ to $W$ by
+$\alpha\colon m\mapsto(m\lambda\delta_1,m\nu)$. Then $\alpha$ is monic:
+if $m\alpha=0$, then $m\nu=0$ and so $m\in T_\tau(M)$. But the restriction
+of $\lambda\delta$ to $T_\tau(M)$ is monic, so this implies that $m=0$.
+
+(1) Let $N_1$ be a $\tau$-torsion submodule of a left $R$-module $N_2$ and
+let $\beta\colon N_1\to W$ be an $R$-homomorphism. Since $U_\tau(M)$ is
+$\tau$-torsionfree, $\beta\delta_2$ is the zero map. Moreover,
+$E(T_\tau(M))$ is injective and so there exists an $R$-homomorphism
+$\beta'$ from $N_2$ to $E(T_\tau(M))$ the restriction of which to $N_1$ is
+$\beta\delta_1$. Then the $R$-homomorphism $\varphi\colon N_2\to W$ defined
+by $\varphi=\beta'\eta_1$ extends $\beta$.
+
+(2) Assume that $\alpha'\colon M\to W'$ is an $R$-monomorphism and that
+$W'$ satisfies (1). Then there exists an $R$-monomorphism $\varphi$ from
+$E(T_\tau(W'))$ to $W'$ which extends the inclusion map of
+$T_\tau(W')$ into $W'$. By the injectivity of $E(T_\tau(W'))$, this means
+that $W'=\operatorname{im}(\varphi)\oplus Y$, where $\operatorname{im}(\varphi)$
+is an injective left $R$-module. Since $\tau$ is stable,
+$E(T_\tau(W'))$ is $\tau$-torsion and so $\operatorname{im}(\varphi)$ is
+$\tau$-torsion and $Y$ is $\tau$-torsionfree.
+
+We know that $T_\tau(M)\alpha'\subseteq T_\tau(W')$, so by the injectivity
+of $T_\tau(W')$, we have $T_\tau(W')=Y_1\oplus Y_2$, where $Y_1$ is
+isomorphic to $E(T_\tau(M))$. Let $\psi\colon E(T_\tau(M))\to Y_1$ be this
+isomorphism and define $\theta\colon W\to W'$ by
+$\theta\colon(x,m\nu)\mapsto m\alpha'+(x-m\lambda\delta)\psi$. This map is
+well defined, for if $m\nu=0$ then $m\in T_\tau(M)$, so
+$m\lambda\delta\in E(T_\tau(M))$ and $m\lambda\delta\psi=m\alpha'$.
+Moreover, $\theta$ is monic: if $m\theta=0$, then $m\alpha'\in
+\operatorname{im}(\psi)\subseteq T_\tau(W')$. Since $\alpha'$ is monic,
+this means that $m\in T_\tau(M)$, whence $m\nu=0$. Moreover, in this case
+$m\lambda\delta\psi=m\alpha'$, so $0=m\theta=x\psi$, implying that $x=0$.
+Finally, if $m\in M$ then
+$m\alpha\theta=(m\lambda\delta,m\nu)\theta=m\alpha'+(m\lambda\delta-
+m\lambda\delta)\psi=m\alpha'$, proving (2).
+
+(3) Let $\psi\colon W\to W''$ be an $R$-monomorphism such that
+$\alpha\psi\colon M\to W''$ satisfies (2). Then there exists an
+$R$-monomorphism $\theta\colon W''\to W$ satisfying
+$\alpha=\alpha\psi\theta$. Moreover,
+$T_\tau(M)\alpha=T_\tau(M)\alpha\psi\theta\subseteq
+E(T_\tau(M))\psi\theta\subseteq T_\tau(W)=E(T_\tau(M))$, so
+$E(T_\tau(M))\psi\theta\subseteq E(T_\tau(M))$. Since $\psi$ and $\theta$
+are monic, $E(T_\tau(M))\psi\theta$ is injective and so
+$E(T_\tau(M))\psi\theta=E(T_\tau(M))$. Let $(x,m\nu)$ be an arbitrary
+element of $W$. Then
+\[
+  (x,m\nu)=(m\lambda\delta,m\nu)+(x-m\lambda\delta,0).
+\]
+Since $E(T_\tau(M))\psi\theta=E(T_\tau(M))$, there exists an element $x'$
+of $E(T_\tau(M))$ such that $(x',0)\psi\theta=(x-m\lambda\delta,0)$, so
+$(x,m\nu)=m\alpha+(x',0)\psi\theta=m\alpha\psi\theta+(x',0)\psi\theta
+\in\operatorname{im}(\psi\theta)$. Thus $\psi\theta$ is an epimorphism.
+Hence $\theta$ is an epimorphism and so is an isomorphism having the
+desired property.
+\end{proof}
+
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. A left $R$-module $M$
+is \emph{finitely $\tau$-injective} if and only if it is injective relative
+to every $R$-monomorphism $N'\to N$ the image of which is finitely generated
+and $\tau$-dense in $N$.
+
+\begin{proposition}\label{prop:8.21}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$ then the class of
+finitely $\tau$-injective left $R$-modules is closed under taking direct
+sums and direct products.
+\end{proposition}
+
+\begin{proof}
+Let $\{M_i\mid i\in\Omega\}$ be a set of finitely $\tau$-injective left
+$R$-modules and let $N'$ be a finitely generated $\tau$-dense submodule of
+a left $R$-module $N$. If $\alpha\colon N'\to\bigoplus_iM_i$ is an
+$R$-homomorphism, then there exists a finite subset $\Lambda$ of $\Omega$
+such that $N'\alpha\subseteq\bigoplus_{j\in\Lambda}M_j$. But finite direct
+sums of finitely $\tau$-injective left $R$-modules are clearly finitely
+$\tau$-injective, and so $\alpha$ can be extended to an $R$-homomorphism
+$\beta\colon N\to\bigoplus_{j\in\Lambda}M_j\subseteq\bigoplus_{i\in\Omega}
+M_i$. Thus the class of all finitely $\tau$-injective left $R$-modules is
+closed under taking direct sums. Its closure under taking direct products is
+immediate.
+\end{proof}
+
+\begin{proposition}\label{prop:8.22}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. A left $R$-module $M$
+is finitely $\tau$-injective if and only if it contains a copy of the
+$\tau$-injective hull of each of its finitely generated submodules.
+\end{proposition}
+
+\begin{proof}
+Let $M$ be a finitely $\tau$-injective left $R$-module and let $N$ be a
+finitely generated submodule of $M$. Since $N$ is $\tau$-dense in
+$E_\tau(N)$, the inclusion map $N\to M$ can be extended to an
+$R$-homomorphism $\alpha$ from $E_\tau(N)$ to $M$, which must be monic since
+$\ker(\alpha)\cap N=(0)$ and $N$ is large in $E_\tau(N)$. This proves one
+direction. The other direction is immediate: if $N'$ is a finitely generated
+$\tau$-dense submodule of $N$ and $\alpha\colon N'\to M$ is a map, then
+$N'$ is contained in a copy of $E_\tau(N')$ inside $M$; since $E_\tau(N')$
+is $\tau$-injective, the inclusion $N'\to E_\tau(N')$ extends to
+$N\to E_\tau(N')\subseteq M$, which extends $\alpha$.
+\end{proof}
+
+\begin{corollary}\label{cor:8.23}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$ then a left $R$-module
+$M$ is finitely $\tau$-injective if and only if it is the direct union of a
+directed system of $\tau$-injective submodules.
+\end{corollary}
+
+\begin{proof}
+This follows from Proposition~\ref{prop:8.22} and from the observation that
+the family of all submodules of $M$ which are $\tau$-injective hulls of
+finitely generated submodules forms a directed system.
+\end{proof}
+
+\section{Exercises}\label{sec:8.2}
+
+\begin{exercise}[Sanderson, 1965]
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. Show that a left
+$R$-module $M$ is $\tau$-injective if and only if every $R$-homomorphism
+from a large $\tau$-dense left ideal of $R$ to $M$ can be extended to an
+$R$-homomorphism from $R$ to $M$.
+\end{exercise}
+
+\begin{exercise}[Katayama, 1972; Jiraskova, 1980]
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. A right $R$-module $N$
+is $\tau$-flat if and only if the left $R$-module
+$\operatorname{Hom}_{\mathbb{Z}}(N,\mathbb{Q}/\mathbb{Z})$ is
+$\tau$-injective. Prove that a right $R$-module $N$ is $\tau$-flat if and
+only if the sequence $(0)\to N\otimes_RM'\to N\otimes_RM\to
+N\otimes_R(M/M')\to(0)$ is exact for any $\tau$-dense submodule $M'$ of a
+left $R$-module $M$.
+\end{exercise}
+
+\begin{exercise}[Jiraskova, 1980]
+If $M$ is a pseudoprojective left $R$-module, show that a right $R$-module
+$N$ is $\eta(M)$-flat if and only if the sequence
+$(0)\to N\otimes_RM'\to N\otimes_RM\to N\otimes_RM''\to(0)$ is exact for
+all exact sequences $(0)\to M'\to M\to M''\to(0)$ in $R$-$\mathbf{Mod}$.
+\end{exercise}
+
+\begin{exercise}[Katayama, 1972]
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. Show that a right
+$R$-module $N$ is $\tau$-flat if and only if
+$N\otimes_RI\cong NI$ for every $\tau$-dense left ideal $I$ of $R$.
+\end{exercise}
+
+\begin{exercise}[Katayama, 1972]
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let
+$(0)\to N'\to N\to N''\to(0)$ be an exact sequence of right $R$-modules in
+which $N$ is $\tau$-flat. Show that $N''$ is $\tau$-flat if and only if
+$N'\cap NI=N'I$ for any $\tau$-dense left ideal $I$ of $R$.
+\end{exercise}
+
+\begin{exercise}
+Show that the following conditions are equivalent for a torsion theory
+$\tau$ on $R$-$\mathbf{Mod}$:
+\begin{enumerate}[label=(\arabic*)]
+  \item every $\tau$-torsion left $R$-module is injective;
+  \item $\tau$ is stable and every $\tau$-torsion left $R$-module is
+  $\tau$-injective;
+  \item for any left $R$-module $M$, $T_\tau(M)$ is a completely reducible
+  direct summand of $M$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Minnaar and Pretorius, 1983b]
+For a torsion theory $\tau$ on $R$-$\mathbf{Mod}$ and a left $R$-module
+$M$, show that the following conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item if $N'$ is a $\tau$-torsion submodule of a left $R$-module $N$ then
+  any $R$-homomorphism from $N'$ to $M$ can be extended to an
+  $R$-homomorphism from $N$ to $M$;
+  \item (i) if $N'$ is a submodule of a $\tau$-torsion left $R$-module $N$
+  then any $R$-homomorphism from $N'$ to $M$ can be extended to an
+  $R$-homomorphism from $N$ to $M$; and (ii) if $N$ is any left $R$-module
+  then any $R$-homomorphism from $T_\tau(N)$ to $M$ can be extended to an
+  $R$-homomorphism from $N$ to $M$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Izawa, 1976]
+Let $P$ be a generator of $R$-$\mathbf{Mod}$ having endomorphism ring $S$.
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $\sigma$ be the
+torsion theory on $S$-$\mathbf{Mod}$ defined by the condition that a left
+$S$-module $Y$ is $\sigma$-torsion if and only if $P\otimes_SY$ is
+$\tau$-torsion. For any left $R$-module $M$, we see that
+$M^*=\operatorname{Hom}_R(P,M)$ is a left $S$-module. Show that
+$E_\sigma(M^*)=E_\tau(M)^*$.
+\end{exercise}
+
+\begin{exercise}[Aoyama, 1976]
+Let $R$ be a commutative ring and let $\tau$ be a torsion theory on
+$R$-$\mathbf{Mod}$. Show that if $M$ is a $\tau$-injective left $R$-module
+then $\operatorname{Hom}_R(N,M)$ is $\tau$-injective for any left
+$R$-module $N$.
+\end{exercise}
+
+\begin{exercise}[Verschoren, 1978b]
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $P$ be a
+generator of $R$-$\mathbf{Mod}$. Show that a left $R$-module $M$ is
+$\tau$-injective if and only if any $R$-homomorphism from a $\tau$-dense
+submodule of $P$ to $M$ can be extended to an $R$-homomorphism from $P$ to
+$M$.
+\end{exercise}
+
+\begin{exercise}[Nishida, 1977a]
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. Show that the
+following conditions on a left $R$-module $N$ are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $N$ is $\tau$-injective;
+  \item $N$ is a direct summand of its $\tau$-purification in any module
+  containing it;
+  \item $N$ is a direct summand of its $\tau$-purification in $E(N)$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Miller, 1976]
+Show that the following conditions are equivalent for a torsion theory
+$\tau$ on $R$-$\mathbf{Mod}$:
+\begin{enumerate}[label=(\arabic*)]
+  \item $U_\tau(M)$ is $\tau$-injective for any injective left $R$-module
+  $M$;
+  \item $U_\tau(M)$ is $\tau$-injective for any $\tau$-injective left
+  $R$-module $M$.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Bueso and Torrecillas, 1984]
+Let $M$ be a $\tau$-torsionfree left $R$-module and let $N$ be a
+$\tau$-dense submodule of $E_\tau(M)$ satisfying the condition that
+$N\alpha\subseteq N$ for every endomorphism $\alpha$ of $E_\tau(M)$. Show
+that $N$ and $E_\tau(M)$ have isomorphic endomorphism rings.
+\end{exercise}
+
+\begin{exercise}[Tsai, 1965]
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $N$ be a
+submodule of a left $R$-module $M$. Then $M$ is a $\tau$-essential extension
+of $N$ if and only if $N$ is $\tau$-dense in $M$ and $(N:m)m\neq(0)$ for
+every nonzero element $m$ of $M$. Show that $M$ is a maximal
+$\tau$-essential extension of $N$ if and only if it is isomorphic to
+$E_\tau(N)$.
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\textbf{8.1.} Use the Baer criterion for $\tau$-injectivity. If $I$ is a
+$\tau$-dense left ideal and $J$ is a large $\tau$-dense subideal of $I$,
+then every map $J\to M$ extends to $R$ and hence to $I$; the usual Zorn
+argument then gives the extension from $I$ to $R$.
+
+\textbf{8.3.} Apply the result of Exercise~8.2 to the exact sequence and use
+the characterization of $\tau$-flat modules by exactness of tensoring
+against dense submodules.
+
+\textbf{8.6.} For $(1)\Rightarrow(2)$, a $\tau$-torsion module is injective
+and hence $\tau$-injective; use that the class of $\tau$-torsion modules is
+closed under extensions to show that $\tau$ is stable. For
+$(2)\Rightarrow(3)$, use Proposition~\ref{prop:8.6} and the injectivity of
+every torsion summand. For $(3)\Rightarrow(1)$, take $M=E(N)$.
+
+\textbf{8.11.} That (1) implies (2) follows from the definition of the
+$\tau$-purification; the converse uses that $E_\tau(N)\subseteq E(N)$ is
+injective and that the exact sequence
+$(0)\to N\to E_\tau(N)\to E_\tau(N)/N\to(0)$ is $\tau$-torsionfree at the
+right hand side.
+
+\textbf{8.14.} Use that $N$ is $\tau$-dense in $E_\tau(N)$ and that
+$\tau$-essential extensions correspond to $\tau$-dense essential
+submodules; the maximal one is the $\tau$-injective hull by
+Proposition~\ref{prop:8.2}.

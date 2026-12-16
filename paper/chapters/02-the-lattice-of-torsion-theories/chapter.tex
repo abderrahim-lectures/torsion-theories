@@ -1,0 +1,704 @@
+\chapter{The lattice of torsion theories}
+\label{chap:2}
+
+For a ring $R$, we write $R$-$\mathbf{tors}$ for the family of all torsion
+theories on $R$-$\mathbf{Mod}$. Torsion theories carry a natural order:
+$\tau$ is below $\sigma$ when every $\tau$-torsion module is
+$\sigma$-torsion. This order makes $R$-$\mathbf{tors}$ a complete lattice.
+Its meets come from direct products of injective modules. Its joins come from
+meets by duality. Generated and cogenerated torsion theories provide many
+examples. We also study the atoms of the lattice and a criterion for the
+lattice to be linearly ordered. We follow Golan \cite[Chapter 2]{Golan1986}.
+
+As Proposition \ref{prop:2.1} and Proposition \ref{prop:4.6} show,
+$R$-$\mathbf{tors}$ corresponds bijectively to a set. We therefore treat
+$R$-$\mathbf{tors}$ as a set, as Golan does.
+
+\section{The specialization order}
+\label{sec:2.1}
+
+\begin{proposition}
+\label{prop:2.1}
+For torsion theories $\tau$ and $\sigma$ on $R$-$\mathbf{Mod}$, the following
+conditions are equivalent:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item every $\tau$-torsion left $R$-module is $\sigma$-torsion;
+  \item every $\sigma$-torsionfree left $R$-module is $\tau$-torsionfree.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2): Let $N$ be a $\sigma$-torsionfree left $R$-module. By
+Proposition \ref{prop:1.11}(1),
+\[
+  \operatorname{Hom}_R(M,E(N))=(0)
+\]
+for every $\sigma$-torsion left $R$-module $M$. By (1), this holds in
+particular for every $\tau$-torsion left $R$-module $M$. Applying
+Proposition \ref{prop:1.11}(2), we conclude that $N$ is
+$\tau$-torsionfree.
+
+(2)$\Rightarrow$(1): Let $M$ be a $\tau$-torsion left $R$-module and let $N$
+be a $\sigma$-torsionfree left $R$-module. By (2), $N$ is
+$\tau$-torsionfree. Hence Proposition \ref{prop:1.11}(1) gives
+$\operatorname{Hom}_R(M,E(N))=(0)$. Applying Proposition \ref{prop:1.11}(2)
+again, we get that $M$ is $\sigma$-torsion.
+\end{proof}
+
+\begin{definition}[Specialization and generalization]
+\label{def:2.1}
+Let $\tau$ and $\sigma$ be torsion theories on $R$-$\mathbf{Mod}$ that satisfy
+the equivalent conditions of Proposition \ref{prop:2.1}. We say that $\tau$
+is a \emph{specialization} of $\sigma$, and that $\sigma$ is a
+\emph{generalization} of $\tau$. In this situation we write $\tau\leqq\sigma$.
+\end{definition}
+
+It is easily seen that this relation defines a partial order on
+$R$-$\mathbf{tors}$. Reflexivity and transitivity are immediate from the
+definition. Antisymmetry follows from Proposition \ref{prop:1.6}: if
+$\tau\leqq\sigma$ and $\sigma\leqq\tau$, then
+$\mathcal{T}_\tau=\mathcal{T}_\sigma$, so $\tau=\sigma$.
+\lean{TorsionBook.Chapter2.IsTorsion}
+\lean{TorsionBook.Chapter2.Specializes}
+\lean{TorsionBook.Chapter2.specializes_refl}
+\lean{TorsionBook.Chapter2.specializes_trans}
+\leancaption{Lean definition and proof: the specialization order is a preorder}
+\begin{leancode}
+-- Lean definition: specialization of torsion theories, and its preorder laws.
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+
+noncomputable section
+
+namespace TorsionBook.Chapter2
+
+universe u
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion for the torsion theory of an injective module
+`E` when every `R`-linear map from `M` to `E` is zero. -/
+def IsTorsion (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    (M : Type u) [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- The torsion theory of `E` is a specialization of the torsion theory of
+`F` when every `E`-torsion module is `F`-torsion. -/
+def Specializes (R : Type u) [Ring R] (E : Type u)
+    [AddCommGroup E] [Module R E]
+    (F : Type u) [AddCommGroup F] [Module R F] : Prop :=
+  ∀ (M : Type u) [AddCommGroup M] [Module R M],
+    IsTorsion R E M → IsTorsion R F M
+
+/-- Specialization is reflexive. -/
+theorem specializes_refl (E : Type u) [AddCommGroup E] [Module R E] :
+    Specializes R E E := by
+  intro M _ _ h
+  exact h
+
+/-- Specialization is transitive. -/
+theorem specializes_trans
+    {E F G : Type u} [AddCommGroup E] [Module R E]
+    [AddCommGroup F] [Module R F] [AddCommGroup G] [Module R G]
+    (hEF : Specializes R E F) (hFG : Specializes R F G) :
+    Specializes R E G := by
+  intro M _ _ h
+  exact hFG M (hEF M h)
+
+end TorsionBook.Chapter2
+\end{leancode}
+
+\begin{example}
+\label{ex:2.2}
+For any torsion theory $\tau$ on $R$-$\mathbf{Mod}$ we have
+\[
+  \xi \leqq \tau \leqq \chi .
+\]
+Indeed, the only $\xi$-torsion module is the zero module, and every left
+$R$-module is $\chi$-torsion.
+\end{example}
+
+\begin{example}
+\label{ex:2.3}
+For any left $R$-module $M$, let $\chi(M)$ denote the equivalence class of the
+injective hull $E(M)$. Then clearly $\chi(M)\geqq\tau$ for every torsion
+theory $\tau$ relative to which $M$ is torsionfree. Indeed, if $M$ is
+$\tau$-torsionfree, then $M$ embeds in some member $E$ of $\tau$. Since $E$
+is injective, the embedding of $M$ in $E$ extends to an embedding of $E(M)$ in
+$E$. Thus $E(M)$ is in the equivalence class of $E$, and
+$\operatorname{Hom}_R(E(M),E')$ detects $E(M)$ as above. Equivalently, by
+Proposition \ref{prop:2.1} and the proof below, $\tau$ makes $M$
+torsionfree, so $\tau$ is among the torsion theories whose supremum is
+$\chi(M)$.
+\end{example}
+
+\begin{example}
+\label{ex:2.4}
+Let $I$ be an ideal of $R$ and let
+\[
+  C(I)=\{a\in R\mid a+I\ \text{is a regular element of}\ R/I\}.
+\]
+Then $C(I)$ is a multiplicatively-closed subset of $R$. Moreover, if $a\in
+R\setminus I$ and if $b\in(0:a+I)$, then $b+I$ is not a regular element of
+$R/I$, and so $(0:a+I)\cap C(I)=\varnothing$. Therefore $R/I$ is
+$\mu(C(I))$-torsionfree, and hence $\chi(R/I)\geqq\mu(C(I))$.
+\end{example}
+
+\section{Meets, joins and generated torsion theories}
+\label{sec:2.2}
+
+Let $U$ be a nonempty subset of $R$-$\mathbf{tors}$. For each torsion theory
+$\tau\in U$, choose a member $E_{(\tau)}$ of $\tau$. Then
+\[
+  E=\prod_{\tau\in U} E_{(\tau)}
+\]
+is an injective left $R$-module. Denote the torsion theory on
+$R$-$\mathbf{Mod}$ which is the equivalence class of $E$ by $\bigwedge U$. If
+$\tau\in U$, then every $\tau$-torsionfree left $R$-module is embeddable in a
+direct product of copies of $E_{(\tau)}$, and hence in a direct product of
+copies of $E$. Therefore every such module is also
+$\bigwedge U$-torsionfree. This shows that $\bigwedge U\leqq\tau$ for every
+$\tau\in U$.
+
+\begin{proposition}
+\label{prop:2.5}
+If $U$ is a nonempty subset of $R$-$\mathbf{tors}$, then:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item a left $R$-module $M$ is $\bigwedge U$-torsion if and only if it is
+  $\tau$-torsion for every $\tau\in U$;
+  \item if $\sigma$ is a torsion theory on $R$-$\mathbf{Mod}$ such that every
+  $\sigma$-torsion left $R$-module is $\tau$-torsion for every $\tau\in U$,
+  then $\sigma\leqq\bigwedge U$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) A left $R$-module $M$ is $\bigwedge U$-torsion if and only if
+$\operatorname{Hom}_R(M,E)=(0)$. Since $E=\prod_{\tau\in U}E_{(\tau)}$, we
+have
+\[
+  \operatorname{Hom}_R(M,E)
+  \cong \prod_{\tau\in U}\operatorname{Hom}_R(M,E_{(\tau)}).
+\]
+Thus $\operatorname{Hom}_R(M,E)=(0)$ if and only if
+$\operatorname{Hom}_R(M,E_{(\tau)})=(0)$ for every $\tau\in U$. This is
+exactly the condition that $M$ be $\tau$-torsion for all $\tau\in U$.
+
+(2) If $\sigma$ satisfies the stated condition, then every $\sigma$-torsion
+module is $\bigwedge U$-torsion by (1). Hence Proposition \ref{prop:2.1}
+gives $\sigma\leqq\bigwedge U$.
+\end{proof}
+\lean{TorsionBook.Chapter2.isTorsion_prod_iff}
+\leancaption{Lean proof of Proposition~\ref{prop:2.5} (binary meet)}
+\begin{leancode}
+-- Lean proof that the product E x F is the meet of two torsion theories.
+import Mathlib.Algebra.Module.Injective
+import Mathlib.LinearAlgebra.Quotient.Basic
+
+noncomputable section
+
+namespace TorsionBook.Chapter2
+
+universe u
+
+variable {R : Type u} [Ring R]
+
+/-- A module `M` is τ-torsion for the torsion theory of an injective module
+`E` when every `R`-linear map from `M` to `E` is zero. -/
+def IsTorsion (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R E]
+    (M : Type u) [AddCommGroup M] [Module R M] : Prop :=
+  ∀ f : M →ₗ[R] E, f = 0
+
+/-- The product `E × F` defines the meet of the torsion theories of `E`
+and `F`: a module is `(E × F)`-torsion if and only if it is both
+`E`-torsion and `F`-torsion (binary meet of two torsion theories). -/
+theorem isTorsion_prod_iff
+    {E F M : Type u} [AddCommGroup E] [Module R E]
+    [AddCommGroup F] [Module R F]
+    [AddCommGroup M] [Module R M] :
+    IsTorsion R (E × F) M ↔ IsTorsion R E M ∧ IsTorsion R F M := by
+  constructor
+  · intro h
+    constructor
+    · intro f
+      have hpair : (f.prod (0 : M →ₗ[R] F)) = 0 :=
+        h (f.prod (0 : M →ₗ[R] F))
+      apply LinearMap.ext
+      intro m
+      have hm : (f.prod (0 : M →ₗ[R] F)) m = 0 :=
+        LinearMap.congr_fun hpair m
+      have h1 : ((f.prod (0 : M →ₗ[R] F)) m).1 = (0 : E × F).1 :=
+        congrArg Prod.fst hm
+      exact h1
+    · intro g
+      have hpair : ((0 : M →ₗ[R] E).prod g) = 0 :=
+        h ((0 : M →ₗ[R] E).prod g)
+      apply LinearMap.ext
+      intro m
+      have hm : ((0 : M →ₗ[R] E).prod g) m = 0 :=
+        LinearMap.congr_fun hpair m
+      have h2 : (((0 : M →ₗ[R] E).prod g) m).2 = (0 : E × F).2 :=
+        congrArg Prod.snd hm
+      exact h2
+  · intro h g
+    obtain ⟨hE, hF⟩ := h
+    apply LinearMap.ext
+    intro m
+    have h1 : (LinearMap.fst R E F) (g m) = 0 :=
+      LinearMap.congr_fun (hE ((LinearMap.fst R E F).comp g)) m
+    have h2 : (LinearMap.snd R E F) (g m) = 0 :=
+      LinearMap.congr_fun (hF ((LinearMap.snd R E F).comp g)) m
+    rw [LinearMap.fst_apply] at h1
+    rw [LinearMap.snd_apply] at h2
+    exact Prod.ext h1 h2
+
+end TorsionBook.Chapter2
+\end{leancode}
+
+Proposition \ref{prop:2.5} shows that $\bigwedge U$ is the unique infimum of
+$U$ in $R$-$\mathbf{tors}$. Thus $R$-$\mathbf{tors}$ is a complete lattice.
+We define the supremum $\bigvee U$ of a nonempty subset $U$ of
+$R$-$\mathbf{tors}$ to be $\bigwedge U'$, where
+\[
+  U'=\{\sigma\in R\text{-}\mathbf{tors}\mid \tau\leqq\sigma
+  \text{ for every }\tau\in U\}.
+\]
+By convention, $\bigvee\varnothing=\xi$ and $\bigwedge\varnothing=\chi$.
+
+\begin{proposition}
+\label{prop:2.6}
+If $U$ is a nonempty subset of $R$-$\mathbf{tors}$, then:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item a left $R$-module $N$ is $\bigvee U$-torsionfree if and only if it is
+  $\tau$-torsionfree for every $\tau\in U$;
+  \item if $\sigma\in R$-$\mathbf{tors}$ satisfies the condition that every
+  $\sigma$-torsionfree left $R$-module is $\tau$-torsionfree for every
+  $\tau\in U$, then $\sigma\geqq\bigvee U$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Let $N$ be a $\bigvee U$-torsionfree left $R$-module. Then
+$\chi(N)\geqq\bigvee U$, and so $\chi(N)\geqq\tau$ for every $\tau\in U$.
+By Proposition \ref{prop:2.1}, this implies that $N$ is $\tau$-torsionfree
+for every such $\tau$. Conversely, if $N$ is $\tau$-torsionfree for every
+$\tau\in U$, then $\chi(N)\geqq\tau$ for every $\tau\in U$. Thus
+$\chi(N)\in U'$, so $\chi(N)\geqq\bigvee U$; Proposition \ref{prop:2.1} now
+gives that $N$ is $\bigvee U$-torsionfree.
+
+(2) If $\sigma$ satisfies the stated condition, then $\sigma\geqq\tau$ for
+every element $\tau$ of $U$ by Proposition \ref{prop:2.1}. Thus $\sigma\in U'$,
+and hence $\sigma\geqq\bigvee U$ by definition.
+\end{proof}
+
+If $M$ is a left $R$-module, then the torsion theory $\chi(M)$ defined in
+Example \ref{ex:2.3} is precisely
+\[
+  \bigvee\{\tau\in R\text{-}\mathbf{tors}\mid M\ \text{is}\ \tau\text{-torsionfree}\}.
+\]
+Similarly, we can consider the torsion theory
+\[
+  \xi(M)=\bigwedge\{\tau\in R\text{-}\mathbf{tors}\mid M\ \text{is}\ \tau\text{-torsion}\}.
+\]
+Then $\xi(M)$ is just the equivalence class of $\prod_{i\in\Omega}E_i$, where
+$\{E_i\mid i\in\Omega\}$ is a complete set of representatives of the
+isomorphism classes of those injective left $R$-modules $E'$ satisfying
+$\operatorname{Hom}_R(M,E')=(0)$. The torsion theory $\xi(M)$ is called the
+torsion theory \emph{generated} by $M$. The torsion theory $\chi(M)$ is
+called the torsion theory \emph{cogenerated} by $M$. If $\mathcal{A}$ is a
+nonempty class of left $R$-modules, we occasionally abuse notation and write
+$\xi(\mathcal{A})$ instead of $\bigvee\{\xi(M)\mid M\in\mathcal{A}\}$ and
+$\chi(\mathcal{A})$ instead of $\bigwedge\{\chi(M)\mid M\in\mathcal{A}\}$.
+
+\begin{example}
+\label{ex:2.7}
+By Example \ref{ex:1.14} and Proposition \ref{prop:2.6}, it is easy to see
+that
+\[
+  \tau_G=\bigvee\{\xi(R/I)\mid I\ \text{is a large left ideal of}\ R\}.
+\]
+\end{example}
+
+\begin{example}[Boyle and Serven]
+\label{ex:2.8}
+Let $k$ be an ordinal which is not a limit ordinal. Then there exists a
+torsion theory $\tau$ on $R$-$\mathbf{Mod}$ defined by the condition that a
+left $R$-module $M$ is $\tau$-torsion if and only if every cyclic submodule
+of $M$ has Krull dimension, in the sense of Gordon and Robson, less than $k$.
+This torsion theory is clearly equal to
+\[
+  \tau'=\bigvee\{\xi(M)\mid M\ \text{is a cyclic left}\ R\text{-module
+  having Krull dimension less than}\ k\}.
+\]
+If $k$ is a limit ordinal, then no such torsion theory $\tau$ may exist. If
+one does exist, it again coincides with $\tau'$. A sufficient condition for
+this to happen is that $R$ be left noetherian.
+\end{example}
+
+\begin{proposition}
+\label{prop:2.9}
+For a left $R$-module $M$ the following conditions hold:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item if $N$ is a submodule of $M$, then $\xi(M)=\xi(N)\vee\xi(M/N)$;
+  \item if $\{M_i\}$ is a family of submodules of $M$ satisfying
+  $M=\bigcup M_i$ or $M=\sum M_i$, then $\xi(M)=\bigvee\xi(M_i)$;
+  \item if $N$ and $N'$ are submodules of $M$, then
+  $\xi(M/N)\vee\xi(M/N')=\xi(M/[N\cap N'])$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) By Proposition \ref{prop:1.7}, both $N$ and $M/N$ are
+$\xi(M)$-torsion. Hence $\xi(N)\vee\xi(M/N)\leqq\xi(M)$. Conversely, both
+$N$ and $M/N$ are torsion with respect to $\xi(N)\vee\xi(M/N)$. By
+Proposition \ref{prop:1.7}, so is $M$. This gives the reverse inequality.
+
+(2) By Proposition \ref{prop:1.7}, each $M_i$ is $\xi(M)$-torsion, so
+$\bigvee\xi(M_i)\leqq\xi(M)$. If $M=\sum M_i$, then $M$ is a homomorphic
+image of $\bigoplus M_i$. The direct sum $\bigoplus M_i$ is torsion with
+respect to $\bigvee\xi(M_i)$, hence so is $M$, giving the reverse inequality.
+If $M=\bigcup M_i$ and $m\in M$, then $Rm\subseteq M_i$ for some $i$, and so
+$Rm$ is torsion with respect to $\bigvee\xi(M_i)$. Therefore
+$M'=\bigoplus\{Rm\mid m\in M\}$ is torsion with respect to this theory. But
+$M$ is a homomorphic image of $M'$, and so $M$ is torsion with respect to
+this theory. This again gives the reverse inequality.
+
+(3) Since $M/N$ and $M/N'$ are both homomorphic images of $M/[N\cap N']$, we
+have
+\[
+  \xi(M/N)\vee\xi(M/N')\leqq\xi(M/[N\cap N']).
+\]
+On the other hand, there is a canonical $R$-monomorphism
+\[
+  M/[N\cap N']\longrightarrow (M/N)\oplus(M/N').
+\]
+By (1), this gives
+\[
+  \xi(M/[N\cap N'])\leqq\xi([M/N]\oplus[M/N'])
+  =\xi(M/N)\vee\xi(M/N').
+\]
+This proves the reverse inequality and hence equality.
+\end{proof}
+
+A \emph{basic} torsion theory on $R$-$\mathbf{Mod}$ is one of the form
+$\xi(R/I)$ for some left ideal $I$ of $R$. As a direct consequence of
+Proposition \ref{prop:2.9}, the set of all basic torsion theories on
+$R$-$\mathbf{Mod}$ is closed under taking finite joins. A \emph{simple}
+torsion theory on $R$-$\mathbf{Mod}$ is one of the form $\xi(M)$, where $M$
+is a simple left $R$-module. Simple torsion theories are surely basic.
+
+\begin{proposition}
+\label{prop:2.10}
+Any nontrivial torsion theory on $R$-$\mathbf{Mod}$ has a simple
+specialization.
+\end{proposition}
+
+\begin{proof}
+Let $\tau$ be a nontrivial torsion theory on $R$-$\mathbf{Mod}$. Then there
+exists a nonzero $\tau$-torsion left $R$-module $N$. Choose a nonzero element
+$n\in N$. The cyclic submodule $Rn$ is a nonzero $\tau$-torsion module;
+replace $N$ by $Rn$. Since $N$ is finitely generated as an $R$-module and
+nonzero, it has a maximal submodule $K$. Then $M=N/K$ is a simple left
+$R$-module and a homomorphic image of $N$. Hence $M$ is again
+$\tau$-torsion, and so $\xi(M)\leqq\tau$.
+\end{proof}
+
+In particular, the atoms of the lattice $R$-$\mathbf{tors}$ are precisely
+the simple torsion theories. Moreover, if $M$ and $N$ are nonisomorphic
+simple left $R$-modules, then $\xi(M)$ and $\xi(N)$ are distinct torsion
+theories, and so we must have $\xi(M)\wedge\xi(N)=\xi$.
+
+\begin{proposition}
+\label{prop:2.11}
+If $M$ and $N$ are nonisomorphic simple left $R$-modules, then
+$\xi(M)\leqq\chi(N)$.
+\end{proposition}
+
+\begin{proof}
+By the remark above, $N$ is not $\xi(M)$-torsion. Let $E$ be a member of
+$\xi(M)$. Since $N$ is not $\xi(M)$-torsion, there exists a nonzero
+$R$-homomorphism $N\to E$. Because $N$ is simple, this homomorphism is
+injective. Thus $N$ embeds in a member of $\xi(M)$, so $N$ is
+$\xi(M)$-torsionfree. Therefore $\xi(M)\leqq\chi(N)$ by the definition of
+$\chi(N)$ as the supremum of the torsion theories for which $N$ is
+torsionfree.
+\end{proof}
+
+\begin{proposition}
+\label{prop:2.12}
+If $\mathcal{A}$ is a nonempty set of simple left $R$-modules, then
+$\chi(\mathcal{A})=\xi$ if and only if every simple left $R$-module is
+isomorphic to a member of $\mathcal{A}$.
+\end{proposition}
+
+\begin{proof}
+Suppose that $\chi(\mathcal{A})$ is nontrivial. By Proposition
+\ref{prop:2.10}, it has a simple specialization $\xi(N)$, where $N$ is a
+simple left $R$-module. If $N$ were isomorphic to a member of $\mathcal{A}$,
+then $N$ would be $\chi(\mathcal{A})$-torsionfree, because every member of
+$\mathcal{A}$ is $\chi(\mathcal{A})$-torsionfree. On the other hand, $N$ is
+$\xi(N)$-torsion and $\xi(N)\leqq\chi(\mathcal{A})$, so $N$ is
+$\chi(\mathcal{A})$-torsion. This contradicts Corollary \ref{cor:1.12}.
+Hence $N$ is not isomorphic to any member of $\mathcal{A}$.
+
+Conversely, suppose that there is a simple left $R$-module $N$ which is not
+isomorphic to any member of $\mathcal{A}$. For each $M\in\mathcal{A}$,
+Proposition \ref{prop:2.11} gives $\xi(N)\leqq\chi(M)$. Therefore
+\[
+  \xi(N)\leqq\bigwedge_{M\in\mathcal{A}}\chi(M)=\chi(\mathcal{A}).
+\]
+Since $N$ is $\xi(N)$-torsion, it is also $\chi(\mathcal{A})$-torsion. In
+particular $\chi(\mathcal{A})$ is nontrivial, so $\chi(\mathcal{A})\neq\xi$.
+\end{proof}
+
+\section{Cogenerated torsion theories and large submodules}
+\label{sec:2.3}
+
+\begin{proposition}
+\label{prop:2.13}
+For a left $R$-module $M$ the following conditions hold:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item if $N$ is a submodule of $M$, then
+  $\chi(N)\geqq\chi(M)\geqq\chi(N)\wedge\chi(M/N)$;
+  \item if $\{M_i\}$ is a family of submodules of $M$ satisfying
+  $M=\bigcup M_i$, $M=\prod M_i$, or $M=\sum M_i$, then
+  $\chi(M)=\bigwedge\chi(M_i)$;
+  \item if $N$ is a large submodule of $M$, then $\chi(N)=\chi(M)$;
+  \item if $N$ is a submodule of $M$ and if $N'$ is a maximal essential
+  extension of $N$ in $M$, then
+  \[
+    \chi(M)\wedge\chi(N'/N)=\chi(M/N)\wedge\chi(N).
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Parts (1)--(3) follow directly from the definitions and Proposition
+\ref{prop:2.1}. We prove (4). Let $N''$ be a submodule of $M$ maximal with
+respect to $N''\cap N=(0)$. Then $N''\cap N'=(0)$: if this intersection were
+nonzero, it would meet $N$ nontrivially because $N$ is large in $N'$, while
+$N''\cap N=(0)$. Moreover, $N\oplus N''$ is a large submodule of $M$. By (2)
+and (3),
+\[
+  \chi(M)=\chi(N\oplus N'')=\chi(N)\wedge\chi(N'').
+\]
+We claim that $(N+N'')/N\oplus N'/N$ is a large submodule of $M/N$. Let
+$M'/N$ be a nonzero submodule of $M/N$. If
+$(M'/N)\cap(N'/N)\neq(0)$, we are done. If not, then $(N'+M')\cap N''\neq(0)$,
+and we can select an element $m'\in M'$ satisfying
+$(N'+m')\cap N''\neq(0)$. Moreover, $m'\notin N$, since $N'\cap N''=(0)$.
+Therefore $m'+N$ is a nonzero element of
+\[
+  (M'/N)\cap\bigl([N+N'']/N\oplus N'/N\bigr).
+\]
+Applying (2) and (3), we then see that
+\[
+  \chi(M/N)=\chi([N+N'']/N)\wedge\chi(N'/N)
+  =\chi(N'')\wedge\chi(N'/N),
+\]
+and so
+\[
+  \chi(M)\wedge\chi(N'/N)
+  =\chi(N)\wedge\chi(N'')\wedge\chi(N'/N)
+  =\chi(N)\wedge\chi(M/N).
+\]
+This proves (4).
+\end{proof}
+
+In particular, we see from Proposition \ref{prop:2.13} that if $N$ is a
+submodule of a left $R$-module $M$ which has no proper essential extensions
+in $M$, that is, if $N$ is a complement submodule of $M$, then
+$\chi(M)=\chi(M/N)\wedge\chi(N)$.
+
+\begin{example}
+\label{ex:2.14}
+If $M$ is a left $R$-module, we define the left $R$-modules $M^{(0)}$,
+$M^{(1)}$, and so on, inductively by:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item $M^{(0)}=M$;
+  \item $M^{(i+1)}=E(M^{(i)})/M^{(i)}$ for all $i\geq0$.
+\end{enumerate}
+For each $i\geq0$, let $E_i$ be the injective hull of $M^{(i)}$ and let
+$\alpha_i$ be the composition of the canonical $R$-homomorphisms
+$E_i\to M^{(i+1)}\to E_{i+1}$. Let $\alpha_{-1}$ be the injection of $M$
+into $E_0$. Then we have an injective resolution
+\[
+  0\longrightarrow M\longrightarrow E_0\longrightarrow E_1
+  \longrightarrow\cdots
+\]
+called the \emph{minimal injective resolution} of $M$. For each integer $k$,
+we define the torsion theory $\chi_k(M)$ to be
+\[
+  \chi_k(M)=\bigwedge\{\chi(E_i)\mid 1\leq i\leq k\}.
+\]
+By Proposition \ref{prop:2.13}, this is just
+$\chi(E_0\oplus\cdots\oplus E_k)$. One easily establishes that a left
+$R$-module $N$ is $\chi_k(M)$-torsion if and only if
+$\operatorname{Ext}^i(N',M)=(0)$ for every cyclic submodule $N'$ of $N$ and
+all $i\leq k$. Thus the torsion theories $\chi_k(M)$ depend only on $M$ and
+not on the particular minimal injective resolution selected.
+\end{example}
+
+\begin{proposition}
+\label{prop:2.15}
+If $I_1$ and $I_2$ are left ideals of $R$ satisfying the condition that
+$[I_1+I_2]/I_j$ is large in $R/I_j$ for $j=1,2$, then
+\[
+  \chi(R/[I_1\cap I_2])=\chi(R/I_1)\wedge\chi(R/I_2).
+\]
+\end{proposition}
+
+\begin{proof}
+For $j=1,2$, we have an exact sequence of left $R$-modules
+\[
+  0\longrightarrow I_j/(I_1\cap I_2)\longrightarrow R/(I_1\cap I_2)
+  \longrightarrow R/I_j\longrightarrow 0.
+\]
+By Proposition \ref{prop:2.13}, this gives
+\[
+  \chi(I_j/[I_1\cap I_2])\geqq\chi(R/[I_1\cap I_2])
+  \geqq\chi(R/I_j)\wedge\chi(I_j/[I_1\cap I_2]).
+\]
+But $I_1/[I_1\cap I_2]\cong[I_1+I_2]/I_2$ and this is large in $R/I_2$.
+Hence $\chi(I_1/[I_1\cap I_2])=\chi(R/I_2)$ by Proposition
+\ref{prop:2.13}(3). Similarly, $\chi(I_2/[I_1\cap I_2])=\chi(R/I_1)$. Thus
+for $j=1,2$ we have
+\[
+  \chi(R/I_j)\geqq\chi(R/[I_1\cap I_2])\geqq\chi(R/I_1)\wedge\chi(R/I_2).
+\]
+The module $\chi(R/[I_1\cap I_2])$ is a common lower bound of
+$\chi(R/I_1)$ and $\chi(R/I_2)$, so it is at most their meet. Together with
+the displayed inequalities this gives equality.
+\end{proof}
+
+In the course of the following chapters we will give necessary and sufficient
+conditions for the lattice $R$-$\mathbf{tors}$ to have various special
+forms. Here we begin with a very stringent condition.
+
+\begin{proposition}
+\label{prop:2.16}
+The following conditions are equivalent:
+\begin{enumerate}[label=(\arabic*), leftmargin=2em]
+  \item the lattice $R$-$\mathbf{tors}$ is linearly ordered;
+  \item for any pair $I,H$ of left ideals of $R$ there exist elements $a$ and
+  $b$ of $R$ such that
+  \[
+    R\neq(I:a)\supseteq(H:b)
+    \qquad\text{or}\qquad
+    R\neq(H:b)\supseteq(I:a).
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2): Let $I$ and $H$ be left ideals of $R$. By (1), either
+$\xi(R/I)\leqq\xi(R/H)$ or $\xi(R/H)\leqq\xi(R/I)$. Suppose that the first
+case holds. Then $R/I$ is $\xi(R/H)$-torsion. We claim that
+\[
+  \operatorname{Hom}_R(R/H,E(R/I))\neq(0).
+\]
+Otherwise the class of $E(R/I)$
+would be a torsion theory relative to which $R/H$ is torsion. Since
+$\xi(R/H)$ is the least such torsion theory, it would follow that
+$\xi(R/I)\leqq\xi(R/H)$ is below the class of $E(R/I)$, so $R/I$ would be
+torsion relative to the class of $E(R/I)$. This is impossible because
+$R/I$ embeds in $E(R/I)$.
+
+Choose a nonzero $R$-homomorphism $\alpha\colon R/H\to E(R/I)$. Since $R/I$
+is large in $E(R/I)$, we may multiply $\alpha$ by an element of $R$ and
+assume that $(b+H)\alpha=a+I\in R/I$ for some $b\in R\setminus H$ and
+$a\in R$. Then
+\[
+  (H:b)[a+I]=(H:b)[(b+H)\alpha]\subseteq H\alpha=(0),
+\]
+so $(H:b)\subseteq(I:a)$. Since $a\notin I$, we have $(I:a)\neq R$. Thus
+$R\neq(I:a)\supseteq(H:b)$. If the second case holds, we similarly obtain
+$(I:a)\subseteq(H:b)\neq R$.
+
+(2)$\Rightarrow$(1): Let $\tau$ and $\sigma$ be torsion theories on
+$R$-$\mathbf{Mod}$ and assume that $\tau\nleqq\sigma$ and
+$\sigma\nleqq\tau$. Since $\tau\nleqq\sigma$, there exists a $\tau$-torsion
+module that is not $\sigma$-torsion. From this we obtain a proper left ideal
+$I$ of $R$ such that $R/I$ is $\tau$-torsion and $\sigma$-torsionfree:
+take a nonzero homomorphism from a $\tau$-torsion module to a member of
+$\sigma$, and factor it through a cyclic submodule. Similarly, there is a
+proper left ideal $H$ of $R$ such that $R/H$ is $\sigma$-torsion and
+$\tau$-torsionfree. By (2), there exist $a,b\in R$ such that
+$R\neq(I:a)\supseteq(H:b)$ or $R\neq(H:b)\supseteq(I:a)$. Suppose that the
+first case holds. Then there is a nonzero $R$-epimorphism from $R/(H:b)$ to
+$R/(I:a)$. But $R/(H:b)$ embeds in $R/H$ and hence is $\sigma$-torsion,
+while $R/(I:a)$ embeds in $R/I$ and hence is $\sigma$-torsionfree. This
+cannot happen. Similarly, the second case yields an impossibility. Thus (1)
+holds.
+\end{proof}
+
+\section{Exercises}
+\label{sec:2.4}
+
+\begin{exercise}
+\label{exer:2.1}
+Show that the specialization relation $\leqq$ on $R$-$\mathbf{tors}$ is
+antisymmetric.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:2.2}
+Let $M$ be a left $R$-module. Show that $\xi(M)$ is the least torsion theory
+$\tau$ for which $M$ is $\tau$-torsion.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:2.3}
+Let $M$ be a left $R$-module. Show that $\chi(M)$ is the greatest torsion
+theory $\tau$ for which $M$ is $\tau$-torsionfree.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:2.4}
+Let $M$ and $N$ be nonisomorphic simple left $R$-modules. Show that
+$\xi(M)\wedge\xi(N)=\xi$.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:2.5}
+Let $I$ be a proper left ideal of $R$. Show that $\xi(R/I)$ is a basic
+torsion theory. More generally, show that the join of two basic torsion
+theories is again a basic torsion theory.
+\end{exercise}
+
+\begin{exercise}
+\label{exer:2.6}
+Show that if $\tau\leqq\sigma$, then every $\sigma$-torsionfree module is
+$\tau$-torsionfree, and every $\tau$-torsion module is $\sigma$-torsion.
+\end{exercise}
+
+\section*{Selected answers}
+\addcontentsline{toc}{section}{Selected answers}
+
+\noindent\textbf{Exercise \ref{exer:2.1}.} If $\tau\leqq\sigma$ and
+$\sigma\leqq\tau$, then $\mathcal{T}_\tau=\mathcal{T}_\sigma$ by definition.
+Proposition \ref{prop:1.6} gives $\tau=\sigma$.
+
+\noindent\textbf{Exercise \ref{exer:2.2}.} By definition,
+$\xi(M)=\bigwedge\{\tau\mid M\ \text{is}\ \tau\text{-torsion}\}$. The meet
+formula of Proposition \ref{prop:2.5}(1) shows that $M$ is
+$\xi(M)$-torsion. Any torsion theory making $M$ torsion is one of the terms
+of the meet, and hence lies above it.
+
+\noindent\textbf{Exercise \ref{exer:2.3}.} By definition,
+$\chi(M)=\bigvee\{\tau\mid M\ \text{is}\ \tau\text{-torsionfree}\}$. The join
+formula of Proposition \ref{prop:2.6}(1) shows that $M$ is
+$\chi(M)$-torsionfree, and every torsion theory in which $M$ is torsionfree
+lies below $\chi(M)$.
+
+\noindent\textbf{Exercise \ref{exer:2.4}.} The simple torsion theories are
+the atoms of $R$-$\mathbf{tors}$ by Proposition \ref{prop:2.10}. Distinct
+atoms have meet $\xi$, and $\xi(M)\neq\xi(N)$ by Proposition
+\ref{prop:1.6} and Proposition \ref{prop:2.9}.
+
+\noindent\textbf{Exercise \ref{exer:2.5}.} Basic torsion theories are defined
+as $\xi(R/I)$. The second assertion is Proposition \ref{prop:2.9}(3)
+applied with $M=R$ and submodules $I,N$.
+
+\noindent\textbf{Exercise \ref{exer:2.6}.} This is the definition of
+$\leqq$ together with Proposition \ref{prop:2.1}.

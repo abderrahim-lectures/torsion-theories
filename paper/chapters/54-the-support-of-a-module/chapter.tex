@@ -1,0 +1,821 @@
+\chapter{The support of a module}
+\label{chap:54}
+
+For a left \(R\)-module \(M\), the support of \(M\) is the set of prime
+torsion theories relative to which \(M\) is not torsion. The support
+records which prime torsion theories see the module. We study its basic
+properties, its relation to composition series, and the closely related
+sets of invariants and pseudoinvariants. The results prepare the
+definition of the assassin in the next chapter. We follow Golan
+\cite[Chapter 54]{Golan1986}.
+
+Throughout, \(R\) is a ring and all modules are left \(R\)-modules unless
+stated otherwise. We write \(\mathrm{R\text{-}sp}\) for the left spectrum
+of \(R\), and for \(\tau\in\mathrm{R\text{-}tors}\),
+\[
+  \mathbb{P}(\tau)=\{\pi\in\mathrm{R\text{-}sp}\mid\pi\geq\tau\},
+  \qquad
+  \mathbb{V}(\tau)=\mathrm{R\text{-}sp}\setminus\mathbb{P}(\tau).
+\]
+For a left \(R\)-module \(M\), we write
+\[
+  \operatorname{supp}(M)
+  =\{\pi\in\mathrm{R\text{-}sp}\mid M\text{ is not }\pi\text{-torsion}\}.
+\]
+Every module \(M\) is \(\xi(M)\)-torsion, so \(\operatorname{supp}(M)\)
+is contained in \(\mathbb{V}(\xi(M))\); in fact the two sets are equal.
+Indeed, if \(\pi\geq\xi(M)\), then the \(\xi(M)\)-torsion class is
+contained in the \(\pi\)-torsion class, so \(M\) is \(\pi\)-torsion;
+conversely, if \(M\) is \(\pi\)-torsion, then \(\xi(M)\leq\pi\) by the
+definition of \(\xi(M)\). Thus
+\[
+  \operatorname{supp}(M)=\mathbb{V}(\xi(M))
+  \quad\text{and}\quad
+  \mathrm{R\text{-}sp}
+  =\mathbb{P}(\xi(M))\sqcup\operatorname{supp}(M).
+\]
+
+We recall from \cite[Chapter 22]{Golan1986} that a
+\emph{\(\tau\)-composition series} for \(M\) is a finite chain
+\[
+  (0)=M_0\subset M_1\subset\cdots\subset M_n=M
+\]
+of submodules such that \(M_i\) is \(\tau\)-pure in \(M_{i+1}\) and
+\(M_{i+1}/M_i\) is \(\tau\)-cocritical for every \(0\leq i<n\). The
+\emph{invariants} of the series are the prime torsion theories
+\(\chi(M_{i+1}/M_i)\). By the Jordan--H\"older theorem for torsion
+theories (Proposition 22.3 of \cite[Chapter 22]{Golan1986}), the set of
+invariants does not depend on the series. We write
+\[
+  \operatorname{inv}_\tau(M)
+  =\{\chi(M_{i+1}/M_i)\mid 0\leq i<n\}.
+\]
+If \(\tau\) is a torsion theory on \(R\)-mod, the \emph{set of
+\(\tau\)-pseudoinvariants} of a left \(R\)-module \(M\) is
+\[
+  \operatorname{pinv}_\tau(M)
+  =\mathbb{P}(\tau)\cap\operatorname{supp}(M).
+\]
+Finally, if \(\tau\in\mathrm{R\text{-}tors}\), we write
+\[
+  \mathbb{V}_0(\tau)
+\]
+for the set of maximal elements of \(\mathbb{V}(\tau)\).
+
+\lean{TorsionBook.Chapter54.support}
+\leancaption{Lean definition: support with respect to a family of torsion classes}
+\begin{leancode}
+-- Lean definition: support of an object for a family of torsion classes.
+import Mathlib.CategoryTheory.Abelian.TorsionTheory.Basic
+
+open CategoryTheory CategoryTheory.Abelian
+
+namespace TorsionBook.Chapter54
+
+universe v u
+
+variable {C : Type u} [Category.{v} C] [Abelian C]
+
+/-- The support of an object with respect to a family of torsion classes. -/
+def support {ι : Type*} (T : ι → ObjectProperty C) (M : C) : Set ι :=
+  {i | ¬ T i M}
+
+end TorsionBook.Chapter54
+\end{leancode}
+
+\section{Basic properties of the support}
+\label{sec:54.1}
+
+\begin{proposition}[Golan 54.1]
+\label{prop:54.1}
+Let \(M\) be a left \(R\)-module.
+\begin{enumerate}[label=(\arabic*)]
+  \item If \(N\) is a submodule of \(M\), then
+        \[
+          \operatorname{supp}(M)
+          =\operatorname{supp}(N)\cup\operatorname{supp}(M/N).
+        \]
+  \item If \(\{M_i\mid i\in\Omega\}\) is a set of submodules of \(M\)
+        such that \(M=\sum_{i\in\Omega}M_i\), then
+        \[
+          \operatorname{supp}(M)
+          =\bigcup_{i\in\Omega}\operatorname{supp}(M_i).
+        \]
+  \item If \(R\) is left stable, then
+        \[
+          \operatorname{supp}(M)=\operatorname{supp}(E(M)).
+        \]
+\end{enumerate}
+\end{proposition}
+
+\lean{TorsionBook.Chapter54.torsion_shortExact_iff}
+\leancaption{Lean proof of Proposition~\ref{prop:54.1}(1) (exact-sequence criterion)}
+\begin{leancode}
+-- Lean proof: exact-sequence criterion for a torsion class closed under subobjects.
+import Mathlib.CategoryTheory.Abelian.TorsionTheory.Basic
+
+open CategoryTheory CategoryTheory.Abelian
+
+namespace TorsionBook.Chapter54
+
+universe v u
+
+variable {C : Type u} [Category.{v} C] [Abelian C]
+
+/-- A torsion class closed under subobjects satisfies the exact-sequence
+criterion: the middle term is torsion iff both outer terms are torsion. -/
+theorem torsion_shortExact_iff
+    (P : ObjectProperty C) [IsTorsionClass P] [P.IsClosedUnderSubobjects]
+    {S : ShortComplex C} (hS : S.ShortExact) :
+    P S.X₂ ↔ P S.X₁ ∧ P S.X₃ := by
+  constructor
+  · intro h
+    exact ⟨P.prop_X₁_of_shortExact hS h, P.prop_X₃_of_shortExact hS h⟩
+  · rintro ⟨h₁, h₃⟩
+    exact P.prop_X₂_of_shortExact hS h₁ h₃
+
+end TorsionBook.Chapter54
+\end{leancode}
+
+\lean{TorsionBook.Chapter54.support_shortExact_eq_union}
+\leancaption{Lean proof of Proposition~\ref{prop:54.1}(1)}
+\begin{leancode}
+-- Lean proof: support in a short exact sequence.
+import Mathlib.CategoryTheory.Abelian.TorsionTheory.Basic
+
+open CategoryTheory CategoryTheory.Abelian
+
+namespace TorsionBook.Chapter54
+
+universe v u
+
+variable {C : Type u} [Category.{v} C] [Abelian C]
+
+/-- The support of an object with respect to a family of torsion classes. -/
+def support {ι : Type*} (T : ι → ObjectProperty C) (M : C) : Set ι :=
+  {i | ¬ T i M}
+
+/-- A torsion class closed under subobjects satisfies the exact-sequence
+criterion: the middle term is torsion iff both outer terms are torsion. -/
+theorem torsion_shortExact_iff
+    (P : ObjectProperty C) [IsTorsionClass P] [P.IsClosedUnderSubobjects]
+    {S : ShortComplex C} (hS : S.ShortExact) :
+    P S.X₂ ↔ P S.X₁ ∧ P S.X₃ := by
+  constructor
+  · intro h
+    exact ⟨P.prop_X₁_of_shortExact hS h, P.prop_X₃_of_shortExact hS h⟩
+  · rintro ⟨h₁, h₃⟩
+    exact P.prop_X₂_of_shortExact hS h₁ h₃
+
+/-- Proposition 54.1(1): in a short exact sequence, the support of the middle
+term is the union of the supports of the two outer terms. -/
+theorem support_shortExact_eq_union {ι : Type*} (T : ι → ObjectProperty C)
+    [∀ i, IsTorsionClass (T i)] [∀ i, (T i).IsClosedUnderSubobjects]
+    {S : ShortComplex C} (hS : S.ShortExact) :
+    support T S.X₂ = support T S.X₁ ∪ support T S.X₃ := by
+  ext i
+  simp only [support, Set.mem_ofPred_eq, Set.mem_union]
+  exact (torsion_shortExact_iff (T i) hS).not.trans not_and_or
+
+end TorsionBook.Chapter54
+\end{leancode}
+
+\lean{TorsionBook.Chapter54.support_antitone}
+\leancaption{Lean proof: support is monotone in the torsion classes}
+\begin{leancode}
+-- Lean proof: support is contravariant in the torsion theories.
+import Mathlib.CategoryTheory.Abelian.TorsionTheory.Basic
+
+open CategoryTheory CategoryTheory.Abelian
+
+namespace TorsionBook.Chapter54
+
+universe v u
+
+variable {C : Type u} [Category.{v} C] [Abelian C]
+
+/-- The support of an object with respect to a family of torsion classes. -/
+def support {ι : Type*} (T : ι → ObjectProperty C) (M : C) : Set ι :=
+  {i | ¬ T i M}
+
+/-- Support is contravariant in the torsion theory: enlarging each torsion
+class can only shrink the support. -/
+theorem support_antitone {ι : Type*} {T T' : ι → ObjectProperty C}
+    (h : ∀ i, T i ≤ T' i) (M : C) : support T' M ⊆ support T M := by
+  intro i hi
+  exact fun hTi => hi (h i M hTi)
+
+end TorsionBook.Chapter54
+\end{leancode}
+
+
+
+\begin{proof}
+(1) For a prime torsion theory \(\pi\), the exact sequence
+\[
+  0\longrightarrow N\longrightarrow M\longrightarrow M/N\longrightarrow 0
+\]
+shows that \(M\) is \(\pi\)-torsion if and only if both \(N\) and \(M/N\)
+are \(\pi\)-torsion, because the \(\pi\)-torsion class is closed under
+submodules, quotients, and extensions. Taking complements in
+\(\mathrm{R\text{-}sp}\) gives the equality.
+
+(2) If \(M\) is \(\pi\)-torsion, then every submodule \(M_i\) is
+\(\pi\)-torsion. Conversely, if every \(M_i\) is \(\pi\)-torsion, then the
+sum \(M=\sum_iM_i\) is \(\pi\)-torsion, because the \(\pi\)-torsion class
+is closed under sums (it is closed under quotients of direct sums).
+Hence \(M\) is \(\pi\)-torsion if and only if each \(M_i\) is
+\(\pi\)-torsion. Taking complements gives (2).
+
+(3) Since \(M\) is a submodule of \(E(M)\), part (1) gives
+\(\operatorname{supp}(M)\subseteq\operatorname{supp}(E(M))\). Suppose
+that \(R\) is left stable and let \(\pi\in\mathrm{R\text{-}sp}\setminus
+\operatorname{supp}(M)\). Then \(M\) is \(\pi\)-torsion, and because
+\(\pi\) is stable, \(E(M)\) is also \(\pi\)-torsion. Hence
+\(\pi\notin\operatorname{supp}(E(M))\). Thus the two sets are equal.
+\end{proof}
+
+\begin{proposition}[Golan 54.2]
+\label{prop:54.2}
+If \(M\) is a finitely-cogenerating left \(R\)-module, then
+\[
+  \operatorname{supp}(M)
+  =\operatorname{supp}(R/(0:M)).
+\]
+\end{proposition}
+
+\begin{proof}
+Since \(M\) is finitely-cogenerating, there is a canonical
+\(R\)-monomorphism
+\[
+  R/(0:M)\longrightarrow M^n
+\]
+for some natural number \(n\). By Proposition \ref{prop:54.1}(1) and (2),
+this implies
+\[
+  \operatorname{supp}(R/(0:M))
+  \subseteq\operatorname{supp}(M^n)
+  =\operatorname{supp}(M).
+\]
+Conversely, \(M\) is a left \(R/(0:M)\)-module, so there is a canonical
+\(R\)-epimorphism from \(R^{(\Omega)}\) to \(M\) for some index set
+\(\Omega\). Hence
+\[
+  \operatorname{supp}(M)
+  \subseteq\operatorname{supp}\big((R/(0:M))^{(\Omega)}\big)
+  =\operatorname{supp}(R/(0:M)),
+\]
+again by Proposition \ref{prop:54.1}. Therefore the two supports are
+equal.
+\end{proof}
+
+\begin{proposition}[Golan 54.3]
+\label{prop:54.3}
+Let \(\tau\) be a torsion theory on \(R\)-mod and let \(U\) be a nonempty
+set of prime torsion theories on \(R\)-mod. Then there exists a torsion
+theory \(\varepsilon(\tau,U)\) on \(R\)-mod such that a left \(R\)-module
+\(M\) is \(\varepsilon(\tau,U)\)-torsion if and only if
+\[
+  \mathbb{P}(\tau)\cap\operatorname{supp}(M)\subseteq U.
+\]
+\end{proposition}
+
+\begin{proof}
+Let \(\mathcal{A}\) be the class of all left \(R\)-modules \(M\)
+satisfying \(\mathbb{P}(\tau)\cap\operatorname{supp}(M)\subseteq U\).
+If
+\[
+  0\longrightarrow M'\longrightarrow M\longrightarrow M''
+  \longrightarrow 0
+\]
+is an exact sequence in \(R\)-mod, then Proposition \ref{prop:54.1}
+shows that
+\[
+  \operatorname{supp}(M)
+  =\operatorname{supp}(M')\cup\operatorname{supp}(M'').
+\]
+Hence \(\mathcal{A}\) is closed under taking submodules, homomorphic
+images, extensions, and direct sums. By Proposition 1.7 of
+\cite[Chapter 1]{Golan1986}, there is a unique torsion theory
+\(\varepsilon(\tau,U)\) whose torsion class is \(\mathcal{A}\). This is
+the required torsion theory.
+\end{proof}
+
+If \(\tau\) is a torsion theory on \(R\)-mod and \(M\) has a
+\(\tau\)-composition series, then every element of
+\(\operatorname{inv}_\tau(M)\) belongs to \(\operatorname{supp}(M)\).
+The next proposition gives the precise description.
+
+\begin{proposition}[Golan 54.4]
+\label{prop:54.4}
+If \(\tau\) is a torsion theory on \(R\)-mod and \(M\) is a left
+\(R\)-module having a \(\tau\)-composition series, then
+\[
+  \operatorname{inv}_\tau(M)
+  =\mathbb{P}(\tau)\cap\operatorname{supp}(M).
+\]
+\end{proposition}
+
+\begin{proof}
+If \(M\) is \(\tau\)-torsion and \(\pi\in\mathbb{P}(\tau)\), then \(M\)
+is \(\pi\)-torsion. Hence
+\(\mathbb{P}(\tau)\cap\operatorname{supp}(M)=\varnothing\), and
+\(\operatorname{inv}_\tau(M)=\varnothing\) as well, by the
+definition of invariants and Proposition 22.3 of
+\cite[Chapter 22]{Golan1986} (a \(\tau\)-torsion module has no
+\(\tau\)-cocritical factors). Thus we may assume that \(M\) is not \(\tau\)-torsion. By Proposition
+\ref{prop:54.1} and the exact sequence
+\[
+  0\longrightarrow T_\tau(M)\longrightarrow M
+  \longrightarrow U_\tau(M)\longrightarrow 0,
+\]
+we have
+\[
+\begin{aligned}
+  \mathbb{P}(\tau)\cap\operatorname{supp}(M)
+  &=\big[\mathbb{P}(\tau)\cap\operatorname{supp}(T_\tau(M))\big]
+    \cup\big[\mathbb{P}(\tau)\cap\operatorname{supp}(U_\tau(M))\big]\\
+  &=\mathbb{P}(\tau)\cap\operatorname{supp}(U_\tau(M)),
+\end{aligned}
+\]
+because \(T_\tau(M)\) is \(\tau\)-torsion. Since
+\(\operatorname{inv}_\tau(M)=\operatorname{inv}_\tau(U_\tau(M))\), we
+may replace \(M\) by \(U_\tau(M)\) and assume that \(M\) is
+\(\tau\)-torsionfree.
+
+If \(\pi\in\operatorname{inv}_\tau(M)\), then some factor
+\(M_{i+1}/M_i\) of a \(\tau\)-composition series for \(M\) has
+\(\chi(M_{i+1}/M_i)=\pi\). Since \(M_{i+1}/M_i\) is \(\tau\)-cocritical,
+it is \(\pi\)-torsionfree, so \(M\) is not \(\pi\)-torsion: otherwise a
+quotient of \(M\) would be \(\pi\)-torsion while containing the
+\(\pi\)-torsionfree module \(M_{i+1}/M_i\). Hence
+\(\pi\in\operatorname{supp}(M)\). By Proposition 22.3 of
+\cite[Chapter 22]{Golan1986}, \(M_i\) is \(\tau\)-pure in \(M_{i+1}\),
+so \(\pi=\chi(M_{i+1}/M_i)\geq\tau\). Thus
+\(\pi\in\mathbb{P}(\tau)\cap\operatorname{supp}(M)\).
+
+Conversely, assume that \(\pi\in\mathbb{P}(\tau)\cap
+\operatorname{supp}(M)\), and let \(M'=U_\pi(M)\). Then \(M'\) is a
+nonzero \(\tau\)-torsionfree left \(R\)-module. By Proposition 22.11 of
+\cite[Chapter 22]{Golan1986}, \(M'\) has a \(\tau\)-composition series
+\[
+  (0)=W_1\subset W_2\subset\cdots\subset W_n=M'.
+\]
+In particular, \(W_1\) is \(\tau\)-cocritical. Since \(W_1\) also has a
+\(\tau\)-decomposition series by Proposition 22.11, it has a
+\(\pi\)-composition series
+\[
+  (0)=N_0\subset N_1\subset\cdots\subset N_k=W_1
+\]
+by Proposition 22.13 of \cite[Chapter 22]{Golan1986}. Then \(N_1\) is
+\(\pi\)-cocritical, so
+\[
+  \chi(W_1)=\chi(N_1)=\pi.
+\]
+This shows that \(\pi\) belongs to \(\operatorname{inv}_\tau(M')\). By
+Proposition 22.11 of \cite[Chapter 22]{Golan1986}, \(T_\pi(M)\) has a
+\(\tau\)-composition series, say
+\[
+  (0)=Y_0\subset Y_1\subset\cdots\subset Y_h=T_\pi(M).
+\]
+For \(0\leq i\leq n\), let \(Y_{h+i}\) be the submodule of \(M\)
+satisfying \(Y_{h+i}/T_\pi(M)=W_i\). Then
+\[
+  (0)=Y_0\subset Y_1\subset\cdots\subset Y_{h+n}=M
+\]
+is a \(\tau\)-composition series for \(M\). Hence
+\(\pi=\chi(Y_{h+1}/Y_h)\) is an element of
+\(\operatorname{inv}_\tau(M)\). Thus the two sets are equal.
+\end{proof}
+
+\begin{corollary}[Golan 54.5]
+\label{cor:54.5}
+If \(\tau\) is a torsion theory on \(R\)-mod and \(M\) is a left
+\(R\)-module having a \(\tau\)-composition series, then
+\[
+  \operatorname{inv}_\tau(M)
+  =\operatorname{inv}_\tau(N)\cup\operatorname{inv}_\tau(M/N)
+\]
+for every submodule \(N\) of \(M\).
+\end{corollary}
+
+\begin{proof}
+By Proposition \ref{prop:54.4} and Proposition \ref{prop:54.1}(1),
+\[
+\begin{aligned}
+  \operatorname{inv}_\tau(M)
+  &=\mathbb{P}(\tau)\cap\operatorname{supp}(M)\\
+  &=\mathbb{P}(\tau)\cap\big[\operatorname{supp}(N)
+    \cup\operatorname{supp}(M/N)\big]\\
+  &=\big[\mathbb{P}(\tau)\cap\operatorname{supp}(N)\big]
+    \cup\big[\mathbb{P}(\tau)\cap\operatorname{supp}(M/N)\big]\\
+  &=\operatorname{inv}_\tau(N)\cup\operatorname{inv}_\tau(M/N).
+\end{aligned}
+\]
+\end{proof}
+
+\begin{corollary}[Golan 54.6]
+\label{cor:54.6}
+If \(\tau\leq\sigma\) in R-tors and \(M\) is a left \(R\)-module having a
+\(\tau\)-composition series, then
+\[
+  \operatorname{inv}_\tau(M)\supseteq\operatorname{inv}_\sigma(M).
+\]
+\end{corollary}
+
+\begin{proof}
+The module \(M\) has a \(\sigma\)-composition series by Proposition
+22.13 of \cite[Chapter 22]{Golan1986}. By Proposition \ref{prop:54.4},
+\[
+  \operatorname{inv}_\sigma(M)
+  =\mathbb{P}(\sigma)\cap\operatorname{supp}(M)
+  \subseteq\mathbb{P}(\tau)\cap\operatorname{supp}(M)
+  =\operatorname{inv}_\tau(M),
+\]
+because \(\tau\leq\sigma\) implies
+\(\mathbb{P}(\sigma)\subseteq\mathbb{P}(\tau)\).
+\end{proof}
+
+\begin{corollary}[Golan 54.7]
+\label{cor:54.7}
+If \(\tau\) is a torsion theory on \(R\)-mod and \(M\) is a left
+\(R\)-module having a \(\tau\)-composition series, then there is a
+finitely-generated \(\tau\)-dense submodule \(N\) of \(M\) satisfying
+\[
+  \operatorname{inv}_\tau(N)=\operatorname{inv}_\tau(M).
+\]
+\end{corollary}
+
+\begin{proof}
+Since \(M\) has a \(\tau\)-composition series, it is
+\(\tau\)-noetherian by Proposition 22.4 of
+\cite[Chapter 22]{Golan1986}. Hence \(M\) has a finitely-generated
+\(\tau\)-dense submodule \(N\). By Corollary \ref{cor:54.5},
+\[
+  \operatorname{inv}_\tau(M)
+  =\operatorname{inv}_\tau(N)\cup\operatorname{inv}_\tau(M/N)
+  =\operatorname{inv}_\tau(N),
+\]
+because \(M/N\) is \(\tau\)-torsion and so
+\(\operatorname{inv}_\tau(M/N)=\varnothing\) by Proposition
+\ref{prop:54.4}.
+\end{proof}
+
+For an arbitrary left \(R\)-module \(M\) and \(\tau\in\mathrm{R\text{-}tors}\),
+the pseudoinvariants are
+\[
+  \operatorname{pinv}_\tau(M)
+  =\mathbb{P}(\tau)\cap\operatorname{supp}(M).
+\]
+Since \(\mathrm{R\text{-}sp}=\mathbb{P}(\xi(M))\sqcup
+\operatorname{supp}(M)\), we have
+\[
+  \mathbb{P}(\tau)
+  =\big[\mathbb{P}(\tau)\cap\mathbb{P}(\xi(M))\big]
+   \cup\big[\mathbb{P}(\tau)\cap\operatorname{supp}(M)\big]
+  =\mathbb{P}(\tau\vee\xi(M))\cup\operatorname{pinv}_\tau(M).
+\]
+
+\begin{proposition}[Golan 54.8]
+\label{prop:54.8}
+If \(\tau\) is a torsion theory on \(R\)-mod and \(M\) is a left
+\(R\)-module having a \(\tau\)-composition series, then
+\[
+  \operatorname{inv}_\tau(M)
+  =\mathbb{P}_0(\tau)\cap
+  \{\text{maximal elements of }\operatorname{supp}(M)\}.
+\]
+\end{proposition}
+
+\begin{proof}
+By Proposition \ref{prop:54.4},
+\[
+  \operatorname{inv}_\tau(M)
+  =\mathbb{P}(\tau)\cap\operatorname{supp}(M)
+  \supseteq\mathbb{P}_0(\tau)\cap\operatorname{supp}(M).
+\]
+Conversely, let \(\pi\in\operatorname{inv}_\tau(M)\) and let
+\(\pi'>\pi\) in \(\mathrm{R\text{-}sp}\). Suppose that
+\(\pi'\in\operatorname{supp}(M)\). Then \(U_{\pi'}(M)\) is a nonzero
+\(\pi'\)-torsionfree left \(R\)-module. It is \(\pi\)-torsionfree because
+\(\pi\leq\pi'\), and hence it is \(\tau\)-torsionfree. Moreover, it has
+a \(\tau\)-composition series because \(M\) has one.
+
+Let
+\[
+  (0)=N_0\subset N_1\subset\cdots\subset N_k=N
+\]
+be such a series for \(N=U_{\pi'}(M)\). Then \(N_1\) is a
+\(\tau\)-cocritical submodule of \(N\), so
+\(\chi(N_1)\in\mathbb{P}_0(\tau)\) by Proposition 33.21 of
+\cite[Chapter 33]{Golan1986}. Also, \(N_1\) is a submodule of the
+\(\pi'\)-torsionfree module \(N\), so \(\chi(N_1)\geq\pi'\). Hence
+\[
+  \chi(N_1)\geq\pi'>\pi\in\mathbb{P}(\tau),
+\]
+which contradicts the minimality of \(\chi(N_1)\) in
+\(\mathbb{P}(\tau)\). Therefore \(\pi'\) is not in
+\(\operatorname{supp}(M)\), and \(\pi\) is maximal in
+\(\operatorname{supp}(M)\).
+
+We also show that \(\pi\in\mathbb{P}_0(\tau)\). Let
+\[
+  T_\tau(M)=M_0\subset M_1\subset\cdots\subset M_n=M
+\]
+be a \(\tau\)-composition series for \(M\). Since \(\pi\in
+\operatorname{inv}_\tau(M)\), there is an index \(k\), \(0\leq k<n\),
+such that \(\pi=\chi(M_{k+1}/M_k)\), where \(M_{k+1}/M_k\) is a
+\(\tau\)-cocritical left \(R\)-module. By Proposition 33.21 of
+\cite[Chapter 33]{Golan1986}, \(\pi\) is a minimal element of
+\(\mathbb{P}(\tau)\), that is, \(\pi\in\mathbb{P}_0(\tau)\).
+\end{proof}
+
+\begin{proposition}[Golan 54.9]
+\label{prop:54.9}
+If \(\tau\) is a semiprime torsion theory on \(R\)-mod, then a left
+\(R\)-module \(M\) has a \(\tau\)-composition series if and only if the
+set
+\[
+  W=\{\pi\in\mathbb{P}_0(\tau)\mid
+  \pi\text{ is maximal in }\operatorname{supp}(M)\}
+\]
+is finite and \(M\) has a \(\pi\)-composition series for every
+\(\pi\in W\).
+\end{proposition}
+
+\begin{proof}
+If \(M\) has a \(\tau\)-composition series, then
+\(W=\operatorname{inv}_\tau(M)\) by Proposition \ref{prop:54.8}, and
+this is a finite set. Moreover, by Proposition 22.13 of
+\cite[Chapter 22]{Golan1986}, \(M\) has a \(\pi\)-composition series
+for every \(\pi\in\mathbb{P}(\tau)\), and in particular for every
+\(\pi\in W\).
+
+Conversely, assume the stated conditions are satisfied, and let
+\[
+  U=\mathbb{P}(\tau)\setminus W.
+\]
+Then \(M\) is \(\bigwedge U\)-torsion: if not, there would be
+\(\pi\in U\) with \(M\) not \(\pi\)-torsion; taking a minimal element
+\(\pi_0\in\mathbb{P}_0(\tau)\) below \(\pi\), we would have
+\(M\) not \(\pi_0\)-torsion, and extending to a maximal element of
+\(\operatorname{supp}(M)\) in \(\mathbb{P}_0(\tau)\) would give an
+element of \(W\) above \(\pi\), contradicting \(\pi\in U\). Hence \(M\)
+has a \(\bigwedge U\)-composition series.
+
+Since \(\tau\) is semiprime, we have
+\[
+  \tau=\bigwedge\mathbb{P}(\tau)
+  =\Big(\bigwedge U\Big)\wedge\Big(\bigwedge W\Big).
+\]
+The set \(W\) is finite, and \(M\) has a \(\pi\)-composition series for
+each \(\pi\in W\). By Proposition 22.13 of
+\cite[Chapter 22]{Golan1986}, \(M\) has a
+\(\big(\bigwedge W\big)\)-composition series. Applying Proposition
+22.13 again, \(M\) has a \(\tau\)-composition series.
+\end{proof}
+
+\begin{proposition}[Golan 54.10]
+\label{prop:54.10}
+If \(\tau\) is a torsion theory on \(R\)-mod and \(R\) is
+\(\tau\)-artinian, then:
+\begin{enumerate}[label=(\arabic*)]
+  \item \(\tau\) has only finitely many generalizations in R-tors;
+  \item \(\mathbb{P}(\tau)=\mathbb{P}_0(\tau)\);
+  \item \(\mathbb{P}(\tau)\) consists of torsion theories of the form
+        \(\chi(M)\), where \(M\) is a \(\tau\)-cocritical left
+        \(R\)-module.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+If \(R\) is \(\tau\)-artinian, then \(R\) is \(\tau\)-noetherian by
+Proposition 21.13 of \cite[Chapter 21]{Golan1986}, and so \(R\) has a
+\(\tau\)-composition series. By Proposition \ref{prop:54.4},
+\[
+  \operatorname{inv}_\tau(R)
+  =\mathbb{P}(\tau)\cap\operatorname{supp}(R)
+  =\mathbb{P}(\tau),
+\]
+because for every \(\pi\in\mathbb{P}(\tau)\) we have \(\pi<\chi\)
+(prime torsion theories are proper) and \(R\) is not \(\pi\)-torsion: if
+\(R\) were \(\pi\)-torsion, then every cyclic module, hence every module,
+would be \(\pi\)-torsion, giving \(\pi=\chi\), a contradiction. Thus
+\(\mathbb{P}(\tau)\) is finite. By Proposition 21.15(5) of
+\cite[Chapter 21]{Golan1986}, this implies that \(\tau\) has only
+finitely many generalizations in R-tors, proving (1).
+
+Condition (2) follows from Proposition \ref{prop:54.8}: since
+\(\operatorname{inv}_\tau(R)=\mathbb{P}(\tau)\), every element of
+\(\mathbb{P}(\tau)\) is a minimal element of \(\mathbb{P}(\tau)\).
+Since every element of \(\mathbb{P}(\tau)\) belongs to
+\(\operatorname{inv}_\tau(R)\), it is of the form
+\(\chi(M)\) for some \(\tau\)-cocritical left \(R\)-module \(M\)
+(a factor of a \(\tau\)-composition series of \(R\)). This proves (3).
+\end{proof}
+
+\begin{proposition}[Golan 54.11]
+\label{prop:54.11}
+Let \(R\) be a left stable ring and let \(M\) be a left \(R\)-module. If
+\(\tau\) is a perfect torsion theory on \(R\)-mod, then \(\lambda^\tau\)
+induces a bijection between \(\operatorname{pinv}_\tau(M)\) and the
+support of \(Q_\tau(M)\) in \(R_\tau\text{-}\mathrm{sp}\).
+\end{proposition}
+
+\begin{proof}
+By Proposition 48.16 of \cite[Chapter 48]{Golan1986}, the support of
+\(Q_\tau(M)\) in \(R_\tau\text{-}\mathrm{sp}\) consists of torsion
+theories of the form \(\lambda^\tau_{\#}(\pi)\), where
+\(\pi\in\mathbb{P}(\tau)\). Such a torsion theory belongs to this
+support if and only if \(Q_\tau(M)\) is not
+\(\lambda^\tau_{\#}(\pi)\)-torsion in \(R_\tau\)-mod, which is to say
+that \(Q_\tau(M)\) is not \(\pi\)-torsion as a left \(R\)-module.
+
+We claim that \(M\) is \(\pi\)-torsion if and only if \(Q_\tau(M)\) is
+\(\pi\)-torsion. If \(M\) is \(\pi\)-torsion, then \(U_\tau(M)\) is
+\(\pi\)-torsion, because it is a quotient of \(M\). Since \(R\) is left
+stable, \(\pi\) is stable, and hence the injective hull \(E(U_\tau(M))\)
+is \(\pi\)-torsion. But \(Q_\tau(M)\) is a submodule of
+\(E(U_\tau(M))\), so \(Q_\tau(M)\) is \(\pi\)-torsion.
+
+Conversely, if \(Q_\tau(M)\) is \(\pi\)-torsion, then \(U_\tau(M)\) is
+\(\pi\)-torsion as a submodule of \(Q_\tau(M)\). Since
+\(\pi\in\mathbb{P}(\tau)\) means \(\pi\geq\tau\), the torsion module
+\(T_\tau(M)\) is also \(\pi\)-torsion. Hence \(M\) is an extension of
+\(T_\tau(M)\) by \(U_\tau(M)\), so \(M\) is \(\pi\)-torsion.
+
+Therefore \(M\) is \(\pi\)-torsion if and only if \(Q_\tau(M)\) is
+\(\pi\)-torsion, which implies that
+\(\lambda^\tau_{\#}(\pi)\) belongs to the support of \(Q_\tau(M)\) in
+\(R_\tau\text{-}\mathrm{sp}\) if and only if
+\(\pi\in\operatorname{supp}(M)\). Restricting to
+\(\pi\in\mathbb{P}(\tau)\), we obtain the desired bijection between
+\(\operatorname{pinv}_\tau(M)\) and the support of \(Q_\tau(M)\).
+\end{proof}
+
+\begin{proposition}[Golan 54.12]
+\label{prop:54.12}
+If \(R\) is a left noetherian ring and \(M\) is a finitely generated left
+\(R\)-module, then \(\mathbb{V}_0(\xi(M))\) is a final subset of
+\(\operatorname{supp}(M)\).
+\end{proposition}
+
+\begin{proof}
+Let \(U\) be a chain of elements of
+\(\operatorname{supp}(M)=\mathbb{V}(\xi(M))\), and put
+\(\tau=\bigvee U\). We claim that \(M\) is not \(\tau\)-torsion.
+Indeed, let \(\{m_1,\dots,m_k\}\) be a set of generators for \(M\) and
+assume that \(M\) is \(\tau\)-torsion. By Proposition 23.15 of
+\cite[Chapter 23]{Golan1986}, for each \(1\leq j\leq k\) we have
+\(m_j\in\bigcup_{\pi\in U}T_\pi(M)\). Since \(U\) is a chain, there is
+an element \(\pi\in U\) with \(m_j\in T_\pi(M)\) for every \(j\).
+Because the \(m_j\) generate \(M\), this gives \(M=T_\pi(M)\), so \(M\)
+is \(\pi\)-torsion, contradicting \(\pi\in\operatorname{supp}(M)\).
+Hence \(M\) is not \(\tau\)-torsion. In particular, \(\tau<\chi\).
+
+Since \(R\) is left noetherian, every proper torsion theory on \(R\)-mod
+is semiprime (indeed, strongly semiprime by
+\cite[Chapter 34]{Golan1986}). Hence there exists a prime torsion theory
+\(\pi\in\operatorname{supp}(M)\) with \(\pi\geq\tau\). By Zorn's
+lemma, \(\operatorname{supp}(M)\) therefore has a maximal element above
+\(U\), and such a maximal element belongs to
+\(\mathbb{V}_0(\xi(M))\). The set of maximal elements of
+\(\operatorname{supp}(M)\) is a final subset of
+\(\operatorname{supp}(M)\).
+\end{proof}
+
+\begin{proposition}[Golan 54.13]
+\label{prop:54.13}
+If \(R\) is a left convenient ring and \(M\) is a left \(R\)-module with
+\(\mathbb{V}_0(\xi(M))\neq\varnothing\), then
+\[
+  \mathbb{V}_0(\xi(M))
+  =\operatorname{pinv}_\tau(M),
+  \qquad
+  \tau=\bigwedge\mathbb{V}_0(\xi(M)).
+\]
+\end{proposition}
+
+\begin{proof}
+Clearly \(\mathbb{V}_0(\xi(M))\subseteq
+\operatorname{pinv}_\tau(M)\): every element of
+\(\mathbb{V}_0(\xi(M))\) belongs to \(\operatorname{supp}(M)\) and is
+above their meet \(\tau\), hence belongs to \(\mathbb{P}(\tau)\).
+
+Conversely, let \(\pi\in\operatorname{pinv}_\tau(M)\). Then
+\(\pi\in\mathbb{P}(\tau)\) and \(\pi\in\operatorname{supp}(M)\). Since
+\(R\) is left convenient, \(\mathbb{V}\) commutes with arbitrary meets,
+and therefore prime torsion theories are strongly irreducible.
+Thus \(\pi\geq\bigwedge\mathbb{V}_0(\xi(M))=\tau\) implies that there
+is \(\pi'\in\mathbb{V}_0(\xi(M))\) with \(\pi\geq\pi'\). If
+\(\pi>\pi'\), then \(\pi\in\operatorname{supp}(M)\) contradicts the
+maximality of \(\pi'\) in \(\mathbb{V}(\xi(M))=\operatorname{supp}(M)\).
+Hence \(\pi=\pi'\in\mathbb{V}_0(\xi(M))\).
+\end{proof}
+
+\section{Exercises}
+\label{sec:54.2}
+
+\begin{exercise}
+\label{exr:54.1}
+If \(R\) is a left semidefinite ring, show that a left \(R\)-module \(M\)
+is decisive if and only if \(\operatorname{supp}(M)
+=\operatorname{supp}(N)\) for every nonzero submodule \(N\) of \(M\).
+\end{exercise}
+
+\begin{exercise}
+\label{exr:54.2}
+Let \(R\) be a left stable ring and let \(M\) be a left \(R\)-module
+having a minimal injective resolution
+\[
+  (0)\longrightarrow M\longrightarrow E_0\longrightarrow E_1
+  \longrightarrow\cdots.
+\]
+Show that \(\operatorname{supp}(E_i)\subseteq\operatorname{supp}(M)\)
+for every nonnegative integer \(i\).
+\end{exercise}
+
+\begin{exercise}[Teply 1983]
+\label{exr:54.3}
+Let \(\tau\) be a torsion theory on \(R\)-mod satisfying the condition
+that \(R\) is \(\tau\)-artinian. Show that there are only finitely many
+isomorphism classes of indecomposable injective \(\tau\)-torsionfree
+left \(R\)-modules.
+\end{exercise}
+
+\begin{exercise}[Teply 1983]
+\label{exr:54.4}
+Let \(\tau\) be a torsion theory on \(R\)-mod such that \(R\) is
+\(\tau\)-artinian, and let \(E_1,\dots,E_k\) be a complete set of
+representatives of the isomorphism classes of indecomposable injective
+\(\tau\)-torsionfree left \(R\)-modules. Show that the following
+conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item \(\tau\text{-}\mathrm{presoc}(E_i)=E_i\) for all \(i\);
+  \item \(\tau\text{-}\mathrm{rad}(R)=T_\tau(R)\);
+  \item \(U_\tau(R)\) is \(\tau\)-full;
+  \item \(\tau\text{-}\mathrm{ssoc}(M)=M\) for every \(\tau\)-torsionfree
+        left \(R\)-module \(M\).
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Golan 1977]
+\label{exr:54.5}
+Define the \emph{cosupport} of a left \(R\)-module \(M\), denoted
+\(\operatorname{cosupp}(M)\), to be
+\[
+  \operatorname{cosupp}(M)
+  =\{\pi\in\mathrm{R\text{-}sp}\mid M\text{ is not
+  }\pi\text{-torsionfree}\}.
+\]
+\begin{enumerate}[label=(\arabic*)]
+  \item If \(M=\bigcup M_i\) or if \(M=\bigoplus M_i\), show that
+        \(\operatorname{cosupp}(M)
+        =\bigcup\operatorname{cosupp}(M_i)\).
+  \item If \(N\) is a submodule of \(M\), show that
+        \[
+          \operatorname{cosupp}(N)\subseteq\operatorname{cosupp}(M)
+          \subseteq\operatorname{cosupp}(N)
+            \cup\operatorname{cosupp}(M/N).
+        \]
+\end{enumerate}
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\paragraph{Exercise \ref{exr:54.1}.}
+This is Proposition 34.10 of \cite[Chapter 34]{Golan1986}. Indeed, for
+a left semidefinite ring, a module \(M\) is decisive exactly when
+\(\operatorname{supp}(M)=\operatorname{supp}(N)\) for every nonzero
+submodule \(N\) of \(M\).
+
+\paragraph{Exercise \ref{exr:54.2}.}
+Let \(\pi\in\operatorname{supp}(E_i)\) and suppose that
+\(\pi\notin\operatorname{supp}(M)\). Then \(M\) is \(\pi\)-torsion.
+By stability of \(\pi\), \(E_0=E(M)\) is \(\pi\)-torsion. The
+cokernel \(E_0/M\) is a quotient of a \(\pi\)-torsion module, hence is
+\(\pi\)-torsion. Applying the same argument inductively to the short
+exact sequences in the minimal injective resolution shows that every
+\(E_i\) is \(\pi\)-torsion, contradicting
+\(\pi\in\operatorname{supp}(E_i)\). Thus
+\(\operatorname{supp}(E_i)\subseteq\operatorname{supp}(M)\).
+
+\paragraph{Exercise \ref{exr:54.5}.}
+(1) For a prime torsion theory \(\pi\), a module \(M\) is
+\(\pi\)-torsionfree if and only if every submodule of \(M\) is
+\(\pi\)-torsionfree. If \(M=\bigcup M_i\) and every \(M_i\) is
+\(\pi\)-torsionfree, then \(T_\pi(M)\cap M_i=T_\pi(M_i)=0\) for every
+\(i\), so \(T_\pi(M)=0\) and \(M\) is \(\pi\)-torsionfree. Conversely,
+a submodule of a torsionfree module is torsionfree. For direct sums,
+the torsionfree class is closed under direct sums, so the same
+argument applies.
+
+(2) If \(N\) is not \(\pi\)-torsionfree, then
+\(T_\pi(N)\subseteq T_\pi(M)\) is nonzero, so \(M\) is not
+\(\pi\)-torsionfree. If \(M\) is not \(\pi\)-torsionfree, pick a
+nonzero \(x\in T_\pi(M)\). If \(N\cap T_\pi(M)\neq0\), then \(N\) is
+not \(\pi\)-torsionfree. If \(N\cap T_\pi(M)=0\), then the image of
+\(T_\pi(M)\) in \(M/N\) is a nonzero \(\pi\)-torsion submodule, so
+\(M/N\) is not \(\pi\)-torsionfree. Thus
+\(\operatorname{cosupp}(M)\subseteq\operatorname{cosupp}(N)
+\cup\operatorname{cosupp}(M/N)\).

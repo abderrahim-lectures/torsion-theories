@@ -1,0 +1,1082 @@
+\chapter{Regular Torsion Theories}\label{chap:30}
+
+A regular torsion theory is one of the form $\xi(R/I)$, where $I$ is an
+ideal of $R$. These torsion theories form the sublattice
+$R$-$\mathbf{reg}$ of $R$-$\mathbf{tors}$. In this chapter we describe
+$\xi(R/I)$ in terms of sequences in $I$, study the map
+\[
+  \delta_M\colon M\to\operatorname{Hom}_R(I,M),\qquad
+  m\delta_M(a)=am,
+\]
+and prove results on lattices of ideals, the Artin-Rees property, and
+injective dimension. We follow Golan \cite[Chapter 30]{Golan1986}.
+Homomorphisms act on the right, as in the earlier chapters.
+
+\section{Regular torsion theories and dense ideals}\label{sec:30.1}
+
+\begin{definition}[Regular torsion theory]\label{def:30.1}
+A torsion theory on $R$-$\mathbf{Mod}$ is \emph{regular} if it has the form
+$\xi(R/I)$ for some ideal $I$ of $R$. We denote the set of all regular
+torsion theories on $R$-$\mathbf{Mod}$ by $R$-$\mathbf{reg}$.
+\end{definition}
+
+\begin{proposition}\label{prop:30.1}
+If $I$ is an ideal of $R$, then:
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em, itemsep=1pt]
+  \item a left ideal $H$ of $R$ is $\xi(R/I)$-dense in $R$ if and only if,
+        for any sequence $\langle a_n\rangle$ of elements of $I$ and any
+        $r\in R$, there exists a natural number $n$ such that
+        $a_n\cdots a_1r\in H$;
+  \item $\xi(R/I)=\chi$ if and only if $I$ is right $T$-nilpotent;
+  \item if $M$ is a nonzero left $R$-module which is not
+        $\xi(R/I)$-torsion, then the set of all nonzero submodules $N$ of
+        $M$ satisfying $I\subseteq(0:N)$ is nonempty and has a maximal
+        element.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Let $\tau$ be the torsion theory defined by the condition that a left
+ideal $H$ of $R$ is $\tau$-dense in $R$ if and only if, for every sequence
+$\langle a_i\rangle$ in $I$ and every $r\in R$, there is $n$ with
+$a_n\cdots a_1r\in H$. The set of left ideals satisfying this condition is
+a Gabriel filter, so $\tau$ is a torsion theory. Let $H$ be a left ideal
+which is not $\xi(R/I)$-dense in $R$. By
+\cite[Proposition 4.6]{Golan1986}, there exists $a_1\in I$ such that
+$(H:a_1)$ is not $\xi(R/I)$-dense in $R$. Similarly, there exists $a_2\in I$
+such that
+\[
+  (H:a_2a_1)=((H:a_1):a_2)
+\]
+is not $\xi(R/I)$-dense in $R$. Continuing, we construct a sequence
+$\langle a_n\rangle$ in $I$ such that $(H:a_n\cdots a_1)$ is not
+$\xi(R/I)$-dense in $R$ for every $n$. Thus $H$ is not $\tau$-dense in $R$.
+Therefore $\tau\le\xi(R/I)$. On the other hand, since $I$ is an ideal, we
+have $\xi(R/I)\le\tau$. Hence $\tau=\xi(R/I)$.
+
+(2) We have $\xi(R/I)=\chi$ if and only if $(0)$ is a
+$\xi(R/I)$-dense left ideal of $R$. By (1), this holds exactly when $I$ is
+right $T$-nilpotent.
+
+(3) By hypothesis,
+\[
+  \xi(R/I)\neq\chi(M)=\bigwedge\{\chi(Rm)\mid m\in M\}.
+\]
+\begin{sloppypar}
+Hence there is a nonzero element $m\in M$ such that
+$\xi(R/I)\neq\chi(Rm)$. This implies
+$\operatorname{Hom}_R(R/I,E(Rm))\neq 0$. Thus there exist $r,s\in R$
+satisfying
+\end{sloppypar}
+\[
+  I\subseteq(I:r)\subseteq(0:sm)\neq R.
+\]
+Set $N=Rsm$. Then $I\subseteq(0:N)\neq R$, so $N$ is a nonzero submodule of
+$M$ satisfying $I\subseteq(0:N)$. Let $\{N_i\mid i\in\Omega\}$ be the set
+of all nonzero submodules of $M$ satisfying $I\subseteq(0:N_i)$. Then
+\[
+  I\subseteq\bigcap_{i\in\Omega}(0:N_i)
+  =\Bigl(0:\sum_{i\in\Omega}N_i\Bigr),
+\]
+and so $\sum_i N_i$ is a maximal such module.
+\end{proof}
+
+\begin{corollary}\label{cor:30.2}
+If $H$ and $I$ are ideals of a ring $R$, then the following conditions are
+equivalent:
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em, itemsep=1pt]
+  \item $\xi(R/I)=\xi(R/H)$;
+  \item (i) if $\langle a_i\rangle$ is any sequence of elements of $I$,
+        then there is a natural number $n$ such that $a_n\cdots a_1\in H$;
+        and (ii) if $\langle b_i\rangle$ is any sequence of elements of
+        $H$, then there is a natural number $m$ such that
+        $b_m\cdots b_1\in I$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+This follows immediately from Proposition~\ref{prop:30.1}.
+\end{proof}
+
+\begin{proposition}\label{prop:30.3}
+If $I$ is an ideal of a ring $R$ which is finitely generated as a left ideal,
+then a left ideal $H$ of $R$ is $\xi(R/I)$-dense in $R$ if and only if it
+contains $I^n$ for some positive integer $n$.
+\end{proposition}
+
+\begin{proof}
+It is straightforward to check that there is a torsion theory $\tau$ on
+$R$-$\mathbf{Mod}$ defined by the condition that a left ideal $H$ of $R$ is
+$\tau$-dense in $R$ if and only if it contains $I^n$ for some positive
+integer $n$. Moreover, $R/I$ is clearly $\tau$-torsion, so
+$\xi(R/I)\le\tau$.
+
+Suppose that this inequality is strict. Then there is a $\tau$-torsion left
+$R$-module $M$ which is $\xi(R/I)$-torsionfree. Let $m$ be a nonzero
+element of $M$. Then $(0:m)$ is $\tau$-dense in $R$, so there exists $k>1$
+such that $I^km=0$ but $I^{k-1}m\neq 0$. Pick $a\in I^{k-1}\setminus(0:m)$.
+Then $Iam\subseteq I^km=0$, and so the nonzero map from $R/I$ to $M$ given
+by
+\[
+  r+I\longmapsto ram
+\]
+is a well-defined $R$-homomorphism. This contradicts the assumption that
+$M$ is $\xi(R/I)$-torsionfree. Thus $\tau=\xi(R/I)$.
+\end{proof}
+
+\begin{corollary}\label{cor:30.4}
+For ideals $I$ and $H$ of $R$ which are finitely generated as left ideals,
+the following conditions are equivalent:
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em, itemsep=1pt]
+  \item $\xi(R/I)=\xi(R/H)$;
+  \item there exist positive integers $k$ and $m$ satisfying $I^k\subseteq H$
+        and $H^m\subseteq I$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+This is a direct consequence of Proposition~\ref{prop:30.3}.
+\end{proof}
+
+\begin{proposition}[Krull Intersection Theorem]\label{prop:30.5}
+If $I$ is an ideal of $R$ which is finitely generated as a left ideal and
+such that $\xi(R/I)$ is stable, and if $M$ is a left $R$-module, then
+\[
+  \bigcap_{j\ge 1}I^jM
+  =\{m\in M\mid m=am\text{ for some }a\in I\}.
+\]
+\end{proposition}
+
+\begin{proof}
+If $m=am$ for some $a\in I$, then $m=a^km$ for every positive integer $k$,
+and so $m\in\bigcap_{j\ge1}I^jM$. Conversely, suppose that
+$m\in\bigcap_{j\ge1}I^jM$. Then $m$ belongs to every neighborhood of $0$
+in the topology $\mathfrak{X}_{\xi(R/I)}(M)$. By
+Proposition~\ref{prop:30.1}(2) and \cite[Proposition 4.26]{Golan1986}, the
+restriction of this topology to $Rm$ coincides with
+$\mathfrak{X}_{\xi(R/I)}(Rm)$. Since $Im$ is a neighborhood of $0$ in
+$\mathfrak{X}_{\xi(R/I)}(Rm)$, this implies that $m\in Im$. Hence there
+exists $a\in I$ with $m=am$.
+\end{proof}
+
+By Proposition~\ref{prop:29.14}, the set described in
+Proposition~\ref{prop:30.5} is precisely the
+$\xi(R/I)^\perp$-torsion submodule of $M$.
+
+\begin{proposition}\label{prop:30.6}
+Let $I$ be an ideal of a ring $R$ and let $M$ be a left $R$-module. Let
+\[
+  \delta_M\colon M\to\operatorname{Hom}_R(I,M)
+\]
+be the $R$-homomorphism defined by $m\delta_M(a)=am$ for every $m\in M$ and
+every $a\in I$. Then:
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em, itemsep=1pt]
+  \item $M$ is $\xi(R/I)$-torsionfree if and only if $\delta_M$ is a
+        monomorphism;
+  \item $M$ is absolutely $\xi(R/I)$-pure if and only if $\delta_M$ is an
+        isomorphism.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Assume that $\delta_M$ is not a monomorphism, and let $m$ be a nonzero
+element of $\ker(\delta_M)$. Then $Im=0$, and so there is a nonzero
+$R$-epimorphism from $R/I$ to $Rm$. Thus $Rm$ is $\xi(R/I)$-torsion, and
+hence $M$ cannot be $\xi(R/I)$-torsionfree.
+
+Conversely, assume that $\delta_M$ is a monomorphism. If $m$ is a nonzero
+element of $M$, then there exists $a_1\in I$ such that $a_1m\neq 0$.
+Similarly, there exists $a_2\in I$ such that $a_2a_1m\neq 0$. Continuing,
+we obtain a sequence $\langle a_i\rangle$ of elements of $I$ such that
+$a_n\cdots a_1m\neq 0$ for all natural numbers $n$. By
+Proposition~\ref{prop:30.1}, this shows that
+$m\notin T_{\xi(R/I)}(M)$, and so $M$ is $\xi(R/I)$-torsionfree.
+
+(2) Assume that $M$ is absolutely $\xi(R/I)$-pure. In particular, $M$ is
+$\xi(R/I)$-torsionfree, so $\delta_M$ is a monomorphism. If
+$\alpha\in\operatorname{Hom}_R(I,M)$, then by $\xi(R/I)$-injectivity,
+$\alpha$ extends to an $R$-homomorphism $\beta$ from $R$ to $M$. Hence
+there exists $m\in M$ such that $\beta\colon a\mapsto am$. Thus
+$\alpha=m\delta_M$, proving that $\delta_M$ is epic and hence an
+isomorphism.
+
+Conversely, assume that $\delta_M$ is an isomorphism. By (1), $M$ is
+$\xi(R/I)$-torsionfree, and so $E(M)$ is also $\xi(R/I)$-torsionfree. Let
+$x\in E(M)$ and assume that $Ix\subseteq M$. Then there is an
+$R$-homomorphism $\alpha\colon I\to M$ given by $a\mapsto ax$. By
+assumption, there exists $m\in M$ satisfying $\alpha=m\delta_M$. Moreover,
+$I(m-x)=0$, so $R(m-x)$ is $\xi(R/I)$-torsion. Since $E(M)$ is
+$\xi(R/I)$-torsionfree, $m-x=0$, that is, $x=m$.
+
+Thus if $x\in E(M)\setminus M$, then $I(x+M)\neq0$. By
+Corollary~\ref{cor:30.7}, this implies that $E(M)/M$ is
+$\xi(R/I)$-torsionfree. Therefore $M$ is absolutely $\xi(R/I)$-pure by
+\cite[Proposition 10.1]{Golan1986}.
+\end{proof}
+
+\begin{corollary}\label{cor:30.7}
+If $I$ is an ideal of $R$, then the following conditions on a left
+$R$-module $M$ are equivalent:
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em, itemsep=1pt]
+  \item $M$ is $\xi(R/I)$-torsionfree;
+  \item $Im\neq0$ for every $0\neq m\in M$;
+  \item $Im$ is large in $Rm$ for every $0\neq m\in M$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Clearly (2) and (3) are equivalent. If $Im=0$ for some nonzero $m\in M$,
+then there is a canonical $R$-epimorphism from $R/I$ to $Rm$, so $Rm$ is
+$\xi(R/I)$-torsion and $M$ is not $\xi(R/I)$-torsionfree. Conversely, if
+$M$ is $\xi(R/I)$-torsionfree, then $am\neq0$ for every nonzero $a\in I$
+and every nonzero $m\in M$ by Proposition~\ref{prop:30.6}. Thus (1) and (2)
+are equivalent.
+\end{proof}
+
+\section{Specializations and lattice operations}\label{sec:30.2}
+
+\begin{proposition}\label{prop:30.8}
+If $I$ is an ideal of $R$, then there is a bijective correspondence between
+$(R/I)$-$\mathbf{tors}$ and the set of all specializations of $\xi(R/I)$ in
+$R$-$\mathbf{tors}$.
+\end{proposition}
+
+\begin{proof}
+Define a function $\Phi$ from $(R/I)$-$\mathbf{tors}$ to
+$R$-$\mathbf{tors}$ as follows. If $\sigma$ is a torsion theory on
+$(R/I)$-$\mathbf{Mod}$, set $\Phi(\sigma)=\xi(\mathcal{T}_\sigma)$, where
+the members of $\mathcal{T}_\sigma$ are considered as left $R$-modules.
+
+This function is monic. Indeed, if $\Phi(\sigma)=\Phi(\sigma')$ and
+$\sigma\neq\sigma'$, then without loss of generality there is a nonzero
+$\sigma$-torsion left $R/I$-module $M$ which is $\sigma'$-torsionfree. As a
+left $R$-module, $M$ is $\Phi(\sigma)$-torsion and hence
+$\Phi(\sigma')$-torsion. Thus there must exist a nonzero $R$-homomorphism
+from a $\sigma'$-torsion left $R/I$-module $N$ to $M$. This map is also an
+$(R/I)$-homomorphism, which gives a contradiction. Thus $\Phi$ is monic.
+
+Since any left $R/I$-module is a homomorphic image of a direct sum of copies
+of $R/I$, we know that it is $\xi(R/I)$-torsion. Thus
+$\Phi(\sigma)\le\xi(R/I)$ for any torsion theory $\sigma$ on
+$(R/I)$-$\mathbf{Mod}$.
+
+Conversely, let $\tau$ be a specialization of $\xi(R/I)$ in
+$R$-$\mathbf{tors}$. Then there is a torsion theory $\sigma$ on
+$(R/I)$-$\mathbf{Mod}$ defined by the condition that a left $R/I$-module
+$M$ is $\sigma$-torsion if and only if it is $\tau$-torsion as a left
+$R$-module. One checks that the conditions of \cite[Proposition 1.7]{Golan1986}
+hold for the class of all such modules. Moreover,
+$\Phi(\sigma)\le\tau$. On the other hand, if $M$ is a $\tau$-torsion left
+$R$-module, then any nonzero homomorphic image of $M$ is
+$\xi(R/I)$-torsion and so has a submodule which is a left $R/I$-module and
+hence $\sigma$-torsion. Thus $M$ is $\Phi(\sigma)$-torsion, and so
+$\tau\le\Phi(\sigma)$. Hence equality holds.
+\end{proof}
+
+\begin{corollary}\label{cor:30.9}
+If $I$ is a right $T$-nilpotent ideal of $R$, then there is a bijective
+correspondence between $R$-$\mathbf{tors}$ and $(R/I)$-$\mathbf{tors}$.
+\end{corollary}
+
+\begin{proof}
+This follows from Proposition~\ref{prop:30.8} and
+Proposition~\ref{prop:30.1}.
+\end{proof}
+
+\begin{proposition}\label{prop:30.10}
+If $I$ and $H$ are ideals of $R$, then:
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em, itemsep=1pt]
+  \item $\xi(R/I)\vee\xi(R/H)=\xi(R/[I\cap H])=\xi(R/IH)$;
+  \item $\xi(R/I)\wedge\xi(R/H)=\xi(R/[I+H])$.
+\end{enumerate}
+Thus, in particular, $R$-$\mathbf{reg}$ is a sublattice of
+$R$-$\mathbf{tors}$.
+\end{proposition}
+
+\begin{proof}
+The first equality in (1) follows from \cite[Proposition 2.9(3)]{Golan1986}.
+Moreover, $IH\subseteq I\cap H$. Thus $R/[I\cap H]$ is a homomorphic image
+of $R/IH$, while $R/I$ and $R/H$ are homomorphic images of $R/[I\cap H]$.
+Hence
+\[
+  \xi(R/IH)\ge\xi(R/[I\cap H])
+  \ge\xi(R/I)\vee\xi(R/H).
+\]
+Assume that at least one of these inequalities is strict. Then there is a
+nonzero left $R$-module $M$ which is $\xi(R/I)$-torsionfree and
+$\xi(R/H)$-torsionfree, but not $\xi(R/IH)$-torsionfree. By
+Corollary~\ref{cor:30.7}, we have $IHm=0$ for some $0\neq m\in M$. On the
+other hand, $M$ is $\xi(R/H)$-torsionfree, so $Hm\neq0$. In particular,
+there is $h\in H$ satisfying $hm\neq0$. But then $Ihm=0$, contradicting the
+assumption that $M$ is $\xi(R/I)$-torsionfree. Thus the second equality in
+(1) holds.
+
+For (2), since $R/[I+H]$ is a homomorphic image of both $R/I$ and $R/H$, we
+have
+\[
+  \xi(R/[I+H])\le\xi(R/I)\wedge\xi(R/H).
+\]
+If this inequality is strict, then there is a nonzero left $R$-module $M$
+which is $\xi(R/I)$-torsion, $\xi(R/H)$-torsion, and
+$\xi(R/[I+H])$-torsionfree. Set
+\[
+  M'=\{m\in M\mid Im=0\}.
+\]
+Then $M'$ is a submodule of $M$ and so is $\xi(R/[I+H])$-torsionfree. Thus
+$Hm=(I+H)m\neq0$ for every nonzero $m\in M'$. Therefore $M'$ is
+$\xi(R/H)$-torsionfree and $\xi(R/H)$-torsion, implying $M'=0$. This
+implies that $M$ is both $\xi(R/I)$-torsion and $\xi(R/I)$-torsionfree, a
+contradiction.
+\end{proof}
+
+\begin{example}[Thomas, 1978]\label{ex:30.11}
+Neither condition (1) nor condition (2) of Proposition~\ref{prop:30.10} holds
+for the infinite case. Indeed, let $K$ be a field and let
+$R=K[X_1,X_2,\dots]$, where each $X_i$ satisfies $X_i^{i+1}=0$. For each
+$i$, let $H_i$ be the ideal of $R$ generated by $X_i$. Then $H_i$ is
+nilpotent and so $\xi(R/H_i)=\chi$ for all $i\ge1$. Thus
+$\bigwedge_i\xi(R/H_i)=\chi$. On the other hand,
+$\xi(R/[\sum_iH_i])\neq\chi$.
+
+Similarly, let $S$ be the ring of all formal power series in an
+indeterminate $Y$ over $K$. For each $i\ge1$, let $H_i$ be the ideal of
+$S$ generated by $Y^i$. Then $\xi(S/H_i)\neq\chi$. On the other hand,
+$\bigcap_iH_i=0$ and so $\xi(S/\bigcap_iH_i)=\chi$.
+\end{example}
+
+\begin{proposition}\label{prop:30.12}
+If $R$ satisfies the condition that the product of two idempotent ideals is
+again idempotent, then the lattice $(R$-$\mathbf{jans})^{\mathrm{op}}$ is a
+frame.
+\end{proposition}
+
+\begin{proof}
+Let $\sigma$ be a jansian torsion theory on $R$-$\mathbf{Mod}$ and let $U$
+be a nonempty set of jansian torsion theories on $R$-$\mathbf{Mod}$. Then,
+by Proposition~\ref{prop:30.10} and
+\cite[Proposition 4.24]{Golan1986},
+\[
+  \sigma\vee\Bigl(\bigwedge U\Bigr)
+  =\xi\Bigl(R\Big/L_\sigma(R)\Bigl[\sum_{\tau\in U}L_\tau(R)\Bigr]\Bigr)
+  =\xi\Bigl(R\Big/\Bigl[\sum_{\tau\in U}L_\sigma(R)L_\tau(R)\Bigr]\Bigr)
+\]
+\[
+  =\bigwedge\{\sigma\vee\tau\mid\tau\in U\}.
+\]
+This proves that $(R$-$\mathbf{jans})^{\mathrm{op}}$ is a frame.
+\end{proof}
+
+\begin{proposition}\label{prop:30.13}
+If $R$ is a left noetherian ring and $\{I_j\mid j\in\Omega\}$ is a set of
+ideals of $R$, then
+\[
+  \xi\Bigl(R\Big/\sum_jI_j\Bigr)=\bigwedge_j\xi(R/I_j).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $\tau=\xi(R/\sum_jI_j)$. If $m$ is a nonzero element of a $\tau$-torsion
+left $R$-module $M$, then there exists an integer $k$ such that
+$\bigl(\sum_jI_j\bigr)^km=0$. Since $I_h\subseteq\sum_jI_j$ for each
+$h\in\Omega$, this implies that $I_h^km=0$ for each $h\in\Omega$, and so
+$M$ is $\xi(R/I_h)$-torsion for each such $h$. Therefore $M$ is
+$\bigwedge_j\xi(R/I_j)$-torsion, whence
+$\tau\le\bigwedge_j\xi(R/I_j)$.
+
+Conversely, since $R$ is left noetherian, there exists a finite subset $A$
+of $\Omega$ satisfying
+\[
+  \sum_{j\in A}I_j=\sum_{j\in\Omega}I_j.
+\]
+By Proposition~\ref{prop:30.10},
+\[
+  \tau=\xi\Bigl(R\Big/\sum_{j\in A}I_j\Bigr)
+  =\bigwedge_{j\in A}\xi(R/I_j)
+  \ge\bigwedge_{j\in\Omega}\xi(R/I_j).
+\]
+Hence equality holds.
+\end{proof}
+
+\section{$M$-regular ideals}\label{sec:30.3}
+
+If $M$ is a nonzero left $R$-module, an ideal $I$ of $R$ is
+\emph{$M$-regular} if and only if $M$ is $\xi(R/I)$-torsionfree. By
+Corollary~\ref{cor:30.7}, if $I$ is an $M$-regular ideal then $IM$ is large
+in $M$. An element $a\in R$ is $M$-regular if and only if the ideal $RaR$
+is $M$-regular.
+
+\begin{proposition}\label{prop:30.14}
+Let $M$ be a nonzero left $R$-module. Then the set of all $M$-regular ideals
+of $R$, together with $R$ itself, is a multiplicatively closed filter.
+\end{proposition}
+
+\begin{proof}
+By definition, this set is nonempty. If $H\subseteq I$ are ideals of $R$
+and $H$ is $M$-regular, then $I$ is $M$-regular by
+Corollary~\ref{cor:30.7}. If $I$ and $H$ are ideals of $R$ which are both
+$M$-regular, then by Proposition~\ref{prop:30.10}(1) both $IH$ and $I\cap H$
+are $M$-regular.
+\end{proof}
+
+\begin{corollary}\label{cor:30.15}
+If $R$ is a left noetherian ring and $M$ is a nonzero left $R$-module, then
+there exists a torsion theory $\tau$ on $R$-$\mathbf{Mod}$ defined by the
+condition that a left $R$-module $N$ is $\tau$-torsion if and only if every
+element of $N$ is annihilated by an $M$-regular ideal of $R$.
+\end{corollary}
+
+\begin{proof}
+We must show that the set $\mathcal{L}$ of all left ideals of $R$ which
+contain $M$-regular ideals of $R$ is a Gabriel filter. Let $I\in\mathcal{L}$
+contain an $M$-regular ideal $H$ of $R$. If $a\in R$, then
+$Ha\subseteq H\subseteq I$, so $H\subseteq(I:a)$. Therefore
+$(I:a)\in\mathcal{L}$.
+
+Now let $I$ be a left ideal of $R$ for which there exists $K\in\mathcal{L}$
+satisfying $(I:a)\in\mathcal{L}$ for all $a\in K$. Without loss of
+generality, we can assume that $K$ is an $M$-regular ideal of $R$. Since
+$R$ is left noetherian, there exist elements $a_1,\dots,a_n$ of $K$ such
+that $K=\sum_iRa_i$. For each $1\le i\le n$, there exists an $M$-regular
+ideal $H_i$ of $R$ satisfying $H_i\subseteq(I:a_i)$, that is,
+$H_ia_i\subseteq I$. Set $H=\bigcap_iH_i$. Then $H$ is $M$-regular by
+Proposition~\ref{prop:30.14}, as is $HK$. But
+\[
+  HK=\sum_iHa_i\subseteq I,
+\]
+which proves that $I\in\mathcal{L}$. Thus $\mathcal{L}$ is a Gabriel
+filter.
+\end{proof}
+
+\begin{proposition}\label{prop:30.16}
+If
+\[
+  0\to M'\to M\to M''\to 0
+\]
+is an exact sequence of nonzero left $R$-modules, then:
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em, itemsep=1pt]
+  \item any $M$-regular ideal of $R$ is also $M'$-regular; and
+  \item any ideal of $R$ which is both $M'$-regular and $M''$-regular is
+        also $M$-regular.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+This is a direct consequence of \cite[Proposition 2.13(1)]{Golan1986}. We
+can also see it directly from Corollary~\ref{cor:30.7}. For (1), if $0\neq
+m'\in M'$ and $I$ is $M$-regular, then there is $a\in I$ with $am'\neq0$ in
+$M$, hence in $M'$. For (2), let $0\neq m\in M$. If $m\in M'$, use the
+$M'$-regularity of $I$. Otherwise the image of $m$ in $M''$ is nonzero, so
+there is $a\in I$ with $am\notin M'$; then $am\neq0$.
+\end{proof}
+
+\begin{proposition}\label{prop:30.17}
+If $R$ is a left noetherian ring and $M$ is a nonzero finitely generated
+left $R$-module, then a nonzero ideal $I$ of $R$ is $M$-regular if and only
+if it contains an $M$-regular element.
+\end{proposition}
+
+\begin{proof}
+If $I$ contains an $M$-regular element, then it is surely an $M$-regular
+ideal. Conversely, assume that $I$ is $M$-regular. Since $M$ is finitely
+generated, it has finite uniform dimension, so there exist uniform submodules
+$M_1,\dots,M_n$ of $M$ such that $M_1\oplus\cdots\oplus M_n$ is large in
+$M$. By the argument of \cite[Example 14.36]{Golan1986}, each $M_i$ has a
+cocritical submodule which is large in it by uniformity. Restricting if
+necessary, we can assume that each $M_i$ is cocritical.
+
+Since $R$ is left noetherian, each $M_i$ has a submodule $N_i$ such that
+$(0:N_i)$ is maximal in
+\[
+  \{(0:N)\mid N\text{ is a nonzero submodule of }M_i\}.
+\]
+Again each $N_i$ is large in $M_i$, so after restricting we may assume
+$N_i=M_i$ for every $i$. Thus $(0:M_i)=(0:N)$ for each nonzero submodule $N$
+of $M_i$. This implies that $H_i=(0:M_i)$ is a prime ideal of $R$.
+Moreover, $H_i=\bigcap\{(0:x)\mid x\in M_i\}$, and so by
+\cite[Proposition 6.3]{Golan1986}, $H_i$ is $\chi(M_i)$-pure in $R$. If $K$
+is an ideal of $R$ which is $\chi(M_i)$-pure as a left ideal of $R$, then
+there is a nonzero $R$-homomorphism $\alpha\colon R/K\to E(M_i)$, so
+\[
+  K\subseteq\bigl(0:\operatorname{im}(\alpha)\cap M_i\bigr)=H_i.
+\]
+Thus $H_i$ is the unique maximal element of the set of ideals of $R$ which
+are $\chi(M_i)$-pure as left ideals.
+
+Since $\chi(M)\ge\xi(R/I)$, we have $\chi(M_i)\ge\xi(R/I)$ for each $i$,
+and so $I$ is $\chi(M_i)$-dense in $R$. This implies $I\not\subseteq H_i$
+for all $i$. We claim that $I\not\subseteq\bigcup_iH_i$. Indeed, discarding
+some of the $H_i$ if necessary, we may assume $H_i\not\subseteq H_j$ whenever
+$i\neq j$. Since $I$ is not contained in any $H_i$, we can select an element
+\[
+  a_i\in\bigl[I\cap\bigcap_{j\neq i}H_j\bigr]\setminus H_i
+\]
+for each $1\le i\le n$. Then $a=\sum_i a_i$ is an element of $I$ which does
+not belong to $\bigcup_iH_i$. If $a\in I\setminus\bigcup_iH_i$, then
+$RaR\not\subseteq H_i$ for each $i$, and so by the choice of the $H_i$,
+$RaR$ is $\chi(M_i)$-dense in $R$ for all $i$. Thus
+\[
+  \xi(R/RaR)\le\chi(M)=\bigwedge_i\chi(M_i).
+\]
+This proves that $a$ is an $M$-regular element of $I$.
+\end{proof}
+
+\section{The Artin-Rees property}\label{sec:30.4}
+
+An ideal $I$ of a ring $R$ has the \emph{Artin-Rees property with respect to
+a left $R$-module $M$} if and only if, for every submodule $N$ of $M$ and
+every natural number $n$, there exists a natural number $h(n)$ such that
+\[
+  I^{h(n)}M\cap N\subseteq I^nN.
+\]
+
+\begin{proposition}\label{prop:30.18}
+The following conditions on an ideal $I$ of a ring $R$ and a left
+$R$-module $M$ are equivalent:
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em, itemsep=1pt]
+  \item $I$ has the Artin-Rees property with respect to $M$;
+  \item if $N$ is a submodule of $M$, then there exists a natural number $h$
+        such that $I^hM\cap N\subseteq IN$.
+\end{enumerate}
+If, in addition, $I$ is finitely generated as a left ideal and $M$ is a
+noetherian left $R$-module, then these conditions are also equivalent to:
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em, itemsep=1pt]
+  \setcounter{enumi}{2}
+  \item $T_{\xi(R/I)}(M')$ has no proper essential extension in $M'$ for any
+        homomorphic image $M'$ of $M$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2) is clear. Conversely, assume (2) and proceed by
+induction on $n$. The case $n=1$ follows immediately from (2). Assume that
+for every submodule $W$ of $M$ there exists a natural number $h(n-1)$ such
+that
+\[
+  I^{h(n-1)}M\cap W\subseteq I^{n-1}W.
+\]
+If $N$ is a submodule of $M$, then $IN$ is also a submodule of $M$, so
+there exists $t(n)$ such that
+\[
+  I^{t(n)}M\cap IN\subseteq I^{n-1}(IN)=I^nN.
+\]
+Moreover, there exists $u(n)$ such that
+\[
+  I^{u(n)}M\cap N\subseteq IN.
+\]
+Taking $h(n)=\max\{t(n),u(n)\}$, we obtain
+\[
+  I^{h(n)}M\cap N
+  \subseteq I^{t(n)}M\cap IN
+  \subseteq I^nN.
+\]
+Thus (1) holds.
+
+(1)$\Rightarrow$(3). If $I$ has the Artin-Rees property with respect to
+$M$, then it has the same property with respect to every homomorphic image
+of $M$. Thus it suffices to show that $W=T_{\xi(R/I)}(M)$ has no proper
+essential extension in $M$. Suppose that $W$ is large in a submodule $N$ of
+$M$. Then $N$ is finitely generated since $M$ is noetherian, so there exists
+a natural number $n$ such that $I^nW=0$. By (1), there is a natural number
+$h(n)$ satisfying
+\[
+  I^{h(n)}N\cap W\subseteq I^nW=0.
+\]
+Thus $I^{h(n)}N=0$, because $W$ is large in $N$. Hence $N$ is
+$\xi(R/I)$-torsion, proving that $W=N$.
+
+(3)$\Rightarrow$(1). Let $N$ be a submodule of $M$. For any natural number
+$n$, we have $I^nN\cap N=I^nN$, so the set of all submodules $M'$ of $M$
+satisfying $M'\cap N=I^nN$ is nonempty. Since $M$ is noetherian, this set
+has a maximal element $M''$. Then $M/M''$ is an essential extension of
+$[N+M'']/M''\cong N/I^nN$, which is $\xi(R/I)$-torsion. Since $M$ is
+finitely generated, there is a natural number $h(n)$ such that
+$I^{h(n)}(M/M'')=0$. That is, $I^{h(n)}M\subseteq M''$, and so
+\[
+  I^{h(n)}M\cap N\subseteq M''\cap N=I^nN.
+\]
+This proves (1).
+\end{proof}
+
+\begin{proposition}\label{prop:30.19}
+The following conditions on an ideal $I$ of a left noetherian ring $R$ are
+equivalent:
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em, itemsep=1pt]
+  \item $I$ has the Artin-Rees property with respect to every finitely
+        generated left $R$-module;
+  \item $I$ has the Artin-Rees property with respect to every left ideal of
+        $R$;
+  \item $\xi(R/I)$ is stable.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The fact that (3) implies (1) is an immediate consequence of
+Proposition~\ref{prop:30.18} and the fact that the class of
+$\xi(R/I)$-torsion modules is closed under taking finite sums. Also,
+(1)$\Rightarrow$(2) is immediate. We are left to show that (2) implies (3).
+
+Suppose that (3) is false. Let $M$ be a $\xi(R/I)$-torsion left $R$-module
+and let $x$ be an element of $E(M)$. Then $N=Rx\cap M$ is a large submodule
+of $Rx$ which is $\xi(R/I)$-torsion. Write $N=Ry_1+\cdots+Ry_k$. By
+Proposition~\ref{prop:30.3}, there is a natural number $n$ such that
+$I^ny_i=0$ for all $1\le i\le k$, and so $I^nN=0$. Let $H=(N:x)$. Then $H$
+is a left ideal of $R$, so by (2) there is a natural number $h$ such that
+\[
+  I^hx\cap N\subseteq I^nN=0.
+\]
+Since $N$ is large in $Rx$, this implies that $0=I^hx=I^h(Rx)$. Thus $Rx$
+is $\xi(R/I)$-torsion. Since $x\in E(M)$ was arbitrary, $E(M)$ is
+$\xi(R/I)$-torsion. This proves (3).
+\end{proof}
+
+\begin{example}\label{ex:30.20}
+Jategaonkar (1974) characterized those semilocal rings $R$ for which
+$J(R)$ has the Artin-Rees property with respect to $R$, in terms of socle
+series of left $R$-modules. He also showed that if $R$ is a semilocal left
+noetherian ring such that $J(R)$ has the Artin-Rees property with respect to
+$R$, then the $J(R)$-adic completion of $R$ is canonically isomorphic to the
+bicommutator of $E(R/J(R))$.
+\end{example}
+
+\begin{example}[Smith, 1982]\label{ex:30.21}
+Let $R$ be the ring of upper-triangular $2\times2$ matrices over a field
+$F$. Then $R$ is both left and right artinian. Let $H$ be the ideal of $R$
+consisting of all matrices with zero in the $(1,1)$-position, and let $I$ be
+the ideal consisting of all matrices with zero in the $(2,2)$-position.
+Then $HI=0$ but $H^n\cap I=H\cap I\neq0$ for every natural number $n$. Thus
+$H$ does not have the Artin-Rees property with respect to $I$, and by
+Proposition~\ref{prop:30.19}, $\xi(R/I)$ is not stable.
+\end{example}
+
+\begin{example}[Smith, 1982]\label{ex:30.22}
+An ideal $I$ of a ring $R$ is \emph{polycentral} if there exists a finite
+chain of ideals
+\[
+  (0)=I_0\subseteq I_1\subseteq\cdots\subseteq I_n=I
+\]
+such that for every $1\le j\le n$, the ideal $I_j/I_{j-1}$ is generated by
+a finite set of central elements of $R/I_{j-1}$. If $I$ is a polycentral
+ideal of a left noetherian ring $R$, then $\xi(R/I)$ is stable.
+\end{example}
+
+\begin{example}[Smith, 1981]\label{ex:30.23}
+Let $R$ be a left noetherian prime ring satisfying the following conditions:
+(1) every large left ideal of $R$ contains a nonzero ideal; and (2) in every
+proper homomorphic image of $R$ every ideal is principal as a left ideal.
+Then nonzero prime ideals of $R$ are maximal ideals if and only if
+$\xi(R/I)$ is stable for every ideal $I$ of $R$.
+\end{example}
+
+\begin{example}[Riley, 1962]\label{ex:30.24}
+Let $R$ be the algebra over $\mathbb{Q}$ generated by elements $a,b,c$
+satisfying the relations
+\[
+  a^2=a,\quad b^2=b,\quad c^2=0,\quad ab=ba=0,\quad
+  ac=cb=c,\quad ca=bc=0.
+\]
+Then $R$ is left artinian, but not all ideals of $R$ have the Artin-Rees
+property with respect to left ideals of $R$. By
+Proposition~\ref{prop:30.19}, $R$ is not left stable.
+\end{example}
+
+A noetherian left $R$-module $M$ is an \emph{Artin-Rees module} if every
+ideal of $R$ which is finitely generated as a left ideal has the Artin-Rees
+property with respect to $M$. A left noetherian ring is a \emph{left
+Artin-Rees ring} if and only if ${}_RR$ is an Artin-Rees module. A
+homomorphic image of an Artin-Rees module is again an Artin-Rees module.
+Hence the image of a left Artin-Rees ring under a ring homomorphism is a
+left Artin-Rees ring.
+
+\begin{example}[Roseblade and Smith, 1979]\label{ex:30.25}
+If $K$ is a field of positive characteristic $p$ and $G$ is a $p$-nilpotent
+polycyclic-by-finite group, then the group ring $K[G]$ is a left and right
+Artin-Rees ring.
+\end{example}
+
+\begin{example}[Smith, 1982]\label{ex:30.26}
+Let $F$ be a field and let $F[[X]]$ be the ring of all formal power series
+over $F$ in an indeterminate $X$. Let $R$ be the additive abelian group
+$F[[X]]\times F[[X]]$ with product
+\[
+  (f(X),g(X))(u(X),v(X))
+  =\bigl(f(X)u(X),\,u(0)g(X)+v(X)f(X)\bigr).
+\]
+This is a left noetherian left Artin-Rees ring which is not right
+noetherian.
+\end{example}
+
+A ring $R$ is \emph{left classical} if and only if $\xi(R/I)$ is stable for
+every ideal $I$ of $R$ which is finitely generated as a left ideal. By
+Proposition~\ref{prop:30.19}, a left noetherian ring is left classical if
+and only if it is a left Artin-Rees ring.
+
+\begin{example}[McConnell, 1967]\label{ex:30.27}
+The universal enveloping algebra of a finite-dimensional nilpotent Lie
+algebra is left classical.
+\end{example}
+
+\begin{proposition}\label{prop:30.28}
+A left noetherian ring $R$ is left classical if and only if $\xi(R/H)$ is
+stable for every prime ideal $H$ of $R$.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:30.19}, it follows immediately that a left
+classical left noetherian ring has the desired property. Conversely, assume
+that $\xi(R/H)$ is stable for every prime ideal $H$ of $R$. If $R$ is not
+left classical, then there is an ideal $I$ of $R$ maximal among all ideals
+$I'$ such that $\xi(R/I')$ is not stable. By assumption, $I$ is not prime,
+so there exist ideals $K$ and $K'$ of $R$ properly containing $I$ such that
+$KK'\subseteq I$. By the choice of $I$, both $\xi(R/K)$ and $\xi(R/K')$
+are stable.
+
+Let $H$ be an arbitrary left ideal of $R$. By
+Proposition~\ref{prop:30.19}, there exist natural numbers $h$ and $k$ such
+that
+\[
+  (K')^h\cap H\subseteq K'H,
+  \qquad
+  K^k\cap K'H\subseteq K(K'H)=(KK')H\subseteq IH.
+\]
+If $m=\max\{h,k\}$, then $I^m\cap H\subseteq IH$. By
+Propositions~\ref{prop:30.18} and~\ref{prop:30.19}, it follows that
+$\xi(R/I)$ is stable, a contradiction. Thus $R$ must be left classical.
+\end{proof}
+
+We denote the projective dimension of a left $R$-module $M$ by
+$\operatorname{p\text{-}dim}(M)$ and its injective dimension by
+$\operatorname{i\text{-}dim}(M)$.
+
+\begin{proposition}\label{prop:30.29}
+If $I$ is an ideal of a left Artin-Rees ring $R$ and if $M$ is a
+$\xi(R/I)$-torsion left $R$-module, then
+\[
+  \operatorname{i\text{-}dim}(M)
+  \le\sup\{\operatorname{p\text{-}dim}(N)\mid
+  N\text{ is a left }R\text{-module satisfying }IN=0\}.
+\]
+\end{proposition}
+
+\begin{proof}
+\begin{sloppypar}
+By hypothesis and by Proposition~\ref{prop:30.19}, $\xi(R/I)$ is stable. It
+suffices to show that if $\operatorname{Ext}^{n+1}(N,M)=0$ for all left
+$R$-modules $N$ satisfying $IN=0$, then
+$\operatorname{i\text{-}dim}(M)\le n$. We prove this by induction on $n$.
+\end{sloppypar}
+
+If $n=0$ and $M$ is not injective, then by stability of $\xi(R/I)$ we know
+that $E(M)$ is $\xi(R/I)$-torsion, and so $E(M)/M$ has a nonzero submodule
+$M'/M$ which is annihilated by $I$. Since $M$ is large in $E(M)$, the exact
+sequence
+\[
+  0\to M\to M'\to M'/M\to 0
+\]
+does not split. Thus $\operatorname{Ext}^1(M'/M,M)\neq0$, contradicting the
+hypothesis.
+
+Now assume that $n>0$ and consider the exact sequence
+\[
+  0\to M\to E(M)\to E(M)/M\to 0.
+\]
+If $IN=0$ for a left $R$-module $N$, then
+\[
+  \operatorname{Ext}^n(N,E(M)/M)
+  =\operatorname{Ext}^{n+1}(N,M)=0,
+\]
+because $E(M)$ is injective. Since $\xi(R/I)$ is stable, $E(M)/M$ is
+$\xi(R/I)$-torsion, and so by the induction hypothesis,
+$\operatorname{i\text{-}dim}(E(M)/M)\le n-1$. Hence
+$\operatorname{i\text{-}dim}(M)\le n$.
+\end{proof}
+
+\section{Lean companion}\label{sec:30.lean}
+
+This section records the Lean~4 companion to Chapter~30. The declarations
+formalize the map $\delta_M$, $M$-regular ideals, and their behaviour under products, submodules, and quotients. The block is self-contained: it starts with its imports
+and ends with the namespace, and it compiles with \texttt{lake env lean}.
+
+\lean{TorsionBook.Chapter30.deltaMap}
+\lean{TorsionBook.Chapter30.mem_ker_deltaMap_iff}
+\lean{TorsionBook.Chapter30.IsMRegular}
+\lean{TorsionBook.Chapter30.deltaMap_injective_iff}
+\lean{TorsionBook.Chapter30.isMRegular_iff_span_smul}
+\lean{TorsionBook.Chapter30.isMRegular_top}
+\lean{TorsionBook.Chapter30.isMRegular_mono}
+\lean{TorsionBook.Chapter30.isMRegular_inf}
+\lean{TorsionBook.Chapter30.isMRegular_mul}
+\lean{TorsionBook.Chapter30.isMRegular_submodule}
+\lean{TorsionBook.Chapter30.isMRegular_of_quotient}
+\leancaption{Lean definitions and proofs for Chapter 30}
+\begin{leancode}
+-- Lean definitions and proofs for Chapter 30
+import Mathlib.RingTheory.Ideal.Operations
+import Mathlib.RingTheory.Ideal.Quotient.Basic
+import Mathlib.LinearAlgebra.Quotient.Basic
+
+/-!
+# Torsion Theories — Chapter 30, Lean companion
+
+This file contains formalized definitions and lemmas for Chapter 30.
+Each declaration matches a Lean tag tag in the LaTeX chapter.
+-/
+
+
+namespace TorsionBook.Chapter30
+
+universe u v
+
+variable {R : Type u} [CommRing R]
+
+/-- The map `δ_M : M → Hom_R(I, M)` of Proposition 30.6, sending `m` to the
+map `a ↦ a • m`. -/
+def deltaMap (I : Ideal R) (M : Type v) [AddCommGroup M] [Module R M] :
+    M →ₗ[R] (I →ₗ[R] M) where
+  toFun m :=
+    { toFun := fun a => (a : R) • m
+      map_add' := by intro a b; simp [add_smul]
+      map_smul' := by intro r a; simp [smul_smul] }
+  map_add' := by intro m n; ext a; simp [smul_add]
+  map_smul' := by intro r m; ext a; simp [smul_smul, mul_comm]
+
+theorem mem_ker_deltaMap_iff (I : Ideal R) (M : Type v) [AddCommGroup M]
+    [Module R M] (m : M) :
+    m ∈ LinearMap.ker (deltaMap I M) ↔ ∀ a : I, (a : R) • m = 0 := by
+  change deltaMap I M m = 0 ↔ ∀ a : I, (a : R) • m = 0
+  constructor
+  · intro h a
+    have := DFunLike.congr_fun h a
+    simpa [deltaMap] using this
+  · intro h
+    ext a
+    exact h a
+
+/-- An ideal `I` is `M`-regular when every nonzero `m ∈ M` has `a ∈ I` with
+`a • m ≠ 0`; by Corollary 30.7 this is the same as `M` being
+`ξ(R/I)`-torsionfree. -/
+def IsMRegular (I : Ideal R) (M : Type v) [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ∃ a : R, a ∈ I ∧ a • m ≠ 0
+
+theorem deltaMap_injective_iff (I : Ideal R) (M : Type v) [AddCommGroup M]
+    [Module R M] :
+    Function.Injective (deltaMap I M) ↔ IsMRegular I M := by
+  constructor
+  · intro hinj m hm
+    by_contra h
+    push Not at h
+    have hzero : deltaMap I M m = 0 := by
+      ext a
+      exact h (a : R) a.2
+    have hmzero : m = 0 := hinj (by rw [hzero, map_zero])
+    exact hm hmzero
+  · intro hreg
+    rw [injective_iff_map_eq_zero]
+    intro m hm
+    by_contra hne
+    obtain ⟨a, ha, ham⟩ := hreg m hne
+    have hzero := DFunLike.congr_fun hm ⟨a, ha⟩
+    simp [deltaMap] at hzero
+    exact ham hzero
+
+theorem isMRegular_iff_span_smul (I : Ideal R) (M : Type v) [AddCommGroup M]
+    [Module R M] :
+    IsMRegular I M ↔
+      ∀ m : M, m ≠ 0 → I • Submodule.span R ({m} : Set M) ≠ ⊥ := by
+  constructor
+  · intro hreg m hm hbot
+    obtain ⟨a, ha, ham⟩ := hreg m hm
+    have hmem : a • m ∈ I • Submodule.span R ({m} : Set M) :=
+      (Submodule.mem_smul_span_singleton).mpr ⟨a, ha, rfl⟩
+    rw [hbot] at hmem
+    exact ham ((Submodule.mem_bot R).mp hmem)
+  · intro hspan m hm
+    have hne : I • Submodule.span R ({m} : Set M) ≠ ⊥ := hspan m hm
+    by_contra h
+    push Not at h
+    apply hne
+    rw [Submodule.eq_bot_iff]
+    intro x hx
+    obtain ⟨a, ha, rfl⟩ := (Submodule.mem_smul_span_singleton).mp hx
+    exact h a ha
+
+theorem isMRegular_top (M : Type v) [AddCommGroup M] [Module R M] :
+    IsMRegular (⊤ : Ideal R) M := by
+  intro m hm
+  exact ⟨1, Submodule.mem_top, by simpa using hm⟩
+
+theorem isMRegular_mono {H I : Ideal R} (hHI : H ≤ I) (M : Type v)
+    [AddCommGroup M] [Module R M] (h : IsMRegular H M) : IsMRegular I M := by
+  intro m hm
+  obtain ⟨a, ha, ham⟩ := h m hm
+  exact ⟨a, hHI ha, ham⟩
+
+theorem isMRegular_inf {I H : Ideal R} (M : Type v) [AddCommGroup M]
+    [Module R M] (hI : IsMRegular I M) (hH : IsMRegular H M) :
+    IsMRegular (I ⊓ H) M := by
+  intro m hm
+  obtain ⟨a, ha, ham⟩ := hI m hm
+  obtain ⟨b, hb, hbam⟩ := hH (a • m) ham
+  refine ⟨b * a, ⟨I.mul_mem_left b ha, H.mul_mem_right a hb⟩, ?_⟩
+  rwa [mul_smul]
+
+theorem isMRegular_mul {I H : Ideal R} (M : Type v) [AddCommGroup M]
+    [Module R M] (hI : IsMRegular I M) (hH : IsMRegular H M) :
+    IsMRegular (H * I) M := by
+  intro m hm
+  obtain ⟨a, ha, ham⟩ := hI m hm
+  obtain ⟨b, hb, hbam⟩ := hH (a • m) ham
+  refine ⟨b * a, Ideal.mul_mem_mul hb ha, ?_⟩
+  rwa [mul_smul]
+
+theorem isMRegular_submodule {I : Ideal R} {M : Type v} [AddCommGroup M]
+    [Module R M] (N : Submodule R M) (h : IsMRegular I M) :
+    IsMRegular I N := by
+  intro x hx
+  have hxM : (x : M) ≠ 0 := by
+    intro h0
+    exact hx (Subtype.ext h0)
+  obtain ⟨a, ha, ham⟩ := h x hxM
+  refine ⟨a, ha, ?_⟩
+  intro h0
+  apply ham
+  exact congrArg Subtype.val h0
+
+theorem isMRegular_of_quotient {I : Ideal R} {M : Type v} [AddCommGroup M]
+    [Module R M] (N : Submodule R M) (hN : IsMRegular I N)
+    (hQ : IsMRegular I (M ⧸ N)) : IsMRegular I M := by
+  intro m hm
+  by_cases hmN : m ∈ N
+  · have hx : (⟨m, hmN⟩ : N) ≠ 0 := by
+      intro h0
+      exact hm (congrArg Subtype.val h0)
+    obtain ⟨a, ha, ham⟩ := hN ⟨m, hmN⟩ hx
+    refine ⟨a, ha, ?_⟩
+    intro h0
+    apply ham
+    ext
+    exact h0
+  · have hq : Submodule.Quotient.mk (p := N) m ≠ 0 := by
+      intro h0
+      exact hmN ((Submodule.Quotient.mk_eq_zero N).mp h0)
+    obtain ⟨a, ha, haq⟩ := hQ (Submodule.Quotient.mk (p := N) m) hq
+    refine ⟨a, ha, ?_⟩
+    intro h0
+    apply haq
+    rw [← Submodule.Quotient.mk_smul N a m, h0]
+    exact (Submodule.Quotient.mk_eq_zero N).mpr (Submodule.zero_mem N)
+
+end TorsionBook.Chapter30
+\end{leancode}
+
+\section{Exercises}\label{sec:30.exercises}
+
+\begin{exercise}[Brown and Dror, 1975]\label{exer:30.1}
+If $G$ is a finitely generated nilpotent group, show that $\mathbb{Z}[G]$
+is left noetherian and that the augmentation ideal $I$ of $\mathbb{Z}[G]$
+satisfies the condition that $\xi(\mathbb{Z}[G]/I)$ is stable.
+\end{exercise}
+
+\begin{exercise}[Smith, 1982]\label{exer:30.2}
+Let $K$ be a field of characteristic $0$ and let $G$ be a
+polycyclic-by-finite group. Show that $K[G]$ is left classical if and only
+if $G$ is finite-by-nilpotent.
+\end{exercise}
+
+\begin{exercise}[Chatters and Ginn, 1972]\label{exer:30.3}
+An ideal $I$ of a ring $R$ is \emph{invertible} if and only if there exists
+an overring $S$ of $R$ such that, if
+\[
+  A=\{s\in S\mid sI\subseteq R\},
+  \qquad
+  B=\{s\in S\mid Is\subseteq R\},
+\]
+then $AI=R=IB$. If $R$ is a left noetherian ring, show that $\xi(R/I)$ is
+stable for every invertible ideal $I$ of $R$.
+\end{exercise}
+
+\begin{exercise}\label{exer:30.4}
+Show that an ideal $I$ of $R$ is right $T$-nilpotent if and only if for any
+ideal $H$ of $R$ and any left ideal $K$ of $R$ contained in $I$, we have
+$\xi(R/H)=\xi(R/[H+K])$.
+\end{exercise}
+
+\begin{exercise}[Boraty\'nski, 1975]\label{exer:30.5}
+Let $R$ be a left noetherian ring and let $\tau=\xi(R/I)$ be a stable
+regular torsion theory on $R$-$\mathbf{Mod}$. If $M$ is a $\tau$-torsion
+left $R$-module, show that
+\[
+  \operatorname{i\text{-}dim}(M)
+  \le\sup\{\operatorname{p\text{-}dim}(N)\mid I\subseteq(0:N)\}.
+\]
+\end{exercise}
+
+\begin{exercise}[Gorbachuk and Komarnitskii, 1978]\label{exer:30.6}
+Let $I$ be an ideal of a ring $R$ and let
+\[
+  A(I)=\{a\in R\mid Ra+I=R\}.
+\]
+Show that the following conditions are equivalent:
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em, itemsep=1pt]
+  \item there exists a torsion theory $\tau$ on $R$-$\mathbf{Mod}$ defined by
+        the condition that a left $R$-module $M$ is $\tau$-torsion if and
+        only if $IM=M$;
+  \item (i) $A(I)$ is a multiplicatively closed left Ore set; and (ii) if
+        $a_1,a_2,\dots$ is a sequence of elements of $I$, then
+        \[
+          R=\bigcup_{n\ge1}(0:a_1a_2\cdots a_n)+I.
+        \]
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[Smith, 1979]\label{exer:30.7}
+Let $G$ be an abelian group such that the augmentation ideal of the group
+ring $\mathbb{Z}[G]$ has the Artin-Rees property. Show that $G$ is finitely
+generated.
+\end{exercise}
+
+\begin{exercise}[Smith, 1979]\label{exer:30.8}
+Let $I$ be an ideal of $R$ such that $\xi(R/I)$ is stable. Show that $R$
+satisfies the left Ore condition with respect to $\{1-a\mid a\in I\}$.
+\end{exercise}
+
+\begin{exercise}[Van Oystaeyen, 1976b]\label{exer:30.9}
+If $R$ is a ring such that every regular torsion theory on
+$R$-$\mathbf{Mod}$ is stable, show that any homomorphic image of $R$ also
+satisfies this condition.
+\end{exercise}
+
+\begin{exercise}[Chatters and Hajarnavis, 1980]\label{exer:30.10}
+Let $R$ be a left noetherian ring having ideals $I$ and $H$ such that $I$
+has the Artin-Rees property with respect to ${}_RR$. Show that
+$[I+H]/H$ has the Artin-Rees property with respect to $R/H$.
+\end{exercise}
+
+\begin{exercise}[Nouaz\'e and Gabriel, 1967]\label{exer:30.11}
+Let $R$ be a left noetherian ring and let $I$ be an ideal of $R$ which has
+a centralizing set of generators. Show that $\xi(R/I)$ is stable.
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt]
+  \item \ref{exer:30.4}: Use Proposition~\ref{prop:30.1} and the sequence
+        characterization of dense ideals. A right $T$-nilpotent ideal $I$
+        satisfies $I^n=0$ for some $n$ after suitable products; if $K\subseteq
+        I$ is a left ideal, then $\xi(R/[H+K])$ has dense ideals detected by
+        sequences in $H+K$, and the tail of such a sequence eventually lies
+        in $H$ because products in $I$ vanish.
+  \item \ref{exer:30.8}: Let $a\in I$ and $r\in R$ with $r\notin$ the left
+        ideal generated by $1-a$. Stability of $\xi(R/I)$ gives a dense
+        ideal $H$ with $r\notin H$ and such that $H$ is closed under
+        multiplication by $1-a$; the usual Ore argument then produces
+        $s\in R$ with $s(1-a)\in Rr$.
+  \item \ref{exer:30.9}: A torsion theory on $(R/H)$-$\mathbf{Mod}$ lifts to
+        a torsion theory on $R$-$\mathbf{Mod}$ generated by its modules as
+        left $R$-modules. Stability passes from the lifted theory to the
+        quotient using Proposition~\ref{prop:30.19} and the correspondence
+        of dense ideals under the quotient map.
+  \item \ref{exer:30.11}: A centralizing set of generators gives a finite
+        filtration of $I$ whose successive quotients are generated by
+        central elements, as in Example~\ref{ex:30.22}. Then
+        Proposition~\ref{prop:30.19} applies.
+\end{itemize}

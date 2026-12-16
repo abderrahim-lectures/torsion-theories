@@ -1,0 +1,1402 @@
+\chapter{Cotorsionfree modules}\label{chap:7}
+
+In this chapter we study modules with as few torsion homomorphic images as
+possible. A module $M$ has a torsion image when there is a nonzero map from
+$M$ to a torsion module. The condition that no such map exists turns out to
+be the right counterpart of purity. We follow Golan
+\cite[Chapter 7]{Golan1986}.
+
+\section{Definition and closure properties}\label{sec:7.1}
+
+Let us first look at two extreme torsion theories. If $\tau=\xi$ is the
+trivial torsion theory, in which only the zero module is torsion, then every
+left $R$-module is $\tau$-cotorsionfree: a map from a module to a torsion
+module is a map to $0$, and hence is zero. If $\tau=\chi$ is the opposite
+torsion theory, in which every module is torsion, then only the zero module
+is $\tau$-cotorsionfree. Indeed, if $M\neq0$, then the identity map
+$M\to M$ is a nonzero map from $M$ to a torsion module. The general
+definition makes this condition precise for any $\tau$.
+
+\begin{definition}[$\tau$-cotorsionfree]\label{def:7.1-cotorsionfree}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. A left $R$-module $M$
+is \emph{$\tau$-cotorsionfree} when it has no proper $\tau$-dense submodule.
+Equivalently, $M$ is $\tau$-cotorsionfree when
+\[
+  \operatorname{Hom}_R(M,N)=(0)
+\]
+for every $\tau$-torsion left $R$-module $N$.
+\end{definition}
+
+The equivalence in Definition~\ref{def:7.1-cotorsionfree} is easy to see. A
+map $M\to N$ with $N$ torsion and nonzero has image $M/K$ torsion for a
+submodule $K$ of $M$, so $K$ is a proper $\tau$-dense submodule of $M$.
+Conversely, a proper $\tau$-dense submodule $K$ gives the nonzero quotient
+map $M\to M/K$ into a torsion module.
+
+\begin{example}\label{ex:7.1}
+Any left $R$-module is $\xi$-cotorsionfree, where $\xi$ is the trivial torsion
+theory whose only torsion module is $0$. Indeed, an $\xi$-dense submodule $K$
+of $M$ satisfies that $M/K$ is $\xi$-torsion, so $M/K=0$ and $K=M$.
+\end{example}
+
+\begin{proposition}\label{prop:7.2}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. Then the class of all
+$\tau$-cotorsionfree left $R$-modules is closed under taking homomorphic
+images, extensions, direct sums, and projective covers when they exist.
+\end{proposition}
+
+\begin{proof}
+Closure under homomorphic images, extensions, and direct sums follows from
+the definition. We give the details for the first two claims.
+
+If $\alpha\colon M\to M'$ is an epimorphism with $M$ $\tau$-cotorsionfree and
+$\beta\colon M'\to N$ is a map to a $\tau$-torsion module $N$, then
+$\alpha\beta\colon M\to N$ is zero. Since $\alpha$ is onto, $\beta=0$, so
+$M'$ is $\tau$-cotorsionfree.
+
+Now let $(0)\to M'\to M\to M''\to(0)$ be an exact sequence of left
+$R$-modules with $M'$ and $M''$ $\tau$-cotorsionfree, and let
+$\beta\colon M\to N$ be a map to a $\tau$-torsion module $N$. The restriction
+of $\beta$ to $M'$ is zero, so $\beta$ factors through $M/M'\cong M''$. Since
+$M''$ is $\tau$-cotorsionfree, the induced map $M''\to N$ is zero and hence
+$\beta=0$. Thus $M$ is $\tau$-cotorsionfree. If $M=\bigoplus_i M_i$ is a
+direct sum with each $M_i$ $\tau$-cotorsionfree, then every map
+$M\to N$ with $N$ torsion vanishes on each $M_i$, and hence is zero.
+
+Finally, let $M$ be $\tau$-cotorsionfree and suppose that $\mu\colon P\to M$
+is a projective cover of $M$, so that $P$ is projective and $\ker\mu$ is
+small in $P$. Let $N$ be a $\tau$-torsion module and let $\alpha\colon P\to
+N$ be an $R$-homomorphism. Let $Q=\ker\alpha+\ker\mu$. Then $P/Q$ is a
+homomorphic image of $P/\ker\mu\cong M$, so $P/Q$ is $\tau$-cotorsionfree by
+the first part. On the other hand, the map $\alpha$ induces a map
+$P/(\ker\alpha)\to N$ with image contained in the torsion module $N$. This
+induced map is therefore zero, because its domain is a homomorphic image of
+$M$. Hence $P=Q=\ker\alpha+\ker\mu$. Since $\ker\mu$ is small in $P$, this
+forces $\ker\alpha=P$ and hence $\alpha=0$. Therefore $P$ is
+$\tau$-cotorsionfree.
+\end{proof}
+
+\lean{TorsionBook.Chapter7.IsCotorsionfree}
+\leancaption{Lean definition: $\tau$-cotorsionfree module (Definition~\ref{def:7.1-cotorsionfree})}
+\begin{leancode}
+-- Lean definition: τ-cotorsionfree module.
+import Mathlib.Algebra.Module.Submodule.Basic
+import Mathlib.Algebra.Module.Submodule.Ker
+import Mathlib.Algebra.Module.Submodule.Lattice
+import Mathlib.Algebra.Module.Submodule.Map
+import Mathlib.Algebra.Module.Submodule.Range
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Quotient.Defs
+
+universe u
+
+namespace TorsionBook.Chapter7
+
+structure TorsionTheory (R : Type u) [Ring R] where
+  T : ∀ (M : Type u) [AddCommGroup M] [Module R M], Submodule R M
+  map_le : ∀ {M N : Type u} [AddCommGroup M] [AddCommGroup N]
+    [Module R M] [Module R N] (f : M →ₗ[R] N), (T M).map f ≤ T N
+  idem : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (T M) = ⊤
+  quot : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (M ⧸ T M) = ⊥
+  comap_subtype : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = (T M).comap N.subtype
+  extension : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = ⊤ → T (M ⧸ N) = ⊤ → T M = ⊤
+
+variable {R : Type u} [Ring R]
+
+/-- A module is τ-torsion when it equals its torsion submodule. -/
+def IsTorsion (τ : TorsionTheory R) (M : Type u) [AddCommGroup M]
+    [Module R M] : Prop :=
+  τ.T M = ⊤
+
+/-- A module is τ-cotorsionfree when every map from it to a τ-torsion
+module is zero. -/
+def IsCotorsionfree (τ : TorsionTheory R) (M : Type u) [AddCommGroup M]
+    [Module R M] : Prop :=
+  ∀ {N : Type u} [AddCommGroup N] [Module R N], IsTorsion τ N →
+    ∀ f : M →ₗ[R] N, f = 0
+
+end TorsionBook.Chapter7
+\end{leancode}
+
+\begin{proof}[Proof of closure under homomorphic images in Lean]
+The formal statement says that if $f\colon M\to N$ is surjective and $M$ is
+$\tau$-cotorsionfree, then $N$ is $\tau$-cotorsionfree. Given a map
+$g\colon N\to W$ to a $\tau$-torsion module $W$, the composite $g\circ f$ is
+zero. For each $y\in N$ choose $x\in M$ with $f(x)=y$; then
+$g(y)=g(f(x))=0$. Thus $g=0$.
+\end{proof}
+
+\lean{TorsionBook.Chapter7.isCotorsionfree_of_surjective}
+\leancaption{Lean proof of Proposition~\ref{prop:7.2} (homomorphic images)}
+\begin{leancode}
+-- Lean proof of Proposition 7.2: homomorphic images of cotorsionfree modules.
+import Mathlib.Algebra.Module.Submodule.Basic
+import Mathlib.Algebra.Module.Submodule.Ker
+import Mathlib.Algebra.Module.Submodule.Lattice
+import Mathlib.Algebra.Module.Submodule.Map
+import Mathlib.Algebra.Module.Submodule.Range
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Quotient.Defs
+
+universe u
+
+namespace TorsionBook.Chapter7
+
+structure TorsionTheory (R : Type u) [Ring R] where
+  T : ∀ (M : Type u) [AddCommGroup M] [Module R M], Submodule R M
+  map_le : ∀ {M N : Type u} [AddCommGroup M] [AddCommGroup N]
+    [Module R M] [Module R N] (f : M →ₗ[R] N), (T M).map f ≤ T N
+  idem : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (T M) = ⊤
+  quot : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (M ⧸ T M) = ⊥
+  comap_subtype : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = (T M).comap N.subtype
+  extension : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = ⊤ → T (M ⧸ N) = ⊤ → T M = ⊤
+
+variable {R : Type u} [Ring R]
+
+def IsTorsion (τ : TorsionTheory R) (M : Type u) [AddCommGroup M]
+    [Module R M] : Prop :=
+  τ.T M = ⊤
+
+def IsCotorsionfree (τ : TorsionTheory R) (M : Type u) [AddCommGroup M]
+    [Module R M] : Prop :=
+  ∀ {N : Type u} [AddCommGroup N] [Module R N], IsTorsion τ N →
+    ∀ f : M →ₗ[R] N, f = 0
+
+/-- Proposition 7.2: a homomorphic image of a τ-cotorsionfree module is
+τ-cotorsionfree. -/
+theorem isCotorsionfree_of_surjective (τ : TorsionTheory R) {M N : Type u}
+    [AddCommGroup M] [AddCommGroup N] [Module R M] [Module R N]
+    (f : M →ₗ[R] N) (hf : Function.Surjective f)
+    (hM : IsCotorsionfree τ M) : IsCotorsionfree τ N := by
+  intro W _ _ hW g
+  have hzero : g.comp f = 0 := hM hW (g.comp f)
+  ext y
+  obtain ⟨x, rfl⟩ := hf y
+  exact LinearMap.congr_fun hzero x
+
+end TorsionBook.Chapter7
+\end{leancode}
+
+\lean{TorsionBook.Chapter7.isCotorsionfree_of_quotient}
+\leancaption{Lean proof of Proposition~\ref{prop:7.2} (extensions)}
+\begin{leancode}
+-- Lean proof of Proposition 7.2: extensions of cotorsionfree modules.
+import Mathlib.Algebra.Module.Submodule.Basic
+import Mathlib.Algebra.Module.Submodule.Ker
+import Mathlib.Algebra.Module.Submodule.Lattice
+import Mathlib.Algebra.Module.Submodule.Map
+import Mathlib.Algebra.Module.Submodule.Range
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Quotient.Defs
+
+universe u
+
+namespace TorsionBook.Chapter7
+
+structure TorsionTheory (R : Type u) [Ring R] where
+  T : ∀ (M : Type u) [AddCommGroup M] [Module R M], Submodule R M
+  map_le : ∀ {M N : Type u} [AddCommGroup M] [AddCommGroup N]
+    [Module R M] [Module R N] (f : M →ₗ[R] N), (T M).map f ≤ T N
+  idem : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (T M) = ⊤
+  quot : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (M ⧸ T M) = ⊥
+  comap_subtype : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = (T M).comap N.subtype
+  extension : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = ⊤ → T (M ⧸ N) = ⊤ → T M = ⊤
+
+variable {R : Type u} [Ring R]
+
+def IsTorsion (τ : TorsionTheory R) (M : Type u) [AddCommGroup M]
+    [Module R M] : Prop :=
+  τ.T M = ⊤
+
+def IsCotorsionfree (τ : TorsionTheory R) (M : Type u) [AddCommGroup M]
+    [Module R M] : Prop :=
+  ∀ {N : Type u} [AddCommGroup N] [Module R N], IsTorsion τ N →
+    ∀ f : M →ₗ[R] N, f = 0
+
+/-- Proposition 7.2: an extension of τ-cotorsionfree modules is
+τ-cotorsionfree. -/
+theorem isCotorsionfree_of_quotient (τ : TorsionTheory R) {M : Type u}
+    [AddCommGroup M] [Module R M] {N : Submodule R M}
+    (hN : IsCotorsionfree τ N) (hQ : IsCotorsionfree τ (M ⧸ N)) :
+    IsCotorsionfree τ M := by
+  intro W _ _ hW f
+  have hker : N ≤ LinearMap.ker f := by
+    intro x hx
+    have hrest : f.comp N.subtype = 0 := hN hW (f.comp N.subtype)
+    exact LinearMap.mem_ker.mpr (LinearMap.congr_fun hrest ⟨x, hx⟩)
+  let g : (M ⧸ N) →ₗ[R] W := Submodule.liftQ N f hker
+  have hg : g = 0 := hQ hW g
+  have hcomp : g.comp N.mkQ = f := Submodule.liftQ_mkQ N f hker
+  rw [← hcomp, hg, LinearMap.zero_comp]
+
+end TorsionBook.Chapter7
+\end{leancode}
+
+\lean{TorsionBook.Chapter7.isCotorsionfree_prod}
+\leancaption{Lean proof of Proposition~\ref{prop:7.2} (direct sums)}
+\begin{leancode}
+-- Lean proof of Proposition 7.2: direct sums of cotorsionfree modules.
+import Mathlib.Algebra.Module.Submodule.Basic
+import Mathlib.Algebra.Module.Submodule.Ker
+import Mathlib.Algebra.Module.Submodule.Lattice
+import Mathlib.Algebra.Module.Submodule.Map
+import Mathlib.Algebra.Module.Submodule.Range
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Quotient.Defs
+
+universe u
+
+namespace TorsionBook.Chapter7
+
+structure TorsionTheory (R : Type u) [Ring R] where
+  T : ∀ (M : Type u) [AddCommGroup M] [Module R M], Submodule R M
+  map_le : ∀ {M N : Type u} [AddCommGroup M] [AddCommGroup N]
+    [Module R M] [Module R N] (f : M →ₗ[R] N), (T M).map f ≤ T N
+  idem : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (T M) = ⊤
+  quot : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (M ⧸ T M) = ⊥
+  comap_subtype : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = (T M).comap N.subtype
+  extension : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = ⊤ → T (M ⧸ N) = ⊤ → T M = ⊤
+
+variable {R : Type u} [Ring R]
+
+def IsTorsion (τ : TorsionTheory R) (M : Type u) [AddCommGroup M]
+    [Module R M] : Prop :=
+  τ.T M = ⊤
+
+def IsCotorsionfree (τ : TorsionTheory R) (M : Type u) [AddCommGroup M]
+    [Module R M] : Prop :=
+  ∀ {N : Type u} [AddCommGroup N] [Module R N], IsTorsion τ N →
+    ∀ f : M →ₗ[R] N, f = 0
+
+/-- Proposition 7.2: the direct sum of two τ-cotorsionfree modules is
+τ-cotorsionfree. -/
+theorem isCotorsionfree_prod (τ : TorsionTheory R) {M₁ M₂ : Type u}
+    [AddCommGroup M₁] [AddCommGroup M₂] [Module R M₁] [Module R M₂]
+    (h₁ : IsCotorsionfree τ M₁) (h₂ : IsCotorsionfree τ M₂) :
+    IsCotorsionfree τ (M₁ × M₂) := by
+  intro W _ _ hW f
+  have h1 : f.comp (LinearMap.inl R M₁ M₂) = 0 :=
+    h₁ hW (f.comp (LinearMap.inl R M₁ M₂))
+  have h2 : f.comp (LinearMap.inr R M₁ M₂) = 0 :=
+    h₂ hW (f.comp (LinearMap.inr R M₁ M₂))
+  apply LinearMap.ext
+  intro x
+  rcases x with ⟨x₁, x₂⟩
+  have e1 : f (x₁, 0) = 0 := LinearMap.congr_fun h1 x₁
+  have e2 : f (0, x₂) = 0 := LinearMap.congr_fun h2 x₂
+  have hx : (x₁, x₂) = (x₁, 0) + (0, x₂) := by
+    ext
+    · exact (add_zero x₁).symm
+    · exact (zero_add x₂).symm
+  have hadd : f ((x₁, 0) + (0, x₂)) = 0 := by
+    rw [map_add, e1, e2, add_zero]
+  rw [hx]
+  exact hadd
+
+end TorsionBook.Chapter7
+\end{leancode}
+
+As an immediate consequence of Definition~\ref{def:7.1-cotorsionfree}, if
+$M$ is $\tau$-cotorsionfree for a torsion theory $\tau$ on
+$R$-$\mathbf{Mod}$, then $M$ is $\sigma$-cotorsionfree for every
+specialization $\sigma$ of $\tau$. Recall that $\sigma$ is a specialization
+of $\tau$ when every $\sigma$-torsion module is $\tau$-torsion.
+
+\begin{proposition}\label{prop:7.3}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. Then a left $R$-module
+$M$ is $\tau$-cotorsionfree if and only if the topology $X_\tau(M)$ defined
+on $M$ is connected.
+\end{proposition}
+
+Recall from \cite[Chapter 4]{Golan1986} that $X_\tau(M)$ is the topology on
+$M$ whose basic neighborhoods of $0$ are the $\tau$-dense submodules of $M$.
+
+\begin{proof}
+Assume that $M$ is $\tau$-cotorsionfree and that $M$ is the union of two
+disjoint open subsets $U$ and $U'$. Without loss of generality, we may assume
+that $0\in U$. Since $U$ is open and contains $0$, it contains a basic
+neighborhood $N$ of $0$, that is, a $\tau$-dense submodule $N$ of $M$. Since
+$M$ is $\tau$-cotorsionfree, the only $\tau$-dense submodule of $M$ is $M$
+itself. Hence $N=M$, and therefore $M=0+M\subseteq U$. Thus $U'=\varnothing$,
+proving that $X_\tau(M)$ is connected.
+
+Conversely, assume that $X_\tau(M)$ is connected. If $M$ has a proper
+$\tau$-dense submodule $N$, then the cosets $\{m+N\mid m\in M\}$ form a
+nontrivial separation of $M$: each coset is open and closed, because it is a
+translate of the basic open submodule $N$. This contradicts connectedness.
+Therefore $M$ has no proper $\tau$-dense submodules, and $M$ is
+$\tau$-cotorsionfree.
+\end{proof}
+
+\begin{proposition}\label{prop:7.4}
+The following conditions on a torsion theory $\tau$ on
+$R$-$\mathbf{Mod}$ are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item there exists a torsion theory $\tau'$ on $R$-$\mathbf{Mod}$ defined
+  by the condition that a left $R$-module is $\tau'$-torsion if and only if
+  it is $\tau$-cotorsionfree;
+  \item the class of all $\tau$-cotorsionfree left $R$-modules is closed
+  under taking submodules.
+\end{enumerate}
+Moreover, if these equivalent conditions hold, then every
+$\tau$-cotorsionfree module is $\tau$-torsionfree.
+\end{proposition}
+
+\begin{proof}
+The equivalence of (1) and (2) is a direct consequence of the definitions
+and of Proposition 1.7 of \cite[Chapter 1]{Golan1986}: a class of modules is
+the torsion class of a torsion theory exactly when it is closed under
+submodules, homomorphic images, direct sums, and extensions. Proposition
+\ref{prop:7.2} gives the three closure properties other than closure under
+submodules, so (1) and (2) are equivalent.
+
+Now assume that these conditions hold, and let $M$ be a
+$\tau$-cotorsionfree left $R$-module. Then $T_\tau(M)$ is a submodule of
+$M$, and hence is $\tau$-cotorsionfree by (2). It is also $\tau$-torsion.
+Therefore
+\[
+  \operatorname{Hom}_R(T_\tau(M),T_\tau(M))=(0),
+\]
+which forces $T_\tau(M)=(0)$. Thus $M$ is $\tau$-torsionfree.
+\end{proof}
+
+\begin{proposition}\label{prop:7.5}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. Then a sufficient
+condition for the class of all $\tau$-cotorsionfree left $R$-modules to be
+closed under taking submodules is that $\tau$ be stable.
+\end{proposition}
+
+\begin{proof}
+Let $M'$ be a submodule of a $\tau$-cotorsionfree left $R$-module $M$. If
+there exists a nonzero $\tau$-torsion left $R$-module $N$ with
+$\operatorname{Hom}_R(M',N)\neq(0)$, then $E(N)$ is also $\tau$-torsion by
+the stability of $\tau$. Hence
+$\operatorname{Hom}_R(M',E(N))\neq(0)$. By injectivity of $E(N)$, any map
+$M'\to E(N)$ extends to a map $M\to E(N)$. Thus
+$\operatorname{Hom}_R(M,E(N))\neq(0)$, contradicting the assumption that $M$
+is $\tau$-cotorsionfree. Therefore $M'$ is $\tau$-cotorsionfree.
+\end{proof}
+
+We recall that a submodule $N$ of $M$ is \emph{small} in $M$ when $N+N'=M$ implies $N'=M$ for every submodule $N'$ of $M$.
+\lean{TorsionBook.Chapter7.IsSmall}
+\leancaption{Lean definition: small submodule}
+\begin{leancode}
+-- Lean definition: small submodule.
+import Mathlib.Algebra.Module.Submodule.Basic
+import Mathlib.Algebra.Module.Submodule.Ker
+import Mathlib.Algebra.Module.Submodule.Lattice
+import Mathlib.Algebra.Module.Submodule.Map
+import Mathlib.Algebra.Module.Submodule.Range
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Quotient.Defs
+
+universe u
+
+namespace TorsionBook.Chapter7
+
+structure TorsionTheory (R : Type u) [Ring R] where
+  T : ∀ (M : Type u) [AddCommGroup M] [Module R M], Submodule R M
+  map_le : ∀ {M N : Type u} [AddCommGroup M] [AddCommGroup N]
+    [Module R M] [Module R N] (f : M →ₗ[R] N), (T M).map f ≤ T N
+  idem : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (T M) = ⊤
+  quot : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (M ⧸ T M) = ⊥
+  comap_subtype : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = (T M).comap N.subtype
+  extension : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = ⊤ → T (M ⧸ N) = ⊤ → T M = ⊤
+
+variable {R : Type u} [Ring R]
+
+/-- A submodule `N` is small in `M` when `N + N' = M` forces `N' = M`. -/
+def IsSmall {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M) : Prop :=
+  ∀ N' : Submodule R M, N ⊔ N' = ⊤ → N' = ⊤
+
+end TorsionBook.Chapter7
+\end{leancode}
+
+\begin{proposition}\label{prop:7.6}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $M$ be a
+$\tau$-cotorsionfree left $R$-module. Then every $\tau$-torsion submodule of
+$M$ is small in $M$.
+\end{proposition}
+
+\begin{proof}
+Let $N$ be a $\tau$-torsion submodule of $M$ and let $N'$ be a submodule of
+$M$ satisfying $N+N'=M$. Then we have a canonical epimorphism
+\[
+  \alpha\colon M\longrightarrow M/N'\cong N/[N\cap N'].
+\]
+Since $M$ is $\tau$-cotorsionfree and $N/[N\cap N']$ is $\tau$-torsion, the
+map $\alpha$ must be zero. Hence $M=N'$, which shows that $N$ is small in
+$M$.
+\end{proof}
+
+\lean{TorsionBook.Chapter7.isSmall_of_isCotorsionfree}
+\leancaption{Lean proof of Proposition~\ref{prop:7.6} (torsion submodules are small)}
+\begin{leancode}
+-- Lean proof of Proposition 7.6: torsion submodules of cotorsionfree modules
+import Mathlib.Algebra.Module.Submodule.Basic
+import Mathlib.Algebra.Module.Submodule.Ker
+import Mathlib.Algebra.Module.Submodule.Lattice
+import Mathlib.Algebra.Module.Submodule.Map
+import Mathlib.Algebra.Module.Submodule.Range
+import Mathlib.LinearAlgebra.Quotient.Basic
+import Mathlib.LinearAlgebra.Quotient.Defs
+
+-- are small.
+
+universe u
+
+namespace TorsionBook.Chapter7
+
+structure TorsionTheory (R : Type u) [Ring R] where
+  T : ∀ (M : Type u) [AddCommGroup M] [Module R M], Submodule R M
+  map_le : ∀ {M N : Type u} [AddCommGroup M] [AddCommGroup N]
+    [Module R M] [Module R N] (f : M →ₗ[R] N), (T M).map f ≤ T N
+  idem : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (T M) = ⊤
+  quot : ∀ (M : Type u) [AddCommGroup M] [Module R M], T (M ⧸ T M) = ⊥
+  comap_subtype : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = (T M).comap N.subtype
+  extension : ∀ {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M), T N = ⊤ → T (M ⧸ N) = ⊤ → T M = ⊤
+
+variable {R : Type u} [Ring R]
+
+def IsTorsion (τ : TorsionTheory R) (M : Type u) [AddCommGroup M]
+    [Module R M] : Prop :=
+  τ.T M = ⊤
+
+def IsCotorsionfree (τ : TorsionTheory R) (M : Type u) [AddCommGroup M]
+    [Module R M] : Prop :=
+  ∀ {N : Type u} [AddCommGroup N] [Module R N], IsTorsion τ N →
+    ∀ f : M →ₗ[R] N, f = 0
+
+def IsSmall {M : Type u} [AddCommGroup M] [Module R M]
+    (N : Submodule R M) : Prop :=
+  ∀ N' : Submodule R M, N ⊔ N' = ⊤ → N' = ⊤
+
+/-- Proposition 7.6: every τ-torsion submodule of a τ-cotorsionfree module
+is small. -/
+theorem isSmall_of_isCotorsionfree (τ : TorsionTheory R) {M : Type u}
+    [AddCommGroup M] [Module R M] {N : Submodule R M}
+    (hN : IsTorsion τ N) (hM : IsCotorsionfree τ M) : IsSmall N := by
+  intro N' hsup
+  have hrange : LinearMap.range (N'.mkQ.comp N.subtype) = ⊤ := by
+    rw [LinearMap.range_comp, Submodule.range_subtype]
+    exact (Submodule.map_mkQ_eq_top (p := N') (p' := N)).2
+      (by rw [sup_comm]; exact hsup)
+  have hmap := τ.map_le (N'.mkQ.comp N.subtype)
+  rw [show τ.T N = ⊤ from hN, Submodule.map_top, hrange] at hmap
+  have hT : IsTorsion τ (M ⧸ N') := eq_top_iff.mpr hmap
+  have hzero : N'.mkQ = 0 := hM hT N'.mkQ
+  rw [eq_top_iff]
+  intro x _
+  have hx : N'.mkQ x = 0 := LinearMap.congr_fun hzero x
+  exact (Submodule.Quotient.mk_eq_zero (p := N')).mp hx
+
+end TorsionBook.Chapter7
+\end{leancode}
+
+In particular, Proposition~\ref{prop:7.6} implies that if $M$ is a
+$\tau$-cotorsionfree left $R$-module, then $T_\tau(M)$ is a submodule of the
+Jacobson radical $J(M)$ of $M$, because $J(M)$ is the sum of all small
+submodules of $M$ (see the notation section of \cite{Golan1986}).
+
+\section{The cotorsionfree radical}\label{sec:7.2}
+
+\begin{proposition}\label{prop:7.7}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. If $M$ is a left
+$R$-module, then $M$ has a unique maximal $\tau$-cotorsionfree submodule.
+\end{proposition}
+
+\begin{proof}
+Let $\{N_i\mid i\in\Omega\}$ be the set of all $\tau$-cotorsionfree
+submodules of $M$. This set is nonempty because $(0)$ belongs to it. Set
+$N=\sum_{i\in\Omega}N_i$. Then $N$ is a homomorphic image of
+$\bigoplus_{i\in\Omega}N_i$, and so $N$ is again $\tau$-cotorsionfree by
+Proposition~\ref{prop:7.2}. Since $N$ contains every $N_i$, it is the unique
+maximal $\tau$-cotorsionfree submodule of $M$.
+\end{proof}
+
+We denote the unique maximal $\tau$-cotorsionfree submodule of $M$ by
+$C_\tau(M)$. The assignment $C_\tau$ is a subfunctor of the identity
+endofunctor on $R$-$\mathbf{Mod}$. Indeed, if $\alpha\colon M\to N$ is an
+$R$-homomorphism, then $C_\tau(M)\alpha$ is a homomorphic image of a
+$\tau$-cotorsionfree module, and hence is $\tau$-cotorsionfree by
+Proposition~\ref{prop:7.2}; so $C_\tau(M)\alpha\subseteq C_\tau(N)$. In
+particular, since multiplication on the right is an endomorphism of $R$
+considered as a left module over itself, $C_\tau(R)$ is an ideal of $R$.
+
+If $M$ is a left $R$-module and if $N/C_\tau(M)$ is a nonzero
+$\tau$-cotorsionfree submodule of $M/C_\tau(M)$, then the exact sequence
+\[
+  (0)\to C_\tau(M)\to N\to N/C_\tau(M)\to(0)
+\]
+and Proposition~\ref{prop:7.2} show that $N$ is a $\tau$-cotorsionfree
+submodule of $M$ properly containing $C_\tau(M)$. This is a contradiction.
+Thus $C_\tau(M/C_\tau(M))=(0)$ for every left $R$-module $M$.
+
+If $N$ is a $\tau$-dense submodule of a left $R$-module $M$, then
+$C_\tau(M)\subseteq N$; otherwise the canonical map $M\to M/N$ would give a
+nonzero map from $C_\tau(M)$ to a torsion module. Hence
+$C_\tau(M)\subseteq L_\tau(M)$ for every left $R$-module $M$. In particular,
+$C_\tau(R)\subseteq L_\tau(R)$. If $\tau$ is jansian, then $L_\tau(R)$ has
+no proper $\tau$-dense submodules by Proposition 4.17 of
+\cite[Chapter 4]{Golan1986}, and so we have equality
+$C_\tau(R)=L_\tau(R)$.
+
+From Proposition~\ref{prop:7.3} we deduce that $C_\tau(M)$ is precisely the
+connected component of $0$ in $M$ with respect to the topology
+$X_\tau(M)$.
+
+\begin{proposition}\label{prop:7.8}
+The following conditions on a torsion theory $\tau$ on
+$R$-$\mathbf{Mod}$ are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item any $R$-epimorphism $\alpha\colon M\to M''$ restricts to an
+  $R$-epimorphism from $C_\tau(M)$ to $C_\tau(M'')$;
+  \item $C_\tau(M)=C_\tau(R)M$ for any left $R$-module $M$;
+  \item the class of left $R$-modules $M$ satisfying $C_\tau(M)=(0)$ is
+  closed under taking homomorphic images.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$(1)\Rightarrow(2)$. Let $M$ be a left $R$-module. We have an $R$-epimorphism
+$\alpha\colon R^{(M)}\to M$ given by $\alpha\colon\langle r_m\rangle\mapsto
+\sum r_mm$. Since $C_\tau(R^{(M)})=C_\tau(R)^{(M)}$, it follows from (1)
+that
+\[
+  C_\tau(M)=C_\tau(R^{(M)})\alpha=C_\tau(R)M.
+\]
+
+$(2)\Rightarrow(3)$. If $M$ is a left $R$-module satisfying $C_\tau(M)=(0)$
+and $\alpha\colon M\to M''$ is an $R$-epimorphism, then
+\[
+  C_\tau(M'')=C_\tau(R)M''=C_\tau(R)(M\alpha)
+  =(C_\tau(R)M)\alpha=C_\tau(M)\alpha=(0).
+\]
+
+$(3)\Rightarrow(1)$. If $\alpha\colon M\to M''$ is an $R$-epimorphism, then
+$\alpha$ induces an $R$-epimorphism
+\[
+  M/C_\tau(M)\longrightarrow M''/C_\tau(M)\alpha.
+\]
+Since $C_\tau(M/C_\tau(M))=(0)$, it follows from (3) that
+$C_\tau(M''/C_\tau(M)\alpha)=(0)$. Hence $C_\tau(M'')\subseteq
+C_\tau(M)\alpha$. The reverse inclusion clearly holds, and so
+$C_\tau(M)\alpha=C_\tau(M'')$.
+\end{proof}
+
+A torsion theory $\tau$ on $R$-$\mathbf{Mod}$ satisfying the equivalent
+conditions of Proposition~\ref{prop:7.8} is called \emph{pseudojansian}.
+
+\begin{corollary}\label{cor:7.9}
+Let $\tau$ be a pseudojansian torsion theory on $R$-$\mathbf{Mod}$. Then a
+left $R$-module $M$ is $\tau$-cotorsionfree if and only if
+$[R/C_\tau(R)]\otimes_RM=(0)$.
+\end{corollary}
+
+\begin{proof}
+For any left $R$-module $M$ we have
+\[
+  [R/C_\tau(R)]\otimes_RM\cong M/C_\tau(R)M,
+\]
+and by Proposition~\ref{prop:7.8}(2), this is isomorphic to
+$M/C_\tau(M)$. But $M$ is $\tau$-cotorsionfree if and only if
+$C_\tau(M)=M$, yielding the desired result.
+\end{proof}
+
+\begin{proposition}\label{prop:7.10}
+For a torsion theory $\tau$ on $R$-$\mathbf{Mod}$ the following conditions
+are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\tau$ is jansian;
+  \item a left $R$-module $M$ is $\tau$-torsion if and only if
+  $\operatorname{Hom}_R(N,M)=(0)$ for every $\tau$-cotorsionfree left
+  $R$-module $N$;
+  \item a left $R$-module $M$ is $\tau$-torsion if and only if
+  $C_\tau(M)=(0)$;
+  \item $M/C_\tau(M)$ is $\tau$-torsion for every left $R$-module $M$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$(1)\Rightarrow(4)$. If $M$ is a left $R$-module, then
+$L_\tau(R)[M/C_\tau(M)]=C_\tau(R)[M/C_\tau(M)]
+\subseteq C_\tau(M/C_\tau(M))=(0)$. Since $\tau$ is jansian and
+$C_\tau(R)=L_\tau(R)$, a module killed by $L_\tau(R)$ is $\tau$-torsion.
+Hence $M/C_\tau(M)$ is $\tau$-torsion.
+
+$(4)\Rightarrow(3)$. If $M$ is a $\tau$-torsion left $R$-module, then
+$\operatorname{Hom}_R(N,M)=(0)$ for every $\tau$-cotorsionfree left
+$R$-module $N$. In particular, $\operatorname{Hom}_R(C_\tau(M),M)=(0)$, and
+so $C_\tau(M)=(0)$. Conversely, if $C_\tau(M)=(0)$, then $M$ is
+$\tau$-torsion by (4).
+
+$(3)\Rightarrow(2)$. If $M$ is a $\tau$-torsion left $R$-module, then
+$\operatorname{Hom}_R(N,M)=(0)$ for every $\tau$-cotorsionfree left
+$R$-module $N$ by definition. Conversely, if $\operatorname{Hom}_R(N,M)=0$
+for every $\tau$-cotorsionfree left $R$-module $N$, then in particular
+$\operatorname{Hom}_R(C_\tau(M),M)=(0)$, so $C_\tau(M)=(0)$. By (3), this
+implies that $M$ is $\tau$-torsion.
+
+$(2)\Rightarrow(1)$. If $\{M_i\mid i\in\Omega\}$ is a set of $\tau$-torsion
+left $R$-modules and if $N$ is a $\tau$-cotorsionfree left $R$-module, then
+\[
+  \operatorname{Hom}_R\Big(N,\prod_{i\in\Omega}M_i\Big)
+  \cong\prod_{i\in\Omega}\operatorname{Hom}_R(N,M_i)=(0).
+\]
+By (2), the product $\prod_{i\in\Omega}M_i$ is $\tau$-torsion. Thus $\tau$
+is jansian.
+\end{proof}
+
+Every jansian torsion theory is therefore pseudojansian. Moreover,
+Proposition~\ref{prop:7.10} implies that a jansian torsion theory is
+completely determined by its class of cotorsionfree modules.
+
+\section{Torsion theories of the form $\eta(P)$}\label{sec:7.3}
+
+Recall from Example 3.3 of \cite[Chapter 3]{Golan1986} that a left
+$R$-module $P$ is \emph{pseudoprojective} when, for every $R$-epimorphism
+$\sigma\colon N\to N''$ and every nonzero $R$-homomorphism
+$\varphi\colon P\to N''$, there exist an $R$-endomorphism $\theta$ of $P$ and
+an $R$-homomorphism $\psi\colon P\to N$ such that
+$0\neq\theta\varphi=\psi\sigma$. For such a $P$ there is a jansian torsion
+theory $\eta(P)$ on $R$-$\mathbf{Mod}$ defined by the condition that a
+module $M$ is $\eta(P)$-torsion if and only if
+$\operatorname{Hom}_R(P,M)=(0)$.
+
+\begin{proposition}\label{prop:7.11}
+If $P$ is a pseudoprojective left $R$-module, then a left $R$-module $M$ is
+$\eta(P)$-cotorsionfree if and only if it is a homomorphic image of a direct
+sum of copies of $P$.
+\end{proposition}
+
+\begin{proof}
+If $M$ is a homomorphic image of a direct sum of copies of $P$ and if $N$ is
+an $\eta(P)$-torsion left $R$-module, then $\operatorname{Hom}_R(P,N)=(0)$
+and hence $\operatorname{Hom}_R(M,N)=(0)$. Thus $M$ is
+$\eta(P)$-cotorsionfree.
+
+Conversely, let $M$ be an $\eta(P)$-cotorsionfree left $R$-module and set
+\[
+  M'=\sum\{P\alpha\mid \alpha\in\operatorname{Hom}_R(P,M)\}.
+\]
+If $M'\neq M$, then there exists a nonzero $R$-homomorphism
+$\beta\colon M\to M/M'$. We claim that $M/M'$ is $\eta(P)$-torsion. Indeed,
+if $\varphi\colon P\to M/M'$ is a nonzero $R$-homomorphism, then by the
+pseudoprojectivity of $P$ there exist an $R$-homomorphism $\psi\colon P\to M$
+and an $R$-endomorphism $\theta$ of $P$ such that
+$0\neq\psi\beta=\theta\varphi$. But $P\psi\subseteq M'$ and so
+$\psi\beta$ is the zero map, yielding a contradiction. Thus
+$\operatorname{Hom}_R(P,M/M')=(0)$, so $M/M'$ is $\eta(P)$-torsion. Since
+$M$ is $\eta(P)$-cotorsionfree, this forces $\beta=0$, contradicting
+$M'\neq M$. Thus $M'=M$, and $M$ is a homomorphic image of a direct sum of
+copies of $P$.
+\end{proof}
+
+In particular, if $P$ is a pseudoprojective left $R$-module and if $M$ is an
+arbitrary left $R$-module, then
+\[
+  C_{\eta(P)}(M)=\sum\{P\alpha\mid \alpha\in\operatorname{Hom}_R(P,M)\}.
+\]
+Moreover, by Proposition~\ref{prop:7.10},
+$C_{\eta(P)}(M)=\operatorname{tr}(P)M$, where
+\[
+  \operatorname{tr}(P)=\sum\{P\alpha\mid \alpha\in\operatorname{Hom}_R(P,R)\}
+  =C_{\eta(P)}(R)
+\]
+is the trace of $P$ in $R$.
+
+\begin{corollary}\label{cor:7.12}
+If $P$ is a pseudoprojective left $R$-module and if $M$ is an arbitrary left
+$R$-module, then:
+\begin{enumerate}[label=(\arabic*)]
+  \item $M$ is $\eta(P)$-torsion if and only if $\operatorname{tr}(P)M=(0)$;
+  \item $M$ is $\eta(P)$-cotorsionfree if and only if
+  $\operatorname{tr}(P)M=M$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Part (1) follows from the discussion above and
+Proposition~\ref{prop:7.10}; part (2) follows directly from the discussion
+above and the definition of $C_{\eta(P)}(M)$.
+\end{proof}
+
+We see as a consequence of Corollary~\ref{cor:7.12} that $\xi=\eta(R)$ and
+$\chi=\eta(0)$. Also, if $\alpha\colon P\to P'$ is an $R$-epimorphism
+between pseudoprojective left $R$-modules, then
+$\operatorname{tr}(P')\subseteq\operatorname{tr}(P)$, and so by Corollary
+\ref{cor:7.12} every $\eta(P)$-torsion left $R$-module is also
+$\eta(P')$-torsion. Thus $\eta(P)\leqslant\eta(P')$.
+
+\begin{proposition}\label{prop:7.13}
+If $\mathcal{A}$ is a set of nonisomorphic projective simple left $R$-modules,
+then:
+\begin{enumerate}[label=(\arabic*)]
+  \item a left $R$-module $M$ is $\chi(\mathcal{A})$-torsion if and only if
+  no submodule of $M$ is isomorphic to a member of $\mathcal{A}$;
+  \item a left $R$-module $M$ is $\chi(\mathcal{A})$-cotorsionfree if and
+  only if it is a direct sum of copies of members of $\mathcal{A}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $P$ be the direct sum of the members of $\mathcal{A}$. Then $P$ is
+projective and every element of $\mathcal{A}$ is $\eta(P)$-torsionfree, so
+$\eta(P)\leqslant\chi(\mathcal{A})$. Conversely, if $M$ is
+$\chi(\mathcal{A})$-torsion and if $(0)\neq\alpha\in
+\operatorname{Hom}_R(P,M)$, then $\operatorname{im}(\alpha)$ is isomorphic
+to a direct summand of $P$ because $P$ is completely reducible. Hence
+$\operatorname{im}(\alpha)$ is $\chi(\mathcal{A})$-torsionfree. This is a
+contradiction, so $\operatorname{Hom}_R(P,M)=(0)$ for all
+$\chi(\mathcal{A})$-torsion left $R$-modules $M$. Thus
+$\chi(\mathcal{A})\leqslant\eta(P)$, and equality follows. This proves (1).
+Moreover, (2) follows from Proposition~\ref{prop:7.11}.
+\end{proof}
+
+\begin{proposition}\label{prop:7.14}
+For pseudoprojective left $R$-modules $P$ and $P'$ the following conditions
+are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\eta(P)=\eta(P')$;
+  \item each of $P$ and $P'$ is a homomorphic image of a direct sum of
+  copies of the other;
+  \item $\operatorname{tr}(P)=\operatorname{tr}(P')$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$(1)\Rightarrow(2)$. If $\tau=\eta(P)=\eta(P')$, then each of $P$ and $P'$
+is $\tau$-cotorsionfree and so, by Proposition~\ref{prop:7.11}, each is a
+homomorphic image of a direct sum of copies of the other.
+
+$(2)\Rightarrow(3)$. This is immediate from the definition of the trace and
+the fact that homomorphic images of direct sums of copies of $P$ are
+generated by images of $P$.
+
+$(3)\Rightarrow(1)$. By (3) we have
+$P=\operatorname{tr}(P)P=\operatorname{tr}(P')P$, and this is a homomorphic
+image of a direct sum of copies of $P'$. Similarly, $P'$ is a homomorphic
+image of a direct sum of copies of $P$. By Proposition~\ref{prop:7.11}, this
+implies (1).
+\end{proof}
+
+\begin{proposition}\label{prop:7.15}
+The following conditions on a ring $R$ are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item every idempotent ideal of $R$ is the trace of a projective left
+  $R$-module;
+  \item every jansian torsion theory on $R$-$\mathbf{Mod}$ is of the form
+  $\eta(P)$ for some projective left $R$-module $P$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Assume (1), and let $\tau$ be a jansian torsion theory on
+$R$-$\mathbf{Mod}$. By Proposition 4.18 of \cite[Chapter 4]{Golan1986},
+$L_\tau(R)$ is an idempotent ideal of $R$. Hence there exists a projective
+left $R$-module $P$ satisfying $L_\tau(R)=\operatorname{tr}(P)$. For a left
+$R$-module $M$ we then have
+\[
+  M \text{ is } \tau\text{-torsion}
+  \iff L_\tau(R)M=(0)
+  \iff \operatorname{tr}(P)M=(0)
+  \iff M \text{ is } \eta(P)\text{-torsion},
+\]
+and so $\tau=\eta(P)$.
+
+Conversely, assume (2). If $I$ is an idempotent ideal of $R$, then by
+Proposition 4.18 of \cite[Chapter 4]{Golan1986} there exists a jansian
+torsion theory $\tau$ on $R$-$\mathbf{Mod}$ satisfying $L_\tau(R)=I$. By
+(2), $\tau=\eta(P)$ for some projective left $R$-module $P$, and then
+$I=L_\tau(R)=\operatorname{tr}(P)$ by Proposition 7.10 and the discussion
+after Corollary~\ref{cor:7.12}. Thus (1) holds.
+\end{proof}
+
+\begin{corollary}\label{cor:7.16}
+If every idempotent ideal of $R$ has a projective cover as a left $R$-module,
+then every jansian torsion theory on $R$-$\mathbf{Mod}$ is of the form
+$\eta(P)$ for some projective left $R$-module $P$.
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{prop:7.15} it suffices to show that every idempotent
+ideal of $R$ is the trace of a projective left $R$-module. Let $I$ be an
+idempotent ideal of $R$ having a projective cover $\mu\colon P\to I$. Then
+$I=P\mu\subseteq\operatorname{tr}(P)$. Conversely, if $\alpha\colon P\to R$
+is an $R$-homomorphism, then $IP\alpha\subseteq IR=I$. Thus
+$\operatorname{tr}(P)\subseteq I$. Also $IP\mu=I^2=I$, so
+$P=IP+\ker\mu$. Since $\ker\mu$ is small in $P$, this gives $IP=P$.
+Therefore $I=\operatorname{tr}(P)$.
+\end{proof}
+
+\begin{example}\label{ex:7.17}
+If $R$ is a ring such that every countably generated one-sided ideal of $R$
+is projective, then Bergman [1973] has shown that every idempotent ideal of
+$R$ is the trace of a projective left $R$-module. Rings which are regular in
+the sense of von Neumann are among these rings.
+\end{example}
+
+\begin{proposition}\label{prop:7.18}
+For a jansian torsion theory $\tau$ on $R$-$\mathbf{Mod}$ the following
+conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $\tau$ is cohereditary;
+  \item every $\tau$-torsionfree left $R$-module is $\tau$-cotorsionfree;
+  \item $M=L_\tau(R)M$ for every $\tau$-torsionfree left $R$-module $M$;
+  \item $R=T_\tau(R)+L_\tau(R)$;
+  \item $M=T_\tau(M)+C_\tau(M)$ for every left $R$-module $M$;
+  \item $R/L_\tau(R)$ is a projective left $R$-module;
+  \item ${}_RL_\tau(R)$ is a direct summand of $R$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$(1)\Leftrightarrow(2)$. This is a direct consequence of
+Proposition~\ref{prop:7.10}, Proposition~\ref{prop:7.8}, and the remarks
+before Proposition~\ref{prop:7.8}. For a jansian theory $\tau$ we have
+$C_\tau(M)=L_\tau(R)M$. The class of $\tau$-torsionfree modules is closed
+under quotients exactly when every $\tau$-torsionfree module $M$ satisfies
+$L_\tau(R)M=M$, that is, $M=C_\tau(M)$; hence this condition is equivalent
+to (2).
+
+$(2)\Rightarrow(3)$. If $M$ is a $\tau$-torsionfree left $R$-module, then by
+(2), $M=C_\tau(M)$, and so the result follows from
+Proposition~\ref{prop:7.8} and the remarks before it.
+
+$(3)\Rightarrow(4)$. By (3) applied to $U_\tau(R)$,
+\[
+  U_\tau(R)=L_\tau(R)U_\tau(R)=[L_\tau(R)+T_\tau(R)]/T_\tau(R),
+\]
+and so $R=T_\tau(R)+L_\tau(R)$.
+
+$(4)\Leftrightarrow(5)$. Assume (4). Then for any left $R$-module $M$ we have
+\[
+  M=[T_\tau(R)+L_\tau(R)]M
+  \subseteq T_\tau(R)M+L_\tau(R)M
+  \subseteq T_\tau(M)+C_\tau(M)
+  \subseteq M,
+\]
+which proves (5). The converse is immediate by taking $M=R$.
+
+$(4)\Rightarrow(6)$. By (4) we can write $1=b+a$, where $b\in T_\tau(R)$
+and $a\in L_\tau(R)$. If $a'\in L_\tau(R)$, then
+$a'=a'b+a'a=a'a$, since $a'b'=0$ for all $b'\in T_\tau(R)$. Thus, by
+[Chase, 1960, Proposition 2.2], $R/L_\tau(R)$ is a flat left $R$-module.
+Furthermore, this also shows that $L_\tau(R)=Ra$, and so $R/L_\tau(R)$ is
+finitely presented. Together with flatness, this implies (6).
+
+$(6)\Leftrightarrow(7)$. This is immediate, because the exact sequence
+$(0)\to L_\tau(R)\to R\to R/L_\tau(R)\to(0)$ splits if and only if
+$R/L_\tau(R)$ is projective, and this happens if and only if
+${}_RL_\tau(R)$ is a direct summand of $R$.
+
+$(6)\Rightarrow(1)$. Let $M$ be a $\tau$-torsionfree left $R$-module and
+let $\alpha\colon M\to N$ be an $R$-epimorphism. Since $R/L_\tau(R)$ is
+projective in $R$-$\mathbf{Mod}$, the map $\alpha$ induces an
+$R$-epimorphism
+\[
+  \operatorname{Hom}_R(R/L_\tau(R),M)
+  \longrightarrow\operatorname{Hom}_R(R/L_\tau(R),N).
+\]
+But $R/L_\tau(R)$ is $\tau$-torsion, so the left term is zero. Therefore
+$\operatorname{Hom}_R(R/L_\tau(R),N)=(0)$. Thus no nonzero element of $N$
+is annihilated by $L_\tau(R)$, and so $N$ is $\tau$-torsionfree, proving
+(1).
+\end{proof}
+
+\begin{proposition}\label{prop:7.19}
+If $\tau$ is a jansian cohereditary torsion theory on $R$-$\mathbf{Mod}$,
+then $L_\tau(R)=Re$ for some idempotent element $e$ of $R$. Conversely, if
+$e$ is an idempotent element of $R$ such that $Re$ is an ideal of $R$, then
+there exists a jansian cohereditary torsion theory $\tau$ on
+$R$-$\mathbf{Mod}$ satisfying $L_\tau(R)=Re$.
+\end{proposition}
+
+\begin{proof}
+Let $\tau$ be a jansian cohereditary torsion theory on
+$R$-$\mathbf{Mod}$. By Proposition~\ref{prop:7.18} we have
+$R=L_\tau(R)+T_\tau(R)$. Moreover, $L_\tau(R)T_\tau(R)=(0)$ because
+$L_\tau(R)$ annihilates every torsion element. Write $1=e+f$, where
+$e\in L_\tau(R)$ and $f\in T_\tau(R)$. Then for any element $a$ of
+$L_\tau(R)$ we have $a=ae+af=ae$, and so, in particular, $e=e^2$ and
+$L_\tau(R)=Re$.
+
+Conversely, suppose that $e$ is an idempotent element of $R$ and that
+$I=Re$ is an ideal of $R$. Then $H=(1-e)R$ is also an ideal of $R$, and we
+have $I+H=R$ and $IH=(0)$. Moreover,
+$I=IR=I^2+IH=I^2$, and so by Proposition 4.18 of
+\cite[Chapter 4]{Golan1986} there exists a jansian torsion theory $\tau$ on
+$R$-$\mathbf{Mod}$ satisfying $L_\tau(R)=I$. Since $IH=(0)$, it follows that
+$H\subseteq T_\tau(R)$, and so $L_\tau(R)+T_\tau(R)=R$. By
+Proposition~\ref{prop:7.18}, $\tau$ is cohereditary.
+\end{proof}
+
+For any left $R$-module $M$, let
+\[
+  \eta(M)=\bigvee\{\tau\in R\text{-}\mathbf{tors}\mid M \text{ is }
+  \tau\text{-cotorsionfree}\}.
+\]
+Note that the set over which this join is taken is always nonempty because it
+contains $\xi$. If $M$ is a pseudoprojective left $R$-module, then it is easy
+to see that this torsion theory coincides with the one defined in Example 3.3
+of \cite[Chapter 3]{Golan1986}.
+
+\begin{proposition}\label{prop:7.20}
+If $(0)\to M'\to M\to M''\to(0)$ is an exact sequence of left $R$-modules,
+then
+\[
+  \eta(M')\wedge\eta(M'')\leqslant\eta(M)\leqslant\eta(M'').
+\]
+\end{proposition}
+
+\begin{proof}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$ such that $M$ is
+$\tau$-cotorsionfree, then, by Proposition~\ref{prop:7.2}, $M''$ is also
+$\tau$-cotorsionfree. Thus $\eta(M)\leqslant\eta(M'')$.
+
+Conversely, let $\{\tau_i\mid i\in\Omega\}$ be the set of all torsion
+theories on $R$-$\mathbf{Mod}$ relative to which $M'$ is cotorsionfree and
+let $\{\sigma_j\mid j\in\Lambda\}$ be the set of all torsion theories
+relative to which $M''$ is cotorsionfree. Set
+\[
+  \tau=\bigvee_{i\in\Omega}\bigvee_{j\in\Lambda}(\tau_i\wedge\sigma_j).
+\]
+Then $M$ is $(\tau_i\wedge\sigma_j)$-cotorsionfree for each $i$ and each
+$j$: a $(\tau_i\wedge\sigma_j)$-torsion module is both $\tau_i$-torsion and
+$\sigma_j$-torsion, and the exact sequence
+\[
+  (0)\to\operatorname{Hom}_R(M'',N)\to\operatorname{Hom}_R(M,N)
+  \to\operatorname{Hom}_R(M',N)
+\]
+has zero outer terms. Thus $\tau\leqslant\eta(M)$. We claim that
+$\tau=\eta(M')\wedge\eta(M'')$. Assume not. Then there exists a nonzero left
+$R$-module $N$ which is $[\eta(M')\wedge\eta(M'')]$-torsion and
+$\tau$-torsionfree. Since $N$ is $\eta(M'')$-torsion, there exists an element
+$j$ of $\Lambda$ such that $N$ is not $\sigma_j$-torsionfree. We can replace
+$N$ by its $\sigma_j$-torsion submodule and so, without loss of generality,
+assume that it is $\sigma_j$-torsion. Since $N$ is also
+$\eta(M')$-torsion, there exists an element $i$ of $\Omega$ such that $N$ is
+not $\tau_i$-torsionfree. Again, replacing $N$ by its $\tau_i$-torsion
+submodule, we may assume that $N$ is $(\tau_i\wedge\sigma_j)$-torsion. But
+$(\tau_i\wedge\sigma_j)\leqslant\tau$, yielding a contradiction to the
+assumption that $N$ is $\tau$-torsionfree. Thus
+$\eta(M')\wedge\eta(M'')=\tau\leqslant\eta(M)$.
+\end{proof}
+
+Compare the above result with Proposition 2.13 of \cite[Chapter 2]{Golan1986}.
+
+\begin{corollary}\label{cor:7.21}
+If $M$ and $M'$ are left $R$-modules, then
+$\eta(M\oplus M')=\eta(M)\wedge\eta(M')$.
+\end{corollary}
+
+\begin{proof}
+Apply Proposition~\ref{prop:7.20} to the two split exact sequences
+$(0)\to M\to M\oplus M'\to M'\to(0)$ and
+$(0)\to M'\to M\oplus M'\to M\to(0)$.
+\end{proof}
+
+\begin{corollary}\label{cor:7.22}
+If $\{M_i\mid i\in\Omega\}$ is a set of left $R$-modules, then
+\[
+  \eta\Big(\bigoplus_{i\in\Omega}M_i\Big)
+  \leqslant\bigwedge_{i\in\Omega}\eta(M_i).
+\]
+\end{corollary}
+
+\begin{proof}
+If $M=\bigoplus_i M_i$, then, for each $i$, $M_i$ is a homomorphic image of
+$M$, and so, by Proposition~\ref{prop:7.20}, $\eta(M_i)\geqslant\eta(M)$.
+The desired result is now immediate.
+\end{proof}
+
+\begin{proposition}\label{prop:7.23}
+If $M$ is a simple left $R$-module, then $\eta(M)=\chi(M)$.
+\end{proposition}
+
+\begin{proof}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$ such that $M$ is
+$\tau$-cotorsionfree, then $\operatorname{Hom}_R(M,N)=(0)$ for every
+$\tau$-torsion left $R$-module $N$, and so, in particular, $M$ is
+$\tau$-torsionfree. Thus $\tau\leqslant\chi(M)$, and hence
+$\eta(M)\leqslant\chi(M)$. On the other hand, $\operatorname{Hom}_R(M,N)=0$
+for every $\chi(M)$-torsion left $R$-module $N$ because $M$ is simple, and
+so $M$ is $\chi(M)$-cotorsionfree. Thus $\eta(M)\geqslant\chi(M)$, proving
+equality.
+\end{proof}
+
+\begin{proposition}\label{prop:7.24}
+If $N$ is a small submodule of a left $R$-module $M$, then
+$\eta(M)=\eta(M/N)$.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:7.20} we know that $\eta(M/N)\geqslant\eta(M)$.
+Conversely, let $M/N$ be $\tau$-cotorsionfree for some torsion theory
+$\tau$ on $R$-$\mathbf{Mod}$, and let $W$ be a $\tau$-torsion left
+$R$-module. Take an $R$-homomorphism $\alpha\colon M\to W$ which is not
+zero. Since $N$ is small in $M$, we have $N+\ker(\alpha)\neq M$. Hence
+there exists an element $m\in M\setminus N$ with $m\alpha\notin N\alpha$.
+In particular $N\alpha\neq W$, and so $\alpha$ defines a nonzero map
+$\alpha'\colon M/N\to W/N\alpha$ into a nonzero $\tau$-torsion module.
+This contradicts the $\tau$-cotorsionfreeness of $M/N$. Therefore
+$\operatorname{Hom}_R(M,W)=(0)$ for every $\tau$-torsion module $W$, and
+$M$ is $\tau$-cotorsionfree. Thus $\tau\leqslant\eta(M)$ and so
+$\eta(M/N)\leqslant\eta(M)$.
+\end{proof}
+
+Let $N$ be a submodule of a left $R$-module $M$. A submodule $N'$ of $M$ is
+a \emph{supplement} of $N$ in $M$ if and only if $N+N'=M$ and
+$N+N''\neq M$ for every proper submodule $N''$ of $N'$.
+
+\begin{proposition}\label{prop:7.25}
+Let $N$ be a submodule of a left $R$-module $M$ and suppose that there exist
+submodules $N'$ and $N''$ of $M$ satisfying the following conditions:
+\begin{enumerate}[label=(\arabic*)]
+  \item $N+N'=M$;
+  \item $N\cap N'$ is small in $M$;
+  \item $N''$ is a submodule of $N$ which is a supplement of $N'$ in $M$.
+\end{enumerate}
+Then
+\[
+  \eta(M/N)\wedge\eta(N)=\eta(M)\wedge\eta(N/N'').
+\]
+\end{proposition}
+
+\begin{proof}
+Since $N\cap N'$ is small in $M$, we know by Corollary~\ref{cor:7.21} and
+Proposition~\ref{prop:7.24} that
+\begin{align*}
+  \eta(M)&=\eta\big(M/[N\cap N']\big)\\
+  &=\eta\big(N/[N\cap N']\oplus N'/[N\cap N']\big)\\
+  &=\eta\big(N/[N\cap N']\big)\wedge\eta\big(N'/[N\cap N']\big)\\
+  &=\eta\big([N+N']/N'\big)\wedge\eta\big([N+N']/N\big)\\
+  &=\eta(M/N')\wedge\eta(M/N).
+\end{align*}
+Moreover, $N=N\cap M=N\cap(N'+N'')=(N\cap N')+N''$. If $W$ is a submodule of
+$N''$ satisfying $N=(N\cap N')+W$, then
+$M=N'+N=N'+(N\cap N')+W=N'+W$ and so $W=N''$. Thus $N''$ is a supplement of
+$N\cap N'$ in $N$. As above, we thus obtain
+\[
+  \eta(N)=\eta\big(N/[N\cap N']\big)\wedge\eta(N/N'')
+  =\eta(M/N')\wedge\eta(N/N''),
+\]
+and so
+\[
+  \eta(M)\wedge\eta(N/N'')
+  =\eta(M/N')\wedge\eta(M/N)\wedge\eta(N/N'')
+  =\eta(M/N)\wedge\eta(N).
+\]
+\end{proof}
+
+Conditions on a left $R$-module $M$ which are sufficient for the hypotheses
+of Proposition~\ref{prop:7.25} are considered by Varadarajan [1979a, 1979b].
+In particular, for any finitely generated left $R$-module $M$ and any
+submodule $N$ of $M$ the submodules $N'$ and $N''$ are guaranteed to exist
+when the ring $R$ is left perfect (respectively semiperfect).
+
+A projective left $R$-module is \emph{semiperfect} if and only if each of its
+homomorphic images has a projective cover.
+
+\begin{proposition}\label{prop:7.26}
+A projective left $R$-module $P$ is semiperfect if and only if $J(P)$ is
+small in $P$ and $\eta(P)$ is the meet of torsion theories of the form
+$\chi(M)$, where $M$ is a simple left $R$-module having a projective cover.
+\end{proposition}
+
+\begin{proof}
+If $P$ is a semiperfect projective left $R$-module, then by Theorem 3.3 of
+[Mares, 1963] we know that $J(P)$ is small in $P$ and that there exists a
+family $\{M_i\mid i\in\Omega\}$ of simple left $R$-modules having projective
+covers $P_i\to M_i$ such that $P\cong\bigoplus_i P_i$. If $N$ is a left
+$R$-module satisfying $\operatorname{Hom}_R(P,N)=(0)$, then
+$\operatorname{Hom}_R(P_i,N)=(0)$ for all $i\in\Omega$. Therefore, if $N$ is
+$\eta(P)$-cotorsionfree, it is $\eta(P_i)$-cotorsionfree for all $i$, and
+so by Propositions~\ref{prop:7.23} and \ref{prop:7.24} we have
+$\chi(M_i)=\eta(P_i)\geqslant\eta(P)$, hence
+$\bigwedge_i\chi(M_i)\geqslant\eta(P)$.
+
+Now let $N$ be a left $R$-module which is not $\eta(P)$-torsion. Then there
+exists a nonzero $R$-homomorphism $\alpha\colon P\to N$, and hence there
+exists an index $h$ and a nonzero $R$-homomorphism $\alpha_h\colon P_h\to N$.
+Thus $\ker(\alpha_h)\subseteq J(P_h)$. We obtain a nonzero
+$R$-homomorphism $P_h/\ker(\alpha_h)\to P_h/J(P_h)\cong M_h$. Since
+$P_h/\ker(\alpha_h)$ is isomorphic to a submodule of $N$, this map extends
+to a nonzero $R$-homomorphism from $N$ to $E(M_h)$. Therefore $N$ is not
+$\chi(M_h)$-torsion and so $\bigwedge_i\chi(M_i)\leqslant\eta(P)$, proving
+equality.
+
+Conversely, assume that $J(P)$ is small in $P$ and that
+$\eta(P)=\bigwedge_i\chi(M_i)$, where the $M_i$ are simple left
+$R$-modules having projective covers $P_i\to M_i$. Then
+\[
+  \eta(P)=\bigwedge_i\chi(M_i)=\bigwedge_i\eta(P_i)
+  =\eta\Big(\bigoplus_i P_i\Big).
+\]
+Therefore $P$ is a homomorphic image of $\bigoplus_i P_i$, and so is
+isomorphic to a direct summand of $\bigoplus_i P_i$. By Theorem 5.5 of
+[Mares, 1963], we have $P\cong\bigoplus_j P_j$ for some subset of the
+indices; by Theorem 5.2 there, $P$ is semiperfect.
+\end{proof}
+
+\begin{proposition}\label{prop:7.27}
+If $P$ is a projective left $R$-module having endomorphism ring $S$, then
+the following conditions on a left $R$-module $M$ are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $M$ satisfies the ascending chain condition on
+  $\eta(P)$-cotorsionfree submodules;
+  \item every $\eta(P)$-cotorsionfree submodule of $M$ is finitely
+  generated;
+  \item $\operatorname{Hom}_R(P,M)$ is a noetherian left $S$-module.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Set $I=L_{\eta(P)}(R)$.
+
+$(1)\Rightarrow(2)$. Let $N$ be an $\eta(P)$-cotorsionfree submodule of $M$
+and let $\{N_i\mid i\in\Omega\}$ be the family of all finitely generated
+submodules of $N$. Then $N=\bigcup_iN_i$, so $N=IN=\bigcup_iIN_i$. Since $M$
+satisfies the ascending chain condition on $\eta(P)$-cotorsionfree modules,
+there exists an index $j$ for which $N=IN_j$. Since $IN_j\subseteq N_j$, we
+thus have $N=N_j$.
+
+$(2)\Rightarrow(3)$. Let $W$ be an $S$-submodule of $\operatorname{Hom}_R(P,M)$
+and set $M(W)=\sum\{P\alpha\mid \alpha\in W\}$. By
+Proposition~\ref{prop:7.11}, $M(W)$ is an $\eta(P)$-cotorsionfree submodule
+of $M$, and so by (2) it is finitely generated. Thus there exist elements
+$\alpha_1,\ldots,\alpha_n$ of $W$ such that $M(W)=\sum P\alpha_i$, and so
+there is an $R$-epimorphism $\theta\colon P^n\to M(W)$ satisfying
+$\alpha_i=\lambda_i\theta$ for each $i$, where $\lambda_i\colon P\to P^n$ is
+the canonical embedding into the $i$th component. If
+$\alpha\in\operatorname{Hom}_R(P,M(W))$, then by the projectivity of $P$
+there exists an $R$-homomorphism $\beta\colon P\to P^n$ such that
+$\alpha=\beta\theta$. Let $\pi_i\colon P^n\to P$ be the canonical projection
+onto the $i$th component and, for each $1\leqslant i\leqslant n$, set
+$\beta_i=\beta\pi_i\in S$. Then
+$\sum_i\beta_i\alpha_i=\sum_i\beta\pi_i\lambda_i\theta
+=\beta(\sum_i\pi_i\lambda_i)\theta=\beta\theta=\alpha$. Therefore
+$\operatorname{Hom}_R(P,M(W))\subseteq W$, and so
+$\operatorname{Hom}_R(P,M(W))=W$. If $W^{(1)}\subseteq W^{(2)}\subseteq\cdots$
+is an ascending chain of $S$-submodules of $\operatorname{Hom}_R(P,M)$, then
+we obtain a chain
+$M(W^{(1)})\subseteq M(W^{(2)})\subseteq\cdots$ of $\eta(P)$-cotorsionfree
+submodules of $M$. Then $\bigcup_{j\geqslant1}M(W^{(j)})$ is also
+$\eta(P)$-cotorsionfree by Proposition~\ref{prop:7.2}, since it is a
+homomorphic image of $\bigoplus_jM(W^{(j)})$, and so, by (2), it is finitely
+generated. Therefore there exists a positive integer $k$ satisfying
+$M(W^{(k)})=M(W^{(k+1)})=\cdots$. This implies that
+$W^{(k)}=W^{(k+1)}=\cdots$ and thus that $\operatorname{Hom}_R(P,M)$ is a
+noetherian left $S$-module.
+
+$(3)\Rightarrow(1)$. Let $M_1\subseteq M_2\subseteq\cdots$ be an ascending
+chain of $\eta(P)$-cotorsionfree submodules of $M$. Then by (3) there exists
+an integer $k$ such that $\operatorname{Hom}_R(P,M_i)=
+\operatorname{Hom}_R(P,M_{i+1})$ for all $i\geqslant k$. Hence for all
+$i\geqslant k$ we have
+$M_i=C_{\eta(P)}(M_i)=C_{\eta(P)}(M_{i+1})=M_{i+1}$.
+\end{proof}
+
+\begin{example}\label{ex:7.28}
+[Fisher, 1973] If $P$ is a projective artinian left $R$-module, then it
+satisfies the ascending chain condition on $\eta(P)$-cotorsionfree
+submodules. Such modules need not be noetherian.
+\end{example}
+
+\begin{proposition}\label{prop:7.29}
+If $P$ is a finitely generated projective left $R$-module having
+endomorphism ring $S$, then for any left $R$-module $M$ there exists a
+bijective inclusion-preserving correspondence between $S$-submodules of
+$\operatorname{Hom}_R(P,M)$ and $\eta(P)$-cotorsionfree submodules of $M$
+given by $N\mapsto PN$.
+\end{proposition}
+
+\begin{proof}
+Let $N$ be an $S$-submodule of $\operatorname{Hom}_R(P,M)$. Since $PN$ is a
+submodule of $M$, the result will follow if we can show that
+$\operatorname{Hom}_R(P,PN)=N$ for every $S$-submodule $N$ of
+$\operatorname{Hom}_R(P,M)$. Indeed, we clearly see that
+$N\subseteq\operatorname{Hom}_R(P,PN)$. Conversely, let
+$\alpha\in\operatorname{Hom}_R(P,PN)$. For each element $\beta$ of $N$ let
+$\pi_\beta\colon P^{(N)}\to P$ be the projection onto the $\beta$th
+component. Let $\nu\colon P^{(N)}\to PN$ be the $R$-epimorphism defined by
+$\nu\colon x\mapsto\sum_{\beta\in N}x\pi_\beta\beta$. By projectivity,
+there exists an $R$-homomorphism $\varphi\colon P\to P^{(N)}$ satisfying
+$\alpha=\varphi\nu$. Since $P$ is finitely generated as a left $R$-module,
+there exists a finite subset $A$ of $N$ such that $p\varphi\pi_\beta=0$ for
+all $p\in P$ and all $\beta\in N\setminus A$. Therefore for $p\in P$ we have
+\[
+  p\alpha=p\varphi\nu=\sum_{\beta\in A}(p\varphi\pi_\beta)\beta
+  =p\Big[\sum_{\beta\in A}(\varphi\pi_\beta)\beta\Big],
+\]
+and so $\alpha=\sum_{\beta\in A}(\varphi\pi_\beta)\beta$. Since
+$\varphi\pi_\beta\in S$ and $\beta\in N$, the result follows.
+\end{proof}
+
+\begin{corollary}\label{cor:7.30}
+If $P$ is a finitely generated projective left $R$-module having
+endomorphism ring $S$, then the following conditions on a left $R$-module
+$M$ are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $M$ satisfies the descending chain condition on
+  $\eta(P)$-cotorsionfree submodules;
+  \item $\operatorname{Hom}_R(P,M)$ is an artinian left $S$-module.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+This is a direct consequence of Proposition~\ref{prop:7.29}.
+\end{proof}
+
+\begin{proposition}\label{prop:7.31}
+If $E$ is an injective left $R$-module satisfying the condition that
+$\operatorname{soc}(E)$ is large in $E$ and has a projective cover
+$\mu\colon P\to\operatorname{soc}(E)$, then $\eta(P)=\chi(E)$.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:7.11}, $\operatorname{soc}(E)$ is
+$\eta(P)$-cotorsionfree. If $N$ is a nonzero submodule of $E$, then
+$N\cap\operatorname{soc}(E)\neq(0)$ and so $\operatorname{soc}(N)\neq(0)$.
+Thus $C_{\eta(P)}(N)\neq(0)$. By Proposition~\ref{prop:7.10}, this implies
+that $E$ is $\eta(P)$-torsionfree and so $\chi(E)\geqslant\eta(P)$.
+
+Now let $M'$ be a left $R$-module which is not $\eta(P)$-torsion. Then
+there exists a nonzero $R$-homomorphism from $P$ to $M'$, and so there
+exists a proper submodule $N$ of $P$ such that $P/N$ is isomorphic to a
+nonzero submodule of $M'$. Since $\ker(\mu)$ is small in $P$,
+$N'=N+\ker(\mu)$ is also a proper submodule of $P$, and so $P/N'$ is a
+nonzero homomorphic image of $\operatorname{soc}(E)$. Since
+$\operatorname{soc}(E)$ is completely reducible, it contains an isomorphic
+copy of each of its homomorphic images, and hence $P/N'$ is isomorphic to a
+submodule of $\operatorname{soc}(E)$. Therefore we have a nonzero
+$R$-homomorphism from $P/N$ to $\operatorname{soc}(E)$ which, by injectivity
+of $E$, extends to a nonzero $R$-homomorphism from $M'$ to $E$. Thus $M'$ is
+not $\chi(E)$-torsion. This proves that $\chi(E)\leqslant\eta(P)$, and so we
+have equality.
+\end{proof}
+
+\begin{corollary}\label{cor:7.32}
+If $R$ is a semiperfect ring, then every cohereditary torsion theory on
+$R$-$\mathbf{Mod}$ is jansian.
+\end{corollary}
+
+\begin{proof}
+Since $R$ is semiperfect, $R$-simp is finite. Let $M_1,\ldots,M_n$ be a
+complete set of representatives of the isomorphism classes of
+$\tau$-torsionfree simple left $R$-modules, and let
+$E=E(M_1\oplus\cdots\oplus M_n)$. By Proposition~\ref{prop:7.31}, $\chi(E)$ equals $\eta(P)$ for a
+projective left $R$-module $P$ with a projective cover $P\to\operatorname{soc}(E)$, and hence $\chi(E)$ is jansian. It suffices to show
+that $\chi(E)=\tau$. Indeed, it is clearly a specialization of $\tau$? No:
+$\chi(E)$ is a generalization of $\tau$ since $E$ is $\tau$-torsionfree:
+\[
+  \tau\leqslant\chi(E).
+\]
+Conversely, if $M$ is a $\tau$-torsionfree left $R$-module and $m$ is a
+nonzero element of $M$, then $Rm$ has a simple homomorphic image which, by
+coheredity, must also be $\tau$-torsionfree. Thus there exists a nonzero
+$R$-homomorphism from $Rm$ to $E$ which can be extended to an
+$R$-homomorphism $\alpha$ from $M$ to $E$ satisfying $m\alpha\neq0$. This
+shows that $M$ must be $\chi(E)$-torsionfree, proving that
+$\tau\geqslant\chi(E)$ and hence equality.
+\end{proof}
+
+\section{Exercises}\label{sec:7.4}
+
+\begin{exercise}
+Let $R$ be a left perfect ring and let $\mathcal{S}$ be a nonempty class of
+left $R$-modules closed under taking submodules and homomorphic images. Show
+that a left $R$-module $N$ is $\xi(\mathcal{S})$-cotorsionfree if and only if
+$\operatorname{Hom}_R(N,M)=(0)$ for every member $M$ of $\mathcal{S}$.
+\end{exercise}
+
+\begin{exercise}[Ramamurthi and Rutter, 1976]
+Let $\tau$ be a pseudojansian torsion theory on $R$-$\mathbf{Mod}$. Show that
+$C_\tau(-)$ commutes with direct products if and only if $C_\tau(R)$ is a
+finitely generated right ideal of $R$.
+\end{exercise}
+
+\begin{exercise}[J\o ndrup and Trosborg, 1974]
+Let $I$ be an ideal of $R$ such that $R/I$ is a flat left $R$-module. Show
+that $I$ is the trace of a projective left $R$-module.
+\end{exercise}
+
+\begin{exercise}[Rutter, 1972]
+Let $R$ be a semiperfect ring and let $\tau$ be a torsion theory on
+$R$-$\mathbf{Mod}$. Show that $\tau$ is cohereditary if and only if it is
+jansian and $L_\tau(R)=Re$ for some idempotent element $e$ of $R$.
+\end{exercise}
+
+\begin{exercise}[Sandomierski, 1972a]
+Let $P$ be a finitely generated projective left $R$-module having
+endomorphism ring $S$. Show that an $\eta(P)$-cotorsionfree left $R$-module
+$M$ is finitely generated if and only if $\operatorname{Hom}_R(P,M)$ is a
+finitely generated $S$-module.
+\end{exercise}
+
+\begin{exercise}[Silver, 1967]
+Let $R$ be a left noetherian ring and let $\tau$ be a jansian torsion
+theory of the form $\eta(P)$ for some finitely generated projective left
+$R$-module $P$. Show that the following conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $W(\tau)$ is a projective left $R$-module;
+  \item if $P'$ is a finitely generated projective left $R$-module having
+  endomorphism ring $S$ and satisfying $\eta(P')=\tau$, then $P'$ is a
+  finitely generated left $S$-module.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[N\u ast\u asescu, 1979]
+Let $P$ be a projective left $R$-module satisfying the descending chain
+condition on $\eta(P)$-cotorsionfree submodules and having endomorphism ring
+$S$. If $M$ is a left $R$-module satisfying the descending chain condition
+on $\eta(P)$-cotorsionfree modules, show that
+\begin{enumerate}[label=(\arabic*)]
+  \item $M$ satisfies the ascending chain condition on
+  $\eta(P)$-cotorsionfree modules;
+  \item $M$ is finitely generated;
+  \item the ring $S$ is left artinian.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[N\u ast\u asescu, 1979]
+Let $P$ be a projective left $R$-module satisfying the ascending
+(respectively descending) chain condition on $\eta(P)$-cotorsionfree left
+$R$-modules. Show that $R$ satisfies the ascending (respectively descending)
+chain condition on $\eta(P)$-left ideals if and only if $L_{\eta(P)}(R)$ is
+finitely generated.
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\textbf{7.1.} The proof is a direct check from the definitions. The left
+perfect hypothesis ensures that every module has a projective cover, and the
+closure properties of the class $\mathcal{S}$ let one reduce maps to
+projective modules.
+
+\textbf{7.3.} Since $R/I$ is flat, the exact sequence
+$0\to I\to R\to R/I\to0$ has the property that any map from $I$ to a
+torsion module extends; the trace of $I$ as a left module then computes the
+torsion radical of the induced torsion theory.
+
+\textbf{7.5.} Using Proposition~\ref{prop:7.29}, $M$ is finitely generated
+exactly when $M=PN$ for a finitely generated $S$-submodule $N$ of
+$\operatorname{Hom}_R(P,M)$, and the latter is equivalent to
+$\operatorname{Hom}_R(P,M)$ being finitely generated over $S$.
+
+\textbf{7.8.} Apply the ascending chain condition to the family of
+$\eta(P)$-left ideals $I\cap L_{\eta(P)}(R)$; finite generation of
+$L_{\eta(P)}(R)$ gives the converse by the usual noetherian argument.

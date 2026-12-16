@@ -1,0 +1,622 @@
+\chapter{The relative socle}
+\label{chap:25}
+
+This chapter studies the analogue of the socle for a torsion theory
+$\tau$.  We replace simple submodules by $\tau$-simple submodules and
+take the $\tau$-purification.  We follow Golan \cite[Chapter 25]{Golan1986}.
+
+\section{The relative presocle}
+\label{sec:25.1}
+
+Let $\tau$ be a torsion theory on $R$-mod.  For any left $R$-module $M$,
+define the \emph{$\tau$-presocle} of $M$, denoted
+$\tau\text{-}\operatorname{presoc}(M)$, to be the sum of all
+$\tau$-simple submodules of $M$.  By convention, the sum of an empty set
+of modules is $(0)$.  By Proposition 14.4 of
+\cite[Chapter 14]{Golan1986}, $\tau\text{-}\operatorname{presoc}(M)$ is
+the sum of all $\tau$-pure $\tau$-simple submodules of $M$.  Clearly
+\[
+  \tau\text{-}\operatorname{presoc}(M)
+    \subseteq\tau\text{-}\operatorname{ssoc}(M)
+\]
+for every $\tau$-torsionfree left $R$-module $M$.  By Proposition 16.5 of
+\cite[Chapter 16]{Golan1986}, we also have
+\[
+  \tau\text{-}\operatorname{presoc}(M)\neq(0)
+  \quad\Longleftrightarrow\quad
+  \tau\text{-}\operatorname{ssoc}(M)\neq(0).
+\]
+
+\begin{proposition}[Golan 25.1]\label{prop:25.1}
+Let $\tau$ be a torsion theory on $R$-mod and let $E$ be a member of
+$\tau$ having endomorphism ring $S$.  Then
+\[
+  \tau\text{-}\operatorname{presoc}(E)=\operatorname{soc}(E_S).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $x$ be an element of $E$ and put $I=(0:xS)$.  Then
+\[
+  \operatorname{Hom}_R(Rx,E)
+    =\operatorname{Hom}_R(R/I,E)
+    \cong\{y\in E\mid Iy=(0)\}
+    =xS.
+\]
+By Proposition 14.19 of \cite[Chapter 14]{Golan1986}, $xS$ is simple as
+a right $S$-module if and only if $Rx$ is $\tau$-simple.  The result
+follows immediately.
+\end{proof}
+
+\lean{TorsionBook.Chapter25.presocle}
+\leancaption{Lean definition: the presocle as the sum of simple submodules}
+\begin{leancode}
+-- Lean definition: the presocle as the sum of simple submodules.
+import Mathlib.RingTheory.SimpleModule.Basic
+
+noncomputable section
+
+namespace TorsionBook.Chapter25
+
+universe u v w
+
+/-- The presocle of a module is the sum of all its simple submodules. -/
+def presocle (R : Type u) [Ring R] (M : Type v) [AddCommGroup M]
+    [Module R M] : Submodule R M :=
+  sSup {S : Submodule R M | IsSimpleModule R S}
+
+end TorsionBook.Chapter25
+\end{leancode}
+
+\begin{proposition}[Golan 25.2]\label{prop:25.2}
+If $\{M_i\mid i\in\Omega\}$ is a set of $\tau$-torsionfree left
+$R$-modules, then
+\[
+  \tau\text{-}\operatorname{presoc}\Bigl(\bigoplus_{i\in\Omega}M_i\Bigr)
+    =\bigoplus_{i\in\Omega}\tau\text{-}\operatorname{presoc}(M_i).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $M=\bigoplus_{i\in\Omega}M_i$.  Clearly
+\[
+  \bigoplus_{i\in\Omega}\tau\text{-}\operatorname{presoc}(M_i)
+    \subseteq\tau\text{-}\operatorname{presoc}(M).
+\]
+Conversely, let $N$ be a $\tau$-cocritical submodule of $M$.  First
+assume that there is $h\in\Omega$ with $N\cap M_h\neq(0)$, and let $v$
+be the canonical projection of $M$ onto $\bigoplus_{j\neq h}M_j$.  Then
+$Nv$ is $\tau$-torsion since $N$ is $\tau$-cocritical, and
+$\tau$-torsionfree since each $M_j$ is $\tau$-torsionfree.  Therefore
+$Nv=(0)$, so $N\subseteq M_h$, proving that
+$N\subseteq\tau\text{-}\operatorname{presoc}(M_h)$.
+
+If $N\cap M_i=(0)$ for every $i\in\Omega$ and $\pi_i$ is the projection
+of $M$ onto $M_i$, then $N\pi_i\cong N$ for each $i\in\Omega$, so
+\[
+  N\subseteq\bigoplus_{i\in\Omega}N\pi_i
+    \subseteq\bigoplus_{i\in\Omega}\tau\text{-}\operatorname{presoc}(M_i).
+\]
+Thus we have the desired equality.
+\end{proof}
+
+\begin{proposition}[Golan 25.3]\label{prop:25.3}
+Let $\tau$ be a torsion theory on $R$-mod such that $R$ is
+$\tau$-artinian.  Then
+\[
+  \tau\text{-}\operatorname{presoc}(E)
+    =\tau\text{-}\operatorname{ssoc}(E)
+\]
+for any $\tau$-torsionfree injective left $R$-module $E$.
+\end{proposition}
+
+\begin{proof}
+By Proposition 21.14 of \cite[Chapter 21]{Golan1986}, $R$ is also
+$\tau$-noetherian, so by Proposition 20.17 of
+\cite[Chapter 20]{Golan1986}, we can write
+\[
+  E=\bigoplus_{i\in\Omega}E_i,
+\]
+where the $E_i$ are indecomposable injective left $R$-modules.  By
+Corollary 24.16 of \cite[Chapter 24]{Golan1986},
+\[
+  \tau\text{-}\operatorname{ssoc}(E)
+    =\bigoplus_{i\in\Omega}\tau\text{-}\operatorname{ssoc}(E_i).
+\]
+Each $E_i$ is indecomposable and hence uniform, so every
+$\tau$-semicocritical submodule of $E_i$ is $\tau$-cocritical.  Thus
+\[
+  \tau\text{-}\operatorname{presoc}(E_i)
+    =\tau\text{-}\operatorname{ssoc}(E_i)
+\]
+for every $i$.  The result now follows from Proposition~\ref{prop:25.2}.
+\end{proof}
+
+\begin{corollary}[Golan 25.4]\label{cor:25.4}
+Let $\tau$ be a torsion theory on $R$-mod such that $R$ is
+$\tau$-artinian.  If $M$ is a $\tau$-torsionfree left $R$-module, then
+\[
+  \tau\text{-}\operatorname{ssoc}(M)
+    =M\cap\tau\text{-}\operatorname{presoc}(E(M)).
+\]
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{prop:25.3} and Proposition 16.13 of
+\cite[Chapter 16]{Golan1986},
+\[
+  \tau\text{-}\operatorname{ssoc}(M)
+    =M\cap\tau\text{-}\operatorname{ssoc}(E(M))
+    =M\cap\tau\text{-}\operatorname{presoc}(E(M)).
+\]
+\end{proof}
+
+We define the \emph{$\tau$-socle} of $M$, denoted
+$\tau\text{-}\operatorname{soc}(M)$, to be the $\tau$-purification of
+$\tau\text{-}\operatorname{presoc}(M)$ in $M$.  Note that
+\[
+  T_{\tau}(M)
+    \subseteq\tau\text{-}\operatorname{presoc}(M)
+    \subseteq\tau\text{-}\operatorname{soc}(M)
+\]
+for every left $R$-module $M$.
+
+\begin{example}[Golan 25.5]\label{ex:25.5}
+If $R$ is a left noetherian ring and $\tau$ is a torsion theory on
+$R$-mod, then
+\[
+  \tau\text{-}\operatorname{soc}(M)
+    =\tau\text{-}\operatorname{ssoc}(M)
+\]
+for every $\tau$-torsionfree left $R$-module $M$.  In a left noetherian
+ring, the $\tau$-presocle is already $\tau$-pure, so its
+$\tau$-purification is itself; this combines with
+Corollary~\ref{cor:25.4} and the description of the relative socle.
+\end{example}
+
+\begin{proposition}[Golan 25.6]\label{prop:25.6}
+If $\tau$ is a torsion theory on $R$-mod, then
+$\tau\text{-}\operatorname{soc}(-)$ is an idempotent subfunctor of the
+identity functor on $R$-mod.
+\end{proposition}
+
+\begin{proof}
+Let $\alpha\colon M\to N$ be an $R$-homomorphism of left $R$-modules.
+If $M'$ is a $\tau$-simple submodule of $M$, then $M'\alpha$ is also
+$\tau$-simple, so it is a submodule of $\tau\text{-}\operatorname{soc}(N)$.
+Thus
+\[
+  [\tau\text{-}\operatorname{presoc}(M)]\alpha
+    \subseteq\tau\text{-}\operatorname{soc}(N).
+\]
+Hence $\alpha$ induces a canonical $R$-homomorphism
+\[
+  \alpha'\colon M/[\tau\text{-}\operatorname{presoc}(M)]
+    \to N/[\tau\text{-}\operatorname{soc}(N)],
+  \qquad
+  m+[\tau\text{-}\operatorname{presoc}(M)]
+    \mapsto m\alpha+[\tau\text{-}\operatorname{soc}(N)].
+\]
+Since $\tau\text{-}\operatorname{presoc}(M)$ is $\tau$-dense in
+$\tau\text{-}\operatorname{soc}(M)$ and
+$\tau\text{-}\operatorname{soc}(N)$ is $\tau$-pure in $N$, the module
+\[
+  [\tau\text{-}\operatorname{soc}(M)]/
+  [\tau\text{-}\operatorname{presoc}(M)]
+\]
+is contained in the kernel of $\alpha'$.  Therefore
+\[
+  [\tau\text{-}\operatorname{soc}(M)]\alpha
+    \subseteq\tau\text{-}\operatorname{soc}(N).
+\]
+Thus $\tau\text{-}\operatorname{soc}(-)$ is a subfunctor of the identity
+functor on $R$-mod.
+
+Let $M$ be a left $R$-module and put
+$M'=\tau\text{-}\operatorname{soc}(M)$.  Since every $\tau$-simple
+submodule of $M$ is contained in $M'$, we have
+\[
+  \tau\text{-}\operatorname{presoc}(M)
+    =\tau\text{-}\operatorname{presoc}(M').
+\]
+Hence
+\[
+\begin{gathered}
+  \tau\text{-}\operatorname{soc}(M')/
+    \tau\text{-}\operatorname{presoc}(M')
+    =T_{\tau}\bigl(M'/\tau\text{-}\operatorname{presoc}(M')\bigr)\\
+  =T_{\tau}\bigl(M'/\tau\text{-}\operatorname{presoc}(M)\bigr)
+    =M'/\tau\text{-}\operatorname{presoc}(M)\\
+  =M'/\tau\text{-}\operatorname{presoc}(M').
+\end{gathered}
+\]
+Thus $\tau\text{-}\operatorname{soc}(M')=M'$, which proves idempotence.
+\end{proof}
+
+\lean{TorsionBook.Chapter25.map_presocle_le}
+\leancaption{Lean proof of Proposition~\ref{prop:25.6} (presocle functoriality, ordinary case)}
+\begin{leancode}
+-- Lean proof of Proposition 25.6 (presocle functoriality, ordinary case).
+import Mathlib.RingTheory.SimpleModule.Basic
+
+noncomputable section
+
+namespace TorsionBook.Chapter25
+
+universe u v w
+
+/-- The presocle of a module is the sum of all its simple submodules. -/
+def presocle (R : Type u) [Ring R] (M : Type v) [AddCommGroup M]
+    [Module R M] : Submodule R M :=
+  sSup {S : Submodule R M | IsSimpleModule R S}
+
+/-- A linear map sends the presocle into the presocle. -/
+theorem map_presocle_le {R : Type u} [Ring R] {M : Type v} [AddCommGroup M]
+    [Module R M] {N : Type w} [AddCommGroup N] [Module R N] (f : M →ₗ[R] N) :
+    (presocle R M).map f ≤ presocle R N := by
+  rw [Submodule.map_le_iff_le_comap]
+  unfold presocle
+  apply sSup_le
+  intro S hS x hx
+  haveI : IsSimpleModule R S := hS
+  rw [Submodule.mem_comap]
+  have hcases := LinearMap.injective_or_eq_zero (f.comp S.subtype)
+  rcases hcases with hinj | hzero
+  · let g : S →ₗ[R] N := f.comp S.subtype
+    have hrange_simple : IsSimpleModule R g.range := by
+      have e : g.range ≃ₗ[R] S := (LinearEquiv.ofInjective g hinj).symm
+      exact IsSimpleModule.congr e
+    have hle : g.range ≤ sSup {S : Submodule R N | IsSimpleModule R S} :=
+      le_sSup hrange_simple
+    exact hle ⟨⟨x, hx⟩, rfl⟩
+  · have hfx : f x = 0 := by
+      have hx' : (f.comp S.subtype) ⟨x, hx⟩ = 0 :=
+        LinearMap.congr_fun hzero ⟨x, hx⟩
+      simpa [LinearMap.comp_apply] using hx'
+    rw [hfx]
+    exact Submodule.zero_mem _
+
+end TorsionBook.Chapter25
+\end{leancode}
+
+\begin{proposition}[Golan 25.7]\label{prop:25.7}
+Let $\tau$ be a torsion theory on $R$-mod.  If $M$ is a
+$\tau$-torsionfree left $R$-module, then there exists a maximal
+independent family $\{M_i\mid i\in\Omega\}$ of $\tau$-cocritical
+submodules of $M$ such that $\tau\text{-}\operatorname{soc}(M)$ is the
+$\tau$-purification of $\bigoplus_{i\in\Omega}M_i$ in $M$.
+\end{proposition}
+
+\begin{proof}
+This is a direct consequence of Proposition 14.10 of
+\cite[Chapter 14]{Golan1986}: take a maximal independent family of
+$\tau$-cocritical submodules and use the fact that the sum of all
+$\tau$-simple submodules of $M$ is the sum of these submodules and their
+images.
+\end{proof}
+
+A left $R$-module $M$ is \emph{$\tau$-socular} when
+$M=\tau\text{-}\operatorname{soc}(M)$.
+
+\begin{proposition}[Golan 25.8]\label{prop:25.8}
+A left $R$-module $M$ is $\chi(M)$-socular if and only if it is
+$\tau$-socular for some torsion theory $\tau\leq\chi(M)$.
+\end{proposition}
+
+\begin{proof}
+Assume that $M$ is $\tau$-socular for some $\tau\leq\chi(M)$.  Then
+$N=\tau\text{-}\operatorname{presoc}(M)$ is $\tau$-dense in $M$, and
+hence is $\chi(M)$-dense in $M$.  Moreover, if $N=\sum N_j$, where each
+$N_j$ is $\tau$-simple, then each $N_j$ is $\chi(M)$-torsionfree.  If
+$W_j$ is a nonzero submodule of $N_j$, then $N_j/W_j$ is $\tau$-torsion
+and so is $\chi(M)$-torsion.  Thus each $N_j$ is
+$\chi(M)$-cocritical.  This proves that
+$N\subseteq\chi(M)\text{-}\operatorname{presoc}(M)$.  Therefore
+$\chi(M)\text{-}\operatorname{presoc}(M)$ is $\chi(M)$-dense in $M$,
+proving that $M$ is $\chi(M)$-socular.  The reverse implication is
+immediate, taking $\tau=\chi(M)$.
+\end{proof}
+
+\begin{proposition}[Golan 25.9]\label{prop:25.9}
+Let $\tau$ be a pure inductive torsion theory on $R$-mod and let $M$ be
+a left $R$-module satisfying the condition that for any $\tau$-pure
+submodule $N_1$ of $M$ there exists a $\tau$-pure submodule $N_2$ of $M$
+such that $N_1\cap N_2=(0)$ and $N_1\oplus N_2$ is $\tau$-dense in $M$.
+Then $M$ is $\tau$-socular.
+\end{proposition}
+
+\begin{proof}
+Denote the $\tau$-purification of a submodule $Y$ of $M$ in $M$ by
+$Y'$.  Since $T_{\tau}(M)\subseteq\tau\text{-}\operatorname{soc}(M)$, we
+may replace $M$ by $U_{\tau}(M)$ and assume that $M$ is
+$\tau$-torsionfree.  By hypothesis, there exists a $\tau$-pure
+submodule $N$ of $M$ such that
+$\tau\text{-}\operatorname{soc}(M)\oplus N$ is $\tau$-dense in $M$.  If
+we show that $N=(0)$, then $\tau\text{-}\operatorname{soc}(M)$ is both
+$\tau$-dense and $\tau$-pure in $M$, which forces it to equal $M$.
+
+Assume for a contradiction that there is a nonzero element $x$ of $N$,
+and let $M_1$ be the $\tau$-purification of $Rx$ in $M$.  Since $\tau$
+is pure inductive, the set of all $\tau$-pure submodules of $M_1$ not
+containing $x$ has a maximal element $W_1$; this set is nonempty because
+$(0)$ belongs to it.  Then $M_1/W_1$ is $\tau$-cocritical: if $Y$ is a
+$\tau$-pure submodule of $M_1$ properly containing $W_1$, then $Y$
+contains $Rx$ and so is $\tau$-dense in $M_1$; hence $Y=M_1$.
+
+By hypothesis, there exists a $\tau$-pure submodule $W_2$ of $M$ such
+that $W_1\cap W_2=(0)$ and $W_1\oplus W_2$ is $\tau$-dense in $M$.  By
+Proposition 6.11 of \cite[Chapter 6]{Golan1986},
+\[
+  M_1=M_1'\cap M
+    =M_1\cap[W_1\oplus W_2]'
+    =[W_1\oplus(M_1\cap W_2)]',
+\]
+so $W_1\oplus(M_1\cap W_2)$ is $\tau$-dense in $M_1$.  Moreover,
+$M_1\cap W_2$ is isomorphic to a submodule of $M_1/W_1$ and so is
+$\tau$-cocritical.  Thus $M_1\cap W_2$ is a $\tau$-cocritical submodule
+of $M_1$ and hence of $N$.  But this implies that
+$N\cap\tau\text{-}\operatorname{soc}(M)$ is nonzero, a contradiction.
+Thus $N=(0)$, as desired.
+\end{proof}
+
+\begin{proposition}[Golan 25.10]\label{prop:25.10}
+For a torsion theory $\tau$ on $R$-mod and a left $R$-module $M$, the
+following conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $M$ is $\tau$-socular;
+  \item (i) $\mathcal{P}_{\tau}(M)$ is a complemented lattice, and
+        (ii) any $\tau$-pure submodule of $M$ that is not $\tau$-torsion
+        contains a $\tau$-simple submodule;
+  \item for any proper $\tau$-pure submodule $N$ of $M$ there exists a
+        $\tau$-simple submodule $K$ of $M$ satisfying
+        $N\cap K=T_{\tau}(K)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$(1)\Rightarrow(2)$:  Let
+$\tau\text{-}\operatorname{presoc}(M)=\sum_{i\in\Omega}N_i$, where each
+$N_i$ is a $\tau$-simple $\tau$-pure submodule of $M$.  For each subset
+$\Lambda$ of $\Omega$, set
+\[
+  M_\Lambda=\sum_{i\in\Lambda}N_i,
+\]
+with the convention $M_\varnothing=T_{\tau}(M)$.  Let $N$ be a
+$\tau$-pure submodule of $M$.  We want to find a complement for $N$ in
+$\mathcal{P}_{\tau}(M)$.  If $N=T_{\tau}(M)$, then $M$ itself is a
+complement.  Thus assume $N\neq T_{\tau}(M)$.
+
+Consider the family of all subsets $\Lambda$ of $\Omega$ satisfying
+\[
+  T_{\tau}(M)=N\cap M_\Lambda',
+\]
+where $M_\Lambda'$ is the $\tau$-purification of $M_\Lambda$ in $M$.
+This family is nonempty because $\varnothing$ belongs to it.  If
+$\{\Lambda(i)\}$ is a chain of such sets, let
+$\Lambda=\bigcup\Lambda(i)$.  We claim that
+$T_{\tau}(M)=N\cap M_\Lambda'$.  Indeed, $T_{\tau}(M)\subseteq
+N\cap M_\Lambda'$ because both $N$ and $M_\Lambda'$ are $\tau$-pure in
+$M$.  Conversely, let $x\in N\cap M_\Lambda'$ and put
+$I=(M_\Lambda:x)$.  Then $I$ is $\tau$-dense in $R$.  If $r\in I$, then
+$rx\in M_\Lambda$, so there is a finite subset $\Gamma$ of $\Lambda$
+with $rx\in M_\Gamma$.  In particular, there is an index $i$ such that
+$\Gamma\subseteq\Lambda(i)$, so
+$rx\in N\cap M_{\Lambda(i)}'=T_{\tau}(M)$.  Thus $Ix\subseteq T_{\tau}(M)$;
+since $U_{\tau}(M)$ is $\tau$-torsionfree, this implies
+$x\in T_{\tau}(M)$.  This proves the claim.  By Zorn's Lemma, the family
+of subsets of $\Omega$ under consideration has a maximal element
+$\Gamma$.
+
+We claim that $M_\Gamma'$ is a complement of $N$ in
+$\mathcal{P}_{\tau}(M)$.  We already know
+$N\cap M_\Gamma'=T_{\tau}(M)$, so it remains to show that
+$N+M_\Gamma'$ is $\tau$-dense in $M$.  Suppose not.  Then
+$\tau\text{-}\operatorname{presoc}(M)\not\subseteq N+M_\Gamma'$, so
+there is an index $i\in\Omega$ with $N_i\not\subseteq N+M_\Gamma'$.
+By Proposition 14.13 of \cite[Chapter 14]{Golan1986}, the intersection
+of $N_i$ with any $\tau$-pure submodule of $M$ equals
+$T_{\tau}(N_i)$, and $T_{\tau}(N_i)=T_{\tau}(M)$ by the $\tau$-purity
+of $N_i$ in $M$.  Hence
+\[
+  N_i\cap(N+M_\Gamma')=T_{\tau}(N_i)=T_{\tau}(M).
+\]
+Let $\Delta=\Gamma\cup\{i\}$.  Then
+$T_{\tau}(M)\subseteq N\cap M_\Delta'$.  Let
+$x\in N\cap M_\Delta'$ and put $I=(M_\Delta:x)$.  Then $I$ is a
+$\tau$-dense left ideal of $R$.  If $r\in I$, then $rx\in M_\Delta$,
+so $rx=x_i+y$ for some $x_i\in N_i$ and $y\in M_\Gamma$.  In
+particular,
+\[
+  x_i=rx-y\in N_i\cap(N+M_\Gamma')=T_{\tau}(M)\subseteq M_\Gamma.
+\]
+Thus $rx\in M_\Gamma$, hence $rx\in N\cap M_\Gamma=T_{\tau}(M)$.  As
+before, this proves $x\in T_{\tau}(M)$ and hence
+$N\cap M_\Delta'=T_{\tau}(M)$, contradicting the maximality of
+$\Gamma$.  Therefore $N+M_\Gamma'$ is $\tau$-dense in $M$, establishing
+(2i).
+
+Now let $N$ be a $\tau$-pure submodule of $M$ that is not
+$\tau$-torsion.  By (i), there exists a $\tau$-pure submodule $W$ of $M$
+satisfying $N\cap W=T_{\tau}(M)$ such that $N+W$ is $\tau$-dense in $M$.
+If $N_i\subseteq W$ for every $i\in\Omega$, then $M\subseteq W$ and
+$N=T_{\tau}(M)$, contradicting the choice of $N$.  Thus there is
+$i\in\Omega$ such that $N_i\cap W=T_{\tau}(M)$.  Then
+\[
+  [N_i+W]/W\cong U_{\tau}(N_i)
+\]
+is a $\tau$-cocritical $\tau$-pure submodule of $M/W$, and
+$(0)\neq[N\cap(N_i+W)]/W$ is a $\tau$-cocritical submodule of $N/W$.
+This suffices to show that $N\cap(N_i+W)$ is a $\tau$-simple submodule
+of $N$.
+
+$(2)\Rightarrow(3)$:  Let $N$ be a proper $\tau$-pure submodule of $M$.
+By (2i), there exists a $\tau$-pure submodule $W$ of $N$ such that
+$N\cap W=T_{\tau}(M)$ and $N+W$ is $\tau$-dense in $M$.  Moreover, $W$
+is not $\tau$-torsion; if it were, it would be a submodule of $N$, a
+contradiction.  By (2ii), $W$ has a $\tau$-simple submodule $K$.  Then
+$K\cap N\subseteq W\cap N=T_{\tau}(M)$, so
+\[
+  T_{\tau}(K)\subseteq K\cap N\subseteq K\cap T_{\tau}(M)=T_{\tau}(K),
+\]
+which proves (3).
+
+$(3)\Rightarrow(1)$:  If $M$ is not $\tau$-socular, then there exists a
+$\tau$-simple submodule $K$ of $M$ satisfying
+$K\cap\tau\text{-}\operatorname{soc}(M)=T_{\tau}(K)$.  But
+$K\subseteq\tau\text{-}\operatorname{presoc}(M)
+\subseteq\tau\text{-}\operatorname{soc}(M)$, so
+$K=T_{\tau}(K)$, a contradiction.
+\end{proof}
+
+\begin{proposition}[Golan 25.11]\label{prop:25.11}
+For a torsion theory $\tau$ on $R$-mod the following conditions are
+equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item $R$ is $\tau$-socular;
+  \item every left $R$-module is $\tau$-socular;
+  \item every absolutely $\tau$-pure left $R$-module is $\tau$-socular.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Clearly (2) implies (1) and (3).
+
+$(1)\Rightarrow(2)$:  Assume (1), and let
+$\{K_i\mid i\in\Omega\}$ be the set of all $\tau$-simple left ideals of
+$R$.  Then $\tau\text{-}\operatorname{presoc}(R)=\sum_{i\in\Omega}K_i$
+is $\tau$-dense in $R$.  Let $M$ be a left $R$-module.  If $M$ is
+$\tau$-torsion, then it is surely $\tau$-socular, so assume $M$ is not
+$\tau$-torsion.  Let $N$ be a proper $\tau$-pure submodule of $M$ and
+let $x\in M\setminus N$.  Then $(N:x)$ is not $\tau$-dense in $M$, so
+there is $i\in\Omega$ such that $K_i\not\subseteq(N:x)$.  In other
+words, $K_ix\not\subseteq N$.  In particular, $K_ix$ is not
+$\tau$-torsion and so must be isomorphic to $K_i$.  Thus $K_ix$ is
+$\tau$-simple.  If $Y=K_ix\cap N$ is nonzero, then $K_ix/Y$ is
+$\tau$-torsion; but it is isomorphic to the $\tau$-torsionfree module
+$[K_ix+N]/N$, a contradiction.  Hence $K_ix\cap N=(0)$.  By
+Proposition~\ref{prop:25.10}, $M$ is $\tau$-socular.
+
+$(3)\Rightarrow(2)$:  Let $M$ be a left $R$-module.  If $M$ is
+$\tau$-torsion, then it is $\tau$-socular.  So assume $M$ is not
+$\tau$-torsion.  Since
+$T_{\tau}(M)\subseteq\tau\text{-}\operatorname{presoc}(M)$, $M$ is
+$\tau$-socular if and only if $U_{\tau}(M)$ is; hence we may assume $M$
+is $\tau$-torsionfree.  Then $E_{\tau}(M)$ is absolutely $\tau$-pure.
+If $N$ is a $\tau$-pure submodule of $M$, then $E_{\tau}(N)$ is
+$\tau$-pure in $E_{\tau}(M)$; by Proposition~\ref{prop:25.10} and (3),
+there is a $\tau$-simple submodule $K$ of $E_{\tau}(M)$ satisfying
+\[
+  E_{\tau}(N)\cap K=T_{\tau}(K).
+\]
+Then $K'=K\cap N$ is a $\tau$-simple submodule of $N$ and
+$N\cap K'=T_{\tau}(K')$.  By Proposition~\ref{prop:25.10}, this implies
+that $M$ is $\tau$-socular.
+\end{proof}
+
+\begin{proposition}[Golan 25.12]\label{prop:25.12}
+For a torsion theory $\tau$ on $R$-mod the following conditions are
+equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item every absolutely $\tau$-pure left $R$-module is a direct sum of
+        $\tau$-injective $\tau$-cocritical submodules;
+  \item $R$ is $\tau$-noetherian and $\tau$-socular;
+  \item $R$ is $\tau$-noetherian and every absolutely $\tau$-pure left
+        $R$-module is injective.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+$(1)\Rightarrow(2)$:  By (1), every absolutely $\tau$-pure left
+$R$-module is $\tau$-socular, so by Proposition~\ref{prop:25.11}, $R$
+is $\tau$-socular.  Moreover, by Propositions~\ref{prop:25.11} and
+\ref{prop:25.10}, $\mathcal{P}_{\tau}(M)$ is complemented for every
+$\tau$-torsionfree left $R$-module $M$, so by Corollary 15.7 of
+\cite[Chapter 15]{Golan1986}, every absolutely $\tau$-pure left
+$R$-module is injective.  By Proposition 20.17 of
+\cite[Chapter 20]{Golan1986}, $R$ is $\tau$-noetherian.
+
+$(2)\Rightarrow(3)$:  This is a direct consequence of Corollary 15.7 and
+Proposition~\ref{prop:25.11}.
+
+$(3)\Rightarrow(1)$:  If $M$ is an absolutely $\tau$-pure left
+$R$-module, then it is injective.  By Proposition 20.17 of
+\cite[Chapter 20]{Golan1986}, it is a direct sum
+$\bigoplus_{i\in\Omega}E_i$ of indecomposable injective submodules of
+$M$.  By Proposition~\ref{prop:25.11}, each $E_i$ is $\tau$-socular and
+so has a $\tau$-cocritical submodule $M_i$.  Since $E_i$ is
+indecomposable, $M_i$ is large in $E_i$, and hence $\tau$-dense there by
+Corollary 15.7 of \cite[Chapter 15]{Golan1986}.  Thus, by Proposition
+14.3 of \cite[Chapter 14]{Golan1986}, each $E_i$ is $\tau$-cocritical.
+\end{proof}
+
+\section{Exercises}
+\label{sec:25.2}
+
+\begin{exercise}[Golan E25.1, Bueso \& Jara 1985]\label{exr:25.1}
+Let $\tau$ be a torsion theory on $R$-mod.  A left $R$-module $M$ is
+\emph{$\tau$-semiartinian} if and only if
+$\tau\text{-}\operatorname{soc}(M')\neq(0)$ for any nonzero homomorphic
+image $M'$ of $M$.  If $M$ is a $\tau$-semiartinian left $R$-module, show
+that $\tau\text{-}\operatorname{soc}(M)$ is large in $M$.
+\end{exercise}
+
+\begin{exercise}[Golan E25.2, Bueso \& Jara 1985]\label{exr:25.2}
+If $\tau$ is a torsion theory on $R$-mod, show that $R$ is
+$\tau$-semiartinian if and only if every left $R$-module is
+$\tau$-semiartinian.
+\end{exercise}
+
+\begin{exercise}[Golan E25.3, Bueso \& Jara 1985]\label{exr:25.3}
+If $\tau$ is a torsion theory on $R$-mod, show that every
+$\tau$-artinian left $R$-module is $\tau$-semiartinian.
+\end{exercise}
+
+\begin{exercise}[Golan E25.4, Bueso \& Jara 1984]\label{exr:25.4}
+Let $\tau$ be a torsion theory on $R$-mod, let $M$ be a
+$\tau$-torsionfree left $R$-module, and let
+$\{M_i\mid i\in\Omega\}$ and $\{N_j\mid j\in\Lambda\}$ be independent
+families of $\tau$-cocritical left $R$-modules such that
+$\bigoplus M_i$ and $\bigoplus N_j$ are $\tau$-dense in $M$.  Show that
+$|\Lambda|=|\Omega|$.
+\end{exercise}
+
+\begin{exercise}[Golan E25.5, Bueso, Jara \& Torrecillas 1984]\label{exr:25.5}
+Show that the following conditions are equivalent for a torsion theory
+$\tau$ on $R$-mod:
+\begin{enumerate}[label=(\arabic*)]
+  \item every $\tau$-injective left $R$-module is a direct sum of
+        $\tau$-injective left $R$-modules that are either $\tau$-torsion
+        or $\tau$-cocritical;
+  \item (i) $\tau$ is stable; and (ii) $R$ is $\tau$-socular and left
+        noetherian.
+\end{enumerate}
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\textbf{Answer to Exercise~\ref{exr:25.3}.}
+Let $M$ be a $\tau$-artinian left $R$-module and let $M'$ be a nonzero
+homomorphic image of $M$.  Then $M'$ is $\tau$-artinian by
+Proposition 21.3 of \cite[Chapter 21]{Golan1986}.  If
+$\tau\text{-}\operatorname{soc}(M')=(0)$, then
+$\tau\text{-}\operatorname{presoc}(M')=(0)$, so
+$\tau\text{-}\operatorname{ssoc}(M')=(0)$; this contradicts
+Proposition 21.6 of \cite[Chapter 21]{Golan1986} applied to the
+$\tau$-torsionfree homomorphic image $U_{\tau}(M')$.  Hence
+$M'$ has nonzero socle.
+
+\textbf{Hint for Exercise~\ref{exr:25.1}.}
+By definition, every nonzero quotient of $M$ has nonzero $\tau$-socle.
+If $\tau\text{-}\operatorname{soc}(M)$ were not large in $M$, then
+$M/\tau\text{-}\operatorname{soc}(M)$ would be nonzero and would have
+nonzero $\tau$-socle.  Lift a nonzero $\tau$-simple submodule back to
+$M$ to contradict the definition of the relative socle.
+
+\textbf{Hint for Exercise~\ref{exr:25.5}.}
+For (2)$\Rightarrow$(1), decompose a $\tau$-injective module into
+indecomposable summands using the left noetherian hypothesis, and use
+$\tau$-socularity of $R$ to show that each summand is either
+$\tau$-torsion or $\tau$-cocritical.  For the converse, the
+$\tau$-injective hull of a simple module is a direct sum of
+$\tau$-cocritical modules, which gives $\tau$-socularity; stability
+follows by taking injective hulls of torsion modules.

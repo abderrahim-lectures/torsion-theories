@@ -1,0 +1,469 @@
+\chapter{Irreducible torsion theories}
+\label{chap:32}
+
+We now study torsion theories that cannot be written as a meet of two
+strictly larger theories. These theories are the building blocks of the
+lattice R-tors. We follow Golan \cite[Chapter 32]{Golan1986}.
+
+Let \(\tau,\sigma\in\mathrm{R\text{-}tors}\). Recall that the
+\emph{pseudocomplement of \(\sigma\) relative to \(\tau\)} is
+\[
+  (\tau:\sigma)
+  =\bigvee\{\rho\in\mathrm{R\text{-}tors}\mid \rho\wedge\sigma\leq\tau\}.
+\]
+It is the largest element \(\rho\) such that \(\rho\wedge\sigma\leq\tau\).
+We write \(\chi\) for the greatest element of R-tors and \(\xi\) for its
+least element. For a module \(M\), the theories \(\chi(M)\) and \(\xi(M)\)
+are as in Chapter \ref{chap:31}. Recall that a set of torsion theories is
+\emph{codirected} when every two elements have a lower bound in the set.
+
+\begin{definition}[Irreducible torsion theory]
+\label{def:32.1}
+A torsion theory \(\tau\in\mathrm{R\text{-}tors}\) is \emph{irreducible}
+if
+\[
+  (\tau:\sigma)\in\{\tau,\chi\}
+\]
+for every \(\sigma\in\mathrm{R\text{-}tors}\).
+\end{definition}
+
+\lean{TorsionBook.Chapter32.RelativePseudocomplement}
+\lean{TorsionBook.Chapter32.IsIrreducible}
+\leancaption{Lean definitions: relative pseudocomplement and irreducible torsion theory}
+\begin{leancode}
+-- Lean definitions: relative pseudocomplement and irreducible torsion theory.
+import Mathlib
+
+namespace TorsionBook.Chapter32
+
+universe u
+
+/-- A complete lattice with relative pseudocomplements
+`rel b c = (c : b)`, the largest `a` such that `a ⊓ b ≤ c`. -/
+structure RelativePseudocomplement (L : Type u) [CompleteLattice L] where
+  rel : L → L → L
+  le_rel_iff : ∀ {a b c : L}, a ≤ rel b c ↔ a ⊓ b ≤ c
+
+/-- A torsion theory `τ` is irreducible when every relative
+pseudocomplement `(τ : σ)` is either `τ` or the top element. -/
+def IsIrreducible {L : Type u} [CompleteLattice L]
+    (H : RelativePseudocomplement L) (τ : L) : Prop :=
+  ∀ σ : L, H.rel σ τ = τ ∨ H.rel σ τ = ⊤
+\end{leancode}
+
+\section{Characterizations and examples}
+\label{sec:32.1}
+
+\begin{proposition}[Golan 32.1]
+\label{prop:32.1}
+The following conditions on a torsion theory \(\tau\in\mathrm{R\text{-}tors}\)
+are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item \(\tau\) is irreducible;
+  \item if \(\tau',\tau''\in\mathrm{R\text{-}tors}\), then
+        \(\tau'\wedge\tau''\leq\tau\) implies \(\tau'\leq\tau\) or
+        \(\tau''\leq\tau\);
+  \item if \(\tau',\tau''\in\mathrm{R\text{-}tors}\), then
+        \(\tau'\wedge\tau''=\tau\) implies \(\tau'=\tau\) or
+        \(\tau''=\tau\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)\(\Rightarrow\)(2): Assume that \(\tau\) is irreducible. Let
+\(\tau'\) and \(\tau''\) be torsion theories with
+\(\tau'\wedge\tau''\leq\tau\), and suppose that
+\(\tau'\nleq\tau\). Then \(\tau'\) is not a candidate for
+\((\tau:\tau')\) in the sense that \((\tau:\tau')\neq\chi\). By
+irreducibility, \((\tau:\tau')=\tau\). Since
+\(\tau''\wedge\tau'\leq\tau\), maximality of \((\tau:\tau')\) gives
+\(\tau''\leq(\tau:\tau')=\tau\).
+
+(2)\(\Rightarrow\)(1): Assume (2), and let \(\sigma\in\mathrm{R\text{-}tors}\).
+If \(\sigma\leq\tau\), then \(\chi\wedge\sigma=\sigma\leq\tau\), so
+\((\tau:\sigma)=\chi\). If \(\sigma\nleq\tau\), then
+\((\tau:\sigma)\wedge\sigma\leq\tau\). By (2), either
+\((\tau:\sigma)\leq\tau\) or \(\sigma\leq\tau\). The second case is
+excluded, so \((\tau:\sigma)\leq\tau\). The reverse inequality
+\(\tau\leq(\tau:\sigma)\) always holds, because
+\(\tau\wedge\sigma\leq\tau\). Hence \((\tau:\sigma)=\tau\).
+
+(2)\(\Rightarrow\)(3): Assume (2), and let
+\(\tau'\wedge\tau''=\tau\). Then (2) gives \(\tau'\leq\tau\) or
+\(\tau''\leq\tau\). If \(\tau'\leq\tau\), then
+\(\tau=\tau'\wedge\tau''\leq\tau'\leq\tau\), so \(\tau'=\tau\).
+The other case is similar.
+
+(3)\(\Rightarrow\)(2): Assume (3), and let
+\(\tau'\wedge\tau''\leq\tau\). Put
+\(\sigma'=\tau\vee\tau'\) and \(\sigma''=\tau\vee\tau''\). Then
+\(\tau\leq\sigma'\wedge\sigma''\). Suppose that this inequality is
+strict. Then there is a nonzero module \(M\) that is
+\((\sigma'\wedge\sigma'')\)-torsion and \(\tau\)-torsionfree. The module
+\(M\) is not \(\tau'\)-torsionfree, because otherwise
+\(\tau\vee\tau'\leq\chi(M)\), while \(M\) is
+\((\sigma'\wedge\sigma'')\)-torsion. Replacing \(M\) by
+\(T_{\tau'}(M)\) if necessary, we may assume that \(M\) is
+\(\tau'\)-torsion. Similarly, we may assume that \(M\) is
+\(\tau''\)-torsion. Then \(M\) is \((\tau'\wedge\tau'')\)-torsion, hence
+\(\tau\)-torsion, which contradicts the choice of \(M\). Therefore
+\(\tau=\sigma'\wedge\sigma''\). By (3), we have \(\sigma'=\tau\) or
+\(\sigma''=\tau\). Thus \(\tau'\leq\tau\) or \(\tau''\leq\tau\).
+\end{proof}
+
+\lean{TorsionBook.Chapter32.irreducible_iff_meet_prime}
+\leancaption{Lean proof of Proposition~\ref{prop:32.1} (equivalence of (1) and (2))}
+\begin{leancode}
+-- Lean proof of Proposition 32.1 (equivalence of (1) and (2)).
+import Mathlib
+
+namespace TorsionBook.Chapter32
+
+universe u
+
+/-- A complete lattice with relative pseudocomplements
+`rel b c = (c : b)`, the largest `a` such that `a ⊓ b ≤ c`. -/
+structure RelativePseudocomplement (L : Type u) [CompleteLattice L] where
+  rel : L → L → L
+  le_rel_iff : ∀ {a b c : L}, a ≤ rel b c ↔ a ⊓ b ≤ c
+
+/-- A torsion theory `τ` is irreducible when every relative
+pseudocomplement `(τ : σ)` is either `τ` or the top element. -/
+def IsIrreducible {L : Type u} [CompleteLattice L]
+    (H : RelativePseudocomplement L) (τ : L) : Prop :=
+  ∀ σ : L, H.rel σ τ = τ ∨ H.rel σ τ = ⊤
+
+/-- Proposition 32.1 (equivalence of (1) and (2)): a torsion theory is
+irreducible if and only if it is meet-prime. -/
+theorem irreducible_iff_meet_prime {L : Type u} [CompleteLattice L]
+    (H : RelativePseudocomplement L) (τ : L) :
+    IsIrreducible H τ ↔
+      ∀ τ' τ'' : L, τ' ⊓ τ'' ≤ τ → τ' ≤ τ ∨ τ'' ≤ τ := by
+  constructor
+  · intro h τ' τ'' hle
+    by_cases hτ' : τ' ≤ τ
+    · exact Or.inl hτ'
+    · right
+      have hne : H.rel τ' τ ≠ ⊤ := by
+        intro htop
+        have htop' : (⊤ : L) ≤ H.rel τ' τ := by
+          rw [htop]
+        have hle' : (⊤ : L) ⊓ τ' ≤ τ := H.le_rel_iff.mp htop'
+        exact hτ' (by rw [top_inf_eq] at hle'; exact hle')
+      have hrel : H.rel τ' τ = τ := by
+        rcases h τ' with h1 | h1
+        · exact h1
+        · exact absurd h1 hne
+      have hle_rel : τ'' ≤ H.rel τ' τ := by
+        apply H.le_rel_iff.mpr
+        rw [inf_comm]
+        exact hle
+      exact hle_rel.trans (le_of_eq hrel)
+  · intro h σ
+    by_cases hσ : σ ≤ τ
+    · right
+      have htop : (⊤ : L) ≤ H.rel σ τ := by
+        apply H.le_rel_iff.mpr
+        have htopmeet : (⊤ : L) ⊓ σ = σ := top_inf_eq σ
+        rw [htopmeet]
+        exact hσ
+      exact (top_le_iff).mp htop
+    · left
+      have hmeet : H.rel σ τ ⊓ σ ≤ τ := H.le_rel_iff.mp le_rfl
+      rcases h (H.rel σ τ) σ hmeet with hrel | hσ'
+      · apply le_antisymm hrel
+        apply H.le_rel_iff.mpr
+        exact inf_le_left
+      · exact absurd hσ' hσ
+
+end TorsionBook.Chapter32
+\end{leancode}
+
+\begin{proposition}[Golan 32.2]
+\label{prop:32.2}
+If \(M\) is a nonzero left \(R\)-module such that
+\(\chi(N)=\chi(M)\) for every nonzero submodule \(N\) of \(M\), then
+\(\chi(M)\) is irreducible.
+\end{proposition}
+
+\begin{proof}
+Suppose that \(\chi(M)\) is not irreducible. By Proposition
+\ref{prop:32.1}, there are torsion theories \(\tau\) and \(\sigma\) such
+that \(\tau\nleq\chi(M)\), \(\sigma\nleq\chi(M)\), and
+\(\tau\wedge\sigma\leq\chi(M)\). Let \(m\) be a nonzero element of
+\(M\). Then \(\chi(Rm)=\chi(M)\), so \(Rm\) is neither
+\(\tau\)-torsionfree nor \(\sigma\)-torsionfree.
+
+We claim that \(T_{\tau}(M)\) is large in \(M\). Let \(0\neq x\in M\).
+Then \(x\in Rx\), and \(Rx\) is not \(\tau\)-torsionfree. Hence
+\(T_{\tau}(Rx)\neq(0)\), and so \(Rx\cap T_{\tau}(M)\neq(0)\).
+Therefore every nonzero submodule of \(M\) meets \(T_{\tau}(M)\). The same
+argument shows that \(T_{\sigma}(M)\) is large in \(M\). The intersection
+of two large submodules is large, so
+\[
+  (0)\neq T_{\tau}(M)\cap T_{\sigma}(M)=T_{\tau\wedge\sigma}(M).
+\]
+Thus \(M\) is not \((\tau\wedge\sigma)\)-torsionfree, so
+\(\tau\wedge\sigma\nleq\chi(M)\). This contradicts
+\(\tau\wedge\sigma\leq\chi(M)\). Hence \(\chi(M)\) is irreducible.
+\end{proof}
+
+\begin{corollary}[Golan 32.3]
+\label{cor:32.3}
+If \(M\) is a decisive left \(R\)-module, then \(\chi(M)\) is irreducible.
+\end{corollary}
+
+\begin{proof}
+Let \(N\neq(0)\) be a submodule of \(M\). By Proposition
+\ref{prop:31.3}, \(N\) is decisive. Proposition \ref{prop:31.2} gives
+\(\xi(N)=\xi(M)\). Proposition \ref{prop:31.8} then gives
+\(\chi(N)=\chi(M)\). Therefore the hypothesis of Proposition
+\ref{prop:32.2} holds, and \(\chi(M)\) is irreducible.
+\end{proof}
+
+In particular, if \(M\) is a uniform module, then every nonzero submodule
+of \(M\) has injective hull \(E(M)\), and hence has the same
+\(\chi\)-value. Thus \(\chi(M)\) is irreducible whenever \(M\) is uniform.
+
+\begin{proposition}[Golan 32.4]
+\label{prop:32.4}
+Let \(\tau\) be a torsion theory on \(R\)-mod such that \(R\) is
+\(\tau\)-noetherian. Then there is a set \(U\) of irreducible torsion
+theories on \(R\)-mod such that:
+\begin{enumerate}[label=(\arabic*)]
+  \item \(\tau=\bigwedge U\); and
+  \item \(R\) is \(\sigma\)-noetherian for every \(\sigma\in U\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let \(E\) be a member of \(\tau\). By Proposition 20.17 of
+\cite[Chapter 20]{Golan1986}, the module $E$ is \(\Sigma\)-injective.
+Thus \(E\) can be written as a direct sum \(\bigoplus_i E_i\), where each
+\(E_i\) is an indecomposable \(\Sigma\)-injective left \(R\)-module
+\cite[Cailleau, 1969]{Golan1986}. For every \(i\), the theory
+\(\chi(E_i)\) is irreducible by Proposition \ref{prop:32.2}: every
+nonzero submodule of an indecomposable injective module has injective hull
+equal to \(E_i\). Moreover,
+\[
+  \tau=\bigwedge_i\chi(E_i),
+\]
+because \(\tau\) is the meet of the theories \(\chi(E)\) with
+\(E\in\mathcal{T}_{\tau}\) (Chapter 2 of \cite{Golan1986}), and each
+\(E_i\) is a member of \(\tau\). Finally, Proposition 20.17 of
+\cite{Golan1986} shows that \(R\) is \(\chi(E_i)\)-noetherian for each
+\(i\). Taking \(U=\{\chi(E_i)\mid i\}\) proves the proposition.
+\end{proof}
+
+\begin{proposition}[Golan 32.5]
+\label{prop:32.5}
+If \(H\) is a prime ideal of a ring \(R\), then \(\chi(R/H)\) is
+irreducible.
+\end{proposition}
+
+\begin{proof}
+Let \(\tau\) and \(\sigma\) be torsion theories with
+\(\tau\wedge\sigma\leq\chi(R/H)\). Let \(K\) be the \(\tau\)-purification
+of \(H\) in \(R\), and let \(K'\) be the \(\sigma\)-purification of \(H\)
+in \(R\). Then \(K\) and \(K'\) are ideals of \(R\) containing \(H\).
+The quotient \((K\cap K')/H\) is \((\tau\wedge\sigma)\)-torsion. Since
+\(\tau\wedge\sigma\leq\chi(R/H)\), it is also \(\chi(R/H)\)-torsion.
+But \(R/H\) is \(\chi(R/H)\)-torsionfree, so every submodule of \(R/H\)
+is \(\chi(R/H)\)-torsionfree. Therefore \((K\cap K')/H=(0)\), that is,
+\(K\cap K'=H\). Consequently \(KK'\subseteq K\cap K'=H\). Since \(H\) is
+prime, either \(K\subseteq H\) or \(K'\subseteq H\). As both contain
+\(H\), we have \(K=H\) or \(K'=H\). If \(K=H\), then \(H\) is
+\(\tau\)-pure in \(R\), so \(R/H\) is \(\tau\)-torsionfree and
+\(\tau\leq\chi(R/H)\). Similarly \(K'=H\) gives
+\(\sigma\leq\chi(R/H)\). Thus \(\chi(R/H)\) is irreducible by
+Proposition \ref{prop:32.1}.
+\end{proof}
+
+Torsion theories of the form \(\chi(R/H)\), with \(H\) a prime ideal, are
+discussed further in Chapter 59 of \cite{Golan1986}.
+
+\begin{proposition}[Golan 32.6]
+\label{prop:32.6}
+If \(M\) is a nonzero left \(R\)-module, then \(\chi(M)\) is irreducible
+if and only if the set
+\[
+  \{\xi(Rm)\mid 0\neq m\in M\}
+\]
+is codirected.
+\end{proposition}
+
+\begin{proof}
+For \(0\neq m\in M\), put \(\tau_m=\xi(Rm)\). Assume first that
+\(\chi(M)\) is irreducible. Let \(m,m'\) be nonzero elements of \(M\).
+The module \(M\) is \(\chi(M)\)-torsionfree, so its submodules \(Rm\)
+and \(Rm'\) are \(\chi(M)\)-torsionfree. Hence
+\(\tau_m\nleq\chi(M)\) and \(\tau_{m'}\nleq\chi(M)\): otherwise
+\(Rm\) or \(Rm'\) would be both torsion and torsionfree for
+\(\chi(M)\). By Proposition \ref{prop:32.1},
+\(\tau_m\wedge\tau_{m'}\nleq\chi(M)\). Thus \(M\) is not
+\((\tau_m\wedge\tau_{m'})\)-torsionfree, so
+\(T_{\tau_m\wedge\tau_{m'}}(M)\neq(0)\). Choose
+\(0\neq m''\in T_{\tau_m\wedge\tau_{m'}}(M)\). Then
+\[
+  \tau_{m''}\leq\tau_m\wedge\tau_{m'},
+\]
+so the set is codirected.
+
+Conversely, assume that the set is codirected. Let \(\tau,\sigma\) be
+torsion theories with \(\tau\nleq\chi(M)\) and
+\(\sigma\nleq\chi(M)\). Then \(M\) is not \(\tau\)-torsionfree and not
+\(\sigma\)-torsionfree. Choose nonzero \(m\in T_{\tau}(M)\) and nonzero
+\(m'\in T_{\sigma}(M)\). Then \(\tau_m\leq\tau\) and
+\(\tau_{m'}\leq\sigma\). By codirection, there is a nonzero
+\(m''\in M\) such that
+\[
+  \tau_{m''}\leq\tau_m\wedge\tau_{m'}\leq\tau\wedge\sigma.
+\]
+The module \(Rm''\) is \((\tau\wedge\sigma)\)-torsion, so
+\(T_{\tau\wedge\sigma}(M)\neq(0)\). Hence \(M\) is not
+\((\tau\wedge\sigma)\)-torsionfree, and
+\(\tau\wedge\sigma\nleq\chi(M)\). By Proposition \ref{prop:32.1},
+\(\chi(M)\) is irreducible.
+\end{proof}
+
+\section{Strongly irreducible torsion theories}
+\label{sec:32.2}
+
+\begin{definition}[Strongly irreducible torsion theory]
+\label{def:32.2}
+A torsion theory \(\tau\) on \(R\)-mod is \emph{strongly irreducible} if,
+for every nonempty subset \(U\subseteq\mathrm{R\text{-}tors}\) with
+\(\bigwedge U\leq\tau\), there is an element \(\sigma\in U\) with
+\(\sigma\leq\tau\).
+\end{definition}
+
+Every strongly irreducible torsion theory is irreducible: apply the
+definition to finite meets. The converse fails in general.
+
+\begin{proposition}[Golan 32.7]
+\label{prop:32.7}
+For a torsion theory \(\tau\) on \(R\)-mod, the following conditions are
+equivalent:
+\begin{enumerate}[label=(\arabic*)]
+  \item \(\tau\) is strongly irreducible;
+  \item \(\tau^{\nabla}\nleq\tau\);
+  \item \(\tau=\chi(M)\) for some decisive left \(R\)-module \(M\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)\(\Rightarrow\)(2): Let
+\(U=\{\sigma\in\mathrm{R\text{-}tors}\mid\sigma\nleq\tau\}\). Then
+\(\bigwedge U=\tau^{\nabla}\). If \(\tau^{\nabla}\leq\tau\), then
+strong irreducibility gives an element \(\sigma\in U\) with
+\(\sigma\leq\tau\), contrary to the definition of \(U\). Hence
+\(\tau^{\nabla}\nleq\tau\).
+
+(2)\(\Rightarrow\)(3): Since \(\tau^{\nabla}\nleq\tau\), there is a
+module \(M\) that is \(\tau^{\nabla}\)-torsion and not
+\(\tau\)-torsion. Let \(M\) be such a module. Then \(M\) is
+\(\tau\)-torsionfree. Because \(M\) is \(\tau\)-torsionfree, we have
+\(\tau\leq\chi(M)\). On the other hand, \(M\) is
+\(\tau^{\nabla}\)-torsion, so \(\tau^{\nabla}\leq\chi(M)\) would force
+\(M\) to be \(\chi(M)\)-torsion, which is impossible because \(M\) is
+nonzero and \(\chi(M)\)-torsionfree. Thus
+\(\tau^{\nabla}\nleq\chi(M)\). If \(\chi(M)\nleq\tau\), then
+\(\chi(M)\in U\), and hence \(\tau^{\nabla}\leq\chi(M)\), a
+contradiction. Therefore \(\chi(M)\leq\tau\), and so
+\[
+  \chi(M)=\tau.
+\]
+Similarly, \(M\) is \(\tau^{\nabla}\)-torsion, so
+\(\xi(M)\leq\tau^{\nabla}\). Since \(M\) is \(\tau\)-torsionfree, we
+have \(\xi(M)\nleq\tau\). Thus \(\xi(M)\in U\), and hence
+\(\tau^{\nabla}\leq\xi(M)\). Therefore
+\[
+  \xi(M)=\tau^{\nabla}=\chi(M)^{\nabla}.
+\]
+By Proposition \ref{prop:31.9}, \(M\) is decisive. This proves (3).
+
+(3)\(\Rightarrow\)(1): Let \(\tau=\chi(M)\) with \(M\) decisive, and let
+\(U\) be a nonempty subset of R-tors with \(\bigwedge U\leq\tau\). Suppose
+that no \(\sigma\in U\) satisfies \(\sigma\leq\tau\). Then
+\(\sigma\nleq\tau=\chi(M)\) for every \(\sigma\in U\). By the definition
+of \(\chi(M)\), no such \(\sigma\) makes \(M\) torsionfree, so \(M\) is
+\(\sigma\)-torsion for every \(\sigma\in U\), because \(M\) is decisive.
+A module torsion for every member of \(U\) is \((\bigwedge U)\)-torsion;
+hence \(M\) is \((\bigwedge U)\)-torsion. On the other hand,
+\(\bigwedge U\leq\tau=\chi(M)\), so \(M\) is
+\((\bigwedge U)\)-torsionfree. This is a contradiction because \(M\) is
+nonzero. Therefore some \(\sigma\in U\) satisfies \(\sigma\leq\tau\), and
+\(\tau\) is strongly irreducible.
+\end{proof}
+
+\section{Exercises}
+\label{sec:32.3}
+
+\begin{exercise}[Golan E32.1, Tebyrce 1977]
+\label{exr:32.1}
+Show that a proper torsion theory \(\tau\) on \(R\)-mod is the finite meet
+of irreducible torsion theories if and only if
+\(\{(\tau:\sigma)\mid\sigma\in\mathrm{R\text{-}tors}\}\) is finite.
+\end{exercise}
+
+\begin{exercise}[Golan E32.2, Johnstone 1982]
+\label{exr:32.2}
+Show that a torsion theory \(\tau\) on \(R\)-mod is irreducible if and only
+if the function \(\rho_{\tau}\colon\mathrm{R\text{-}tors}\to\{0,1\}\)
+defined by \(\rho_{\tau}(\sigma)=0\) when \(\tau\geq\sigma\) and
+\(\rho_{\tau}(\sigma)=1\) otherwise is a lattice homomorphism. Such a
+homomorphism is called a \emph{character} of R-tors.
+\end{exercise}
+
+\begin{exercise}[Golan E32.3, Simmons 1984]
+\label{exr:32.3}
+Let \(M\) be a left \(R\)-module. Show that \(\chi(M)\) is irreducible if
+and only if, for any nonzero elements \(m\) and \(m'\) of \(M\), there
+exist a nonzero element \(m''\) of \(M\) and elements \(r,r'\in R\) such
+that
+\[
+  (0:rm)+(0:r'm')\subseteq(0:m'').
+\]
+\end{exercise}
+
+\begin{exercise}[Golan E32.4, Johnstone 1982]
+\label{exr:32.4}
+Show that every proper torsion theory on \(R\)-mod is a meet of
+irreducible torsion theories if and only if R-tors is isomorphic to the
+frame of open subsets of some topological space.
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\textbf{Answer to Exercise \ref{exr:32.2}.}
+Give \(\{0,1\}\) the usual order \(0<1\). The map \(\rho_{\tau}\) preserves
+meets because
+\[
+  \rho_{\tau}(\sigma\wedge\sigma')=0
+  \quad\Longleftrightarrow\quad
+  \sigma\wedge\sigma'\leq\tau
+  \quad\Longleftrightarrow\quad
+  \sigma\leq\tau\text{ or }\sigma'\leq\tau.
+\]
+The last condition is condition (2) of Proposition \ref{prop:32.1}, and it
+is equivalent to
+\(\min(\rho_{\tau}(\sigma),\rho_{\tau}(\sigma'))=0\). The map preserves
+joins because
+\[
+  \rho_{\tau}(\sigma\vee\sigma')=0
+  \quad\Longleftrightarrow\quad
+  \sigma\vee\sigma'\leq\tau
+  \quad\Longleftrightarrow\quad
+  \sigma\leq\tau\text{ and }\sigma'\leq\tau,
+\]
+which is equivalent to
+\(\max(\rho_{\tau}(\sigma),\rho_{\tau}(\sigma'))=0\). Thus
+\(\rho_{\tau}\) is a lattice homomorphism exactly when \(\tau\) is
+irreducible.
+
+\textbf{Hint for Exercise \ref{exr:32.3}.}
+Use Proposition \ref{prop:32.6}. The condition \(\xi(Rm)\wedge\xi(Rm')\nleq
+\chi(M)\) says that there is a nonzero element \(m''\) whose cyclic
+submodule is torsion for both theories. The annihilator condition is the
+usual criterion for a homomorphism between cyclic modules; see the proof
+of Proposition 31.6 for the same computation.

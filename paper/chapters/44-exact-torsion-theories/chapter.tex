@@ -1,0 +1,671 @@
+\chapter{Exact torsion theories}\label{chap:44}
+
+This chapter follows \cite[Chapter 44]{Golan1986}. Let \(\tau\) be a torsion
+theory on \(R\)-\(\mathbf{Mod}\). The localization functor \(Q_\tau(-)\) is
+left exact by \cite[Proposition 26.5]{Golan1986}. A torsion theory is exact
+when this left exact functor is exact. Exactness is closely tied to the
+homological vanishing of Ext groups against \(\tau\)-torsion modules and
+against \(\tau\)-dense left ideals.
+
+We recall two definitions used throughout the proofs. A left \(R\)-module
+\(M\) is \(\tau\)-torsion when every element of \(M\) is annihilated by a
+\(\tau\)-dense left ideal of \(R\). It is \(\tau\)-torsionfree when no
+nonzero element of \(M\) is annihilated by a \(\tau\)-dense left ideal of
+\(R\). We use the notation \(T_\tau(M)\), \(U_\tau(M)\), and \(Q_\tau(M)\)
+from Chapter~\ref{chap:41}.
+
+\lean{TorsionBook.Chapter44.IsTorsion}
+\leancaption{Lean definition: tau-torsion module}
+\begin{leancode}
+-- Lean definition: tau-torsion module
+import Mathlib
+
+namespace TorsionBook.Chapter44
+
+universe u v
+
+structure GabrielFilter (R : Type u) [Ring R] where
+  dense : Submodule R R → Prop
+  top_dense : dense ⊤
+  upward : ∀ {I J : Submodule R R}, I ≤ J → dense I → dense J
+  inter : ∀ {I J : Submodule R R}, dense I → dense J → dense (I ⊓ J)
+
+/-- A left R-module M is τ-torsion if every element of M is killed by a
+τ-dense left ideal of R. -/
+def IsTorsion {R : Type u} [Ring R] (F : GabrielFilter R)
+    (M : Type v) [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, ∃ I : Submodule R R, F.dense I ∧ ∀ r : I, (r : R) • m = 0
+
+end TorsionBook.Chapter44
+\end{leancode}
+
+\lean{TorsionBook.Chapter44.IsTorsionFree}
+\leancaption{Lean definition: tau-torsionfree module}
+\begin{leancode}
+-- Lean definition: tau-torsionfree module
+import Mathlib
+
+namespace TorsionBook.Chapter44
+
+universe u v
+
+structure GabrielFilter (R : Type u) [Ring R] where
+  dense : Submodule R R → Prop
+  top_dense : dense ⊤
+  upward : ∀ {I J : Submodule R R}, I ≤ J → dense I → dense J
+  inter : ∀ {I J : Submodule R R}, dense I → dense J → dense (I ⊓ J)
+
+/-- A left R-module M is τ-torsionfree if no nonzero element of M is killed
+by a τ-dense left ideal of R. -/
+def IsTorsionFree {R : Type u} [Ring R] (F : GabrielFilter R)
+    (M : Type v) [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ¬ ∃ I : Submodule R R, F.dense I ∧
+    ∀ r : I, (r : R) • m = 0
+
+end TorsionBook.Chapter44
+\end{leancode}
+
+\lean{TorsionBook.Chapter44.isTorsionFree_submodule}
+\leancaption{Lean proof of closure of tau-torsionfree modules under submodules}
+\begin{leancode}
+-- Lean proof of the closure of tau-torsionfree modules under submodules
+import Mathlib
+
+namespace TorsionBook.Chapter44
+
+universe u v
+
+structure GabrielFilter (R : Type u) [Ring R] where
+  dense : Submodule R R → Prop
+  top_dense : dense ⊤
+  upward : ∀ {I J : Submodule R R}, I ≤ J → dense I → dense J
+  inter : ∀ {I J : Submodule R R}, dense I → dense J → dense (I ⊓ J)
+
+def IsTorsionFree {R : Type u} [Ring R] (F : GabrielFilter R)
+    (M : Type v) [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ¬ ∃ I : Submodule R R, F.dense I ∧
+    ∀ r : I, (r : R) • m = 0
+
+/-- A submodule of a τ-torsionfree module is τ-torsionfree. -/
+theorem isTorsionFree_submodule {R : Type u} [Ring R] {F : GabrielFilter R}
+    {M : Type v} [AddCommGroup M] [Module R M] (hM : IsTorsionFree F M)
+    (N : Submodule R M) : IsTorsionFree F N := by
+  intro x hx hI
+  obtain ⟨I, hdense, hann⟩ := hI
+  apply hM (x : M) (fun hx0 => hx (Subtype.ext hx0))
+  refine ⟨I, hdense, ?_⟩
+  intro r
+  exact congrArg Subtype.val (hann r)
+
+end TorsionBook.Chapter44
+\end{leancode}
+
+\lean{TorsionBook.Chapter44.eq_of_agree_on_dense}
+\leancaption{Lean proof of uniqueness of extensions on a dense ideal}
+\begin{leancode}
+-- Lean proof of uniqueness of extensions on a dense ideal
+import Mathlib
+
+namespace TorsionBook.Chapter44
+
+universe u v
+
+structure GabrielFilter (R : Type u) [Ring R] where
+  dense : Submodule R R → Prop
+  top_dense : dense ⊤
+  upward : ∀ {I J : Submodule R R}, I ≤ J → dense I → dense J
+  inter : ∀ {I J : Submodule R R}, dense I → dense J → dense (I ⊓ J)
+
+def IsTorsionFree {R : Type u} [Ring R] (F : GabrielFilter R)
+    (M : Type v) [AddCommGroup M] [Module R M] : Prop :=
+  ∀ m : M, m ≠ 0 → ¬ ∃ I : Submodule R R, F.dense I ∧
+    ∀ r : I, (r : R) • m = 0
+
+/-- Two R-linear maps from R to a τ-torsionfree module that agree on a dense
+left ideal are equal. -/
+theorem eq_of_agree_on_dense {R : Type u} [Ring R] {F : GabrielFilter R}
+    {M : Type v} [AddCommGroup M] [Module R M] (hM : IsTorsionFree F M)
+    {I : Submodule R R} (hI : F.dense I) (f g : R →ₗ[R] M)
+    (hfg : ∀ x : I, f (x : R) = g (x : R)) : f = g := by
+  have hzero : (f - g) 1 = 0 := by
+    by_contra hne
+    apply hM ((f - g) 1) hne
+    refine ⟨I, hI, ?_⟩
+    intro r
+    have hr : (f - g) (r : R) = 0 := by
+      rw [LinearMap.sub_apply, hfg r, sub_self]
+    have hs : (r : R) • (f - g) 1 = (f - g) (r : R) := by
+      rw [← map_smul, smul_eq_mul, mul_one]
+    rw [hs, hr]
+  apply LinearMap.ext
+  intro r
+  have hrg : (f - g) r = r • (f - g) 1 := by
+    rw [← map_smul, smul_eq_mul, mul_one]
+  have hz : (f - g) r = 0 := by rw [hrg, hzero, smul_zero]
+  have : f r - g r = 0 := by simpa using hz
+  exact sub_eq_zero.mp this
+
+end TorsionBook.Chapter44
+\end{leancode}
+
+\begin{definition}[Exact torsion theory]\label{def:44.1}
+A torsion theory \(\tau\) on \(R\)-\(\mathbf{Mod}\) is \emph{exact} if the
+localization functor \(Q_\tau(-)\colon R\text{-}\mathbf{Mod}\to
+R\text{-}\mathbf{Mod}\) is exact.
+\end{definition}
+
+The following proposition gives several characterizations of exactness.
+
+\begin{proposition}[{\cite[Proposition 44.1]{Golan1986}}]\label{prop:44.2}
+For a torsion theory \(\tau\) on \(R\)-\(\mathbf{Mod}\), the following
+conditions are equivalent.
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \(\tau\) is exact.
+  \item If \(M\) is an absolutely \(\tau\)-pure left \(R\)-module, then so is
+        \(E(M)/M\).
+  \item If \(N\) is a \(\tau\)-pure submodule of an absolutely \(\tau\)-pure
+        left \(R\)-module \(M\), then \(M/N\) is absolutely \(\tau\)-pure.
+  \item \(\operatorname{Ext}^2(N,M)=0\) for every \(\tau\)-torsion left
+        \(R\)-module \(N\) and every absolutely \(\tau\)-pure left
+        \(R\)-module \(M\).
+  \item \(\operatorname{Ext}^1(I,M)=0\) for every \(\tau\)-dense left ideal
+        \(I\) of \(R\) and every absolutely \(\tau\)-pure left \(R\)-module
+        \(M\).
+  \item If \(I\) is a \(\tau\)-dense left ideal of \(R\) and
+        \(\alpha\colon M\to M''\) is an \(R\)-epimorphism from an absolutely
+        \(\tau\)-pure left \(R\)-module \(M\) to a \(\tau\)-torsionfree left
+        \(R\)-module \(M''\), then every \(R\)-homomorphism from \(I\) to
+        \(M''\) lifts to an \(R\)-homomorphism from \(I\) to \(M\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\((1)\Rightarrow(2)\). Let \(M\) be an absolutely \(\tau\)-pure left
+\(R\)-module, and consider the exact sequence
+\[
+  0\to M\to E(M)\to E(M)/M\to 0
+\]
+in \(R\)-\(\mathbf{Mod}\). By (1),
+\[
+  0\to Q_\tau(M)\to Q_\tau(E(M))\to Q_\tau(E(M)/M)\to 0
+\]
+is exact. Since \(M\) is absolutely \(\tau\)-pure, \(Q_\tau(M)\cong M\).
+Also, \(E(M)\) is \(\tau\)-torsionfree and injective, hence absolutely
+\(\tau\)-pure, so \(Q_\tau(E(M))\cong E(M)\). Therefore
+\(E(M)/M\cong Q_\tau(E(M)/M)\), and \(E(M)/M\) is absolutely
+\(\tau\)-pure.
+
+\((2)\Rightarrow(3)\). Let \(N\) be a \(\tau\)-pure submodule of an
+absolutely \(\tau\)-pure left \(R\)-module \(M\). We have an exact sequence
+\[
+  0\to M/N\to E(M)/N\to E(M)/M\to 0
+\]
+in which \(M/N\) is \(\tau\)-torsionfree (because \(N\) is \(\tau\)-pure in
+\(M\)) and \(E(M)/M\) is \(\tau\)-torsionfree by (2). Since the class
+\(\mathcal{F}_\tau\) is closed under extensions, \(E(M)/N\) is
+\(\tau\)-torsionfree. Moreover, there is a submodule \(M'\) of \(E(M)\)
+such that \(E(M)=E(N)\oplus M'\). Therefore
+\[
+  E(M)/N\cong E(N)/N\oplus M'.
+\]
+The module \(N\) is absolutely \(\tau\)-pure: it is \(\tau\)-torsionfree as a
+submodule of \(M\), and it is \(\tau\)-injective because it is
+\(\tau\)-pure in the \(\tau\)-injective module \(M\). Thus \(E(N)/N\) is
+absolutely \(\tau\)-pure by (2), hence \(\tau\)-injective. The summand
+\(M'\) is a direct summand of the injective module \(E(M)\), so it is
+injective, hence \(\tau\)-injective. Therefore \(E(M)/N\) is
+\(\tau\)-injective and absolutely \(\tau\)-pure. Since
+\((E(M)/N)/(M/N)\cong E(M)/M\), the module \(M/N\) is \(\tau\)-pure in
+\(E(M)/N\). By \cite[Proposition 10.11]{Golan1986}, \(M/N\) is absolutely
+\(\tau\)-pure.
+
+\((3)\Rightarrow(1)\). Let \(\alpha\colon M\to M''\) be an \(R\)-epimorphism
+of left \(R\)-modules, and let \(N=\operatorname{im}(Q_\tau(\alpha))
+\subseteq Q_\tau(M'')\). The kernel \(K=\ker(Q_\tau(\alpha))\) satisfies
+\(Q_\tau(M)/K\cong N\). Since \(Q_\tau(M)\) is absolutely \(\tau\)-pure and
+\(N\subseteq Q_\tau(M'')\) is \(\tau\)-torsionfree, \(K\) is \(\tau\)-pure
+in \(Q_\tau(M)\). By (3), \(N\) is absolutely \(\tau\)-pure. Moreover,
+naturality of \(\lambda^\tau\) gives
+\[
+  Q_\tau(\alpha)\lambda^\tau_M=\lambda^\tau_{M''}\alpha.
+\]
+Since \(\alpha\) is surjective, \(\lambda^\tau_{M''}(M'')\subseteq N\). The
+module \(Q_\tau(M'')\) is \(\tau\)-injective and deforms to \(\tau\)-pure in
+its injective hull; more directly, \(N\) is \(\tau\)-pure in
+\(Q_\tau(M'')\), so \(Q_\tau(M'')/N\) is \(\tau\)-torsionfree. On the other
+hand, \(Q_\tau(M'')/\lambda^\tau_{M''}(M'')\) is \(\tau\)-torsion, and
+\(N\supseteq\lambda^\tau_{M''}(M'')\), so \(Q_\tau(M'')/N\) is also
+\(\tau\)-torsion. Hence \(Q_\tau(M'')/N=0\), that is,
+\(N=Q_\tau(M'')\). Thus \(Q_\tau(\alpha)\) is surjective. Since \(Q_\tau\)
+is left exact, it is exact.
+
+\((2)\Rightarrow(4)\). Let \(N\) be a \(\tau\)-torsion left \(R\)-module,
+and let \(M\) be an absolutely \(\tau\)-pure left \(R\)-module. Then
+\(E(M)\) is also absolutely \(\tau\)-pure, and by (2),
+\(M'=E(M)/M\) is absolutely \(\tau\)-pure. From the exact sequence
+\[
+  0\to M\to E(M)\to M'\to 0
+\]
+we obtain the exact sequence
+\[
+  \operatorname{Ext}^1(N,E(M))\to\operatorname{Ext}^1(N,M')
+  \to\operatorname{Ext}^2(N,M)\to\operatorname{Ext}^2(N,E(M)).
+\]
+The two end terms vanish because \(E(M)\) is injective. Thus
+\(\operatorname{Ext}^1(N,M')\cong\operatorname{Ext}^2(N,M)\). But
+\(\operatorname{Ext}^1(N,M')=0\) by \cite[Proposition 8.2]{Golan1986},
+since \(N\) is \(\tau\)-torsion and \(M'\) is \(\tau\)-injective. Hence
+\(\operatorname{Ext}^2(N,M)=0\).
+
+\((4)\Rightarrow(5)\). If \(I\) is a \(\tau\)-dense left ideal of \(R\),
+then \(R/I\) is \(\tau\)-torsion. From the exact sequence
+\[
+  0\to I\to R\to R/I\to 0
+\]
+we get an isomorphism
+\[
+  \operatorname{Ext}^1(I,M)\cong\operatorname{Ext}^2(R/I,M).
+\]
+Thus (5) follows directly from (4).
+
+\((5)\Rightarrow(2)\). Let \(M\) be an absolutely \(\tau\)-pure left
+\(R\)-module, and let \(I\) be a \(\tau\)-dense left ideal of \(R\). From
+\[
+  0\to M\to E(M)\to E(M)/M\to 0
+\]
+we derive the exact sequence
+\[
+  \operatorname{Hom}_R(I,M)\to\operatorname{Hom}_R(I,E(M))
+  \to\operatorname{Hom}_R(I,E(M)/M)\to\operatorname{Ext}^1(I,M),
+\]
+whose right-hand term vanishes by (5). By \cite[Proposition 8.2]{Golan1986},
+\(E(M)/M\) is \(\tau\)-torsionfree. If \(\alpha\) is an \(R\)-homomorphism
+from \(I\) to \(E(M)/M\), the preceding exactness shows that \(\alpha\)
+lifts to an \(R\)-homomorphism \(\beta\colon I\to E(M)\). Since \(E(M)\) is
+injective, \(\beta\) extends to an \(R\)-homomorphism \(\varphi\colon
+R\to E(M)\). Let \(v\colon E(M)\to E(M)/M\) be the canonical map. Then
+\(\varphi v\colon R\to E(M)/M\) extends \(\alpha\). Therefore \(E(M)/M\)
+is \(\tau\)-injective, and hence absolutely \(\tau\)-pure by (2).
+
+\((3)\Rightarrow(6)\). Let \(I\) be a \(\tau\)-dense left ideal of \(R\), and
+let \(\alpha\colon M\to M''\) be an \(R\)-epimorphism from an absolutely
+\(\tau\)-pure left \(R\)-module \(M\) to a \(\tau\)-torsionfree left
+\(R\)-module \(M''\). Let \(\beta\colon I\to M''\) be an \(R\)-homomorphism.
+Let \(K=\ker\alpha\); then \(M/K\cong M''\) is \(\tau\)-torsionfree, so
+\(K\) is \(\tau\)-pure in \(M\). By (3), \(M/K\cong M''\) is absolutely
+\(\tau\)-pure, hence \(\tau\)-injective. Therefore \(\beta\) extends to an
+\(R\)-homomorphism \(\varphi\colon R\to M''\). Since \(R\) is projective,
+there is an \(R\)-homomorphism \(\psi\colon R\to M\) with
+\(\psi\alpha=\varphi\). Then the restriction of \(\psi\) to \(I\) lifts
+\(\beta\).
+
+\((6)\Rightarrow(5)\). Let \(M\) be absolutely \(\tau\)-pure, so \(E(M)\)
+is also absolutely \(\tau\)-pure. If \(I\) is a \(\tau\)-dense left ideal
+of \(R\), then we have an exact sequence
+\[
+  \operatorname{Hom}_R(I,E(M))\to
+  \operatorname{Hom}_R(I,E(M)/M)\to
+  \operatorname{Ext}^1(I,M)\to
+  \operatorname{Ext}^1(I,E(M))=0.
+\]
+By (6), the leftmost map is surjective. Hence
+\(\operatorname{Ext}^1(I,M)=0\), proving (5).
+\end{proof}
+
+\begin{corollary}[{\cite[Corollary 44.2]{Golan1986}}]\label{cor:44.3}
+If \(R\) is a left hereditary ring, then every torsion theory on
+\(R\)-\(\mathbf{Mod}\) is exact.
+\end{corollary}
+
+\begin{proof}
+For a left hereditary ring \(R\), we have \(\operatorname{Ext}^2(N,M)=0\) for
+all left \(R\)-modules \(N\) and \(M\). Thus condition (4) of
+Proposition~\ref{prop:44.2} holds for every torsion theory \(\tau\).
+\end{proof}
+
+\begin{corollary}[{\cite[Corollary 44.3]{Golan1986}}]\label{cor:44.4}
+Every generalization of the Goldie torsion theory on \(R\)-\(\mathbf{Mod}\)
+is exact.
+\end{corollary}
+
+\begin{proof}
+Let \(\tau\) be a generalization of the Goldie torsion theory \(\tau_G\),
+and let \(M'\) be a \(\tau\)-pure submodule of an absolutely \(\tau\)-pure
+left \(R\)-module \(M\). Then both \(M\) and \(M/M'\) are
+\(\tau_G\)-torsionfree. We claim that \(M\) is injective. Let \(I\) be a
+left ideal of \(R\), and let \(\alpha\colon I\to M\) be an
+\(R\)-homomorphism. There is a left ideal \(I'\) of \(R\) such that
+\(I\oplus I'\) is large in \(R\). The map \(\alpha\) extends trivially to
+an \(R\)-homomorphism from \(I\oplus I'\) to \(M\), by setting it equal to
+zero on \(I'\). Since \(I\oplus I'\) is large in \(R\), it is
+\(\tau_G\)-dense there, hence \(\tau\)-dense. Thus the homomorphism
+extends further to a homomorphism from \(R\) to \(M\). Hence \(M\) is
+injective.
+
+Therefore there is a submodule \(N'\) of \(M\) such that
+\(M=E(M')\oplus N'\). Moreover, \(E(M')/M'\) is \(\tau_G\)-torsion and
+hence \(\tau\)-torsion. But \(E(M')/M'\) is a submodule of \(M/M'\) and so
+is \(\tau\)-torsionfree. Therefore \(M'=E(M')\), so \(M'\) is injective.
+Thus \(M/M'\cong N'\) is isomorphic to a submodule of \(M\) and is
+absolutely \(\tau\)-pure. By Proposition~\ref{prop:44.2}, \(\tau\) is
+exact.
+\end{proof}
+
+\begin{corollary}[{\cite[Corollary 44.4]{Golan1986}}]\label{cor:44.5}
+Cohereditary torsion theories on \(R\)-\(\mathbf{Mod}\) are exact.
+\end{corollary}
+
+\begin{proof}
+Let \(\tau\) be a cohereditary torsion theory, and let \(N\) be a
+\(\tau\)-pure submodule of an absolutely \(\tau\)-pure left \(R\)-module
+\(M\). Then \(M/N\) is \(\tau\)-torsionfree. Since \(\tau\) is cohereditary,
+every \(\tau\)-torsionfree left \(R\)-module is absolutely \(\tau\)-pure
+\cite[Proposition 23.13]{Golan1986}. Hence \(M/N\) is absolutely
+\(\tau\)-pure. Condition (3) of Proposition~\ref{prop:44.2} holds, so
+\(\tau\) is exact.
+\end{proof}
+
+\begin{example}[{\cite[Example 44.5]{Golan1986}, due to Beck}]\label{ex:44.6}
+Let \(R\) be a commutative Krull domain and let
+\[
+  \tau=\bigvee\{\,\mu(R\setminus H)\mid H\text{ is a prime ideal of }R
+  \text{ of height }1\,\}.
+\]
+Then a left \(R\)-module \(M\) is \(\tau\)-torsionfree if and only if the
+annihilator of each of its elements is a divisorial ideal. Moreover,
+\(\tau=\chi(K/R)\), where \(K\) is the quotient field of \(R\), provided
+that \(K\neq R\). The torsion theory \(\tau\) is stable, and it is exact
+if and only if \(\tau=\xi\), i.e.\ if and only if \(R\) is a Dedekind
+domain.
+\end{example}
+
+\begin{example}[{\cite[Example 44.6]{Golan1986}, due to Teply}]\label{ex:44.7}
+Let \(F\) be a field and let \(S\) be the ring of all \(3\times3\) upper
+triangular matrices over \(F\). Let \(R\) be the subring of \(S\) consisting
+of those matrices \([a_{ij}]\) with \(a_{11}=a_{33}\). Let \(I\) be the
+ideal of \(R\) consisting of those matrices \([a_{ij}]\) with \(a_{22}=0\).
+Then \(I\) is idempotent, so it defines a jansian torsion theory \(\tau\)
+on \(R\)-\(\mathbf{Mod}\). Let \(N\) be the set of all matrices \([b_{ij}]\)
+in \(S\) with \(b_{11}=b_{12}=b_{22}=0\). Then \(N\) is an absolutely
+\(\tau\)-pure left \(R\)-module. The subset \(N'\) of \(N\) consisting of
+those matrices with \(b_{33}=0\) is a \(\tau\)-pure submodule of \(N\).
+However, \(E_\tau(N/N')\cong N\), so \(N/N'\) is not \(\tau\)-injective.
+Thus, by Proposition~\ref{prop:44.2}, \(\tau\) is not exact. On the other
+hand, \(\mathcal{L}_\tau=\{I,R\}\) and \(I\) is finitely generated, so
+\(\tau\) is of finite type.
+\end{example}
+
+The next result illustrates an application of the exactness of
+generalizations of the Goldie torsion theory.
+
+\begin{proposition}[{\cite[Proposition 44.7]{Golan1986}}]\label{prop:44.8}
+Let \(\tau\) be a generalization of \(\tau_G\) in \(R\)-\(\mathbf{tors}\).
+For a finitely generated left \(R\)-module \(M\), the following conditions
+are equivalent.
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \(M\) is \(\tau\)-finitely presented.
+  \item \(G_\tau(M)\) is \(\tau\)-torsionfree.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let
+\[
+  0\to K\to F\to M\to 0
+\]
+be an exact sequence in which \(F\) is finitely generated and free. By
+Corollary~\ref{cor:44.4}, the torsion theory \(\tau\) is exact. We
+therefore have a commutative diagram with exact rows
+\[
+\begin{tikzcd}
+G_\tau(K)\arrow[r]\arrow[d,"\eta^\tau_K"']&
+G_\tau(F)\arrow[r]\arrow[d,"\eta^\tau_F"]&
+G_\tau(M)\arrow[r]\arrow[d,"\eta^\tau_M"]&0\\
+0\arrow[r]&Q_\tau(K)\arrow[r]&Q_\tau(F)\arrow[r]&Q_\tau(M)\arrow[r]&0.
+\end{tikzcd}
+\]
+Here \(\eta^\tau_F\) is an isomorphism by \cite[Proposition
+27.2]{Golan1986}, and
+\(\ker\eta^\tau_M=T_\tau(G_\tau(M))\) by \cite[Proposition
+27.1]{Golan1986}. A diagram chase shows that \(\eta^\tau_M\) is monic if
+and only if \(\eta^\tau_K\) is epic.
+
+Now assume (1). Then we may take \(K\) to be \(\tau\)-finitely generated.
+Hence \(K\) has a \(\tau\)-dense finitely generated submodule \(K'\). Then
+\(Q_\tau(K)\cong Q_\tau(K')\). There is an \(R\)-epimorphism
+\(\beta\colon F'\to K'\) for some finitely generated free left
+\(R\)-module \(F'\). Thus the composition
+\[
+  G_\tau(F')\xrightarrow{G_\tau(\beta)}G_\tau(K')
+  \xrightarrow{\eta^\tau_{K'}}Q_\tau(K')
+  \xrightarrow{Q_\tau(L)}Q_\tau(K)
+\]
+is an \(R\)-epimorphism, where \(L\colon K'\to K\) is the inclusion. Since
+\(\tau\) is exact (Corollary~\ref{cor:44.4}), \(Q_\tau(\beta)\) is an
+\(R\)-epimorphism. Hence \(\eta^\tau_{K'}\) is an \(R\)-epimorphism. But
+\[
+  \eta^\tau_{K'}=G_\tau(L)\eta^\tau_K,
+\]
+up to the isomorphism \(Q_\tau(K')\cong Q_\tau(K)\). Hence \(\eta^\tau_K\)
+is an \(R\)-epimorphism, proving (2).
+
+Conversely, assume (2). By \cite[Propositions 10.14 and
+10.16]{Golan1986}, \(Q_\tau(K)\) is an injective left \(R\)-module.
+Therefore, by \cite[Proposition 26.39]{Golan1986}, it is injective as a
+left \(R_\tau\)-module. Hence it is isomorphic to a direct summand of
+\(Q_\tau(F)\cong R_\tau^n\), and in particular it is finitely generated
+as a left \(R_\tau\)-module. Thus there is a finitely generated submodule
+\(K'\) of \(K\) such that
+\[
+  G_\tau(K')\xrightarrow{G_\tau(L)\eta^\tau_K}Q_\tau(K)
+\]
+is an \(R\)-epimorphism, where \(L\colon K'\to K\) is the inclusion. Since
+\(G_\tau(L)\eta^\tau_K=\eta^\tau_{K'}Q_\tau(L)\), we see that
+\(Q_\tau(L)\) is an \(R\)-epimorphism. Because \(\tau\) is exact, this
+implies \(Q_\tau(K/K')=(0)\), so \(K'\) is \(\tau\)-dense in \(K\). Thus
+\(K\) is \(\tau\)-finitely generated, and \(M\) is \(\tau\)-finitely
+presented.
+\end{proof}
+
+\begin{proposition}[{\cite[Proposition 44.8]{Golan1986}}]\label{prop:44.9}
+Let \(\tau\) be a generalization of \(\tau_G\) in \(R\)-\(\mathbf{tors}\).
+Then \(R\) is \(\tau\)-coherent if and only if \(R_\tau\) is flat as a
+right \(R\)-module.
+\end{proposition}
+
+\begin{proof}
+Recall that \(R\) is \(\tau\)-coherent when every finitely generated left
+ideal of \(R\) is \(\tau\)-finitely presented. Let \(I\) be a finitely
+generated left ideal of \(R\), and let \(L\colon I\to R\) be the inclusion
+map. The canonical map \(R_\tau\otimes_RI\to R_\tau\) factors as
+\[
+  G_\tau(I)\xrightarrow{\eta^\tau_I}Q_\tau(I)
+  \xrightarrow{Q_\tau(L)}Q_\tau(R)=R_\tau.
+\]
+Since \(Q_\tau\) is left exact, \(Q_\tau(L)\) is monic. By the standard
+flatness criterion for right modules, \(R_\tau\) is flat as a right
+\(R\)-module if and only if \(G_\tau(I)\to R_\tau\) is monic for every
+such \(I\). This is so if and only if \(\eta^\tau_I\) is monic for every
+such \(I\), i.e.\ if and only if \(G_\tau(I)\) is \(\tau\)-torsionfree.
+By Proposition~\ref{prop:44.8}, this is equivalent to every finitely
+generated left ideal \(I\) being \(\tau\)-finitely presented, that is, to
+\(R\) being \(\tau\)-coherent.
+\end{proof}
+
+\begin{proposition}[{\cite[Proposition 44.9]{Golan1986}}]\label{prop:44.10}
+Let \(E\) be a member of an exact torsion theory \(\tau\) on
+\(R\)-\(\mathbf{Mod}\), and let \(S\) be the endomorphism ring of \(E\).
+Then \(\operatorname{Ext}^1(S/H,E)\) is a \(\tau\)-torsionfree left
+\(R\)-module for every right ideal \(H\) of \(S\).
+\end{proposition}
+
+\begin{proof}
+From the exact sequence
+\[
+  0\to H\to S\to S/H\to 0
+\]
+of right \(S\)-modules, we obtain an exact sequence of left \(R\)-modules
+\[
+  0\to\operatorname{Hom}_S(S/H,E)\to\operatorname{Hom}_S(S,E)
+  \to\operatorname{Hom}_S(H,E)\to
+  \operatorname{Ext}^1(S/H,E)\to\operatorname{Ext}^1(S,E)=0.
+\]
+The right-hand equality comes from the fact that \(S_S\) is projective.
+Let \(K\) be the image of the map
+\(\operatorname{Hom}_S(S,E)\to\operatorname{Hom}_S(H,E)\). Then
+\(\operatorname{Ext}^1(S/H,E)\cong\operatorname{Hom}_S(H,E)/K\). It
+suffices to show that \(K\) is \(\tau\)-pure in \(\operatorname{Hom}_S(H,E)\).
+
+We have an exact sequence of left \(R\)-modules
+\[
+  0\to\operatorname{Hom}_S(S/H,E)\to\operatorname{Hom}_S(S,E)\to K\to 0.
+\]
+For every \(\tau\)-torsion left \(R\)-module \(M\), we obtain an exact
+sequence
+\[
+  \operatorname{Ext}^1_R(M,\operatorname{Hom}_S(S,E))
+  \to\operatorname{Ext}^1_R(M,K)
+  \to\operatorname{Ext}^2_R(M,\operatorname{Hom}_S(S/H,E)).
+\]
+But \(\operatorname{Hom}_S(S,E)\cong E\), and hence
+\(\operatorname{Ext}^1_R(M,\operatorname{Hom}_S(S,E))=0\).
+
+We claim that
+\(\operatorname{Ext}^2_R(M,\operatorname{Hom}_S(S/H,E))=0\). Indeed, we
+have an exact sequence
+\[
+  0\to\operatorname{Hom}_S(S/H,E)\to\operatorname{Hom}_S(S,E)
+  \to\operatorname{Hom}_S(H,E)
+\]
+in \(S\)-\(\mathbf{Mod}\), in which \(\operatorname{Hom}_S(S,E)\cong E\)
+and \(\operatorname{Hom}_S(H,E)\) is isomorphic to a submodule of
+\(E^H\), hence is \(\tau\)-torsionfree. Therefore
+\(\operatorname{Hom}_S(S/H,E)\) is absolutely \(\tau\)-pure by
+\cite[Proposition 10.1]{Golan1986}. The claim now follows from
+Proposition~\ref{prop:44.2}. Consequently,
+\(\operatorname{Ext}^1_R(M,K)=0\) for every \(\tau\)-torsion left
+\(R\)-module \(M\).
+
+Now consider the exact sequence of left \(R\)-modules
+\[
+  0\to K\to\operatorname{Hom}_S(H,E)\to
+  \operatorname{Hom}_S(H,E)/K\to 0.
+\]
+For every \(\tau\)-torsion left \(R\)-module \(M\), it induces an exact
+sequence
+\[
+  \operatorname{Hom}_R(M,\operatorname{Hom}_S(H,E))
+  \to\operatorname{Hom}_R(M,\operatorname{Hom}_S(H,E)/K)
+  \to\operatorname{Ext}^1_R(M,K)=0.
+\]
+As already seen, \(\operatorname{Hom}_S(H,E)\) is absolutely
+\(\tau\)-pure and, in particular, \(\tau\)-torsionfree. Therefore
+\(\operatorname{Hom}_R(M,\operatorname{Hom}_S(H,E))=0\), and hence
+\(\operatorname{Hom}_R(M,\operatorname{Hom}_S(H,E)/K)=0\). Taking \(M\)
+to be a \(\tau\)-torsion submodule of
+\(\operatorname{Hom}_S(H,E)/K\), we see that this module has no nonzero
+\(\tau\)-torsion submodule. Thus it is \(\tau\)-torsionfree, as required.
+\end{proof}
+
+\begin{corollary}[{\cite[Corollary 44.10]{Golan1986}}]\label{cor:44.11}
+Let \(E\) be a member of an exact torsion theory \(\tau\) on
+\(R\)-\(\mathbf{Mod}\) such that \(E\) is left artinian, and let \(S\) be
+the endomorphism ring of \(E\). Then \(E\) is an injective right
+\(S\)-module.
+\end{corollary}
+
+\begin{proof}
+If \(H\) is a right ideal of \(S\), then
+\(\operatorname{Ext}^1(S/H,E)\) is \(\tau\)-torsionfree by
+Proposition~\ref{prop:44.10}, and \(\tau\)-torsion by \cite[Proposition
+3.9]{Golan1986}. Hence it must equal \((0)\). By Baer's criterion for
+injectivity over \(S\), the right \(S\)-module \(E\) is injective.
+\end{proof}
+
+\section{Exercises}\label{sec:44.1}
+
+\begin{exercise}[{\cite[E44.1]{Golan1986}}]\label{exe:44.1}
+If every proper torsion theory on \(R\)-\(\mathbf{Mod}\) is exact, show that
+the following conditions are equivalent for an \(R\)-homomorphism
+\(\alpha\colon M\to M'\):
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \(\alpha\) is an \(R\)-epimorphism;
+  \item \(Q_\tau(\alpha)\) is an \(R_\tau\)-epimorphism for every proper
+        torsion theory \(\tau\) on \(R\)-\(\mathbf{Mod}\);
+  \item \(Q_{\chi(N)}(\alpha)\) is an \(R_{\chi(N)}\)-epimorphism for every
+        simple left \(R\)-module \(N\).
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}[{\cite[E44.2]{Golan1986}, due to Damiano and Papp}]
+\label{exe:44.2}
+Let \(\mathcal{U}\) be a nonempty set of stable exact torsion theories on
+\(R\)-\(\mathbf{Mod}\) satisfying \(\bigvee\mathcal{U}=\chi\). Show that
+\[
+  \tau\text{-}\dim(M)=\sup\{\,\tau\text{-}\dim(Q_\tau(M))\mid
+  \tau\in\mathcal{U}\,\}
+\]
+for every left \(R\)-module \(M\).
+\end{exercise}
+
+\begin{exercise}[{\cite[E44.3]{Golan1986}}]\label{exe:44.3}
+Let \(\tau\) be a torsion theory on \(R\)-\(\mathbf{Mod}\). A left
+\(R\)-module \(P\) is \emph{\(\tau\)-pseudoprojective} if for every
+\(R\)-epimorphism \(\alpha\colon M'\to M''\) between
+\(\tau\)-torsionfree left \(R\)-modules and every \(R\)-homomorphism
+\(\beta\colon P\to M''\), there exist a \(\tau\)-dense submodule \(N\) of
+\(P\) and an \(R\)-homomorphism \(\beta'\colon N\to M'\) such that
+\(\beta'\alpha\) is the restriction of \(\beta\) to \(N\). Show that
+\(\tau\) is exact if and only if every \(\tau\)-dense left ideal of \(R\)
+is \(\tau\)-pseudoprojective.
+\end{exercise}
+
+\begin{exercise}[{\cite[E44.4]{Golan1986}, due to Miller and Teply}]
+\label{exe:44.4}
+Let \(\tau\) be an exact torsion theory on \(R\)-\(\mathbf{Mod}\) satisfying
+the following conditions:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \(R\) is \(\tau\)-noetherian;
+  \item injective hulls of \(\tau\)-torsionfree cyclic left \(R\)-modules
+        are finitely generated.
+\end{enumerate}
+Show that \(R\) is \(\tau\)-artinian.
+\end{exercise}
+
+\begin{exercise}[{\cite[E44.5]{Golan1986}, due to Miller and Teply}]
+\label{exe:44.5}
+Let \(\tau\) be an exact torsion theory on \(R\)-\(\mathbf{Mod}\) such that
+every \(\tau\)-torsionfree left \(R\)-module is contained in a direct sum of
+finitely generated modules. Show that \(R\) is \(\tau\)-artinian.
+\end{exercise}
+
+\begin{exercise}[{\cite[E44.6]{Golan1986}, due to Lambek}]\label{exe:44.6}
+If \(\tau\) is an exact torsion theory on \(R\)-\(\mathbf{Mod}\), show that
+\(Q_\tau(M)\cong G_\tau(M)\) for every finitely presented left
+\(R\)-module \(M\).
+\end{exercise}
+
+\begin{exercise}[{\cite[E44.7]{Golan1986}, due to Miller and Teply}]
+\label{exe:44.7}
+If \(\tau\) is an exact torsion theory on \(R\)-\(\mathbf{Mod}\) such that
+every \(\tau\)-torsionfree injective left \(R\)-module is
+\(\tau\)-codivisible, show that \(R_\tau\) is a quasi-Frobenius ring.
+\end{exercise}
+
+\subsection*{Answers to selected exercises}
+\addcontentsline{toc}{subsection}{Answers to selected exercises}
+
+\textbf{Exercise~\ref{exe:44.1}.} The implication \((1)\Rightarrow(2)\)
+holds because every functor preserves epimorphisms. For
+\((2)\Rightarrow(3)\), note that \(\chi(N)\) is a proper torsion theory
+for every simple left \(R\)-module \(N\). For \((3)\Rightarrow(1)\), use
+that a homomorphism is an epimorphism if and only if its image contains
+every simple left \(R\)-module quotient; apply this to the cokernel of
+\(\alpha\).
+
+\textbf{Exercise~\ref{exe:44.6}.} Write \(M\) as the cokernel of a map
+between finitely generated free left \(R\)-modules. The functor \(G_\tau\)
+is right exact, and \(Q_\tau\) is exact by hypothesis. The natural map
+\(\eta^\tau_M\colon G_\tau(M)\to Q_\tau(M)\) is an isomorphism on
+finitely generated free modules, and the five lemma applies to the
+resulting commutative diagram.

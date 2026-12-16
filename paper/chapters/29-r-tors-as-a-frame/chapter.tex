@@ -1,0 +1,948 @@
+\chapter{$R$-tors as a Frame}\label{chap:29}
+
+The set $R$-$\mathbf{tors}$ of all torsion theories on $R$-$\mathbf{Mod}$ is
+a complete lattice. In this chapter we prove that this lattice is a frame:
+finite meets distribute over arbitrary joins. We then study
+pseudocomplements, disjointness of torsion theories, and several lattice
+identities. These results are used later to describe the structure of
+$R$-$\mathbf{tors}$ and its skeleton. We follow Golan
+\cite[Chapter 29]{Golan1986}. Recall that $\tau\le\sigma$ means that every
+$\tau$-torsion module is $\sigma$-torsion; $\xi$ is the least element and
+$\chi$ is the greatest element of $R$-$\mathbf{tors}$.
+
+\section{Frames and distributivity}\label{sec:29.1}
+
+A complete lattice $(L,\wedge,\vee)$ is a \emph{frame} if and only if meets
+distribute over infinite joins:
+\[
+  a\wedge\Bigl(\bigvee U\Bigr)=\bigvee\{a\wedge b\mid b\in U\}
+\]
+for every $a\in L$ and every nonempty subset $U$ of $L$. Frames are also
+called complete Brouwerian lattices or Heyting algebras. If $X$ is a
+topological space, then the lattice of open subsets of $X$ is a frame. For
+a general treatment of frames, see the source cited in
+\cite[Chapter 29]{Golan1986}.
+
+\begin{proposition}\label{prop:29.1}
+The lattice $R$-$\mathbf{tors}$ is a frame.
+\end{proposition}
+
+\begin{proof}
+Let $\tau\in R$-$\mathbf{tors}$ and let $U$ be a nonempty subset of
+$R$-$\mathbf{tors}$. Put
+\[
+  \tau''=\bigvee\{\tau\wedge\sigma\mid \sigma\in U\}.
+\]
+If $\sigma\in U$, then $\tau\wedge\sigma\le\tau\wedge\bigvee U$, and so
+$\tau''\le\tau\wedge\bigvee U$. It remains to prove the reverse
+inequality.
+
+Assume that this inequality fails. Then there exists a left $R$-module $M$
+which is torsion with respect to $\tau\wedge\bigvee U$ but is not
+$\tau''$-torsion. Set $N=T_{\tau''}(M)$. Then $M/N$ is a nonzero left
+$R$-module which is $[\tau\wedge(\bigvee U)]$-torsion and
+$\tau''$-torsionfree. In particular, $M/N$ is $\tau$-torsion and
+$\bigvee U$-torsion. Therefore there is an element $\sigma\in U$ such that
+$M/N$ is not $\sigma$-torsionfree. Let
+\[
+  0\neq N''/N=T_\sigma(M/N).
+\]
+Then $N''/N$ is $(\tau\wedge\sigma)$-torsion and hence is $\tau''$-torsion.
+On the other hand, $N''/N$ is a submodule of the $\tau''$-torsionfree module
+$M/N$. This is a contradiction. Hence $\tau''=\tau\wedge\bigvee U$.
+\end{proof}
+
+\begin{corollary}\label{cor:29.2}
+The lattice $R$-$\mathbf{tors}$ is distributive.
+\end{corollary}
+
+\begin{proof}
+Every frame is a distributive lattice.
+\end{proof}
+
+If $\tau$ and $\tau'$ are elements of $R$-$\mathbf{tors}$, then the set $U$
+of all $\sigma\in R$-$\mathbf{tors}$ satisfying $\tau\wedge\sigma\le\tau'$
+is nonempty: it contains $\xi$. Since $R$-$\mathbf{tors}$ is a frame,
+\[
+  \tau\wedge\Bigl(\bigvee U\Bigr)
+  =\bigvee\{\tau\wedge\sigma\mid \sigma\in U\}\le\tau'.
+\]
+Hence $U$ has a unique maximal element, namely $\bigvee U$. This element is
+called the \emph{pseudocomplement of $\tau$ relative to $\tau'$} and is
+denoted by $(\tau':\tau)$.
+
+\begin{proposition}\label{prop:29.3}
+If $\tau,\tau',\tau''$ are elements of $R$-$\mathbf{tors}$, then:
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em, itemsep=1pt]
+  \item $(\tau:\tau)=\chi$;
+  \item $\tau'\wedge(\tau':\tau)=\tau'$;
+  \item $\tau\wedge(\tau':\tau)=\tau\wedge\tau'$;
+  \item $(\tau'\wedge\tau'':\tau)=(\tau':\tau)\wedge(\tau'':\tau)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) This is immediate from the definition: for every $\sigma$ we have
+$\tau\wedge\sigma\le\tau$, so the maximal such $\sigma$ is $\chi$.
+
+(2) Since $\tau'\wedge\tau\le\tau'$, we have $\tau'\le(\tau':\tau)$ and
+therefore $\tau'\wedge(\tau':\tau)=\tau'$.
+
+(3) By definition, $\tau\wedge(\tau':\tau)\le\tau'$. Also
+$\tau\wedge(\tau':\tau)\le\tau$, so
+$\tau\wedge(\tau':\tau)\le\tau\wedge\tau'$. Conversely,
+$(\tau\wedge\tau')\wedge\tau\le\tau'$, hence
+$\tau\wedge\tau'\le(\tau':\tau)$. Also $\tau\wedge\tau'\le\tau$, so
+$\tau\wedge\tau'\le\tau\wedge(\tau':\tau)$.
+
+(4) Clearly $(\tau'\wedge\tau'':\tau)\le(\tau':\tau)$ and
+$(\tau'\wedge\tau'':\tau)\le(\tau'':\tau)$, so the left side is at most
+$(\tau':\tau)\wedge(\tau'':\tau)$. Conversely,
+\[
+  (\tau':\tau)\wedge(\tau'':\tau)\wedge\tau
+  =\bigl[\tau\wedge(\tau':\tau)\bigr]\wedge
+   \bigl[\tau\wedge(\tau'':\tau)\bigr]
+  \le\tau'\wedge\tau'',
+\]
+and hence
+$(\tau':\tau)\wedge(\tau'':\tau)\le(\tau'\wedge\tau'':\tau)$.
+\end{proof}
+
+\begin{proposition}\label{prop:29.4}
+If $\tau$ and $\tau'$ are elements of $R$-$\mathbf{tors}$, then a left
+ideal $I$ of $R$ is $(\tau':\tau)$-dense in $R$ if and only if
+\[
+  (I:r)+H\text{ is }\tau'\text{-dense in }R
+  \qquad\text{for all }r\in R\text{ and all }H\in\mathcal{L}_\tau.
+  \tag{*}
+\]
+\end{proposition}
+
+\begin{proof}
+Let $\mathcal{A}$ be the set of all left ideals $I$ of $R$ satisfying
+$(*)$. If $I\in\mathcal{A}$ and $a\in R$, then $I$ is a left ideal and
+$(I:a)$ also satisfies $(*)$. Indeed, for any $r\in R$ and
+$H\in\mathcal{L}_\tau$,
+\[
+  ((I:a):r)+H=(I:ra)+H
+\]
+is $\tau'$-dense in $R$ by $(*)$. Therefore $(I:a)\in\mathcal{A}$.
+
+Now let $I\in\mathcal{A}$ and let $K$ be a left ideal of $R$ such that
+$(K:a)\in\mathcal{A}$ for all $a\in I$. We show that $K\in\mathcal{A}$.
+Take $r\in R$ and $H\in\mathcal{L}_\tau$. Put
+$L=(K:r)+H$. We must show that $L$ is $\tau'$-dense in $R$. Since
+$D=(I:r)+H$ is $\tau'$-dense in $R$ by $(*)$, it suffices to show that
+$(L:d)$ is $\tau'$-dense in $R$ for all $d\in D$. Write an element
+$d\in D$ as $d=s+h$ with $s\in(I:r)$ and $h\in H$. Then $sr\in I$, so
+$(K:sr)\in\mathcal{A}$, and also $(H:s)\in\mathcal{L}_\tau$. This implies
+that
+\[
+  D'=(K:sr)+(H:s)
+\]
+is a $\tau'$-dense left ideal of $R$. If $d'\in D'$, write
+$d'=p+q$ with $p\in(K:sr)$ and $q\in(H:s)$. Then
+$ps\in(K:r)$ and $qs+d'h\in H$, so
+\[
+  d'd=ps+qs+d'h\in L.
+\]
+Thus $D'\subseteq(L:d)$, and so $(L:d)$ is $\tau'$-dense in $R$.
+
+We have shown that $\mathcal{A}$ is an idempotent filter of left ideals of
+$R$. By \cite[Proposition 4.6]{Golan1986}, there is a torsion theory
+$\sigma\in R$-$\mathbf{tors}$ with $\mathcal{A}=\mathcal{L}_\sigma$. We
+must show that $\sigma=(\tau':\tau)$.
+
+If $I$ is a $(\tau\wedge\sigma)$-dense left ideal of $R$, then by $(*)$,
+applied to $I$ as an element of $\mathcal{A}$,
+\[
+  I=(I:1)+I
+\]
+is $\tau'$-dense in $R$. This proves $\tau\wedge\sigma\le\tau'$, and so
+$\sigma\le(\tau':\tau)$.
+
+Conversely, let $\sigma'$ be an element of $R$-$\mathbf{tors}$ with
+$\sigma\le\sigma'$, and let $I$ be a $\sigma'$-dense left ideal of $R$
+which is not $\sigma$-dense in $R$. Then there exist $r\in R$ and
+$H\in\mathcal{L}_\tau$ such that $K=(I:r)+H$ is not $\tau'$-dense in $R$.
+Since both $(I:r)$ and $H$ are contained in $K$, we see that $K$ is
+$\sigma'$-dense and $\tau$-dense in $R$. Hence $K$ is
+$(\sigma'\wedge\tau)$-dense in $R$, but it is not $\tau'$-dense. Thus
+$\sigma'\wedge\tau\not\le\tau'$. This proves
+$\sigma=(\tau':\tau)$.
+\end{proof}
+
+Torsion theories $\tau$ and $\sigma$ in $R$-$\mathbf{tors}$ are
+\emph{disjoint} if and only if $\tau\wedge\sigma=\xi$. Note that $\tau$ and
+$\sigma$ are disjoint if and only if $\tau\le(\xi:\sigma)$.
+
+\begin{proposition}\label{prop:29.5}
+The following conditions on elements $\tau$ and $\sigma$ of
+$R$-$\mathbf{tors}$ are equivalent:
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em, itemsep=1pt]
+  \item $\tau$ and $\sigma$ are disjoint;
+  \item if $I$ is a $\tau$-dense left ideal of $R$ and $H$ is a
+        $\sigma$-dense left ideal of $R$, then $I+H=R$;
+  \item there is no simple $(\tau\wedge\sigma)$-torsion left $R$-module.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2). Note that (2) follows from (1) by
+Proposition~\ref{prop:29.4} applied to the pseudocomplement
+$(\xi:\tau)$.
+
+(2)$\Rightarrow$(3). Suppose that $R/K$ is a simple $(\tau\wedge\sigma)$-torsion
+left $R$-module. Then $K$ is a left ideal of $R$ which is both
+$\tau$-dense and $\sigma$-dense in $R$. By (2), this implies
+$K=K+K=R$, a contradiction.
+
+(3)$\Rightarrow$(1). Suppose that (3) holds and let $M$ be a nonzero left
+$R$-module which is $(\tau\wedge\sigma)$-torsion. Then $M$ has a nonzero
+cyclic submodule $Rm$, which in turn has a simple homomorphic image $N$. By
+\cite[Proposition 1.7]{Golan1986}, $N$ is also
+$(\tau\wedge\sigma)$-torsion, contradicting (3). Thus (3) implies (1).
+\end{proof}
+
+\begin{example}\label{ex:29.6}
+If $M$ is a nonzero left $R$-module, it is not necessarily true that the
+torsion theories $\xi(M)$ and $\chi(M)$ are disjoint, even when $R$ is
+very nice. For example, let $R$ be a commutative noetherian ring and let
+$P\subset Q$ be prime ideals of $R$. Then $R/Q$ is a nonzero
+$[\xi(R/P)\wedge\chi(R/P)]$-torsion left $R$-module.
+\end{example}
+
+\begin{proposition}\label{prop:29.7}
+Let $\tau$ and $\sigma$ be disjoint elements of $R$-$\mathbf{tors}$, and
+let
+\[
+  0\to N\to M\to M/N\to 0
+\]
+be an exact sequence in $R$-$\mathbf{Mod}$ in which $N$ is $\tau$-torsion
+and $M/N$ is $\sigma$-torsion. Then $N=T_\tau(M)$.
+\end{proposition}
+
+\begin{proof}
+Since $N$ is $\tau$-torsion, it is a submodule of $T_\tau(M)$. Let
+$m\in T_\tau(M)$. The left ideal $(N:m)$ is $\sigma$-dense in $R$: indeed,
+$Rm+N/N$ is a submodule of $M/N$, hence $\sigma$-torsion. By
+Proposition~\ref{prop:29.5}, since $\tau$ and $\sigma$ are disjoint,
+\[
+  (N:m)=(N:m)+(0:m)=R.
+\]
+Therefore $Rm\subseteq N$, and so $N=T_\tau(M)$.
+\end{proof}
+
+\begin{proposition}\label{prop:29.8}
+If $\tau$ and $\sigma$ are disjoint elements of $R$-$\mathbf{tors}$, then
+the following conditions are equivalent:
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em, itemsep=1pt]
+  \item every $\tau$-torsion left $R$-module is $\sigma$-injective;
+  \item $\mathcal{T}_\tau=\mathcal{T}_{\tau\vee\sigma}\cap\mathcal{F}_\sigma$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1)$\Rightarrow$(2). Since $\tau$ and $\sigma$ are disjoint, every
+$\tau$-torsion left $R$-module is $\sigma$-torsionfree. Therefore
+$\mathcal{T}_\tau\subseteq\mathcal{T}_{\tau\vee\sigma}\cap\mathcal{F}_\sigma$.
+Suppose that this inclusion is proper and let $M$ be a left $R$-module which
+is $(\tau\vee\sigma)$-torsion, $\sigma$-torsionfree, and not
+$\tau$-torsion. Set $M'=T_\tau(M)$. Then $M/M'$ is a nonzero
+$\tau$-torsionfree left $R$-module which is $(\tau\vee\sigma)$-torsion.
+Hence it is not $\sigma$-torsionfree. Let $M''$ be the submodule of $M$
+defined by $M''/M'=T_\sigma(M/M')$. We get an exact sequence
+\[
+  0\to M'\to M''\to M''/M'\to 0.
+\]
+By (1) and \cite[Proposition 8.2]{Golan1986}, this sequence splits, so
+$M''=M'\oplus N$ with $N$ $\sigma$-torsion, contradicting the fact that
+$N$ is a submodule of the $\sigma$-torsionfree module $M$. Thus equality
+holds and (2) is proved.
+
+(2)$\Rightarrow$(1). Let $N$ be a $\tau$-torsion left $R$-module and
+consider an $R$-monomorphism $\alpha\colon N\to W$ such that
+$M=W/N\alpha$ is $\sigma$-torsion. Then both $N$ and $M$ are
+$(\tau\vee\sigma)$-torsion, and hence so is $W$. Since $\tau$ and $\sigma$
+are disjoint, $N\cap T_\sigma(W)=0$ by Proposition~\ref{prop:29.7}. Set
+$W'=N\alpha\oplus T_\sigma(W)$. Then $W/W'$ is a homomorphic image of $M$
+and so is $\sigma$-torsion. On the other hand, $W'/T_\sigma(W)$ is
+$(\tau\vee\sigma)$-torsion and $\sigma$-torsionfree, so by (2) it is
+$\tau$-torsion. Therefore $W/W'$ is also $\tau$-torsion. Since $\tau$ and
+$\sigma$ are disjoint, this implies $W=W'$. Thus the monomorphism $\alpha$
+splits. This proves that $\operatorname{Ext}^1(M,N)=0$, and (1) follows by
+\cite[Proposition 8.2]{Golan1986}.
+\end{proof}
+
+Given an element $\tau\in R$-$\mathbf{tors}$, the set of all torsion
+theories in $R$-$\mathbf{tors}$ disjoint from $\tau$ has a unique maximal
+element, namely $(\xi:\tau)$. This element is the pseudocomplement of
+$\tau$ in $R$-$\mathbf{tors}$ and is denoted by $\tau^\perp$. One checks
+that a left $R$-module $M$ is $\tau^\perp$-torsion if and only if every
+homomorphic image of $M$ is $\tau$-torsionfree. In particular, every
+$\tau^\perp$-torsion left $R$-module is $\tau$-cotorsionfree. As a direct
+consequence of Proposition~\ref{prop:29.4}, a left ideal $I$ of $R$ is
+$\tau^\perp$-dense in $R$ if and only if
+\[
+  (I:r)+H=R
+\]
+for every $r\in R$ and every $\tau$-dense left ideal $H$ of $R$.
+
+\begin{proposition}\label{prop:29.9}
+Let $\tau\in R$-$\mathbf{tors}$ satisfy the condition that the class of all
+$\tau$-cotorsionfree left $R$-modules is closed under taking submodules.
+Then a left $R$-module $M$ is $\tau$-cotorsionfree if and only if it is
+$\tau^\perp$-torsion.
+\end{proposition}
+
+\begin{proof}
+We have already observed that every $\tau^\perp$-torsion left $R$-module
+is $\tau$-cotorsionfree. Conversely, let $M$ be a $\tau$-cotorsionfree
+left $R$-module. Suppose that there exists a nonzero
+$(\xi(M)\wedge\tau)$-torsion left $R$-module $N$. Then there exists a
+nonzero $R$-homomorphism $\alpha\colon M\to E(N)$. Let
+$M'=N\alpha^{-1}$. Then $M'$ is a submodule of $M$, so it is
+$\tau$-cotorsionfree by hypothesis. On the other hand, $M'$ has the nonzero
+$\tau$-torsion homomorphic image $N\alpha\subseteq N$. This is impossible.
+Therefore $\xi(M)$ and $\tau$ are disjoint. Thus $\xi(M)\le\tau^\perp$,
+proving that $M$ is $\tau^\perp$-torsion.
+\end{proof}
+
+In particular, if $\tau$ is stable, then the $\tau^\perp$-torsion
+submodule of a left $R$-module $M$ is just $L_\tau(M)$.
+
+\begin{proposition}\label{prop:29.10}
+If $\tau$ is a stable torsion theory on $R$-$\mathbf{Mod}$, then:
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em, itemsep=1pt]
+  \item a left $R$-module is $\tau^\perp$-torsion if and only if it is
+        $\tau$-cotorsionfree;
+  \item a left $R$-module is $\tau^\perp$-torsionfree if and only if it can
+        be embedded in a direct product of $\tau$-torsion left $R$-modules.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) This follows from \cite[Proposition 7.5]{Golan1986} and
+Proposition~\ref{prop:29.9}.
+
+(2) If a left $R$-module $M$ embeds in a direct product of $\tau$-torsion
+left $R$-modules, then every nonzero submodule of $M$ has a nonzero
+$\tau$-torsion homomorphic image, and so $M$ is $\tau^\perp$-torsionfree.
+Conversely, suppose that $M$ is $\tau^\perp$-torsionfree and let $N$ be a
+nonzero submodule of $M$. Then $N$ is not $\tau$-cotorsionfree, so there is
+a nonzero $R$-homomorphism $\alpha$ from $N$ to a $\tau$-torsion left
+$R$-module $M'$. Since $\tau$ is stable, $E(M')$ is also $\tau$-torsion,
+and $\alpha$ extends to a nonzero $R$-homomorphism from $M$ to $E(M')$ whose
+kernel does not contain $N$. Therefore the canonical $R$-homomorphism from
+$M$ to the direct product of its nonzero $\tau$-torsion homomorphic images
+is monic.
+\end{proof}
+
+\begin{proposition}\label{prop:29.11}
+If $\tau$ is a stable torsion theory on $R$-$\mathbf{Mod}$, then a left
+$R$-module $M$ is $\tau^\perp$-torsion if and only if the topology
+$\mathfrak{X}_\tau(M)$ is connected. Moreover, the following conditions on
+a left $R$-module $N$ are equivalent:
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em, itemsep=1pt]
+  \item $N$ is $\tau^\perp$-torsionfree;
+  \item the topology $\mathfrak{X}_\tau(N)$ is Hausdorff;
+  \item the topology $\mathfrak{X}_\tau(N)$ is totally disconnected;
+  \item $N$ can be embedded in a direct product of $\tau$-torsion left
+        $R$-modules.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The proof of the first statement follows directly from
+\cite[Proposition 7.3]{Golan1986} and Proposition~\ref{prop:29.10}. From
+these results we note that the connected component of $0$ in
+$\mathfrak{X}_\tau(M)$ is the $\tau^\perp$-torsion submodule of $M$. The
+equivalence of conditions (1)--(4) follows from this observation, from
+\cite[Proposition 4.28]{Golan1986}, and from
+Proposition~\ref{prop:29.10}.
+\end{proof}
+
+A topological space is locally connected if and only if every open
+neighborhood of every point contains a connected open neighborhood of the
+point. If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$ and $M$ is a
+left $R$-module, then $\mathfrak{X}_\tau(M)$ is locally connected if and
+only if every open neighborhood of $0$ contains a connected open
+neighborhood of $0$.
+
+\begin{proposition}\label{prop:29.12}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ and let $M$ be a left
+$R$-module. A necessary condition for the topology $\mathfrak{X}_\tau(M)$
+to be locally connected is that $C_\tau(M)$ be $\tau$-dense in $M$. If
+$\tau$ is stable, then this condition is also sufficient.
+\end{proposition}
+
+\begin{proof}
+If $\mathfrak{X}_\tau(M)$ is locally connected, then there exists a
+connected open neighborhood $N$ of $0$. Since $C_\tau(M)$ is the connected
+component of $0$ by \cite[Proposition 7.3]{Golan1986}, this implies
+$N\subseteq C_\tau(M)$, and so $C_\tau(M)$ is $\tau$-dense in $M$.
+
+Now assume that $\tau$ is stable and that $C_\tau(M)$ is $\tau$-dense in
+$M$. Then $C_\tau(M)$ is an open neighborhood of $0$. If $N$ is another
+open neighborhood of $0$, then so is $C_\tau(M)\cap N$. By
+\cite[Proposition 7.5]{Golan1986} and Proposition~\ref{prop:29.11}, this
+module is $\tau$-cotorsionfree and so $\mathfrak{X}_\tau(C_\tau(M)\cap N)$
+is connected. By \cite[Proposition 4.25]{Golan1986}, this topology is the
+restriction of $\mathfrak{X}_\tau(M)$ to $C_\tau(M)\cap N$. Therefore
+$\mathfrak{X}_\tau(M)$ is locally connected.
+\end{proof}
+
+\begin{example}[Raggi and Rios, 1983]\label{ex:29.13}
+If $\tau$ is a torsion theory disjoint from $\tau_G$, then every
+$\tau$-torsion left $R$-module is completely reducible. Indeed, let $N$ be a
+submodule of a $\tau$-torsion left $R$-module $M$. There exists a submodule
+$N'$ of $M$ such that $N\oplus N'$ is large in $M$. Then $M/[N\oplus N']$
+is both $\tau$-torsion and $\tau_G$-torsion, so by assumption
+$M/[N\oplus N']=0$. Thus $M=N\oplus N'$. Since every submodule of $M$ is a
+direct summand, $M$ is completely reducible.
+
+We use this observation to see that a left $R$-module $M$ is
+$\tau_G{}^\perp$-torsion if and only if it is both completely reducible and
+projective. Indeed, the class of all completely reducible projective left
+$R$-modules is the class of all $\sigma$-torsion left $R$-modules for some
+torsion theory $\sigma\in R$-$\mathbf{tors}$. Moreover, each such module is
+nonsingular, so $\sigma$ and $\tau_G$ are disjoint. Thus
+$\sigma\le\tau_G{}^\perp$.
+
+Conversely, let $I$ be a $\tau_G{}^\perp$-dense left ideal of $R$ and let
+$H$ be a left ideal of $R$ maximal with respect to $I\cap H=0$. Then
+$I\oplus H$ is large in $R$, so $R/(I\oplus H)$ is
+$(\tau_G\wedge\tau_G{}^\perp)$-torsion. This implies $I\oplus H=R$, and so
+$I$ is projective. Hence so is $R/I$. This shows that
+$\tau_G{}^\perp\le\sigma$, and equality follows.
+\end{example}
+
+\begin{proposition}\label{prop:29.14}
+If $I$ is an ideal of a ring $R$, then a left $R$-module $M$ is
+$\xi(R/I)^\perp$-torsion if and only if $m\in Im$ for every element
+$m\in M$.
+\end{proposition}
+
+\begin{proof}
+Let $\mathcal{A}$ be the class of all left $R$-modules $M$ satisfying the
+condition that $m\in Im$ for all $m\in M$. Then $\mathcal{A}$ is closed
+under taking submodules and homomorphic images. Let $N$ be a submodule of a
+left $R$-module $M$ such that both $N$ and $M/N$ belong to $\mathcal{A}$.
+If $m\in M\setminus N$, then there is $a\in I$ such that
+$(m+N)=a(m+N)$. Thus $m-am\in N$. The same condition applies to
+$m-am\in N$: there is $b\in I$ with $m-am=b(m-am)$. Hence
+\[
+  m=am+bm-bam\in Im,
+\]
+and so $M\in\mathcal{A}$.
+
+Finally, let $M=\bigoplus_iM_i$ with each $M_i\in\mathcal{A}$, and let
+$m=\langle m_i\rangle\in M$ have nonzero entries $m_{i(1)},\dots,m_{i(n)}$.
+For each $1\le j\le n$ there is $a_j\in I$ with $a_jm_{i(j)}=m_{i(j)}$. We
+claim that there exists $a\in I$ with $am_{i(j)}=m_{i(j)}$ for all $j$.
+This is proved by induction on $n$. The case $n=1$ is trivial. If it holds
+for $n-1$ entries, choose $a'\in I$ such that
+\[
+  a'\bigl(m_{i(j)}-a_nm_{i(j)}\bigr)=m_{i(j)}-a_nm_{i(j)}
+\]
+for $1\le j\le n-1$. Set $a=a'+a_n-a'a_n$. Then $a\in I$, and a direct
+computation shows that $am_{i(j)}=m_{i(j)}$ for all $j$. Hence
+$M\in\mathcal{A}$.
+
+By \cite[Proposition 1.7]{Golan1986}, there is a torsion theory
+$\sigma\in R$-$\mathbf{tors}$ such that a left $R$-module is
+$\sigma$-torsion if and only if it belongs to $\mathcal{A}$. We show that
+$\sigma=\xi(R/I)^\perp$.
+
+Let $M$ be a left $R$-module which is $[\xi(R/I)\wedge\sigma]$-torsion. If
+$m$ is a nonzero element of $M$, then
+$\operatorname{Hom}_R(R/I,E(Rm))\neq 0$, so there exists a nonzero
+$R$-homomorphism $\alpha\colon R/I\to E(Rm)$. Let $r+I$ be a nonzero
+element of $R/I$ satisfying $0\neq(r+I)\alpha\in Rm$. Since $Rm$ is
+$\sigma$-torsion, we have
+\[
+  (r+I)\alpha\in I(r+I)\alpha=0,
+\]
+a contradiction. Thus $M=0$, and so $\sigma\le\xi(R/I)^\perp$.
+
+Conversely, suppose that $H$ is a $\xi(R/I)^\perp$-dense left ideal of $R$.
+By Proposition~\ref{prop:29.4}, we have $(H:r)+K=R$ for every $r\in R$ and
+every $\xi(R/I)$-dense left ideal $K$ of $R$. In particular,
+$(H:r)+I=R$ for every $r\in R$. Hence there exist $b\in I$ and
+$a\in(H:r)$ with $1=b+a$. Then $r=br+ar$, so
+\[
+  r+H=(br+H)+(ar+H)=br+H\in I(r+H).
+\]
+Therefore $R/H$ is $\sigma$-torsion. Thus
+$\xi(R/I)^\perp\le\sigma$, and equality holds.
+\end{proof}
+
+\begin{corollary}\label{cor:29.15}
+For a jansian torsion theory $\tau$ on $R$-$\mathbf{Mod}$, the following
+conditions are equivalent:
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em, itemsep=1pt]
+  \item $\tau$ is cohereditary;
+  \item a left $R$-module is $\tau$-torsionfree if and only if it is
+        $\tau^\perp$-torsion.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+This is a direct consequence of Proposition~\ref{prop:29.14} and
+\cite[Proposition 7.18]{Golan1986}, once we note that
+$\tau=\xi(R/L_\tau(R))$.
+\end{proof}
+
+If $\tau$ is a cohereditary jansian torsion theory, then by
+Corollary~\ref{cor:29.15} the torsion theory $\tau^\perp$ is jansian as
+well. Hence $L_{\tau^\perp}(R)$ is $\tau^\perp$-dense in $R$. Therefore it
+is $\tau$-pure in $R$ and so contains $T_\tau(R)$. On the other hand,
+$T_\tau(R)$ is $\tau$-pure in $R$ and hence $\tau^\perp$-dense in $R$,
+which gives $L_{\tau^\perp}(R)\subseteq T_\tau(R)$. Thus, for such torsion
+theories,
+\[
+  L_{\tau^\perp}(R)=T_\tau(R).
+\]
+More generally, if $\tau$ is a jansian torsion theory on
+$R$-$\mathbf{Mod}$ such that $\tau^\perp$ is also jansian, then by
+\cite[Proposition 4.24]{Golan1986},
+\[
+  L_\tau(R)+L_{\tau^\perp}(R)=L_{\tau\wedge\tau^\perp}(R)=L_\xi(R)=R.
+\]
+
+\begin{example}[Komarnitskii, 1978]\label{ex:29.16}
+A left duo ring $R$ is isomorphic to a finite direct product of local
+perfect rings if and only if every element of $R$-$\mathbf{tors}$ has the
+form $\xi(R/I)^\perp$ for some ideal $I$ of $R$.
+\end{example}
+
+\begin{example}[Smith, 1982]\label{ex:29.17}
+An ideal $I$ of a ring $R$ is \emph{hypercentral} if and only if for all
+ideals $H$ and $K$ of $R$ satisfying $H\subset K\subseteq I$ there exists an
+element $b\in K\setminus H$ such that $b+H$ is central in $R/H$. If $I$ is a
+hypercentral ideal of a ring $R$ and $M$ is a noetherian left $R$-module
+satisfying $IM=M$, then $M$ is $\xi(R/I)^\perp$-torsion. In general, if $I$
+is a hypercentral ideal of a ring $R$ and $M$ is a noetherian left
+$R$-module, define a descending chain $\langle M_i\rangle$ of submodules of
+$M$ as follows:
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em, itemsep=1pt]
+  \item $M_0=M$;
+  \item if $i$ is not a limit ordinal, then $M_i=IM_{i-1}$;
+  \item if $i$ is a limit ordinal, then $M_i=\bigcap_{j<i}M_j$.
+\end{enumerate}
+Then there exists an ordinal $k$ such that $M_k=M_{k+1}=\cdots$, and $M_k$
+is precisely the $\xi(R/I)^\perp$-torsion submodule of $M$.
+\end{example}
+
+\begin{proposition}\label{prop:29.18}
+The following conditions are equivalent for left ideals $H$ and $I$ of a
+ring $R$:
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em, itemsep=1pt]
+  \item $H$ is $\xi(R/I)^\perp$-dense in $R$;
+  \item $I$ is $\xi(R/H)^\perp$-dense in $R$;
+  \item if $a,b\in R$, then $(I:a)+(H:b)=R$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By symmetry, it suffices to prove that (1) and (3) are equivalent. Indeed,
+(3) follows from (1) by Proposition~\ref{prop:29.4}. Conversely, assume
+(3). We must show that $\xi(R/I)$ and $\xi(R/H)$ are disjoint. Suppose that
+they are not. By Proposition~\ref{prop:29.5}, there exists a simple left
+$R$-module $R/K$ which is $[\xi(R/I)\wedge\xi(R/H)]$-torsion. In particular,
+there exists a nonzero $R$-homomorphism $\alpha\colon R/I\to E(R/K)$.
+Hence there is $a\in R\setminus I$ satisfying
+$0\neq(a+I)\alpha\in R/K$. Therefore $R(a+I)\alpha=R/K$, so there exists
+$r\in R$ with $(ra+I)\alpha=1+K$. This implies $(I:ra)\subseteq K$.
+Similarly, there exist $b\in R\setminus H$ and $s\in R$ such that
+$(H:sb)\subseteq K$. By (3),
+\[
+  R=(I:ra)+(H:sb)\subseteq K,
+\]
+a contradiction. This proves (1).
+\end{proof}
+
+\begin{corollary}\label{cor:29.19}
+For a left ideal $I$ of a ring $R$ and a maximal left ideal $H$ of $R$, the
+following conditions are equivalent:
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em, itemsep=1pt]
+  \item $I$ is $\xi(R/H)^\perp$-dense in $R$;
+  \item $(I:r)+H=R$ for every $r\in R$;
+  \item $(I:r)\not\subseteq H$ for every $r\in R$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) implies (2) by Proposition~\ref{prop:29.18}, and (2) implies (3)
+immediately. Now assume (3) and suppose that $I$ is not
+$\xi(R/H)^\perp$-dense in $R$. By Proposition~\ref{prop:29.18}, there exist
+$a,b\in R$ such that
+\[
+  (I:a)+(H:b)\neq R.
+\]
+In particular, $b\notin H$, so $(H:b)$ is a maximal left ideal of $R$
+containing $(I:a)$. Since $H$ is a maximal left ideal of $R$, there exists
+$c\in R$ such that $(H:bc)=H$, and so $(I:ac)\subseteq H$, contradicting
+(3).
+\end{proof}
+
+\begin{proposition}\label{prop:29.20}
+If $I$ is a left ideal of $R$, then:
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em, itemsep=1pt]
+  \item a maximal left ideal $H$ of $R$ is $\xi(R/I)$-dense in $R$ if and
+        only if there exists $a\in R$ such that $(I:a)\subseteq H$;
+  \item $\xi(R/I)^\perp=\bigwedge\{\xi(R/H)^\perp\mid H\text{ is a }
+        \xi(R/I)\text{-dense maximal left ideal of }R\}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) If $(I:a)\subseteq H$ for some $a\in R$, then $H$ is
+$\xi(R/I)$-dense in $R$, since $(I:a)$ is. Conversely, assume that $H$ is
+$\xi(R/I)$-dense in $R$. Then $H$ is not $\xi(R/I)^\perp$-dense in $R$.
+By Proposition~\ref{prop:29.18}, there exist $a,b\in R$ satisfying
+\[
+  (I:a)+(H:b)\neq R.
+\]
+In particular, $b\notin H$, so $(H:b)$ is a maximal left ideal of $R$.
+Therefore $(I:a)\subseteq(H:b)$. Since $H$ is maximal, there exists $c\in R$
+such that $(H:cb)=H$, and so $(I:ca)\subseteq H$, as desired.
+
+(2) Let
+\[
+  \tau=\bigwedge\{\xi(R/H)^\perp\mid
+  H\text{ is a }\xi(R/I)\text{-dense maximal left ideal of }R\}.
+\]
+For each such $H$ we have $\xi(R/H)\le\xi(R/I)$ and so
+$\xi(R/H)^\perp\ge\xi(R/I)^\perp$. Therefore
+$\xi(R/I)^\perp\le\tau$.
+
+Conversely, let $K$ be a left ideal of $R$ which is not
+$\xi(R/I)^\perp$-dense in $R$. By Proposition~\ref{prop:29.18}, there exist
+$a,b\in R$ with
+\[
+  (I:a)+(K:b)\neq R.
+\]
+Hence there is a maximal left ideal $H$ of $R$ containing $(I:a)+(K:b)$.
+In particular, $H$ is $\xi(R/I)$-dense in $R$ since $(I:a)$ is. Moreover,
+since $R/H$ is a homomorphic image of $R/(K:b)$, we see that $K$ is not
+$\xi(R/H)^\perp$-dense in $R$. Therefore $K$ is not $\tau$-dense in $R$,
+which proves $\tau\le\xi(R/I)^\perp$.
+\end{proof}
+
+\begin{proposition}\label{prop:29.21}
+If $I$ is a left ideal of $R$, then a left $R$-module $M$ is
+$\xi(R/I)^\perp$-torsion if and only if, for all $a,b\in R$ and all
+$m\in M$, we have $am\in(I:b)am$.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:29.18}, for each $m\in M$ the following
+equivalences hold:
+\[
+  Rm\text{ is }\xi(R/I)^\perp\text{-torsion}
+  \iff (0:m)\text{ is }\xi(R/I)^\perp\text{-dense in }R
+\]
+\[
+  \iff \text{for all }a,b\in R,\ ((0:m):a)+(I:b)=R
+\]
+\[
+  \iff \text{for all }a,b\in R,\ (0:am)+(I:b)=R
+\]
+\[
+  \iff \text{for all }a,b\in R\text{ there exist }c\in(0:am)
+  \text{ and }d\in(I:b)\text{ with }1=c+d
+\]
+\[
+  \iff \text{for all }a,b\in R\text{ there exists }d\in(I:b)
+  \text{ with }1-d\in(0:am)
+\]
+\[
+  \iff \text{for all }a,b\in R,\ am\in(I:b)am.
+\]
+This proves the result.
+\end{proof}
+
+\begin{corollary}\label{cor:29.22}
+If $H$ is a maximal left ideal of a ring $R$, then the
+$\xi(R/H)^\perp$-torsion submodule of $R$ is contained in $H$.
+\end{corollary}
+
+\begin{proof}
+If $a\in R$ satisfies the condition that $Ra$ is $\xi(R/H)^\perp$-torsion,
+then $a\notin H$ would imply, by maximality of $H$, that there exists $r\in R$
+with $1-ra\in H$. By Proposition~\ref{prop:29.21}, there exists $h\in H$
+such that $hra=ra$, so $(1-h)ra=0$. Therefore
+\[
+  1-h=(1-h)(1-ra)\in H,
+\]
+a contradiction. Hence $a\in H$.
+\end{proof}
+
+It is not true in general that $\tau=\tau^{\perp\perp}$ for every torsion
+theory $\tau$ in $R$-$\mathbf{tors}$. However, the map
+$\tau\mapsto\tau^{\perp\perp}$ is a closure operator on $R$-$\mathbf{tors}$
+which preserves finite meets, that is,
+\[
+  (\tau\wedge\sigma)^{\perp\perp}
+  =\tau^{\perp\perp}\wedge\sigma^{\perp\perp}
+\]
+for all $\tau,\sigma\in R$-$\mathbf{tors}$. The image of this map is the
+\emph{skeleton} of $R$-$\mathbf{tors}$ and is denoted by $R$-$\mathrm{skel}$.
+Elements of $R$-$\mathrm{skel}$ are called \emph{skeletal torsion
+theories}. Such torsion theories are completely characterized in Chapter 34
+of \cite{Golan1986}. By Glivenko's Theorem, every element $\tau$ of
+$R$-$\mathbf{tors}$ can be written as $\tau_1\wedge\tau_2$, where
+$\tau_1\in R$-$\mathrm{skel}$ and $\tau_2^\perp=\chi$. Moreover, in such a
+representation $\tau_1$ is unique, though $\tau_2$ need not be.
+
+\begin{example}[Raggi and Rios, 1983]\label{ex:29.23}
+Stable jansian torsion theories on $R$-$\mathbf{Mod}$ belong to
+$R$-$\mathrm{skel}$. Indeed, let $\tau$ be such a torsion theory. Clearly
+$\tau\le\tau^{\perp\perp}$. If this inequality is strict, then there exists
+a nonzero left $R$-module $M$ which is $\tau$-torsionfree and
+$\tau^{\perp\perp}$-torsion. Then $M$ is $\tau^\perp$-torsionfree and so,
+by Proposition~\ref{prop:29.10}, it can be embedded in a direct product of
+$\tau$-torsion left $R$-modules. Since $\tau$ is jansian, this implies that
+$M$ is $\tau$-torsion, a contradiction. Thus $\tau=\tau^{\perp\perp}$.
+\end{example}
+
+A nonempty set $U$ of torsion theories on $R$-$\mathbf{Mod}$ is
+\emph{separated} if and only if
+\[
+  \tau\wedge\Bigl[\bigvee\bigl(U\setminus\{\tau\}\bigr)\Bigr]=\xi
+\]
+for every element $\tau$ of $U$.
+
+\begin{proposition}\label{prop:29.24}
+Let $U$ be a nonempty separated set of torsion theories on
+$R$-$\mathbf{Mod}$, and let $\mathcal{A}$ be the set of all left
+$R$-modules of the form $\bigoplus_{\tau\in U}M_\tau$, where each $M_\tau$
+is $\tau$-torsion. Then $\bigvee U=\xi(\mathcal{A})$.
+\end{proposition}
+
+\begin{proof}
+If $\tau\in U$ and $M$ is a $\tau$-torsion left $R$-module, then $M$
+belongs to $\mathcal{A}$. Thus $\bigvee U\le\xi(\mathcal{A})$. Conversely,
+any element of $\mathcal{A}$ is $\bigvee U$-torsion, so the reverse
+inequality holds as well. Hence equality holds.
+\end{proof}
+
+\begin{proposition}\label{prop:29.25}
+The following conditions on a nonempty set $U$ of torsion theories on
+$R$-$\mathbf{Mod}$ are equivalent:
+\begin{enumerate}[label=(\arabic*), leftmargin=1.8em, itemsep=1pt]
+  \item $U$ is separated;
+  \item for every partition $U=U'\cup U''$ of $U$, the torsion theories
+        $\bigvee U'$ and $\bigvee U''$ are disjoint.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Clearly (2) implies (1). For the converse, assume that $U$ is separated
+and let $U=U'\cup U''$ be a partition of $U$. By
+Proposition~\ref{prop:29.24},
+\[
+  \bigvee U'=\xi(\mathcal{A}),
+\]
+where $\mathcal{A}$ is the class of all modules of the form
+$\bigoplus_{\tau\in U'}T_\tau(M)$ for some left $R$-module $M$. For any
+left $R$-module $M$ and any element $\tau''\in U''$, we have
+\[
+  T_{\tau''}(M)\cap\Bigl[\bigoplus_{\tau\in U'}T_\tau(M)\Bigr]=0,
+\]
+and so $T_{\tau''}(M)\cap T_{\bigvee U'}(M)=0$. Since this is true for
+every $\tau''\in U''$, we see that
+$T_{\bigvee U''}(M)\cap T_{\bigvee U'}(M)=0$. Hence $\bigvee U'$ and
+$\bigvee U''$ are disjoint.
+\end{proof}
+
+\section{Lean companion}\label{sec:29.lean}
+
+This section records the Lean~4 companion to Chapter~29. The declarations
+formalize pseudocomplements and the frame identities of Proposition~\ref{prop:29.3} in any frame. The block is self-contained: it starts with its imports
+and ends with the namespace, and it compiles with \texttt{lake env lean}.
+
+\lean{TorsionBook.Chapter29.pcompl}
+\lean{TorsionBook.Chapter29.pcompl_eq_himp}
+\lean{TorsionBook.Chapter29.pcompl_self}
+\lean{TorsionBook.Chapter29.inf_pcompl_eq_right}
+\lean{TorsionBook.Chapter29.inf_pcompl_eq}
+\lean{TorsionBook.Chapter29.pcompl_inf}
+\lean{TorsionBook.Chapter29.pcompl_sup}
+\lean{TorsionBook.Chapter29.pcompl_top}
+\lean{TorsionBook.Chapter29.pcomplBot}
+\lean{TorsionBook.Chapter29.disjoint_iff_le_pcomplBot}
+\lean{TorsionBook.Chapter29.pcomplBot_compl_compl}
+\lean{TorsionBook.Chapter29.pcomplBot_sup}
+\leancaption{Lean definitions and proofs for Chapter 29}
+\begin{leancode}
+-- Lean definitions and proofs for Chapter 29
+import Mathlib.Order.CompleteBooleanAlgebra
+import Mathlib.Order.Heyting.Basic
+
+/-!
+# Torsion Theories — Chapter 29, Lean companion
+
+This file contains formalized definitions and lemmas for Chapter 29.
+Each declaration matches a Lean tag tag in the LaTeX chapter.
+-/
+
+
+namespace TorsionBook.Chapter29
+
+universe u
+
+variable {L : Type u} [Order.Frame L]
+
+def pcompl (a b : L) : L := sSup {c : L | a ⊓ c ≤ b}
+
+theorem pcompl_eq_himp (a b : L) : pcompl a b = a ⇨ b := by
+  apply le_antisymm
+  · apply sSup_le
+    intro c hc
+    rw [le_himp_iff']
+    exact hc
+  · apply le_sSup
+    show a ⊓ (a ⇨ b) ≤ b
+    exact inf_himp_le
+
+theorem pcompl_self (a : L) : pcompl a a = ⊤ := by
+  rw [pcompl_eq_himp]
+  exact himp_self
+
+theorem inf_pcompl_eq_right (a b : L) : b ⊓ pcompl a b = b := by
+  rw [pcompl_eq_himp]
+  apply le_antisymm (inf_le_left : b ⊓ (a ⇨ b) ≤ b)
+  apply le_inf le_rfl
+  rw [le_himp_iff']
+  exact (inf_le_right : a ⊓ b ≤ b)
+
+theorem inf_pcompl_eq (a b : L) : a ⊓ pcompl a b = a ⊓ b := by
+  rw [pcompl_eq_himp]
+  exact inf_himp_self a b
+
+theorem pcompl_inf (a b c : L) :
+    pcompl a (b ⊓ c) = pcompl a b ⊓ pcompl a c := by
+  rw [pcompl_eq_himp, pcompl_eq_himp, pcompl_eq_himp]
+  exact himp_inf_distrib a b c
+
+theorem pcompl_sup (a b c : L) :
+    pcompl (a ⊔ b) c = pcompl a c ⊓ pcompl b c := by
+  rw [pcompl_eq_himp, pcompl_eq_himp, pcompl_eq_himp]
+  exact sup_himp_distrib a b c
+
+theorem pcompl_top (a : L) : pcompl a ⊤ = ⊤ := by
+  rw [pcompl_eq_himp]
+  apply top_le_iff.mp
+  rw [le_himp_iff]
+  exact le_top
+
+def pcomplBot (a : L) : L := pcompl a ⊥
+
+theorem disjoint_iff_le_pcomplBot (a b : L) :
+    a ⊓ b = ⊥ ↔ a ≤ pcomplBot b := by
+  rw [pcomplBot, pcompl_eq_himp, le_himp_iff, le_bot_iff]
+
+theorem pcomplBot_compl_compl (a : L) :
+    pcomplBot (pcomplBot (pcomplBot a)) = pcomplBot a := by
+  rw [pcomplBot, pcomplBot, pcomplBot, pcompl_eq_himp, pcompl_eq_himp,
+    pcompl_eq_himp, himp_bot, himp_bot, himp_bot]
+  exact compl_compl_compl a
+
+theorem pcomplBot_sup (a b : L) :
+    pcomplBot (a ⊔ b) = pcomplBot a ⊓ pcomplBot b := by
+  rw [pcomplBot, pcomplBot, pcomplBot, pcompl_eq_himp, pcompl_eq_himp,
+    pcompl_eq_himp, sup_himp_distrib]
+
+end TorsionBook.Chapter29
+\end{leancode}
+
+\section{Exercises}\label{sec:29.exercises}
+
+\begin{exercise}[T\^ebyrce, 1973]\label{exer:29.1}
+If $\tau$ is a torsion theory on $R$-$\mathbf{Mod}$, show that
+$\tau^\perp=\tau^{\perp\perp\perp}$.
+\end{exercise}
+
+\begin{exercise}[T\^ebyrce, 1973]\label{exer:29.2}
+If $\sigma$ and $\tau$ are torsion theories on $R$-$\mathbf{Mod}$, show
+that $(\sigma\vee\tau)^\perp=\sigma^\perp\wedge\tau^\perp$.
+\end{exercise}
+
+\begin{exercise}\label{exer:29.3}
+If $\sigma$ and $\tau$ are torsion theories on $R$-$\mathbf{Mod}$, then
+the \emph{symmetric difference} of $\sigma$ and $\tau$ is
+\[
+  \sigma\mathbin{\triangle}\tau
+  =(\sigma^\perp\wedge\tau)\vee(\sigma\wedge\tau^\perp).
+\]
+Prove that $\sigma^{\perp\perp}=\tau^{\perp\perp}$ if and only if
+$(\sigma\mathbin{\triangle}\tau)^{\perp\perp}=\xi$.
+\end{exercise}
+
+\begin{exercise}[Borceux, Simmons, and Van den Bossche, 1984]\label{exer:29.4}
+A ring $R$ is a Gelfand ring if and only if for distinct maximal left ideals
+$H$ and $K$ of $R$ there exist elements $a\in R\setminus H$ and
+$b\in R\setminus K$ satisfying $aRb=0$. If $I$ is a proper left ideal of a
+Gelfand ring $R$ and $H$ is a maximal left ideal of $R$, show that
+$I\subseteq H$ if and only if $\xi(R/H)\le\xi(R/I)$.
+\end{exercise}
+
+\begin{exercise}[Fourman and Scott, 1979]\label{exer:29.5}
+Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$ having a complement in
+$R$-$\mathbf{tors}$. Show that
+\[
+  \tau\vee\Bigl(\bigwedge U\Bigr)=\bigwedge\{\tau\vee\sigma\mid\sigma\in U\}
+\]
+for any nonempty subset $U$ of $R$-$\mathbf{tors}$.
+\end{exercise}
+
+\begin{exercise}[Raggi and Rios, 1983]\label{exer:29.6}
+The \emph{jansian hull} of a torsion theory $\tau$ on $R$-$\mathbf{Mod}$ is
+the meet of all jansian generalizations of $\tau$. Since
+$R$-$\mathbf{jans}$ is closed under arbitrary meets, this is the unique
+minimal jansian generalization of $\tau$. If $\sigma$ is the jansian hull
+of $\tau_G$, show that a left $R$-module is $\sigma$-torsion if and only if
+it is $(\tau_G)^\perp$-torsionfree. Deduce from this that
+$\sigma=(\tau_G)^{\perp\perp}$.
+\end{exercise}
+
+\begin{exercise}\label{exer:29.7}
+Show that $\tau\vee\xi(U_\tau(R))=\chi$ for any torsion theory $\tau$ on
+$R$-$\mathbf{Mod}$.
+\end{exercise}
+
+\begin{exercise}\label{exer:29.8}
+Show that torsion theories $\tau$ and $\sigma$ on $R$-$\mathbf{Mod}$ are
+disjoint if and only if $\tau^{\perp\perp}$ and $\sigma^{\perp\perp}$ are.
+\end{exercise}
+
+\subsection*{Selected answers}
+
+\begin{itemize}[leftmargin=1.5em, itemsep=4pt]
+  \item \ref{exer:29.1}: In any frame, the pseudocomplement of an element
+        $a$ relative to $\xi$ is $a^\perp=(\xi:a)$. The identity
+        $a^\perp=a^{\perp\perp\perp}$ is proved by applying
+        Proposition~\ref{prop:29.3}(3) several times:
+        $a^\perp\wedge a^{\perp\perp}=\xi$ and
+        $a^\perp\wedge(a^\perp)^\perp=\xi$, so each of $a^\perp$ and
+        $a^{\perp\perp\perp}$ is the pseudocomplement of the other.
+  \item \ref{exer:29.2}: If $\rho$ is disjoint from $\sigma\vee\tau$, then
+        $\rho\wedge\sigma=\xi$ and $\rho\wedge\tau=\xi$, so
+        $\rho\le\sigma^\perp\wedge\tau^\perp$. Conversely, if
+        $\rho\le\sigma^\perp\wedge\tau^\perp$, then
+        $\rho\wedge(\sigma\vee\tau)=\xi$ by distributivity. Taking the
+        greatest such $\rho$ gives the identity.
+  \item \ref{exer:29.7}: Since $U_\tau(R)$ is $\tau$-torsionfree, the
+        torsion theory $\xi(U_\tau(R))$ is contained in every torsion
+        theory for which $U_\tau(R)$ is torsionfree. In particular,
+        $\tau\vee\xi(U_\tau(R))$ is contained in $\chi$; the reverse
+        inequality holds because $\chi$ is the greatest element.
+  \item \ref{exer:29.8}: Use the definition of disjointness and the fact
+        that $\tau\le\tau^{\perp\perp}$ and
+        $\sigma\le\sigma^{\perp\perp}$. If $\tau\wedge\sigma=\xi$, then
+        $\tau^{\perp\perp}\wedge\sigma^{\perp\perp}
+        =(\tau\wedge\sigma)^{\perp\perp}=\xi$. Conversely, apply
+        pseudocomplementation twice.
+\end{itemize}

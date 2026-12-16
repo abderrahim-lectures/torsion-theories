@@ -1,0 +1,491 @@
+\chapter{Principal torsion theories}\label{chap:43}
+
+This chapter follows \cite[Chapter 43]{Golan1986}. Let \(\tau\) be a torsion
+theory on \(R\)-\(\mathbf{Mod}\). The family \(\mathcal{L}_\tau\) of
+\(\tau\)-dense left ideals is a Gabriel filter. In many examples this filter
+has a simple description by principal left ideals. We study the torsion
+theories with this property. They form a special class inside
+\(R\text{-}\mathrm{fin}\) from Chapter~\ref{chap:42}.
+
+For a torsion theory \(\tau\) on \(R\)-\(\mathbf{Mod}\), let
+\[
+  A(\tau)=\{\,a\in R\mid Ra\text{ is }\tau\text{-dense in }R\,\}.
+\]
+Then \(1\in A(\tau)\), and \(A(\tau)\) is a multiplicatively closed subset
+of \(R\). It also has the property that \(ab\in A(\tau)\) implies
+\(b\in A(\tau)\). Indeed, if \(Ra\) and \(Rb\) are dense in \(R\), then
+\(Rab\) is dense: the module \(Rb/Rab\) is a homomorphic image of \(R/Ra\),
+and \(R/Rb\) is torsion; the exact sequence
+\[
+  0\to Rb/Rab\to R/Rab\to R/Rb\to 0
+\]
+then shows that \(R/Rab\) is torsion. If \(ab\in A(\tau)\), then
+\(R(ab)\subseteq Rb\), so \(Rb\) is dense because \(R(ab)\) is dense.
+Thus \(a\mapsto A(\tau)\) is a map from the set \(R\)-\(\mathbf{tors}\) of
+torsion theories on \(R\)-\(\mathbf{Mod}\) to the set of multiplicatively
+closed subsets of \(R\) containing \(1\).
+
+Conversely, let \(B\) be a multiplicatively closed subset of \(R\) containing
+\(1\). By \cite[Example 1.13]{Golan1986}, there is a torsion theory
+\(\mu(B)\) on \(R\)-\(\mathbf{Mod}\). A left ideal \(I\) of \(R\) is
+\(\mu(B)\)-dense in \(R\) if and only if
+\[
+  B\cap(I:r)\neq\varnothing\qquad\text{for every }r\in R.
+\]
+Recall that a multiplicatively closed subset \(B\) of \(R\) containing \(1\)
+is a \emph{left Ore set} when for all \(a\in B\) and \(r\in R\) there exist
+\(a'\in B\) and \(r'\in R\) such that \(a'r=r'a\). Equivalently,
+\(Ra\cap Br\neq\varnothing\) for all \(a\in B\) and \(r\in R\).
+
+\begin{definition}[Principal torsion theory]\label{def:43.1}
+A torsion theory \(\tau\) on \(R\)-\(\mathbf{Mod}\) is \emph{principal} if
+\(\mathcal{L}_\tau\) has a cofinal subset of principal left ideals.
+Equivalently, every \(\tau\)-dense left ideal of \(R\) contains a
+\(\tau\)-dense principal left ideal \(Ra\). We write \(A(\tau)\) for the set
+of elements \(a\in R\) with \(Ra\) \(\tau\)-dense in \(R\).
+\end{definition}
+
+Principal torsion theories are surely of finite type, because principal left
+ideals are finitely generated. The converse fails in general.
+
+\lean{TorsionBook.Chapter43.A}
+\leancaption{Lean definition: the set A(tau) of dense principal ideals}
+\begin{leancode}
+-- Lean definition: the set A(tau) of dense principal ideals
+import Mathlib
+
+namespace TorsionBook.Chapter43
+
+universe u
+
+structure GabrielFilter (R : Type u) [Ring R] where
+  dense : Submodule R R → Prop
+  top_dense : dense ⊤
+  upward : ∀ {I J : Submodule R R}, I ≤ J → dense I → dense J
+  inter : ∀ {I J : Submodule R R}, dense I → dense J → dense (I ⊓ J)
+
+/-- The set A(τ) of elements a of R for which the principal left ideal Ra is
+τ-dense in R (Golan, Chapter 43). -/
+def A {R : Type u} [Ring R] (F : GabrielFilter R) : Set R :=
+  {a | F.dense (Submodule.span R ({a} : Set R))}
+
+end TorsionBook.Chapter43
+\end{leancode}
+
+\lean{TorsionBook.Chapter43.IsPrincipal}
+\leancaption{Lean definition: principal torsion theories}
+\begin{leancode}
+-- Lean definition: principal torsion theories
+import Mathlib
+
+namespace TorsionBook.Chapter43
+
+universe u
+
+structure GabrielFilter (R : Type u) [Ring R] where
+  dense : Submodule R R → Prop
+  top_dense : dense ⊤
+  upward : ∀ {I J : Submodule R R}, I ≤ J → dense I → dense J
+  inter : ∀ {I J : Submodule R R}, dense I → dense J → dense (I ⊓ J)
+
+/-- A torsion theory is principal if every dense left ideal contains a dense
+principal left ideal. -/
+def IsPrincipal {R : Type u} [Ring R] (F : GabrielFilter R) : Prop :=
+  ∀ I : Submodule R R, F.dense I →
+    ∃ a : R, a ∈ I ∧ F.dense (Submodule.span R ({a} : Set R))
+
+end TorsionBook.Chapter43
+\end{leancode}
+
+\lean{TorsionBook.Chapter43.one_mem_A}
+\leancaption{Lean proof of the property that 1 lies in A(tau)}
+\begin{leancode}
+-- Lean proof of the property that 1 lies in A(tau)
+import Mathlib
+
+namespace TorsionBook.Chapter43
+
+universe u
+
+structure GabrielFilter (R : Type u) [Ring R] where
+  dense : Submodule R R → Prop
+  top_dense : dense ⊤
+  upward : ∀ {I J : Submodule R R}, I ≤ J → dense I → dense J
+  inter : ∀ {I J : Submodule R R}, dense I → dense J → dense (I ⊓ J)
+
+def A {R : Type u} [Ring R] (F : GabrielFilter R) : Set R :=
+  {a | F.dense (Submodule.span R ({a} : Set R))}
+
+/-- The identity element of R lies in A(τ). -/
+theorem one_mem_A {R : Type u} [Ring R] (F : GabrielFilter R) :
+    (1 : R) ∈ A F := by
+  change F.dense (Submodule.span R ({1} : Set R))
+  have htop : Submodule.span R ({1} : Set R) = ⊤ := by
+    refine le_antisymm le_top ?_
+    intro x _
+    exact Submodule.mem_span_singleton.mpr ⟨x, by simp⟩
+  rw [htop]
+  exact F.top_dense
+
+end TorsionBook.Chapter43
+\end{leancode}
+
+\lean{TorsionBook.Chapter43.mem_A_of_mul_mem_A}
+\leancaption{Lean proof of the property that ab in A(tau) implies b in A(tau)}
+\begin{leancode}
+-- Lean proof of the property that ab in A(tau) implies b in A(tau)
+import Mathlib
+
+namespace TorsionBook.Chapter43
+
+universe u
+
+structure GabrielFilter (R : Type u) [Ring R] where
+  dense : Submodule R R → Prop
+  top_dense : dense ⊤
+  upward : ∀ {I J : Submodule R R}, I ≤ J → dense I → dense J
+  inter : ∀ {I J : Submodule R R}, dense I → dense J → dense (I ⊓ J)
+
+def A {R : Type u} [Ring R] (F : GabrielFilter R) : Set R :=
+  {a | F.dense (Submodule.span R ({a} : Set R))}
+
+/-- If ab lies in A(τ), then b lies in A(τ) (Golan, Chapter 43). -/
+theorem mem_A_of_mul_mem_A {R : Type u} [Ring R] (F : GabrielFilter R)
+    {a b : R} (h : a * b ∈ A F) : b ∈ A F := by
+  change F.dense (Submodule.span R ({a * b} : Set R)) at h
+  change F.dense (Submodule.span R ({b} : Set R))
+  refine F.upward ?_ h
+  refine Submodule.span_le.mpr ?_
+  intro x hx
+  rw [Set.mem_singleton_iff] at hx
+  subst x
+  exact Submodule.mem_span_singleton.mpr ⟨a, by simp [smul_eq_mul]⟩
+
+end TorsionBook.Chapter43
+\end{leancode}
+
+\lean{TorsionBook.Chapter43.principal_imp_finiteType}
+\leancaption{Lean proof of the remark that principal torsion theories have finite type}
+\begin{leancode}
+-- Lean proof of the remark that principal torsion theories have finite type
+import Mathlib
+
+namespace TorsionBook.Chapter43
+
+universe u
+
+structure GabrielFilter (R : Type u) [Ring R] where
+  dense : Submodule R R → Prop
+  top_dense : dense ⊤
+  upward : ∀ {I J : Submodule R R}, I ≤ J → dense I → dense J
+  inter : ∀ {I J : Submodule R R}, dense I → dense J → dense (I ⊓ J)
+
+def IsPrincipal {R : Type u} [Ring R] (F : GabrielFilter R) : Prop :=
+  ∀ I : Submodule R R, F.dense I →
+    ∃ a : R, a ∈ I ∧ F.dense (Submodule.span R ({a} : Set R))
+
+/-- Every principal torsion theory is of finite type (Golan, Chapter 43). -/
+theorem principal_imp_finiteType {R : Type u} [Ring R] (F : GabrielFilter R)
+    (h : IsPrincipal F) :
+    ∀ I : Submodule R R, F.dense I →
+      ∃ s : Finset R, Submodule.span R (s : Set R) ≤ I ∧
+        F.dense (Submodule.span R (s : Set R)) := by
+  intro I hI
+  obtain ⟨a, haI, hdense⟩ := h I hI
+  refine ⟨{a}, ?_, ?_⟩
+  · rw [Finset.coe_singleton]
+    exact (Submodule.span_singleton_le_iff_mem a I).mpr haI
+  · simpa using hdense
+
+end TorsionBook.Chapter43
+\end{leancode}
+
+\begin{proposition}[{\cite[Proposition 43.1]{Golan1986}}]\label{prop:43.2}
+If \(\tau\) is a torsion theory on \(R\)-\(\mathbf{Mod}\) and \(B\) is a
+multiplicatively closed subset of \(R\) containing \(1\), then:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \(\mu(A(\tau))\leq\tau\);
+  \item \(\mu(B)\geq\mu(A(\mu(B)))\).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Let \(M\) be a \(\mu(A(\tau))\)-torsion left \(R\)-module, and let
+\(m\in M\). Then there is \(a\in A(\tau)\) with \(am=0\). Hence
+\(Ra\subseteq(0:m)\). Since \(Ra\) is \(\tau\)-dense in \(R\), the left
+ideal \((0:m)\) is also \(\tau\)-dense in \(R\). Thus \(R/(0:m)\) is
+\(\tau\)-torsion, and so the cyclic submodule \(Rm\cong R/(0:m)\) is
+\(\tau\)-torsion. Therefore \(M=\sum_{m\in M}Rm\) is \(\tau\)-torsion, as
+\(\mathcal{T}_\tau\) is closed under sums. This shows
+\(\mathcal{T}_{\mu(A(\tau))}\subseteq\mathcal{T}_\tau\), i.e.\
+\(\mu(A(\tau))\leq\tau\).
+
+(2) Let \(M\) be a \(\mu(A(\mu(B)))\)-torsion left \(R\)-module, and let
+\(m\in M\). Then there is \(a\in A(\mu(B))\) with \(am=0\). Hence
+\(Ra\subseteq(0:m)\), so \((0:m)\) is \(\mu(B)\)-dense in \(R\). Thus
+\(Rm\cong R/(0:m)\) is \(\mu(B)\)-torsion, and \(M\) is
+\(\mu(B)\)-torsion. Therefore
+\(\mu(A(\mu(B)))\leq\mu(B)\).
+\end{proof}
+
+\begin{example}[{\cite[Example 43.2]{Golan1986}, due to Teply}]\label{ex:43.3}
+Let \(D\) be a commutative integral domain with quotient field \(F\), and let
+\(R\) be the ring of all \(2\times2\) upper triangular matrices over \(F\)
+with diagonal entries in \(D\). Then there exists a principal torsion
+theory \(\tau\) on \(R\)-\(\mathbf{Mod}\) defined by the condition that a
+left ideal \(I\) of \(R\) is \(\tau\)-dense in \(R\) if and only if it
+contains a matrix \([a_{ij}]\) with \(a_{11}\neq0\), \(a_{22}\neq0\), and
+\(a_{12}=0\).
+\end{example}
+
+\begin{proposition}[{\cite[Proposition 43.3]{Golan1986}}]\label{prop:43.4}
+A torsion theory \(\tau\) on \(R\)-\(\mathbf{Mod}\) is principal if and only
+if the following two conditions hold:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \(\tau=\mu(A(\tau))\);
+  \item \(A(\tau)\) is a left Ore set.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Assume first that \(\tau\) is principal. Let \(I\) be a \(\tau\)-dense left
+ideal of \(R\). By the definition of principality, there is \(a\in I\) such
+that \(Ra\) is \(\tau\)-dense in \(R\). Then \(a\in A(\tau)\), and so
+\(A(\tau)\cap I\neq\varnothing\). Hence \(I\) is \(\mu(A(\tau))\)-dense in
+\(R\). We have shown that every \(\tau\)-dense left ideal is
+\(\mu(A(\tau))\)-dense, so \(\tau\leq\mu(A(\tau))\). Together with (1) of
+Proposition~\ref{prop:43.2}, this gives equality.
+
+Now let \(a\in A(\tau)\) and \(r\in R\). Since \(Ra\) is \(\tau\)-dense in
+\(R\), the left ideal \((Ra:r)\) is \(\tau\)-dense in \(R\) by
+\cite[Proposition 4.1]{Golan1986}. By principality, there is
+\(a'\in A(\tau)\) such that \(Ra'\subseteq(Ra:r)\). Then \(a'r\in Ra\), so
+there is \(r'\in R\) with \(a'r=r'a\). Thus \(A(\tau)\) is a left Ore
+set.
+
+Conversely, assume that conditions (1) and (2) hold. From (1) it follows
+that, for every left \(R\)-module \(M\), the set
+\[
+  \{\,m\in M\mid(0:m)\cap A(\tau)\neq\varnothing\,\}
+\]
+is a submodule of \(M\), and it is contained in
+\(T_{\mu(A(\tau))}(M)\). The reverse inclusion is clear, so the two sets
+are equal.
+
+If \(a\in A(\tau)\), then \(a(1+Ra)=0+Ra\) in \(R/Ra\). Hence
+\(1+Ra\in T_{\mu(A(\tau))}(R/Ra)\), and so \(Ra\) is
+\(\mu(A(\tau))\)-dense in \(R\). Now let \(I\) be a \(\tau\)-dense left
+ideal of \(R\). By (1), \(I\) is also \(\mu(A(\tau))\)-dense in \(R\), so
+\(I\cap A(\tau)\neq\varnothing\). Choose \(a\in I\cap A(\tau)\). Then
+\(Ra\) is \(\mu(A(\tau))\)-dense in \(R\), and by (1) again \(Ra\) is
+\(\tau\)-dense in \(R\). Since \(Ra\subseteq I\), this proves that \(\tau\)
+is principal.
+\end{proof}
+
+\begin{corollary}[{\cite[Corollary 43.4]{Golan1986}}]\label{cor:43.5}
+The map \(\tau\mapsto A(\tau)\) is a bijection between the set of all
+principal torsion theories on \(R\)-\(\mathbf{Mod}\) and the set of all
+multiplicatively closed left Ore subsets \(B\) of \(R\) containing \(1\) and
+satisfying \(ab\in B\Rightarrow b\in B\).
+\end{corollary}
+
+\begin{proof}
+Let \(B\) be such a subset of \(R\). We first check that \(\mu(B)\) is
+principal. Since \(B\) is a left Ore set, for \(b\in B\) and \(r\in R\)
+there is \(b'\in B\) with \(b'r\in Rb\), so
+\(B\cap(Rb:r)\neq\varnothing\). Thus \(Rb\) is \(\mu(B)\)-dense in \(R\),
+and therefore \(B\subseteq A(\mu(B))\). By
+Proposition~\ref{prop:43.2}(2),
+\(\mu(B)\geq\mu(A(\mu(B)))\). Since \(B\subseteq A(\mu(B))\), we also get
+\(\mu(B)\leq\mu(A(\mu(B)))\). Hence \(\mu(B)=\mu(A(\mu(B)))\). If
+\(a\in A(\mu(B))\), then \(Ra\) is \(\mu(B)\)-dense in \(R\). In
+particular, \(B\cap Ra\neq\varnothing\), so \(sa\in B\) for some \(s\in R\).
+By the property \(ab\in B\Rightarrow b\in B\), we get \(a\in B\). Thus
+\(A(\mu(B))=B\). Since \(B\) is a left Ore set,
+Proposition~\ref{prop:43.4} shows that \(\mu(B)\) is principal.
+
+Now let \(\sigma\) be a principal torsion theory on \(R\)-\(\mathbf{Mod}\),
+and suppose that \(A(\sigma)=A(\mu(B))\). By
+Propositions~\ref{prop:43.2} and~\ref{prop:43.4},
+\[
+  \sigma=\mu(A(\sigma))=\mu(A(\mu(B)))\leq\mu(B).
+\]
+On the other hand, since \(B\) is a left Ore set, we have
+\(B\subseteq A(\mu(B))\), which implies
+\(\mu(B)\leq\mu(A(\mu(B)))\). Hence \(\sigma=\mu(B)\). Thus the map
+\(\tau\mapsto A(\tau)\) is injective. The first part shows that it is
+surjective.
+\end{proof}
+
+Let \(\tau\) be a principal torsion theory on \(R\)-\(\mathbf{Mod}\), and let
+\(M\) be a left \(R\)-module.
+
+\begin{definition}[Localization at a principal torsion theory]\label{def:43.6}
+Set
+\[
+  F(\tau,M)=\Bigl\{\,(m,a)\in M\times A(\tau)\ \Bigm|\
+  ra=0\text{ in }R\Rightarrow a'rm=0\text{ for some }a'\in A(\tau)\,\Bigr\}.
+\]
+Define a relation \(\sim\) on \(F(\tau,M)\) by declaring
+\((m,a)\sim(m',a')\) if and only if there exist \(r,r'\in R\) with
+\(rm=r'm'\) and \(ra=r'a'\in A(\tau)\). Denote the equivalence class of
+\((m,a)\) by \(m/a\), and denote the set of all such classes by
+\(A(\tau)^{-1}M\). This set is a left \(R\)-module with the following
+operations.
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \(m/a+m'/a'=(rm+r'm')/a''\), where \(r,r'\in R\) satisfy
+        \(a''=ra=r'a'\in A(\tau)\).
+  \item \(r\cdot(m/a)=r'm/a'\), where \(r'\in R\) and
+        \(a'\in A(\tau)\) satisfy \(a'r=r'a\).
+\end{enumerate}
+The additive identity is \(0_M/1\). For every left \(R\)-module \(M\), there
+is a canonical \(R\)-homomorphism
+\[
+  \psi_\tau(M)\colon M\to A(\tau)^{-1}M,\qquad \psi_\tau(M)(m)=m/1.
+\]
+An element \(m\in M\) lies in \(\ker\psi_\tau(M)\) if and only if
+\((m,1)\sim(0,1)\). By definition, this happens if and only if there is
+\(a'\in A(\tau)\) with \(a'm=0\), i.e.\ if and only if
+\(m\in T_\tau(M)\). Thus \(\ker\psi_\tau(M)=T_\tau(M)\), and
+\(U_\tau(M)\) is canonically isomorphic to a submodule of
+\(A(\tau)^{-1}M\).
+\end{definition}
+
+\begin{proposition}[{\cite[Proposition 43.5]{Golan1986}}]\label{prop:43.7}
+If \(\tau\) is a principal torsion theory on \(R\)-\(\mathbf{Mod}\), then
+\[
+  A(\tau)^{-1}M\cong Q_\tau(M)
+\]
+in \(R\)-\(\mathbf{Mod}\) for every left \(R\)-module \(M\).
+\end{proposition}
+
+\begin{proof}
+Consider the canonical \(R\)-homomorphism
+\[
+  \psi_\tau(M)\colon M\to A(\tau)^{-1}M.
+\]
+We have already seen that \(\ker\psi_\tau(M)=T_\tau(M)\). If
+\(m/a\in A(\tau)^{-1}M\), then
+\[
+  a\cdot(m/a)=m/1\in\operatorname{im}\psi_\tau(M).
+\]
+Since \(a\in A(\tau)\), the ideal \(Ra\) is \(\tau\)-dense in \(R\). Hence
+\(\operatorname{coker}\psi_\tau(M)\) is \(\tau\)-torsion.
+
+Now let \(m/a\in A(\tau)^{-1}M\), and suppose that there is
+\(a''\in A(\tau)\) with \(a''\cdot(m/a)=0/1\). By definition, there is
+\(r'\in R\) with \(a''=r'a\) and \(r'm=0\). By the definition of
+\(\sim\), this means \((m,a)\sim(0,1)\), and hence \(m/a=0/1\). Thus
+\(A(\tau)^{-1}M\) is \(\tau\)-torsionfree as a left \(R\)-module.
+
+Next we show that \(A(\tau)^{-1}M\) is \(\tau\)-injective. Let \(I\) be a
+\(\tau\)-dense left ideal of \(R\), and let \(\alpha\in
+\operatorname{Hom}_R(I,A(\tau)^{-1}M)\). Since \(\tau\) is principal,
+there is \(a'\in I\) such that \(Ra'\) is \(\tau\)-dense in \(R\). Suppose
+that \(a'\alpha=m/a\in A(\tau)^{-1}M\). Define an \(R\)-homomorphism
+\[
+  \beta\colon R\to A(\tau)^{-1}M,\qquad \beta(r)=r\cdot(m/(aa')).
+\]
+Then
+\[
+  a'\beta=a'\cdot(m/(aa'))=r''m/a'',
+\]
+where \(r''\in R\) and \(a''\in A(\tau)\) satisfy \(a''a'=r''aa'\). Taking
+\(r''=1\) and \(a''=a\), we get \(a'\beta=m/a=a'\alpha\). Hence the
+restriction of \(\beta\) to \(Ra'\) coincides with the restriction of
+\(\alpha\) there. The function \(\beta-\alpha\) induces an
+\(R\)-homomorphism from \(I/Ra'\) to \(A(\tau)^{-1}M\). This map must be
+zero because \(I/Ra'\) is \(\tau\)-torsion and \(A(\tau)^{-1}M\) is
+\(\tau\)-torsionfree. Therefore the restriction of \(\beta\) to \(I\)
+equals \(\alpha\), and \(A(\tau)^{-1}M\) is \(\tau\)-injective.
+
+It follows that \(A(\tau)^{-1}M\) is \(\tau\)-pure in its injective hull. By
+\cite[Proposition 26.9]{Golan1986}, this gives the desired isomorphism
+between \(A(\tau)^{-1}M\) and \(Q_\tau(M)\).
+\end{proof}
+
+For the special case \(M=R\), one checks that, when \(\tau\) is principal,
+the ring \(R_\tau\) consists of all classes of the form \(b/a\) with
+\((b,a)\in F(\tau,R)\). Addition and multiplication are defined by
+\[
+  \frac{b}{a}+\frac{b'}{a'}=\frac{rb+r'b'}{a''},
+  \qquad
+  \frac{b}{a}\cdot\frac{b'}{a'}=\frac{r''b'}{a''a},
+\]
+where \(a''=ra=r'a'\in A(\tau)\), and where \(r''\in R\) and
+\(a''\in A(\tau)\) satisfy \(a''b=r''a'\). If \(b'\in R\) and
+\(a,a'\in A(\tau)\), then
+\[
+  \frac{a}{a}\cdot\frac{b'}{a'}=\frac{b'}{a'}.
+\]
+Indeed, by the Ore condition there are \(r''\in R\) and \(a''\in A(\tau)\)
+such that \(a''a=r''a'\). Then \(a''(r''b')=(a''a)b'=r''(a'b')\) and
+\(a''r''a'=a''a''a\in A(\tau)\); hence \((r''b',r''a')\sim(b',a')\). If
+\(b\in R\) and \(a,a'\in A(\tau)\), then
+\[
+  \frac{b}{a}\cdot\frac{a'}{1}=\frac{r''a'}{a''a}
+  =\frac{a''ba'}{a''a}=\frac{ba'}{a},
+\]
+where \(a''b=r''\), and the last equality follows from the previous
+computation.
+
+If \(R\) is a principal left ideal ring, then every left ideal of \(R\) is
+principal, so every torsion theory on \(R\)-\(\mathbf{Mod}\) is principal.
+Following Shapiro, an element \(a\) of a ring \(R\) is
+\emph{prime} if and only if \(R/Ra\) is a cocritical left \(R\)-module. By
+\cite[Corollary 14.33]{Golan1986}, this definition coincides with the usual
+definition of a prime element when \(R\) is commutative. Two elements
+\(a,b\in R\) are \emph{related} when
+\(\chi(R/Ra)=\chi(R/Rb)\). If \(R\) is a commutative noetherian ring, then
+cyclic prime ideals are minimal, so two distinct prime elements are never
+related.
+
+\begin{proposition}[{\cite[Proposition 43.6]{Golan1986}}]\label{prop:43.8}
+Let \(\{q_1,\ldots,q_n\}\) be a set of prime elements of a principal left
+ideal ring \(R\), and let
+\[
+  I_0\subsetneq I_1\subsetneq\cdots\subsetneq I_n=R
+\]
+be a chain of left ideals of \(R\) such that, for each \(1\le j\le n\), the
+left \(R\)-module \(I_j/I_{j-1}\) is \(\chi(R/Rq_j)\)-cocritical. Then
+\(I_0\) is generated by an element of the form \(p_np_{n-1}\cdots p_1\),
+where \(q_j\) and \(p_j\) are related for each \(j\).
+\end{proposition}
+
+\begin{proof}
+For each \(1\le j\le n\), set \(\pi_j=\chi(R/Rq_j)\). There exists a prime
+element \(p_n\) of \(R\) related to \(q_n\) that annihilates the element
+\(1+I_{n-1}\) of \(I_n/I_{n-1}\). Thus \(Rp_n\subseteq I_{n-1}\). Since
+\(I_n/Rp_n\) and \(I_n/I_{n-1}\) are both \(\pi_n\)-cocritical, we see
+that in fact \(Rp_n=I_{n-1}\). Continue this process by looking at the
+element \(p_n+I_{n-2}\) in \(I_{n-1}/I_{n-2}\). Eventually we obtain the
+desired result.
+\end{proof}
+
+\section{Exercise}\label{sec:43.1}
+
+\begin{exercise}[{\cite[E43.1]{Golan1986}, due to Garcia}]\label{exe:43.1}
+Show that the following conditions on a principal torsion theory \(\tau\) on
+\(R\)-\(\mathbf{Mod}\) are equivalent:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \(R/\tau\)-\(\operatorname{rad}(R)\) is \(\tau\)-cocritical;
+  \item \(\tau\)-\(\operatorname{rad}(R)=\{\,a\in R\mid Ra\text{ is not
+        }\tau\text{-dense in }R\,\}\).
+\end{enumerate}
+\end{exercise}
+
+\subsection*{Answer to the exercise}
+\addcontentsline{toc}{subsection}{Answer to the exercise}
+
+\textbf{Exercise~\ref{exe:43.1}.}
+Let \(J=\tau\)-\(\operatorname{rad}(R)\). By definition, \(J\) is the
+intersection of the annihilators of all cyclic \(\tau\)-cocritical left
+\(R\)-modules, and \(J\) is \(\tau\)-pure in \(R\). Use the description of
+principal torsion theories from Proposition~\ref{prop:43.4}: a left ideal
+of \(R\) is \(\tau\)-dense exactly when it contains a principal dense
+ideal \(Ra\) with \(a\in A(\tau)\). If (2) holds, then every nonzero
+element \(a+J\) of \(R/J\) satisfies \(a\notin J\), so \(Ra\) is dense in
+\(R\), and every nonzero submodule of \(R/J\) is dense. Hence \(R/J\) is
+\(\tau\)-cocritical. Conversely, if \(R/J\) is \(\tau\)-cocritical, then
+no element of \(J\) generates a dense principal ideal, and every
+\(a\notin J\) generates a dense principal ideal. Thus (2) holds.
