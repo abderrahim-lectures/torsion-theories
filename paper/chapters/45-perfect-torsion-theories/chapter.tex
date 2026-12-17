@@ -373,11 +373,11 @@ directly from Corollary~\ref{cor:45.6}.
 
 \begin{example}[{\cite[Example 45.7]{Golan1986}, due to H. Sato}]
 \label{ex:45.8}
-If \(R\) is a left and right noetherian ring having Krull dimension \(1\),
-then there exists a perfect torsion theory \(\tau\) on
-\(R\)-\(\mathbf{Mod}\) defined by the condition that a left ideal \(I\) of
-\(R\) is \(\tau\)-dense in \(R\) if and only if \(R/I\) is an artinian
-left \(R\)-module.
+Let \(R\) be a left and right noetherian ring of Krull dimension \(1\).
+Then there exists a perfect torsion theory \(\tau\) on
+\(R\)-\(\mathbf{Mod}\). It is defined by a condition on left ideals. A left
+ideal \(I\) of \(R\) is \(\tau\)-dense in \(R\) if and only if the quotient
+\(R/I\) is artinian. Here \(R/I\) is viewed as a left \(R\)-module.
 \end{example}
 
 \begin{example}[{\cite[Example 45.8]{Golan1986}}]\label{ex:45.9}
@@ -386,14 +386,15 @@ The Lambek torsion theory \(\chi(R)\) is perfect if and only if
 \(R\) satisfies the condition that \(R_{\chi(R)}\) is left self-injective,
 then \(\chi(R)\) is perfect if and only if every finitely generated
 \(R\)-submodule of \(E_{\chi(R)}(R)\) can be embedded in a free left
-\(R\)-module (Masaike). Consequently, for such rings, every
-finitely generated \(\chi(R)\)-torsionfree left \(R\)-module can be
-embedded in a free left \(R\)-module if and only if \(\chi(R)\) is perfect
-and every annihilator right ideal of the complete ring of \(n\times n\)
-matrices over \(R_{\chi(R)}\) is finitely generated for all \(n>0\).
+\(R\)-module (Masaike). Consequently, for such rings, every finitely generated
+\(\chi(R)\)-torsionfree left \(R\)-module can be
+embedded in a free left \(R\)-module if and only if two conditions hold.
+First, \(\chi(R)\) is perfect. Second, every annihilator right ideal of the
+complete ring of \(n\times n\) matrices over \(R_{\chi(R)}\) is finitely
+generated for all \(n>0\).
 
 The condition that \(R_{\chi(R)}\) is left self-injective is equivalent to
-the following condition: for each left ideal \(H\) of \(R\) and each
+the following condition. For each left ideal \(H\) of \(R\) and each
 \(R\)-homomorphism \(\alpha\colon H\to M\), there exist a
 \(\chi(R)\)-dense left ideal \(I\) of \(R\) containing \(H\) and an
 \(R\)-homomorphism \(\beta\colon I\to M\) extending \(\alpha\)
@@ -401,18 +402,18 @@ the following condition: for each left ideal \(H\) of \(R\) and each
 \end{example}
 
 \begin{example}[{\cite[Example 45.9]{Golan1986}}]\label{ex:45.10}
-If \(A\) is a left Ore set in a ring \(R\) satisfying the additional
-condition that \(ra=0\) for some \(a\in A\) and \(r\in R\) implies that
-there is \(a'\in A\) with \(a'r=0\), then \(\mu(A)\) is perfect. A left Ore
-set \(A\) satisfies the above condition if \(R\) satisfies the ascending
+Let \(A\) be a left Ore set in \(R\). Suppose that the following condition
+holds: if \(ra=0\) for some \(a\in A\) and \(r\in R\), then there is
+\(a'\in A\) with \(a'r=0\). Then \(\mu(A)\) is perfect. A left Ore set
+\(A\) satisfies the above condition if \(R\) satisfies the ascending
 chain condition on left annihilators of elements \cite[Lemma
-1.30]{ChattersHajarnavis1980}, or if \(R\) has no nonzero nilpotent
-elements.
+1.30]{ChattersHajarnavis1980}. It also satisfies the condition if \(R\) has
+no nonzero nilpotent elements.
 \end{example}
 
 \begin{example}[{\cite[Example 45.10]{Golan1986}, due to Chatters and
 Heinicke}]\label{ex:45.11}
-Let \(R\) be a left and right hereditary noetherian ring, and let \(H\) be a
+Let \(R\) be a left and right hereditary noetherian ring. Let \(H\) be a
 prime ideal of \(R\). If \(\chi(R/H)\) is faithful, then it is perfect.
 This holds in particular when \(R\) is prime and \(H\) is nonzero, hence
 maximal.
@@ -440,11 +441,11 @@ Evans establishes the equivalence of the following conditions:
 Mueller and Singh}]\label{ex:45.13}
 Let \(R\) be a commutative noetherian ring. If the Krull dimension of \(R\)
 is less than \(2\), then every element of \(R\)-\(\mathbf{tors}\) is
-perfect. However, if \(R\) is a commutative noetherian unique factorization
-domain having Krull dimension at least \(2\), and if \(\tau\) is the
-torsion theory on \(R\)-\(\mathbf{Mod}\) uniquely defined by the condition
+perfect. Now suppose that \(R\) is a commutative noetherian unique factorization
+domain with Krull dimension at least \(2\). Suppose also that \(\tau\) is
+the torsion theory on \(R\)-\(\mathbf{Mod}\) uniquely defined by the condition
 that a prime ideal \(I\) is \(\tau\)-dense in \(R\) if and only if
-\(\operatorname{ht}(I)\ge2\), then \(\tau\) is not perfect. In particular,
+\(\operatorname{ht}(I)\ge2\). Then \(\tau\) is not perfect. In particular,
 if \(R\) is a commutative noetherian integral domain, then every torsion
 theory on \(R\)-\(\mathbf{Mod}\) is perfect if and only if the Krull
 dimension of \(R\) is at most one. If \(R\) is a Krull domain, then every
@@ -1088,36 +1089,34 @@ perfect.
 \section{Exercises}\label{sec:45.1}
 
 \begin{exercise}[{\cite[E45.1]{Golan1986}, due to Page}]\label{exe:45.1}
-Show that a sufficient condition for a torsion theory \(\tau\) on
-\(R\)-\(\mathbf{Mod}\) to be perfect is that \(R_\tau\) be a
-quasi-Frobenius ring.
+Let \(\tau\) be a torsion theory on \(R\)-\(\mathbf{Mod}\). Show that
+\(\tau\) is perfect when \(R_\tau\) is a quasi-Frobenius ring.
 \end{exercise}
 
 \begin{exercise}[{\cite[E45.2]{Golan1986}, due to Page}]\label{exe:45.2}
-Let \(\tau\) be a perfect torsion theory on \(R\)-\(\mathbf{Mod}\). Show
-that a \(\tau\)-torsionfree left \(R\)-module \(M\) is prime if and only
-if \(Q_\tau(M)\) is prime.
+Let \(\tau\) be a perfect torsion theory on \(R\)-\(\mathbf{Mod}\). Let \(M\)
+be a \(\tau\)-torsionfree left \(R\)-module. Show that \(M\) is prime if and
+only if \(Q_\tau(M)\) is prime.
 \end{exercise}
 
 \begin{exercise}[{\cite[E45.3]{Golan1986}, due to Desale and Nicholson}]
 \label{exe:45.3}
-Let \(\tau\) be a perfect torsion theory on \(R\)-\(\mathbf{Mod}\), and let
-\(M\) be a faithful \(\tau\)-torsionfree left \(R\)-module having no
-nonzero fully-invariant submodules. Show that \(Q_\tau(M)\) is a faithful
-left \(R_\tau\)-module having no fully-invariant \(R_\tau\)-submodules.
+Let \(\tau\) be a perfect torsion theory on \(R\)-\(\mathbf{Mod}\). Let \(M\)
+be a faithful \(\tau\)-torsionfree left \(R\)-module with no nonzero
+fully-invariant submodules. Show that \(Q_\tau(M)\) is a faithful left
+\(R_\tau\)-module with no fully-invariant \(R_\tau\)-submodules.
 \end{exercise}
 
 \begin{exercise}[{\cite[E45.4]{Golan1986}, due to Garcia}]\label{exe:45.4}
-If \(\tau\) is a perfect torsion theory on \(R\)-\(\mathbf{Mod}\), show
-that \(R\) is \(\tau\)-local if and only if \(R_\tau\) is a left local
-ring.
+Let \(\tau\) be a perfect torsion theory on \(R\)-\(\mathbf{Mod}\). Then \(R\)
+is \(\tau\)-local if and only if \(R_\tau\) is a left local ring.
 \end{exercise}
 
 \begin{exercise}[{\cite[E45.5]{Golan1986}, due to Stenstrom}]\label{exe:45.5}
-Let \(H\) be a prime ideal of a commutative ring \(R\), and let \(\tau\) be
-the torsion theory on \(R\)-\(\mathbf{Mod}\) defined by the condition
-that an ideal \(I\) of \(R\) is \(\tau\)-dense if and only if it is not
-contained in \(H\). Show that \(\tau\) is perfect.
+Let \(H\) be a prime ideal of a commutative ring \(R\). Let \(\tau\) be the
+torsion theory on \(R\)-\(\mathbf{Mod}\) defined by the condition that an
+ideal \(I\) of \(R\) is \(\tau\)-dense if and only if it is not contained
+in \(H\). Show that \(\tau\) is perfect.
 \end{exercise}
 
 \begin{exercise}[{\cite[E45.6]{Golan1986}}]\label{exe:45.6}
@@ -1127,14 +1126,13 @@ nonzero right annihilator. Show that \(\tau\) is perfect.
 \end{exercise}
 
 \begin{exercise}[{\cite[E45.7]{Golan1986}, due to Helzer}]\label{exe:45.7}
-If \(\tau\) is a faithful torsion theory on \(R\)-\(\mathbf{Mod}\), show
-that a submodule \(H\) of \(Q_\tau(R)\) is \(\tau\)-invertible if and only
-if it is finitely generated, projective, and \(\tau\)-dense in
-\(Q_\tau(R)\).
+Let \(\tau\) be a faithful torsion theory on \(R\)-\(\mathbf{Mod}\). Show that
+a submodule \(H\) of \(Q_\tau(R)\) is \(\tau\)-invertible if and only if it
+is finitely generated, projective, and \(\tau\)-dense in \(Q_\tau(R)\).
 \end{exercise}
 
 \begin{exercise}[{\cite[E45.8]{Golan1986}}]\label{exe:45.8}
-Let \(p\) be a prime integer, and let \(\tau\) be the torsion theory on
+Let \(p\) be a prime integer. Let \(\tau\) be the torsion theory on
 \(\mathbb{Z}\)-\(\mathbf{Mod}\) defined by the condition that an abelian
 group is \(\tau\)-torsionfree if and only if it has no elements of order
 \(p\). Show that \(\tau\) is perfect.
@@ -1153,8 +1151,8 @@ is an isomorphism of abelian groups.
 \end{exercise}
 
 \begin{exercise}[{\cite[E45.10]{Golan1986}, due to Campbell}]\label{exe:45.10}
-Show that the following conditions are equivalent for a perfect torsion
-theory \(\tau\) on \(R\)-\(\mathbf{Mod}\):
+Let \(\tau\) be a perfect torsion theory on \(R\)-\(\mathbf{Mod}\). Show that
+the following conditions are equivalent:
 \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
   \item any direct product of copies of \(R_\tau\) is flat as a right
         \(R\)-module;

@@ -73,7 +73,7 @@ $\tau_{3,n}$ on $R$-$\mathbf{Mod}$ defined by the condition:
 \begin{example}[Papp]
 \label{ex:3.2}
 If $R$ is a left noetherian ring, then there exists a torsion theory $\tau$ on
-$R$-$\mathbf{Mod}$ defined by the condition that a left $R$-module $M$ is
+$R$-$\mathbf{Mod}$ defined as follows.  A left $R$-module $M$ is
 $\tau$-torsion if and only if every homomorphic image of $E(M)$ is injective.
 If $R$ is left artinian, then this torsion theory is jansian.
 \end{example}
@@ -104,8 +104,8 @@ pseudoprojective as a left $R$-module. Following Zimmerman-Huisgen and
 Nishida, locally projective left $R$-modules are pseudoprojective. Using
 Proposition \ref{prop:1.7}, one shows that a left $R$-module $P$ is
 pseudoprojective if and only if there exists a jansian torsion theory
-$\eta(P)$ on $R$-$\mathbf{Mod}$ defined by the condition that a left
-$R$-module $M$ is $\eta(P)$-torsion if and only if
+$\eta(P)$ on $R$-$\mathbf{Mod}$. This theory is defined by the condition
+that a left $R$-module $M$ is $\eta(P)$-torsion if and only if
 $\operatorname{Hom}_R(P,M)=(0)$.
 
 Bass calls a ring $p$-connected if and only if $\eta(M)\in\{\xi,\chi\}$ for
@@ -140,8 +140,8 @@ $\operatorname{soc}(R)+Z({}_RR)$ is a large left ideal of $R$, by Thomas. If
 this condition is not satisfied, then it is still true that a sufficient
 condition for $\tau_G$ to be jansian is that $\operatorname{soc}(R)$ be large
 in $R$. Indeed, $\tau_G$ is jansian if and only if nonzero
-$\tau_G$-torsionfree left $R$-modules have nonzero socles (Teply), or
-equivalently, if and only if it is of the form $\xi(\mathcal{A})$, where
+$\tau_G$-torsionfree left $R$-modules have nonzero socles (Teply).
+Equivalently, $\tau_G$ is of the form $\xi(\mathcal{A})$, where
 $\mathcal{A}$ is a set of projective simple left $R$-modules (Raggi and
 Rios).
 \end{example}
@@ -673,7 +673,7 @@ theorem torsionPart_submodule_eq_comap
 end TorsionBook.Chapter3
 \end{leancode}
 
-We note that $U_\tau(M)$ is $\tau$-torsionfree: if it were not, then by
+We note that $U_\tau(M)$ is $\tau$-torsionfree. If it were not, then by
 Proposition \ref{prop:1.11}(2) there would be a nonzero map from a
 $\tau$-torsion module to $E(U_\tau(M))$; its image meets $U_\tau(M)$ in a
 nonzero $\tau$-torsion submodule, which contradicts (1). This is the easy

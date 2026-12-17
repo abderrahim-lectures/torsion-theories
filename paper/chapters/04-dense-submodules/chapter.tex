@@ -557,11 +557,11 @@ with respect to a given torsion theory $\tau$ by $\mathcal{L}_\tau$.
 
 \begin{example}[Thomas]
 \label{ex:4.7}
-Let $\langle a_i\rangle$ be a sequence of elements of a ring $R$ and let
+Let $\langle a_i\rangle$ be a sequence of elements of a ring $R$. Let
 $\mathcal{L}$ be the set of all left ideals $I$ of $R$ satisfying the
-condition that for any element $r$ of $R$ and any positive integer $k$ there
-exists a positive integer $n(k)>k$ such that $a_{n(k)}\circ\cdots\circ a_k r\in I$.
-Then $\mathcal{L}$ is a Gabriel filter and so there exists a torsion theory
+following condition: for any element $r$ of $R$ and any positive integer $k$
+there exists a positive integer $n(k)>k$ such that $a_{n(k)}\circ\cdots\circ a_k r\in I$.
+Then $\mathcal{L}$ is a Gabriel filter. So there exists a torsion theory
 $\tau$ on $R$-$\mathbf{Mod}$ defined by the condition that a left ideal $I$
 of $R$ is $\tau$-dense in $R$ if and only if it belongs to $\mathcal{L}$. If
 $N_1,N_2,\dots$ are right $R$-modules, each isomorphic to $R_R$, and if
@@ -571,33 +571,33 @@ this injective system. Then a left $R$-module $M$ is $\tau$-torsion if and
 only if $N\otimes_R M=(0)$.
 
 Not every torsion theory can be defined in this manner, even if the ring $R$
-is nice. For example, Ahmed Heibi pointed out that if $R=\mathbb{Z}/(4)$ and
-if $I=(2)/(4)$ is the only nontrivial nonzero ideal of $R$, then $\{I,R\}$ is
-a Gabriel filter of ideals of $R$ and so defines a torsion theory $\tau$ on
+is nice. For example, Ahmed Heibi pointed out the following. If $R=\mathbb{Z}/(4)$
+and if $I=(2)/(4)$ is the only nontrivial nonzero ideal of $R$, then $\{I,R\}$ is
+a Gabriel filter of ideals of $R$. It defines a torsion theory $\tau$ on
 $R$-$\mathbf{Mod}$ which does not come from any sequence of elements of $R$.
 
 Similarly, let $\langle H_i\rangle$ be a sequence of left ideals of a ring
-$R$ and let $Y$ be the family of all sequences $\langle a_j\rangle$ of
-elements of $R$ satisfying the condition that for each positive integer $k$
+$R$. Let $Y$ be the family of all sequences $\langle a_j\rangle$ of
+elements of $R$ satisfying the following condition: for each positive integer $k$
 we have $a_k\in\bigcap\{H_i\mid 1\leq i\leq k\}$. Let $\mathcal{L}'$ be the
 set of all left ideals $I$ of $R$ satisfying the condition that for any
 element $r$ of $R$ and for any sequence $\langle a_j\rangle$ in $Y$ there
 exists a positive integer $k$ such that $a_k\circ\cdots\circ a_1r\in I$.
-Then $\mathcal{L}'$ is a Gabriel filter and so there exists a torsion theory
+Then $\mathcal{L}'$ is a Gabriel filter. So there exists a torsion theory
 $\tau'$ on $R$-$\mathbf{Mod}$ defined by the condition that a left ideal $I$
 of $R$ is $\tau'$-dense in $R$ if and only if it belongs to $\mathcal{L}'$.
 \end{example}
 
 \begin{example}[Dlab]
 \label{ex:4.8}
-The set of all left ideals $I$ of $R$ satisfying the condition that for every
-element $a$ of $R\setminus I$ there exists an element $b$ of $R$ such that
-$(I:ba)$ is a proper large left ideal of $R$ is a Gabriel filter. Thus it is
+Consider the set of all left ideals $I$ of $R$ with the following property.
+For every element $a$ of $R\setminus I$ there exists an element $b$ of $R$ such that
+$(I:ba)$ is a proper large left ideal of $R$. This set is a Gabriel filter. Thus it is
 the set of all $\tau$-dense left ideals of $R$ for some torsion theory
-$\tau$ on $R$-$\mathbf{Mod}$. Similarly, the set of all left ideals $I$ of
-$R$ satisfying the condition that for every element $a$ of $R\setminus I$
-there is a nonzero element $b$ of $R$ for which $(I:a)b=0$ is a Gabriel
-filter and so it is the set of all $\sigma$-dense left ideals of $R$ for
+$\tau$ on $R$-$\mathbf{Mod}$. Similarly, consider the set of all left ideals $I$ of
+$R$ with the following property. For every element $a$ of $R\setminus I$
+there is a nonzero element $b$ of $R$ for which $(I:a)b=0$. This set is a Gabriel
+filter. So it is the set of all $\sigma$-dense left ideals of $R$ for
 some torsion theory $\sigma$ on $R$-$\mathbf{Mod}$. In general, these
 torsion theories are not the same. However, the following conditions can be
 shown to be equivalent:
@@ -617,7 +617,7 @@ A left ideal $I$ of a ring $R$ is \emph{weakly large} in $R$ if and only if,
 for any finite set $\{a_1,\dots,a_n\}$ of elements of $R$, the left ideal
 $\bigcap(I:a_j)$ of $R$ is nonzero. The ring $R$ is \emph{left strongly
 prime} if and only if there exists a torsion theory $\tau$ on
-$R$-$\mathbf{Mod}$ defined by the condition that a left ideal $I$ of $R$ is
+$R$-$\mathbf{Mod}$ with the following property. A left ideal $I$ of $R$ is
 $\tau$-dense in $R$ if and only if it is weakly large in $R$. In this case,
 this torsion theory must be the Lambek torsion theory $\chi(R)$.
 
@@ -654,12 +654,12 @@ is to say, if $I$ is a prim left ideal, then $\chi(R/I)=\mu(A(I))$.
 
 \begin{example}[Ikeyama]
 \label{ex:4.12}
-If $\mathcal{A}$ is a nonempty class of left $R$-modules closed under taking
-homomorphic images, direct sums, and extensions which has the property that
-the set of all left ideals $I$ of $R$ such that $R/I$ belongs to
-$\mathcal{A}$ is a Gabriel filter, it does not follow that there exists a
-torsion theory $\tau$ on $R$-$\mathbf{Mod}$ such that $\mathcal{A}$ consists
-of all $\tau$-torsion left $R$-modules. In other words, the class
+Let $\mathcal{A}$ be a nonempty class of left $R$-modules closed under taking
+homomorphic images, direct sums, and extensions. Suppose that the set of all
+left ideals $I$ of $R$ such that $R/I$ belongs to $\mathcal{A}$ is a Gabriel
+filter. It does not follow that there exists a torsion theory $\tau$ on
+$R$-$\mathbf{Mod}$ such that $\mathcal{A}$ consists of all $\tau$-torsion
+left $R$-modules. In other words, the class
 $\mathcal{A}$ may nonetheless not be closed under taking submodules. To see
 this, take $R=\mathbb{Z}$ and let $\mathcal{A}$ be the class of all
 injective left $R$-modules.
@@ -758,8 +758,8 @@ that $M$ is \emph{$\tau$-separated} if $L_\tau(M)=(0)$.
 \label{ex:4.15}
 In Example \ref{ex:3.3} we saw that a left $R$-module $P$ is pseudoprojective
 if and only if there exists a jansian torsion theory $\eta(P)$ on
-$R$-$\mathbf{Mod}$ defined by the condition that a left $R$-module $M$ is
-$\eta(P)$-torsion when and only when $\operatorname{Hom}_R(P,M)=(0)$. In
+$R$-$\mathbf{Mod}$. This theory is defined by the condition that a left
+$R$-module $M$ is $\eta(P)$-torsion when and only when $\operatorname{Hom}_R(P,M)=(0)$. In
 this case
 \[
   L_{\eta(P)}(R)=\sum\{P\alpha\mid\alpha\in\operatorname{Hom}_R(P,R)\}.
@@ -1056,8 +1056,8 @@ desired result.
 \label{sec:4.3}
 
 Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. We can endow each left
-$R$-module $M$ with a linear topological structure by defining a topology
-$\mathcal{X}_\tau(M)$ on $M$ a basis of neighborhoods of $0$ in which is the
+$R$-module $M$ with a linear topological structure. Define a topology
+$\mathcal{X}_\tau(M)$ on $M$ by taking as a basis of neighborhoods of $0$ the
 family of all $\tau$-dense submodules of $M$. If each left $R$-module is
 endowed with such a topology, then every $R$-homomorphism becomes a
 continuous map of topological $R$-modules. However, we should note that, in
@@ -1163,11 +1163,11 @@ $\mathcal{X}_\tau(M)$ is Hausdorff.
 
 (2)$\Leftrightarrow$(3): If $M$ is $\tau$-separated, then there exists a
 canonical $R$-monomorphism from $M$ to
-$\prod\{M/N\mid N\text{ is }\tau\text{-dense in }M\}$. Conversely, if
-$\{M_j\mid j\in\Omega\}$ is a set of $\tau$-torsion left $R$-modules for
-which there exists an $R$-monomorphism $\alpha\colon M\to\prod_{j\in\Omega}M_j$,
-and if $\pi_h\colon\prod M_j\to M_h$ is the canonical surjection for each
-element $h$ of $\Omega$, then $N_h=\ker(\alpha\pi_h)$ is a $\tau$-dense
+$\prod\{M/N\mid N\text{ is }\tau\text{-dense in }M\}$. Conversely, let
+$\{M_j\mid j\in\Omega\}$ be a set of $\tau$-torsion left $R$-modules, and
+suppose there exists an $R$-monomorphism $\alpha\colon M\to\prod_{j\in\Omega}M_j$.
+Let $\pi_h\colon\prod M_j\to M_h$ be the canonical surjection for each
+element $h$ of $\Omega$. Then $N_h=\ker(\alpha\pi_h)$ is a $\tau$-dense
 submodule of $M$ for each $h$, and
 $L_\tau(M)\subseteq\bigcap_{h\in\Omega}N_h=(0)$. Therefore $M$ is
 $\tau$-separated.
@@ -1214,8 +1214,8 @@ filter if and only if the following conditions are satisfied:
 \begin{exercise}
 \label{exer:4.3}
 Let $R$ be a product of countably many copies of the field of real numbers.
-Show that there exists a torsion theory $\tau$ on $R$-$\mathbf{Mod}$ defined
-by the condition that a left ideal $I$ of $R$ is $\tau$-dense in $R$ if and
+Show that there exists a torsion theory $\tau$ on $R$-$\mathbf{Mod}$ with
+the following property. A left ideal $I$ of $R$ is $\tau$-dense in $R$ if and
 only if there exists a natural number $n$ such that
 $\langle a_i\rangle\in I$ implies that $a_i=0$ for all $i<n$. What is
 $T_\tau(R)$?
@@ -1279,7 +1279,7 @@ $K\subseteq T_\tau(M)$, and therefore $K=(0)$, a contradiction.
 
 \noindent\textbf{Exercise \ref{exer:4.4}.} For (1)$\Rightarrow$(3), note
 that any submodule of $M$ that is not contained in the socle can be chosen
-with a simple quotient; applying the direct summand property to dense
+with a simple quotient. Applying the direct summand property to dense
 submodules and using the maximality of the socle shows that the socle is
 dense. For (3)$\Rightarrow$(1), if $\operatorname{soc}(M)$ is dense in $M$,
 then any dense submodule contains the socle, and one checks directly that a

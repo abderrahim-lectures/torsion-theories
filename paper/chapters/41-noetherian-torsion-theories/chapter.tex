@@ -318,7 +318,7 @@ zero. On the other hand, this coordinate equals \(a+H_j\) in
 \end{proof}
 
 \begin{example}[{\cite[Example 41.4]{Golan1986}, due to Louden}]\label{ex:41.5}
-If \(R\) is a left nonsingular ring, then the Lambek torsion theory
+Let \(R\) be a left nonsingular ring. Then the Lambek torsion theory
 \(\chi(R)\) on \(R\)-\(\mathbf{Mod}\) is noetherian if and only if the
 maximal ring of quotients of \(R\) is completely reducible.
 \end{example}
@@ -764,8 +764,8 @@ isomorphic to some \(E_i\). Therefore \(E(M)\), and hence \(M\), embeds in
 a direct sum of copies of \(E\).
 
 \((2)\Rightarrow(1)\). Condition (2) implies that every \(\tau\)-torsion
-module \(M\) has \(E(M)\) \(\tau\)-torsion: \(M\) embeds in a direct sum
-\(E^{(\Lambda)}\) of copies of \(E\); this direct sum is \(\tau\)-torsion
+module \(M\) has \(E(M)\) \(\tau\)-torsion. Indeed, \(M\) embeds in a direct sum
+\(E^{(\Lambda)}\) of copies of \(E\). This direct sum is \(\tau\)-torsion
 because it is a direct sum of copies of \(E\), and \(E\) itself is
 \(\tau\)-torsion by (2). Hence \(E(M)\) is a direct summand of
 \(E^{(\Lambda)}\) and is \(\tau\)-torsion. Thus \(\tau\) is stable.
@@ -786,16 +786,17 @@ condition on \(\tau\)-dense left ideals.
 \section{Exercises}\label{sec:41.3}
 
 \begin{exercise}[{\cite[E41.1]{Golan1986}}]\label{exe:41.1}
-Let \(\tau\) be a torsion theory on \(R\)-\(\mathbf{Mod}\), and assume that
+Let \(\tau\) be a torsion theory on \(R\)-\(\mathbf{Mod}\). Assume that
 \(R\) satisfies the ascending chain condition on \(\tau\)-dense left ideals.
-Show that every finitely generated left \(R\)-module satisfies the ascending
-chain condition on \(\tau\)-dense submodules.
+Show that every finitely generated left \(R\)-module has the following
+property. It satisfies the ascending chain condition on \(\tau\)-dense
+submodules.
 \end{exercise}
 
 \begin{exercise}[{\cite[E41.2]{Golan1986}}]\label{exe:41.2}
 Show that a sufficient condition for a torsion theory \(\tau\) on
-\(R\)-\(\mathbf{Mod}\) to be noetherian is the following. For every
-\(\tau\)-torsionfree left \(R\)-module \(M\), there is an absolutely
+\(R\)-\(\mathbf{Mod}\) to be noetherian is the following. Let \(M\) be a
+\(\tau\)-torsionfree left \(R\)-module. There is an absolutely
 \(\tau\)-pure left \(R\)-module \(N\) and an \(R\)-homomorphism \(\alpha\colon
 N\to M\) such that:
 \begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
@@ -809,27 +810,28 @@ N\to M\) such that:
 
 \begin{exercise}[{\cite[E41.3]{Golan1986}}]\label{exe:41.3}
 Show that a torsion theory \(\tau\) on \(R\)-\(\mathbf{Mod}\) is noetherian
-if and only if every countable direct sum of absolutely \(\tau\)-pure left
-\(R\)-modules is absolutely \(\tau\)-pure.
+if and only if it satisfies the following condition. Every countable direct
+sum of absolutely \(\tau\)-pure left \(R\)-modules is absolutely
+\(\tau\)-pure.
 \end{exercise}
 
 \begin{exercise}[{\cite[E41.4]{Golan1986}, due to Louden}]\label{exe:41.4}
-If \(\tau\) is a noetherian torsion theory on \(R\)-\(\mathbf{Mod}\), show
-that \(G_\tau(M)\cong Q_\tau(M)\) for every projective left \(R\)-module
+Let \(\tau\) be a noetherian torsion theory on \(R\)-\(\mathbf{Mod}\).
+Show that \(G_\tau(M)\cong Q_\tau(M)\) for every projective left \(R\)-module
 \(M\).
 \end{exercise}
 
 \begin{exercise}[{\cite[E41.5]{Golan1986}, due to Louden}]\label{exe:41.5}
 Show that a torsion theory \(\tau\) on \(R\)-\(\mathbf{Mod}\) is noetherian
-if and only if there is an infinite cardinal \(\mathfrak{c}\) such that
-\(Q_\tau(-)\) commutes with all direct sums having at most \(\mathfrak{c}\)
-summands.
+if and only if there is an infinite cardinal \(\mathfrak{c}\) with this
+property. The functor \(Q_\tau(-)\) commutes with all direct sums having at
+most \(\mathfrak{c}\) summands.
 \end{exercise}
 
 \begin{exercise}[{\cite[E41.6]{Golan1986}, due to Mohamed and Singh}]
 \label{exe:41.6}
 Let \(R\) be a commutative noetherian ring, and let \(\tau\) be a torsion
-theory on \(R\)-\(\mathbf{Mod}\) such that the \(\tau\)-injective hull of
+theory on \(R\)-\(\mathbf{Mod}\). Assume that the \(\tau\)-injective hull of
 every cyclic left \(R\)-module is a direct sum of uniform left
 \(R\)-modules. Let \(H\) be a prime ideal of \(R\) that is not
 \(\tau\)-dense in \(R\), and such that every prime ideal of \(R\) containing
@@ -863,7 +865,7 @@ theory \(\tau\) on \(R\)-\(\mathbf{Mod}\).
 Write \(M\) as a quotient of \(R^n\) and argue by induction on \(n\). The
 case \(n=1\) is the hypothesis on \(R\). For the induction step, use the
 correspondence between submodules of \(R^n\) and pairs of submodules of
-\(R^{n-1}\) and \(R\), and the fact that the class of \(\tau\)-dense
+\(R^{n-1}\) and \(R\). Also use the fact that the class of \(\tau\)-dense
 submodules is closed under finite intersections and upper bounds.
 
 \textbf{Exercise~\ref{exe:41.3}.} The forward implication is

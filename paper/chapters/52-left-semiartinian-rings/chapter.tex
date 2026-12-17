@@ -301,8 +301,8 @@ for every \(n\). Hence
 \]
 is an infinite strictly descending sequence of ordinals, which is
 impossible. Therefore \(J(R)\) is right \(T\)-nilpotent. The second part of
-(3), that \(R/J(R)\) is left semiartinian, follows because any module over
-\(R/J(R)\) is a left \(R\)-module on which \(J(R)\) acts by zero, and its
+(3) says that \(R/J(R)\) is left semiartinian. It follows because any module
+over \(R/J(R)\) is a left \(R\)-module on which \(J(R)\) acts by zero. Its
 simple submodules as an \(R\)-module are the same.
 
 (3)\(\Rightarrow\)(1): Let \(M\) be a left \(R\)-module with the property
@@ -339,10 +339,10 @@ and torsionfree, hence zero, a contradiction. Therefore (1) holds.
 (1)\(\Leftrightarrow\)(5): If \(R\) is left semiartinian, then
 \(\xi(\mathrm{R\text{-}simp})=\chi\), and \(\chi\) is clearly stable and
 jansian. Conversely, assume (5). Then direct products of injective hulls of
-simple left \(R\)-modules are \(\xi(\mathrm{R\text{-}simp})\)-torsion,
-because \(\xi(\mathrm{R\text{-}simp})\) is stable (so it contains the
-injective hull of each simple module) and jansian (so it is closed under
-products). Every left \(R\)-module embeds in a product of injective hulls
+simple left \(R\)-modules are \(\xi(\mathrm{R\text{-}simp})\)-torsion.
+Indeed, \(\xi(\mathrm{R\text{-}simp})\) is stable, so it contains the
+injective hull of each simple module. It is also jansian, so it is closed
+under products. Every left \(R\)-module embeds in a product of injective hulls
 of simple left \(R\)-modules. Hence every module is a submodule of a
 \(\xi(\mathrm{R\text{-}simp})\)-torsion module and therefore is
 \(\xi(\mathrm{R\text{-}simp})\)-torsion. Thus
@@ -615,10 +615,10 @@ Since \(R'\) is left semiartinian, \(\operatorname{soc}(R')\) is large in
 \(R'\) (the socle of a left semiartinian module is large: every nonzero
 submodule contains a simple submodule), so \(I\) is large in \(R'\). Let
 \(K\) be a simple left ideal of \(R'\). Since \(J(R')=(0)\), there is a
-maximal left ideal \(I'\) of \(R'\) with \(K\cap I'=(0)\): indeed, \(K\)
+maximal left ideal \(I'\) of \(R'\) with \(K\cap I'=(0)\). Indeed, \(K\)
 is simple and not contained in \(J(R')=0\), so some maximal left ideal
-does not contain \(K\), and the intersection with \(K\) is either 0 or
-\(K\); it cannot be \(K\). Then \(I'\) is not large in \(R'\), because
+does not contain \(K\). Its intersection with \(K\) is either 0 or
+\(K\), and it cannot be \(K\). Then \(I'\) is not large in \(R'\), because
 \(I'\cap K=0\) and \(K\neq0\). Hence \(R'/I'\) is not isomorphic to
 \(R'/I\). But \(R'\) is left local, because any simple \(R'\)-module is a
 simple \(R\)-module and all simple \(R\)-modules are isomorphic. This
@@ -627,8 +627,8 @@ Thus \(R'\) is completely reducible.
 
 By Bass's Theorem P, the ring \(R\) is right perfect, and idempotents lift
 modulo \(J(R)\). Since \(R'=R/J(R)\) is completely reducible and left
-local, lifting a matrix idempotent and using the complete reducibility of
-\(R'\) one writes \(R\cong H^n\) as a left \(R\)-module, where \(H\) is a
+local, we lift a matrix idempotent. Using the complete reducibility of
+\(R'\), we write \(R\cong H^n\) as a left \(R\)-module. Here \(H\) is a
 left \(R\)-module having a unique maximal submodule \(H'\). Let
 \(S=\operatorname{End}_R(H)\). Then \(S\) has a unique maximal left ideal
 \[
@@ -1128,11 +1128,11 @@ canonical surjection, and put
 Then \(H_i\) is an ideal of \(R_i\), and we are done if we show
 \(H_i=R_i\). Suppose that \(H_i\neq R_i\). Then there is a maximal left
 ideal \(K\) of \(R_i\) containing \(H_i\). If \(R_i/K\cong R_i/K'\) for
-some left ideal \(K'\) of \(R_i\), then \(H_i\subseteq K'\): indeed, the
-kernel of a homomorphism \(R_i\to R_i/K'\) is \(K'\), and if the
+some left ideal \(K'\) of \(R_i\), then \(H_i\subseteq K'\). Indeed, the
+kernel of a homomorphism \(R_i\to R_i/K'\) is \(K'\). If the
 composition \(R_i\to R_i/K'\cong R_i/K\) has kernel \(K\supseteq H_i\),
-then any element of \(H_i\) maps to zero in \(R_i/K\), hence in
-\(R_i/K'\), so \(H_i\subseteq K'\). Since \(R_i\) is left semiartinian,
+then any element of \(H_i\) maps to zero in \(R_i/K\). Hence it maps to
+zero in \(R_i/K'\), so \(H_i\subseteq K'\). Since \(R_i\) is left semiartinian,
 \(H_i\supsetneq J(R_i)\). Since \(J(R_i)\) is the intersection of all
 maximal left ideals of \(R_i\), there is a maximal left ideal \(K''\) of
 \(R_i\) which does not contain \(H_i\). Then \(R_i/K\) and \(R_i/K''\)
@@ -1141,10 +1141,10 @@ are not isomorphic, contradicting that \(R_i\) is left local. Thus
 
 (2)\(\Rightarrow\)(1): By Proposition \ref{prop:52.16}, \(R\) is left
 semiartinian. Also, for every torsion theory \(\tau\) on \(R\)-mod, each
-\(R_i\) is either \(\tau\)-torsion or \(\tau\)-torsionfree: this follows
+\(R_i\) is either \(\tau\)-torsion or \(\tau\)-torsionfree. This follows
 from \(R_i\text{-}\mathrm{tors}=\{\xi,\chi\}\) and the description of
-torsion theories on a finite product of rings (or directly from the fact
-that the idempotent \(e_i\) is central). Hence the class of
+torsion theories on a finite product of rings. It also follows directly from
+the fact that the idempotent \(e_i\) is central. Hence the class of
 \(\tau\)-torsionfree modules is closed under homomorphic images, so
 \(\tau\) is cohereditary.
 \end{proof}

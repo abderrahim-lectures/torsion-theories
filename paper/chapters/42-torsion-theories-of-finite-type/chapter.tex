@@ -154,7 +154,7 @@ given by Teply.
 \begin{example}[{\cite[Example 42.4]{Golan1986}}]\label{ex:42.5}
 Let \(\tau\) be a torsion theory on \(R\)-\(\mathbf{Mod}\), and let \(G\) be a
 group. Then there is a torsion theory \(\sigma\) on \(R[G]\)-\(\mathbf{Mod}\)
-defined by the following condition: a left ideal \(H\) of \(R[G]\) is
+with the following property. A left ideal \(H\) of \(R[G]\) is
 \(\sigma\)-dense in \(R[G]\) if and only if it contains a left ideal of
 \(R[G]\) of the form \(I[G]\), where \(I\) is a \(\tau\)-dense left ideal
 of \(R\) (Luedeman). If \(\tau\) is of finite type, then so is
@@ -168,9 +168,9 @@ Burgess.
 
 \begin{example}[{\cite[Example 42.5]{Golan1986}, due to Boyle and Serven}]
 \label{ex:42.6}
-As noted in Example 2.8 of \cite[Chapter 2]{Golan1986}, if \(k\) is a limit
-ordinal then a torsion theory \(\tau\) on \(R\)-\(\mathbf{Mod}\) need not
-exist with the following property: a left \(R\)-module \(M\) is
+As noted in Example 2.8 of \cite[Chapter 2]{Golan1986}, take a limit ordinal
+\(k\). A torsion theory \(\tau\) on \(R\)-\(\mathbf{Mod}\) with the following
+property need not exist. A left \(R\)-module \(M\) is
 \(\tau\)-torsion if and only if the Krull dimension of every cyclic submodule
 of \(M\) is less than \(k\). However, if such a torsion theory exists, then
 it belongs to \(R\text{-}\mathrm{fin}\).
@@ -1116,24 +1116,24 @@ choice of the \(a_i\) we have
 \[
   I=I_k+Ra_1+\cdots+Ra_m
 \]
-for some positive integer \(m\). This proves that \(I\) is finitely
+for some positive integer \(m\). Thus \(I\) is finitely
 generated.
 \end{proof}
 
 \section{Exercises}\label{sec:42.1}
 
 \begin{exercise}[{\cite[E42.1]{Golan1986}, due to Garcia}]\label{exe:42.1}
-If \(\tau\) is a torsion theory of finite type, show that \(R\) is
+If \(\tau\) has finite type, show that \(R\) is
 \(\tau\)-local if and only if
 \(\tau\)-\(\operatorname{rad}(R)=\{\,a\in R\mid Ra\notin\mathcal{L}_\tau\,\}\).
 \end{exercise}
 
 \begin{exercise}[{\cite[E42.2]{Golan1986}, due to Burgess}]\label{exe:42.2}
-If \(\tau\) is a torsion theory on \(R\)-\(\mathbf{Mod}\), define a
-torsion theory \(\sigma\) on \(R[X]\)-\(\mathbf{Mod}\) by the condition
-that a left ideal \(H\) of \(R[X]\) is \(\sigma\)-dense in \(R[X]\) if and
-only if it contains a left ideal of the form \(I[X]\), where \(I\) is
-\(\tau\)-dense in \(R\). If \(\tau\) is of finite type, show that
+Let \(\tau\) be a torsion theory on \(R\)-\(\mathbf{Mod}\). Define a
+torsion theory \(\sigma\) on \(R[X]\)-\(\mathbf{Mod}\) as follows. A left
+ideal \(H\) of \(R[X]\) is \(\sigma\)-dense in \(R[X]\) if and only if it
+contains a left ideal of the form \(I[X]\), where \(I\) is \(\tau\)-dense in
+\(R\). If \(\tau\) is of finite type, show that
 \(Q_\sigma(M[X])\cong Q_\tau(M)[X]\) in
 \(R[X]_\sigma\)-\(\mathbf{Mod}\) for every left \(R\)-module \(M\).
 Moreover, show that \(R[X]_\sigma\) and \(R_\tau[X]\) are isomorphic as
@@ -1142,8 +1142,8 @@ rings.
 
 \begin{exercise}[{\cite[E42.3]{Golan1986}, due to Menini and Orsatti}]
 \label{exe:42.3}
-Let \(R\) be a commutative ring and let \(\tau\) be a faithful torsion
-theory on \(R\)-\(\mathbf{Mod}\) such that \(\mathcal{L}_\tau\) has a
+Let \(R\) be a commutative ring, and let \(\tau\) be a faithful torsion
+theory on \(R\)-\(\mathbf{Mod}\). Suppose that \(\mathcal{L}_\tau\) has a
 cofinal subset of finitely generated projective left ideals. For each
 \(\tau\)-dense left ideal \(I\) of \(R\), set
 \[
@@ -1165,9 +1165,9 @@ closed under direct products.
 
 \begin{exercise}[{\cite[E42.5]{Golan1986}, due to Fenrick}]\label{exe:42.5}
 Let \(R=R_1\times\cdots\times R_n\). Show that every torsion theory on
-\(R\)-\(\mathbf{Mod}\) is of finite type if and only if, for each
-\(1\le h\le n\), every torsion theory on \(R_h\)-\(\mathbf{Mod}\) is of
-finite type.
+\(R\)-\(\mathbf{Mod}\) is of finite type if and only if the following holds.
+For each \(1\le h\le n\), every torsion theory on \(R_h\)-\(\mathbf{Mod}\)
+is of finite type.
 \end{exercise}
 
 \begin{exercise}[{\cite[E42.6]{Golan1986}, due to Ion}]\label{exe:42.6}

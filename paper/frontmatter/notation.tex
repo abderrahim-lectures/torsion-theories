@@ -1,10 +1,347 @@
 \chapter{Notation}
+\label{page:notation}
 
-This chapter collects the notation used in the book. Each symbol is defined where it first appears, and this list serves as an index for the reader.
+This chapter collects the notation used in the book. Each symbol is defined
+where it first appears, and this list serves as an index for the reader. We
+follow Golan's notation unless the text says otherwise.
 
 \section*{Conventions}
+
 \begin{itemize}[leftmargin=1.5em, itemsep=2pt]
-  \item Rings are associative and have a unit; modules are unital left modules unless stated otherwise.
-  \item For a ring $R$, $R$-$\mathbf{Mod}$ is the category of left $R$-modules and $R$-linear maps.
-  \item A torsion theory on $R$-$\mathbf{Mod}$ is a pair $(\mathcal{T},\mathcal{F})$ of classes of modules with $\operatorname{Hom}(T,F)=0$ for all $T\in\mathcal{T}$ and $F\in\mathcal{F}$, maximal with this property.
+  \item Rings are associative and have a unit; modules are unital left modules
+        unless stated otherwise. A right module is marked as such.
+  \item For a ring $R$, $R$-$\mathbf{Mod}$ is the category of left
+        $R$-modules and $R$-linear maps. Several chapters write $R$-mod for
+        this category.
+  \item A map between modules is written $f\colon M\to N$. Its kernel is
+        $\ker f$, its image is $\operatorname{im} f$, and its cokernel is
+        $\operatorname{coker} f$. The identity map of $M$ is $1_M$, also
+        written $\operatorname{id}_M$.
+  \item Following Golan, homomorphisms of left $R$-modules act on the right
+        in many chapters: the image of $m$ under $\alpha\colon M\to N$ is
+        written $m\alpha$. In this notation $\alpha\beta$ means first
+        $\alpha$, then $\beta$. When a map acts on the left, $g\circ f$ and
+        $gf$ mean first $f$, then $g$.
+  \item An $R$-homomorphism is an $R$-linear map. We write
+        $\operatorname{Hom}_R(M,N)$ for the set of all such maps $M\to N$.
+        The endomorphism ring of $M$ is $\operatorname{End}_R(M)$, and its
+        group of automorphisms is $\operatorname{Aut}_R(M)$.
+  \item A submodule is written $N\le M$, and the quotient module is $M/N$.
+        The direct product of a family is $\prod_i M_i$, and the direct sum
+        is $\bigoplus_i M_i$. We write $(0)$ for the zero module and $0$ for
+        the zero element or the zero map.
+  \item A torsion theory on $R$-$\mathbf{Mod}$ is written $\tau$, $\sigma$
+        or $\pi$. Its class of torsion modules is $\mathcal{T}_\tau$, and its
+        class of torsionfree modules is $\mathcal{F}_\tau$. The largest
+        $\tau$-torsion submodule of $M$ is $T_\tau(M)$, and the quotient
+        $M/T_\tau(M)$ is written $U_\tau(M)$.
+  \item The family $R$-$\mathbf{tors}$ of all torsion theories on
+        $R$-$\mathbf{Mod}$ is a complete lattice and a frame. Its least
+        element is $\xi$, its greatest element is $\chi$, and we write
+        $\tau\leqq\sigma$ when every $\tau$-torsion module is
+        $\sigma$-torsion. Meets and joins are $\wedge$ and $\vee$, and
+        arbitrary meets and joins are $\bigwedge$ and $\bigvee$.
+  \item The injective hull of $M$ is $E(M)$, and the $\tau$-injective hull of
+        $M$ is $E_\tau(M)$. The localization, prelocalization and
+        colocalization functors are $Q_\tau$, $G_\tau$ and $K_\tau$.
+  \item Letters such as $\mathcal{A}$, $\mathcal{B}$ and $\mathcal{C}$ name
+        classes of modules or ideals. Letters such as $I$, $J$, $H$ and $K$
+        name left ideals or submodules. The context gives the exact role.
 \end{itemize}
+
+\section*{Core symbols}
+
+\begin{description}[leftmargin=10.5em, labelsep=0.5em, itemsep=1pt]
+  \item[$R,\ S$] rings; every ring is associative and has a unit.
+  \item[$M,\ N$] unital left $R$-modules, unless the text says otherwise.
+  \item[$f,\ \alpha,\ \beta$] $R$-linear maps, also called $R$-homomorphisms.
+  \item[$\ker,\ \operatorname{im},\ \operatorname{coker}$] the kernel, the
+        image and the cokernel of a linear map.
+  \item[$\operatorname{Hom}_R(M,N)$] the abelian group of $R$-linear maps
+        from $M$ to $N$.
+  \item[$\operatorname{End}_R(M),\ \operatorname{Aut}_R(M)$] the ring of
+        endomorphisms and the group of automorphisms of $M$.
+  \item[$\operatorname{Ext},\ \operatorname{Tor}$] the extension groups
+        $\operatorname{Ext}^n_R(M,N)$ and the Tor groups
+        $\operatorname{Tor}_n^R(M,N)$.
+  \item[$(0),\ 0$] the zero module $(0)$, and the zero element or the zero
+        map $0$.
+  \item[$N\le M,\ M/N$] a submodule $N$ of $M$, and the quotient module
+        $M/N$.
+  \item[$\prod_i M_i,\ M\times N$] a direct product of modules, or the
+        product of two modules.
+  \item[$\bigoplus_i M_i,\ M\oplus N$] a direct sum of modules, or the
+        direct sum of two modules.
+  \item[$\sum_i N_i,\ \bigcap_i N_i$] the sum and the intersection of a
+        family of submodules.
+  \item[$\otimes_R$] the tensor product over $R$, as in $M\otimes_R N$.
+  \item[$(0:m),\ (0:M)$] the left annihilator of $m\in M$, and the
+        annihilator of $M$: $(0:m)=\{r\in R\mid rm=0\}$ and
+        $(0:M)=\{r\in R\mid rm=0$ for all $m\in M\}$.
+  \item[$E(M)$] the injective hull, also called the injective envelope, of
+        $M$.
+  \item[$\tau,\ \sigma,\ \pi$] torsion theories on $R$-$\mathbf{Mod}$; the
+        letter $\pi$ also marks a prime torsion theory.
+  \item[$\mathcal{T}_\tau,\ \mathcal{F}_\tau$] the class of $\tau$-torsion
+        left $R$-modules, and the class of $\tau$-torsionfree left
+        $R$-modules.
+  \item[$T_\tau(M),\ U_\tau(M)$] the largest $\tau$-torsion submodule of $M$,
+        and the quotient $M/T_\tau(M)$.
+  \item[$E_\tau(M)$] the $\tau$-injective hull of $M$.
+  \item[$L_\tau(M),\ \mathcal{L}_\tau$] the intersection of all $\tau$-dense
+        submodules of $M$, and the Gabriel filter of $\tau$-dense left
+        ideals of $R$. Also $L_\tau(R)$ is the intersection of all
+        $\tau$-dense left ideals of $R$.
+  \item[$C_\tau(M)$] the largest $\tau$-cotorsionfree submodule of $M$.
+  \item[$R\text{-}\mathbf{tors}$] the family of all torsion theories on
+        $R$-$\mathbf{Mod}$; also written $R$-tors.
+  \item[$\xi,\ \chi$] the trivial and the improper torsion theories: the
+        least and the greatest elements of $R$-$\mathbf{tors}$.
+  \item[$\xi(M),\ \chi(M)$] the torsion theory generated by $M$, and the
+        torsion theory cogenerated by $M$.
+  \item[$\tau\leqq\sigma$] $\tau$ is a specialization of $\sigma$: every
+        $\tau$-torsion module is $\sigma$-torsion; also written $\tau\le\sigma$.
+  \item[$\wedge,\ \vee,\ \bigwedge,\ \bigvee$] meet, join, arbitrary meet
+        and arbitrary join in $R$-$\mathbf{tors}$.
+  \item[$\tau^\perp,\ (\tau':\tau)$] the pseudocomplement of $\tau$ in
+        $R$-$\mathbf{tors}$, and the pseudocomplement of $\tau$ relative to
+        $\tau'$.
+  \item[$R\text{-}\mathrm{skel}$] the skeleton of $R$-$\mathbf{tors}$,
+        formed by the theories of the form $\tau^{\perp\perp}$.
+  \item[$R\text{-}\mathbf{stab},\ R\text{-}\mathbf{jans},\ R\text{-}\mathbf{reg}$]
+        the stable, jansian and regular torsion theories on
+        $R$-$\mathbf{Mod}$.
+  \item[$R\text{-}\mathrm{sp}$] the left spectrum of $R$, the set of prime
+        torsion theories on $R$-$\mathbf{Mod}$.
+  \item[$\mathbb{P}(\tau),\ \mathbb{V}(\tau)$] the prime torsion theories
+        $\pi\ge\tau$, and the prime torsion theories not above $\tau$.
+  \item[$\operatorname{supp}(M),\ \operatorname{ass}(M)$] the support and
+        the assassin of $M$: the prime torsion theories for which $M$ is not
+        torsion, or has a cocritical submodule.
+  \item[$Q_\tau(M),\ R_\tau$] the localization of $M$ at $\tau$, and the
+        ring of quotients of $R$ at $\tau$, the endomorphism ring of
+        $Q_\tau(R)$.
+  \item[$G_\tau(M),\ K_\tau(M)$] the prelocalization $R_\tau\otimes_R M$ of
+        $M$, and the colocalization of $M$ at $\tau$.
+  \item[$\tau\text{-}\operatorname{rad}(M),\ \tau\text{-}\operatorname{soc}(M)$]
+        the $\tau$-Jacobson radical and the $\tau$-socle of $M$; the
+        Jacobson radical of $M$ is $J(M)=\xi\text{-}\operatorname{rad}(M)$,
+        and the socle is $\operatorname{soc}(M)$.
+  \item[$\operatorname{tr}(P)$] the trace of a module $P$ in $R$, the sum of
+        the images of all maps $P\to R$.
+  \item[$\mathbb{Z},\ \mathbb{Q},\ \mathbb{N}$] the integers (also written
+        $\mathbf{Z}$), the rationals (also written $\mathbf{Q}$), and the
+        natural numbers.
+\end{description}
+
+\section*{Standard categories}
+
+\begin{description}[leftmargin=10.5em, labelsep=0.5em, itemsep=1pt]
+  \item[$\Set$] sets and functions between them.
+  \item[$\Ab$] abelian groups and group homomorphisms.
+  \item[$\Grp$] groups and group homomorphisms.
+  \item[$\Rng$] rings and ring homomorphisms that preserve units.
+  \item[$\mathbf{CRng}$] commutative rings and ring homomorphisms that
+        preserve units.
+  \item[$R\text{-}\mathbf{Mod}$] unital left $R$-modules and $R$-linear maps.
+        Several chapters write $R$-mod for this category.
+  \item[$\mathbf{Mod}\text{-}R$] unital right $R$-modules and $R$-linear
+        maps; also written $\mathrm{mod}\text{-}R$.
+\end{description}
+
+\section*{Lean symbols}
+
+The Lean 4 listings use the standard notations of Mathlib's module theory
+library. The tables below list every non-ASCII symbol that appears in the
+Lean code. For each symbol they give the LaTeX command, the Unicode code
+point, the Lean input escape where Mathlib documents one, and the meaning. In
+the Lean editor, Greek letters are typed by their names (for example
+\verb|\alpha|). The input escapes in the tables start with the command
+prefix \verb|\|; any symbol can also be pasted from its Unicode code point.
+
+\subsection*{Arrows, operators and module notation}
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}llllp{2.15in}@{}}
+\hline
+Symbol & LaTeX & Unicode & Lean input & Meaning \\
+\hline
+\endfirsthead
+\hline
+Symbol & LaTeX & Unicode & Lean input & Meaning \\
+\hline
+\endhead
+\hline
+\endfoot
+\texttt{⟶} & \verb|\longrightarrow| & U+27F6 & \verb|\hom| & the type of module homomorphisms $M \longrightarrow N$ \\
+\texttt{→} & \verb|\to| & U+2192 & --- & function type or map \\
+\texttt{←} & \verb|\leftarrow| & U+2190 & --- & reverse rewrite direction, as in \texttt{rw [← h]} \\
+\texttt{↔} & \verb|\leftrightarrow| & U+2194 & --- & ``if and only if'' \\
+\texttt{↦} & \verb|\mapsto| & U+21A6 & --- & the map $x \mapsto f(x)$ \\
+\texttt{↑} & \verb|\uparrow| & U+2191 & --- & coercion from a subtype or submodule to the ambient type \\
+\texttt{↥} & --- & U+21A5 & --- & the underlying type of a submodule, as in \texttt{↥(K ⊓ N)} \\
+\texttt{⇨} & --- & U+21E8 & --- & Heyting implication in a frame \\
+\texttt{⥤} & --- & U+2964 & --- & functor between categories \\
+\texttt{∘} & \verb|\circ| & U+2218 & --- & composition of maps, as in $\beta \circ \alpha$ \\
+\texttt{·} & \verb|\cdot| & U+00B7 & --- & focusing dot: starts one case of a proof \\
+\texttt{•} & \verb|\bullet| & U+2022 & --- & scalar multiplication, as in \texttt{r • m} \\
+\texttt{×} & \verb|\times| & U+00D7 & --- & product of modules or types \\
+\texttt{⊕} & \verb|\oplus| & U+2295 & --- & direct sum of modules, or direct decomposition \\
+\texttt{⊗} & \verb|\otimes| & U+2297 & \verb|\ot| & tensor product over a ring, as in $S \otimes_R M$ \\
+\texttt{⊗ₜ} & \verb|$\otimes_t$| & U+2297 U+209C & --- & tensor product of elements, as in \texttt{1 ⊗ₜ[R] m} \\
+\texttt{⧸} & --- & U+29F8 & --- & quotient module, as in \texttt{M ⧸ N} \\
+\texttt{⟨} \texttt{⟩} & \verb|\langle| \verb|\rangle| & U+27E8 U+27E9 & --- & pair or anonymous constructor \\
+\texttt{‹} \texttt{›} & --- & U+2039 U+203A & --- & anonymous hypothesis or instance, as in \texttt{‹Nontrivial M›} \\
+\texttt{▸} & --- & U+25B8 & --- & rewrite in a term: \texttt{h ▸ x} uses the equality \texttt{h} \\
+\texttt{⊢} & \verb|\vdash| & U+22A2 & --- & goal marker in a tactic proof \\
+\texttt{⊤} & \verb|\top| & U+22A4 & --- & top element: the whole module, or the greatest torsion theory \\
+\texttt{⊥} & \verb|\bot| & U+22A5 & --- & bottom element: zero submodule, or least torsion theory \\
+\texttt{⊓} & \verb|\sqcap| & U+2293 & --- & meet in a lattice, as in $\tau \sqcap \sigma$ \\
+\texttt{⊔} & \verb|\sqcup| & U+2294 & --- & join in a lattice, as in $\tau \sqcup \sigma$ \\
+\texttt{⨅} & --- & U+2A05 & --- & arbitrary meet of submodules, such as an intersection \\
+\texttt{⨆} & --- & U+2A06 & --- & arbitrary join of submodules, such as a sum \\
+\texttt{⋃} & \verb|\bigcup| & U+22C3 & --- & union of a family of sets \\
+\texttt{∩} & \verb|\cap| & U+2229 & --- & intersection \\
+\texttt{∪} & \verb|\cup| & U+222A & --- & union \\
+\texttt{∅} & \verb|\emptyset| & U+2205 & --- & the empty set \\
+\texttt{⁻¹} & \verb|$^{-1}$| & U+207B U+00B9 & --- & inverse or preimage \\
+\texttt{₀} \texttt{₁} \texttt{₂} \texttt{₃} & \verb|$_0$| \verb|$_1$| & U+2080--U+2083 & --- & subscripts: $h_0$, $M_1$, $X_2$, $X_3$ \\
+\texttt{→ₗ} & \verb|\to_l| & U+2192 U+2097 & --- & type of linear maps, as in \texttt{M →ₗ[R] N} \\
+\texttt{ᵐᵒᵖ} & \verb|$^{\mathrm{mop}}$| & U+1D50 U+1D52 U+1D56 & --- & opposite ring or opposite type, as in \texttt{Rᵐᵒᵖ} \\
+\texttt{ᶜ} & \verb|$^{c}$| & U+1D9C & --- & complement in a lattice, as in \texttt{σᶜ} \\
+\texttt{𝟙} & --- & U+1D7D9 & \verb|\b1| & the identity morphism or identity linear map \\
+\texttt{𝒜} & \verb|\mathcal{A}| & U+1D49C & --- & a family of ideals or modules (calligraphic A) \\
+\texttt{ℬ} & \verb|\mathcal{B}| & U+212C & --- & a family of ideals or modules (calligraphic B) \\
+\texttt{ℕ} & \verb|\mathbb{N}| & U+2115 & --- & the natural numbers \\
+\hline
+\end{longtable}
+\endgroup
+
+\subsection*{Logic and relations}
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}llllp{2.15in}@{}}
+\hline
+Symbol & LaTeX & Unicode & Lean input & Meaning \\
+\hline
+\endfirsthead
+\hline
+Symbol & LaTeX & Unicode & Lean input & Meaning \\
+\hline
+\endhead
+\hline
+\endfoot
+\texttt{∀} & \verb|\forall| & U+2200 & \verb|\forall| & for all \\
+\texttt{∃} & \verb|\exists| & U+2203 & \verb|\exists| & there exists \\
+\texttt{¬} & \verb|\neg| & U+00AC & --- & negation \\
+\texttt{∧} & \verb|\wedge| & U+2227 & --- & and \\
+\texttt{∨} & \verb|\vee| & U+2228 & --- & or \\
+\texttt{∈} & \verb|\in| & U+2208 & --- & element of \\
+\texttt{∉} & \verb|\notin| & U+2209 & --- & not an element of \\
+\texttt{⊆} & \verb|\subseteq| & U+2286 & --- & subset of or equal \\
+\texttt{⊄} & \verb|\nsubseteq| & U+2284 & --- & not a subset of \\
+\texttt{≠} & \verb|\ne| & U+2260 & --- & not equal \\
+\texttt{≤} & \verb|\le| & U+2264 & --- & less than or equal \\
+\texttt{≥} & \verb|\ge| & U+2265 & --- & greater than or equal \\
+\texttt{≃} & \verb|\simeq| & U+2243 & --- & linear equivalence, as in \texttt{A ≃ₗ[R] B} \\
+\texttt{≅} & \verb|\cong| & U+2245 & \verb|\cong| or \verb|\iso| & isomorphism \\
+\hline
+\end{longtable}
+\endgroup
+
+\subsection*{Greek letters}
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}llllp{2.15in}@{}}
+\hline
+Symbol & LaTeX & Unicode & Lean input & Meaning \\
+\hline
+\endfirsthead
+\hline
+Symbol & LaTeX & Unicode & Lean input & Meaning \\
+\hline
+\endhead
+\hline
+\endfoot
+\texttt{α} & \verb|\alpha| & U+03B1 & \verb|\alpha| & alpha; an $R$-linear map \\
+\texttt{β} & \verb|\beta| & U+03B2 & \verb|\beta| & beta; an $R$-linear map \\
+\texttt{γ} & \verb|\gamma| & U+03B3 & \verb|\gamma| & gamma; an $R$-linear map \\
+\texttt{δ} & \verb|\delta| & U+03B4 & \verb|\delta| & delta; an $R$-linear map \\
+\texttt{ε} & \verb|\epsilon| & U+03B5 & \verb|\epsilon| & epsilon; an $R$-linear map \\
+\texttt{ι} & \verb|\iota| & U+03B9 & \verb|\iota| & iota; an index type, or an inclusion map \\
+\texttt{ξ} & \verb|\xi| & U+03BE & \verb|\xi| & xi; the trivial torsion theory \\
+\texttt{π} & \verb|\pi| & U+03C0 & \verb|\pi| & pi; a prime torsion theory, or a lattice element \\
+\texttt{σ} & \verb|\sigma| & U+03C3 & \verb|\sigma| & sigma; a torsion theory \\
+\texttt{τ} & \verb|\tau| & U+03C4 & \verb|\tau| & tau; a torsion theory \\
+\texttt{φ} & \verb|\phi| & U+03C6 & \verb|\phi| & phi; a linear map, or a family of modules \\
+\texttt{ψ} & \verb|\psi| & U+03C8 & \verb|\psi| & psi; an $R$-linear map \\
+\hline
+\end{longtable}
+\endgroup
+
+\subsection*{Punctuation and letters}
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}llllp{2.15in}@{}}
+\hline
+Symbol & LaTeX & Unicode & Lean input & Meaning \\
+\hline
+\endfirsthead
+\hline
+Symbol & LaTeX & Unicode & Lean input & Meaning \\
+\hline
+\endhead
+\hline
+\endfoot
+\texttt{ö} & \verb|\"o| & U+00F6 & --- & Latin letter o with umlaut, as in the name Hölder \\
+\texttt{—} & --- & U+2014 & --- & em dash in comments \\
+\hline
+\end{longtable}
+\endgroup
+
+\subsection*{ASCII syntax}
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}lp{4.8in}@{}}
+\hline
+Syntax & Meaning \\
+\hline
+\endfirsthead
+\hline
+Syntax & Meaning \\
+\hline
+\endhead
+\hline
+\endfoot
+\texttt{:=} & defines a value, a function or a theorem \\
+\texttt{=>} & function arrow in \texttt{fun x => e} and in match arms \\
+\texttt{fun} & lambda abstraction \\
+\texttt{by} & starts a tactic proof \\
+\texttt{where} & introduces the fields of a structure or an instance \\
+\texttt{\_} & placeholder for a term that Lean infers \\
+\texttt{--} & line comment \\
+\texttt{/-- ... -/} & documentation comment above a declaration \\
+\texttt{/- ... -/} & block comment \\
+\texttt{import} & loads a Mathlib module at the start of a listing \\
+\texttt{namespace ... end} & opens and closes a namespace \\
+\texttt{open} & brings names into scope \\
+\texttt{variable} & declares variables for the following declarations \\
+\texttt{universe} & declares a universe level \\
+\texttt{noncomputable} & marks a definition that is not executable \\
+\texttt{def}, \texttt{theorem}, \texttt{lemma} & start a definition, a theorem or a lemma \\
+\texttt{obtain}, \texttt{rintro} & destructure an existential or a hypothesis \\
+\texttt{rw}, \texttt{simp}, \texttt{exact} & rewrite, simplify or close a goal \\
+\texttt{have}, \texttt{show} & state an intermediate fact or the goal \\
+\hline
+\end{longtable}
+\endgroup

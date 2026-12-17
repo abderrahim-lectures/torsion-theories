@@ -211,12 +211,12 @@ end TorsionBook.Chapter54
 
 
 \begin{proof}
-(1) For a prime torsion theory \(\pi\), the exact sequence
+(1) For a prime torsion theory \(\pi\), consider the exact sequence
 \[
   0\longrightarrow N\longrightarrow M\longrightarrow M/N\longrightarrow 0
 \]
-shows that \(M\) is \(\pi\)-torsion if and only if both \(N\) and \(M/N\)
-are \(\pi\)-torsion, because the \(\pi\)-torsion class is closed under
+It shows that \(M\) is \(\pi\)-torsion if and only if both \(N\) and \(M/N\)
+are \(\pi\)-torsion. This holds because the \(\pi\)-torsion class is closed under
 submodules, quotients, and extensions. Taking complements in
 \(\mathrm{R\text{-}sp}\) gives the equality.
 
@@ -555,10 +555,10 @@ Conversely, assume the stated conditions are satisfied, and let
 \[
   U=\mathbb{P}(\tau)\setminus W.
 \]
-Then \(M\) is \(\bigwedge U\)-torsion: if not, there would be
-\(\pi\in U\) with \(M\) not \(\pi\)-torsion; taking a minimal element
-\(\pi_0\in\mathbb{P}_0(\tau)\) below \(\pi\), we would have
-\(M\) not \(\pi_0\)-torsion, and extending to a maximal element of
+Then \(M\) is \(\bigwedge U\)-torsion. Indeed, assume not. Then there would be
+\(\pi\in U\) with \(M\) not \(\pi\)-torsion. Take a minimal element
+\(\pi_0\in\mathbb{P}_0(\tau)\) below \(\pi\); then \(M\) is not
+\(\pi_0\)-torsion. Extending to a maximal element of
 \(\operatorname{supp}(M)\) in \(\mathbb{P}_0(\tau)\) would give an
 element of \(W\) above \(\pi\), contradicting \(\pi\in U\). Hence \(M\)
 has a \(\bigwedge U\)-composition series.
@@ -595,10 +595,10 @@ Proposition 21.13 of \cite[Chapter 21]{Golan1986}, and so \(R\) has a
 \[
   \operatorname{inv}_\tau(R)
   =\mathbb{P}(\tau)\cap\operatorname{supp}(R)
-  =\mathbb{P}(\tau),
+  =\mathbb{P}(\tau).
 \]
-because for every \(\pi\in\mathbb{P}(\tau)\) we have \(\pi<\chi\)
-(prime torsion theories are proper) and \(R\) is not \(\pi\)-torsion: if
+To see this, note that for every \(\pi\in\mathbb{P}(\tau)\) we have \(\pi<\chi\)
+(prime torsion theories are proper) and \(R\) is not \(\pi\)-torsion. Indeed, if
 \(R\) were \(\pi\)-torsion, then every cyclic module, hence every module,
 would be \(\pi\)-torsion, giving \(\pi=\chi\), a contradiction. Thus
 \(\mathbb{P}(\tau)\) is finite. By Proposition 21.15(5) of

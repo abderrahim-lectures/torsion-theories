@@ -433,8 +433,8 @@ maximal in $A_{i+1}$.
 In particular, there are at most finitely many edges emanating from any
 given vertex of $G$. Let $h$ be a positive integer. Since each $B_i$ is
 finite, there are only finitely many edges in any path from some element of
-$B_0$ to any given element of $B_h$, and so for each element $\xi(M)\in
-B_h$ there is a longest path from some member of $B_0$ to $\xi(M)$. To each
+$B_0$ to any given element of $B_h$. Thus, for each element $\xi(M)\in B_h$,
+there is a longest path from some member of $B_0$ to $\xi(M)$. To each
 vertex $\xi(M)$ of $G$ assign a number $k(\xi(M))$: if $\xi(M)\in B_0$,
 set $k(\xi(M))=0$; otherwise, let $k(\xi(M))$ be the number of edges in
 the longest path from some element of $B_0$ to $\xi(M)$. For each
@@ -607,8 +607,8 @@ then we can write
   E(M)=\bigoplus_{\pi\in R\text{-}\mathbf{sp}}E(\pi)^{(b(\pi,M))},
 \]
 where, for each prime torsion theory $\pi$ on $R$-$\mathbf{Mod}$,
-$b(\pi,M)$ is a suitable cardinal number, nonzero if and only if $M$ has a
-$\pi$-cocritical submodule. The set of cardinal numbers
+$b(\pi,M)$ is a suitable cardinal number. This number is nonzero if and
+only if $M$ has a $\pi$-cocritical submodule. The set of cardinal numbers
 $\{b(\pi,M)\mid\pi\in R\text{-}\mathbf{sp}\}$ uniquely determines $E(M)$.
 We call this set the set of \emph{Bass invariants} of $M$. If
 \[
@@ -716,8 +716,8 @@ stable if and only if each of the $R_j$ is left stable.
 
 \begin{exercise}
 \label{exer:50.6}
-If $R$ is a left stable left noetherian ring and if $\tau$ is a torsion
-theory on $R$-$\mathbf{Mod}$, show that
+Let $R$ be a left stable left noetherian ring and let $\tau$ be a torsion
+theory on $R$-$\mathbf{Mod}$. Show that
 \[
   \tau=\bigvee\{\xi(E)\mid E\text{ is an indecomposable injective }
   \tau\text{-torsion left }R\text{-module}\}.
@@ -726,8 +726,8 @@ theory on $R$-$\mathbf{Mod}$, show that
 
 \begin{exercise}
 \label{exer:50.7}
-[Popescu, 1981] Show that a left artinian ring is left stable if and only
-if it is isomorphic to a direct product of left local rings.
+[Popescu, 1981] Show that a left artinian ring is left stable exactly when
+it is isomorphic to a direct product of left local rings.
 \end{exercise}
 
 \section*{Selected answers}
@@ -751,11 +751,11 @@ $\tau\leq\sigma$ and equality holds.
 
 \noindent\textbf{Exercise \ref{exer:50.7}.} A left artinian ring is left
 noetherian, so Proposition~\ref{prop:50.5} applies. If $R$ is a direct
-product of left local rings, every torsion theory is semistable because each
-indecomposable injective module is either torsion or torsionfree in each
-component, and so $R$ is left stable. Conversely, if $R$ is left stable and
+product of left local rings, every torsion theory is semistable. Indeed,
+each indecomposable injective module is either torsion or torsionfree in
+each component, and so $R$ is left stable. Conversely, if $R$ is left stable and
 left artinian, the basic torsion theories corresponding to distinct simple
-modules form a descending chain that must terminate by
-Proposition~\ref{prop:50.12}; hence all simple modules are isomorphic, so
-$R$ is left local after decomposing the ring into blocks and taking the
-direct product of the local factors.
+modules form a descending chain. By Proposition~\ref{prop:50.12}, this
+chain must terminate. Hence all simple modules are isomorphic, so $R$ is
+left local after decomposing the ring into blocks and taking the direct
+product of the local factors.
