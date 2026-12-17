@@ -1,5 +1,7 @@
 # Torsion Theories — An Undergraduate Rewrite
 
+![Front cover](https://github.com/abderrahim-lectures/torsion-theories/raw/main/paper/cover/cover.png)
+
 **An undergraduate rewrite of Jonathan S. Golan's *Torsion Theories* (Pitman Monographs 29, Longman, 1986), in the style and rigor of Rotman's *An Introduction to Homological Algebra*, with a Lean 4 companion.**
 
 Author: Abderrahim Adrabi, Faculty of Sciences and Faculty of Educational Sciences, Mohammed V University in Rabat, Morocco.  
