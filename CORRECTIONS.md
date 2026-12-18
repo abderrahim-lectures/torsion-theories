@@ -1,3 +1,11 @@
 # Corrections to Golan's original text
 
 Errors found in *Torsion Theories* (Pitman Monographs 29, Longman, 1986) and corrected in this rewrite are listed here, with a remark at the place in the book.
+
+## Clarifications added in this rewrite
+
+- v0.5: Definition 3.3 now states the lifting equation $\alpha\circ\psi=\varphi|_{M'}$ for a locally projective module. The earlier wording said that the restriction "can be extended" without naming the map.
+- v0.5: Definition 4.2 now defines the colon ideal $(I:a)=\{r\in R\mid ra\in I\}$ before the Gabriel filter axioms. The word "element" for $H$ is corrected to "left ideal".
+- v0.5: Definitions 11.2 and 13.2 now say that "small" is the absolute notion of the Notation chapter. Definition 24.1 points to the relative notion.
+- v0.5: The base notions (ring, module, injective hull, exact sequence and others) are now defined in the Notation chapter before Chapter 1.
+- v0.5: Chapter 4 no longer uses the undefined phrase "topological $R$-modules"; it says "continuous map for these topologies".

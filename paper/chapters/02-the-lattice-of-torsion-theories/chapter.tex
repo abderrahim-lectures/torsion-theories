@@ -57,7 +57,8 @@ It is easily seen that this relation defines a partial order on
 $R$-$\mathbf{tors}$. Reflexivity and transitivity are immediate from the
 definition. Antisymmetry follows from Proposition \ref{prop:1.6}: if
 $\tau\leqq\sigma$ and $\sigma\leqq\tau$, then
-$\mathcal{T}_\tau=\mathcal{T}_\sigma$, so $\tau=\sigma$.
+$\mathcal{T}_\tau=\mathcal{T}_\sigma$, so $\tau=\sigma$. Figure
+\ref{fig:specialization-order} pictures this order.
 \lean{TorsionBook.Chapter2.IsTorsion}
 \lean{TorsionBook.Chapter2.Specializes}
 \lean{TorsionBook.Chapter2.specializes_refl}
@@ -107,6 +108,24 @@ theorem specializes_trans
 
 end TorsionBook.Chapter2
 \end{leancode}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=stealth]
+  \node (xi) at (0,0) {$\xi$};
+  \node (tau) at (0,1.1) {$\tau$};
+  \node (sigma) at (0,2.2) {$\sigma$};
+  \node (chi) at (0,3.3) {$\chi$};
+  \draw (xi) -- (tau) -- (sigma) -- (chi);
+  \draw[->] (0.3,1.1) -- (0.3,2.2);
+  \node[anchor=west] at (1.6,1.1) {$\mathcal{T}_\tau\subseteq\mathcal{T}_\sigma$};
+  \node[anchor=west] at (1.6,2.2) {$\mathcal{F}_\sigma\subseteq\mathcal{F}_\tau$};
+\end{tikzpicture}
+\caption{The specialization order $\tau\leqq\sigma$ means that
+$\mathcal{T}_\tau\subseteq\mathcal{T}_\sigma$, or equivalently that
+$\mathcal{F}_\sigma\subseteq\mathcal{F}_\tau$.}
+\label{fig:specialization-order}
+\end{figure}
 
 \begin{example}
 \label{ex:2.2}

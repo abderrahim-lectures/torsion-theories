@@ -68,7 +68,26 @@ Therefore $\lambda^\tau_M$ is an $R$-monomorphism if and only if $M$ is
 $\tau$-torsionfree, and $\lambda^\tau_M$ is the zero map if and only if $M$
 is $\tau$-torsion. The module $Q_\tau(M)$ is $\tau$-torsionfree and
 $\tau$-injective. Hence it is absolutely $\tau$-pure
-\cite[Chapter 10]{Golan1986}. This fact is used repeatedly below.
+\cite[Chapter 10]{Golan1986}. This fact is used repeatedly below. Figure
+\ref{fig:localization-factorization} records the factorization through the
+quotient map $\pi\colon M\to U_\tau(M)$ and its naturality in $M$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzcd}[column sep=large, row sep=large]
+  M \arrow[r, "\lambda^\tau_M"] \arrow[d, two heads, "\pi"'] & Q_\tau(M) \\
+  U_\tau(M) \arrow[ur, hook, "\iota"'] &
+\end{tikzcd}
+\qquad
+\begin{tikzcd}[column sep=large, row sep=large]
+  M \arrow[r, "\lambda^\tau_M"] \arrow[d, "\alpha"'] &
+  Q_\tau(M) \arrow[d, "Q_\tau(\alpha)"] \\
+  N \arrow[r, "\lambda^\tau_N"'] & Q_\tau(N)
+\end{tikzcd}
+\caption{The localization map $\lambda^\tau_M$ factors through $U_\tau(M)$
+and its $\tau$-injective hull; the square shows naturality in $M$.}
+\label{fig:localization-factorization}
+\end{figure}
 
 \begin{example}\label{ex:26.1}
 By \cite[Chapter 23]{Golan1986}, a torsion theory $\tau$ on $R$-$\mathbf{Mod}$

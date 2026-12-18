@@ -75,7 +75,8 @@ Thus we have defined a complex of left $R$-modules
   0\longrightarrow M\longrightarrow M_0\longrightarrow M_1
   \longrightarrow\cdots,
 \]
-called the \emph{Cousin complex} of $M$ and denoted by $\mathcal{C}(M)$.
+called the \emph{Cousin complex} of $M$ and denoted by $\mathcal{C}(M)$;
+see Figure \ref{fig:cousin-complex}.
 For $i\ge-1$, we denote the $i$th homology module of $\mathcal{C}(M)$
 by $H^i(M)$.  Thus
 \[
@@ -89,6 +90,18 @@ $\operatorname{coker}(\rho_{i-1})$, and so
 \]
 Finally, if $M_k=(0)$ for some index $k\ge0$, then $M_i=(0)$ for all
 $i\ge k$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzcd}[column sep=large]
+  0 \arrow[r] & M \arrow[r, "\rho_{-1}"] & M_0 \arrow[r, "\rho_0"]
+  & M_1 \arrow[r, "\rho_1"] & \cdots
+\end{tikzcd}
+\caption{The Cousin complex of $M$ localizes at the successive layers
+$\mathbb{V}_{n+1}(\xi(M))\setminus\mathbb{V}_n(\xi(M))$ of the support
+filtration.}
+\label{fig:cousin-complex}
+\end{figure}
 
 If $R$ is a left stable left noetherian ring and $M$ is a left
 $R$-module with $\xi\text{-}\mathrm{dim}(M)=n<\infty$ and Cousin

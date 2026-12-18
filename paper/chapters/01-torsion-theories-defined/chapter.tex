@@ -5,8 +5,11 @@ Torsion theories describe how a ring splits its modules into two classes. One
 class is the class of torsion modules. The other is the class of torsionfree
 modules. In the classical example over the integers, the torsion abelian
 groups form the torsion class and the groups with no nonzero elements of finite
-order form the torsionfree class. For a general ring $R$, we start from
-injective modules. An injective module gives a test that decides which modules
+order form the torsionfree class. Figure \ref{fig:classical-torsion-z} records
+this split and the torsion subgroup of a general abelian group. See Anderson
+and Fuller \cite[Examples (8.2) and (8.3)]{AndersonFuller1992} for these
+groups. For a general ring $R$, we start from injective modules. An injective
+module gives a test that decides which modules
 belong to the torsion class. Two injective modules give the same test exactly
 when they are equivalent. A torsion theory is one such equivalence class. We
 follow Golan \cite[Chapter 1]{Golan1986}. The section on closure properties
@@ -15,7 +18,8 @@ $E$.
 
 Throughout, rings are associative and have a unit, and all modules are unital
 left modules unless we say otherwise. For a ring $R$, we write $R$-$\mathbf{Mod}$
-for the category of left $R$-modules.
+for the category of left $R$-modules. The Notation chapter defines the base
+notions, such as ring, module, injective module and exact sequence.
 
 \section{Equivalence of injective modules}
 \label{sec:1.1}
@@ -186,6 +190,18 @@ see that $E(N)$ is finitely-cogenerating.
 An equivalence class of injective left $R$-modules is called a \emph{torsion
 theory} on $R$-$\mathbf{Mod}$.
 \end{definition}
+
+\begin{remark}
+\label{rem:1.3-pair}
+Stenstr\"om \cite[Chapter VI, \S2]{Stenstrom1975} and Beligiannis and Reiten
+\cite[Chapter I, \S1, Definition 1.1]{BeligiannisReiten2007} describe a
+torsion theory by a pair $(\mathcal{T},\mathcal{F})$ of classes. In their
+form, $\operatorname{Hom}_R(T,F)=(0)$ for all $T\in\mathcal{T}$ and
+$F\in\mathcal{F}$, and every left $R$-module $C$ lies in a short exact
+sequence $0\to X_C\to C\to Y_C\to0$ with $X_C\in\mathcal{T}$ and
+$Y_C\in\mathcal{F}$. The results below show that this description gives the
+same torsion theories as Definition \ref{def:1.3}.
+\end{remark}
 
 Some authors use the term ``torsion theory'' in a weaker sense due to Dickson.
 What we call a torsion theory here they would call a ``hereditary torsion
@@ -498,6 +514,27 @@ def IsTorsionFree (R : Type u) [Ring R] (E : Type u) [AddCommGroup E] [Module R 
 
 end TorsionBook.Chapter1
 \end{leancode}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=stealth]
+  \node[draw, rounded corners, align=center] (T) at (-3.6,0)
+    {\textbf{$\tau$-torsion}\\ $\mathbb{Z}/2\mathbb{Z}$,
+     $\mathbb{Z}/4\mathbb{Z}$, $\mathbb{Q}/\mathbb{Z}$};
+  \node[draw, rounded corners, align=center] (F) at (3.6,0)
+    {\textbf{$\tau$-torsionfree}\\ $\mathbb{Z}$, $\mathbb{Q}$,
+     $\mathbb{R}$};
+  \draw[dashed, <->] (T) -- node[above]
+    {$\operatorname{Hom}_{\mathbb{Z}}(T,F)=(0)$} (F);
+  \node at (0,-1.7)
+    {$0\longrightarrow T_\tau(M)\longrightarrow M
+      \longrightarrow U_\tau(M)\longrightarrow 0$};
+\end{tikzpicture}
+\caption{For $\mathbb{Z}$-modules, the classical torsion theory splits an
+abelian group $M$ into its torsion subgroup $T_\tau(M)$ and a torsionfree
+quotient $U_\tau(M)$.}
+\label{fig:classical-torsion-z}
+\end{figure}
 
 \begin{proposition}
 \label{prop:1.9}
@@ -837,6 +874,9 @@ of quotients of $R$.
 A submodule $N$ of a left $R$-module $M$ is \emph{large} in $M$ if and only
 if $N\cap N'\neq(0)$ for every nonzero submodule $N'$ of $M$.
 \end{definition}
+
+The same notion is called essential in \cite[17.1]{Wisbauer1991} and
+\cite[\S5]{AndersonFuller1992}.
 
 A left $R$-module $M$ is \emph{nonsingular} if for every nonzero $m\in M$
 the left ideal $(0:m)$ is not large in $R$.

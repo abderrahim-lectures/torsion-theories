@@ -593,7 +593,26 @@ and
   \mathbb{V}(\tau)=\{\chi(M)\mid M\text{ cocritical and }\tau\text{-torsion}\}.
 \]
 Thus every torsion theory partitions \(\mathrm{R\text{-}sp}\) into the
-two disjoint pieces \(\mathbb{P}(\tau)\) and \(\mathbb{V}(\tau)\).
+two disjoint pieces \(\mathbb{P}(\tau)\) and \(\mathbb{V}(\tau)\). Figure
+\ref{fig:support-spectrum} shows such a partition.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=stealth]
+  \node (p1) at (0,0) {$\pi_1$};
+  \node (p2) at (-1.3,1.2) {$\pi_2$};
+  \node (p3) at (1.3,1.2) {$\pi_3$};
+  \node (p4) at (0,2.4) {$\pi_4$};
+  \draw (p1) -- (p2) -- (p4) -- (p3) -- (p1);
+  \draw[dashed, rounded corners] (-0.6,0.75) rectangle (2.2,2.85);
+  \node[anchor=west] at (2.5,2.4) {$\mathbb{P}(\tau)=\{\pi\mid\pi\ge\tau\}$};
+  \node[anchor=east] at (-2.2,0.1)
+    {$\mathbb{V}(\tau)=\mathrm{R\text{-}sp}\setminus\mathbb{P}(\tau)$};
+\end{tikzpicture}
+\caption{For each torsion theory $\tau$, the left spectrum splits into
+$\mathbb{P}(\tau)=\{\pi\ge\tau\}$ and its complement $\mathbb{V}(\tau)$.}
+\label{fig:support-spectrum}
+\end{figure}
 
 \begin{proposition}[Golan 33.16]
 \label{prop:33.16}

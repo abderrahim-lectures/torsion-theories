@@ -20,8 +20,27 @@ distribute over infinite joins:
 for every $a\in L$ and every nonempty subset $U$ of $L$. Frames are also
 called complete Brouwerian lattices or Heyting algebras. If $X$ is a
 topological space, then the lattice of open subsets of $X$ is a frame. For
-a general treatment of frames, see the source cited in
-\cite[Chapter 29]{Golan1986}.
+a general treatment of frames, see \cite[Chapter 29]{Golan1986} and
+\cite[Chapter III, \S4]{Stenstrom1975}. Figure
+\ref{fig:frame-distributivity} shows a concrete example, the lattice of
+subsets of a two-point set.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=stealth]
+  \node (bot) at (0,0) {$\varnothing$};
+  \node (l) at (-1.5,1.2) {$\{0\}$};
+  \node (r) at (1.5,1.2) {$\{1\}$};
+  \node (top) at (0,2.4) {$\{0,1\}$};
+  \draw (bot) -- (l) -- (top) -- (r) -- (bot);
+  \node[anchor=west] at (2.7,1.55) {$a=\{0\}$, $b=\{0\}$, $c=\{1\}$};
+  \node[anchor=west] at (2.7,0.75)
+    {$a\wedge(b\vee c)=\{0\}=(a\wedge b)\vee(a\wedge c)$};
+\end{tikzpicture}
+\caption{The four subsets of a two-point set form a frame: the meet of $a$
+with the join of $b$ and $c$ equals the join of $a\wedge b$ and $a\wedge c$.}
+\label{fig:frame-distributivity}
+\end{figure}
 
 \begin{proposition}\label{prop:29.1}
 The lattice $R$-$\mathbf{tors}$ is a frame.

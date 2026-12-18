@@ -309,6 +309,20 @@ impossible because a nonzero module cannot be both $\tau$-torsion and
 $\tau$-torsionfree. Therefore $N'=N''$.
 \end{proof}
 
+Figure \ref{fig:purification} displays the two exact sequences.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzcd}[column sep=1.1em, row sep=small]
+  0 \arrow[r] & N \arrow[r] \arrow[d, equal] & N' \arrow[r]
+    \arrow[d, hook] & N'/N \arrow[r] \arrow[d, hook] & 0 \\
+  0 \arrow[r] & N \arrow[r] & M \arrow[r] & M/N \arrow[r] & 0
+\end{tikzcd}
+\caption{The $\tau$-purification $N'$ of $N$ is the smallest $\tau$-pure
+submodule containing $N$, and $N'/N$ is the torsion submodule of $M/N$.}
+\label{fig:purification}
+\end{figure}
+
 \lean{TorsionBook.Chapter6.purification}
 \leancaption{Lean definition: $\tau$-purification (Definition~\ref{def:6.3-purification})}
 \begin{leancode}

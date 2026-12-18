@@ -413,6 +413,9 @@ end TorsionBook.Chapter4
 \section{Gabriel filters}
 \label{sec:4.2}
 
+For a left ideal $I$ of $R$ and an element $a\in R$, we write
+$(I:a)=\{r\in R\mid ra\in I\}$.
+
 \begin{definition}[Gabriel filter]
 \label{def:4.2}
 A nonempty set $\mathcal{L}$ of left ideals of a ring $R$ is called a
@@ -420,11 +423,14 @@ A nonempty set $\mathcal{L}$ of left ideals of a ring $R$ is called a
 satisfied:
 \begin{enumerate}[label=(\arabic*), leftmargin=2em]
   \item if $I\in\mathcal{L}$ and if $a\in R$, then $(I:a)\in\mathcal{L}$;
-  \item if $I$ is a left ideal of $R$ for which there exists an element
-  $H$ of $\mathcal{L}$ satisfying $(I:a)\in\mathcal{L}$ for all $a\in H$,
+  \item if $I$ is a left ideal of $R$ for which there exists a left ideal
+  $H\in\mathcal{L}$ satisfying $(I:a)\in\mathcal{L}$ for all $a\in H$,
   then $I\in\mathcal{L}$.
 \end{enumerate}
 \end{definition}
+
+Gabriel filters are also called Gabriel topologies; see
+\cite[Chapter VI, \S5]{Stenstrom1975} and \cite[Chapter 4]{Golan1986}.
 
 \begin{proposition}
 \label{prop:4.2}
@@ -1060,10 +1066,33 @@ $R$-module $M$ with a linear topological structure. Define a topology
 $\mathcal{X}_\tau(M)$ on $M$ by taking as a basis of neighborhoods of $0$ the
 family of all $\tau$-dense submodules of $M$. If each left $R$-module is
 endowed with such a topology, then every $R$-homomorphism becomes a
-continuous map of topological $R$-modules. However, we should note that, in
+continuous map for these topologies. However, we should note that, in
 general, if $N$ is a submodule of a left $R$-module $M$, then the topology
 $\mathcal{X}_\tau(N)$ need not coincide with the restriction of the topology
-$\mathcal{X}_\tau(M)$ to $N$.
+$\mathcal{X}_\tau(M)$ to $N$. Figure \ref{fig:dense-topology} shows a basis
+of neighborhoods of $0$ for this topology. The construction follows
+Stenstr\"om \cite[Chapter VI, \S4]{Stenstrom1975}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=stealth]
+  \draw[thick] (0,0) ellipse (5.0 and 2.3);
+  \draw[fill=blue!8] (0,0) ellipse (2.9 and 1.5);
+  \draw[fill=blue!18] (0,0) ellipse (1.5 and 0.85);
+  \fill (0,0) circle (1.5pt);
+  \node[below] at (0,-0.85) {$0$};
+  \node at (0,1.05) {$N_2$};
+  \node at (2.3,1.25) {$N_1$};
+  \node at (4.25,1.8) {$M$};
+  \node[fill=white, rounded corners, inner sep=2pt] at (-2.9,-1.85)
+    {$M/N_1$ is $\tau$-torsion};
+  \fill (3.2,-0.8) circle (1.6pt);
+  \draw[dashed] (3.2,-0.8) ellipse (0.75 and 0.45);
+\end{tikzpicture}
+\caption{The $\tau$-dense submodules of $M$ form a basis of neighborhoods
+of $0$ for the linear topology $\mathcal{X}_\tau(M)$.}
+\label{fig:dense-topology}
+\end{figure}
 
 \begin{proposition}
 \label{prop:4.25}

@@ -5,6 +5,227 @@ This chapter collects the notation used in the book. Each symbol is defined
 where it first appears, and this list serves as an index for the reader. We
 follow Golan's notation unless the text says otherwise.
 
+\section*{Prerequisites and conventions}
+\label{sec:prerequisites}
+
+The book assumes only sets and functions and the number systems
+$\mathbb{Z}$, $\mathbb{Q}$ and $\mathbb{R}$. We write
+$\mathbb{N}=\{0,1,2,\dots\}$ and $\varnothing$ for the empty set. For
+relations, functions, order, ordinals and Zorn's lemma, see Halmos
+\cite[Chapters 7, 8, 14, 16, and 19]{Halmos1960} and Anderson and Fuller
+\cite[\S0]{AndersonFuller1992}. The items below fix the base notions used in
+all chapters. Each item cites a standard source for details.
+
+\begin{description}[leftmargin=1.5em, itemsep=2pt]
+  \item[Functions and sets.] A function $f\colon A\to B$ assigns to each
+        $a\in A$ exactly one element $f(a)\in B$. The image of
+        $A'\subseteq A$ is $f(A')=\{f(a)\mid a\in A'\}$. The preimage of
+        $B'\subseteq B$ is $f^{-1}(B')=\{a\in A\mid f(a)\in B'\}$. The map
+        $f$ is injective when $f(a)=f(a')$ implies $a=a'$. It is surjective
+        when $f(A)=B$, and bijective when it is both. The composite
+        $g\circ f$ sends $a$ to $g(f(a))$. The power set $\mathcal{P}(A)$
+        is the set of all subsets of $A$, and $A\times B$ is the set of
+        ordered pairs. See \cite[\S0]{AndersonFuller1992} and
+        \cite[Chapters 8 and 9]{Halmos1960}.
+  \item[Equivalence relations.] A relation $\sim$ on a set $A$ is an
+        equivalence relation when $a\sim a$ for all $a$, when $a\sim b$
+        implies $b\sim a$, and when $a\sim b$ and $b\sim c$ imply $a\sim c$.
+        The equivalence class of $a$ is $[a]=\{b\in A\mid b\sim a\}$. The
+        classes are nonempty, pairwise disjoint, and their union is $A$.
+        The map $a\mapsto[a]$ is the quotient map. See
+        \cite[Chapter 7]{Halmos1960}.
+  \item[Order and lattices.] A partial order on a set $P$ is a relation
+        $\leq$ that is reflexive, antisymmetric and transitive. A partially
+        ordered set is a set with a partial order. An upper bound of
+        $S\subseteq P$ is an element $u\in P$ with $s\leq u$ for all
+        $s\in S$. A least upper bound, or join, is an upper bound below
+        every other upper bound. A greatest lower bound, or meet, is
+        defined in the same way. A lattice is a partially ordered set in
+        which every pair of elements has a meet and a join. It is complete
+        when every subset has a meet and a join. A subset $C\subseteq P$ is
+        cofinal when every $x\in P$ lies below some $c\in C$. A map
+        $f\colon P\to Q$ between partially ordered sets is order preserving
+        when $x\leq y$ implies $f(x)\leq f(y)$. A frame is a complete
+        lattice in which every finite meet distributes over arbitrary
+        joins, that is, $a\wedge\bigvee U=\bigvee\{a\wedge u\mid u\in U\}$.
+        See \cite[\S0]{AndersonFuller1992}.
+  \item[Zorn's lemma.] A subset of a partially ordered set is a chain when
+        every two of its elements are comparable. Zorn's lemma states that
+        a nonempty partially ordered set in which every chain has an upper
+        bound has a maximal element. See \cite[Chapter 16]{Halmos1960} and
+        \cite[(0.9)]{AndersonFuller1992}.
+  \item[Topology.] Let $X$ be a set. A topology on $X$ is a family
+        $\mathcal{O}$ of subsets of $X$ that contains $\varnothing$ and
+        $X$, is closed under finite intersections, and is closed under
+        arbitrary unions. Its members are the open sets. A base of
+        $\mathcal{O}$ is a subfamily $\mathcal{B}$ such that every open
+        set is a union of members of $\mathcal{B}$. A neighborhood of
+        $x\in X$ is an open set that contains $x$. A family
+        $\mathcal{B}_x$ is a base of neighborhoods of $x$ when every
+        neighborhood of $x$ contains a member of $\mathcal{B}_x$. A map
+        $f\colon X\to Y$ between topological spaces is continuous when
+        $f^{-1}(U)$ is open in $X$ for every open $U$ in $Y$. If
+        $A\subseteq X$, the subspace topology on $A$ has open sets
+        $A\cap U$ for open $U\subseteq X$. A topological space is Hausdorff
+        when any two distinct points lie in disjoint open sets. See
+        \cite[Definitions 3.1.1, 3.1.20, 3.2.1, 3.6.1, 4.1.3, and
+        \S3.1.12]{Adhikari2022}.
+  \item[Abelian groups and rings.] An abelian group is a set $G$ with an
+        operation $+$, an element $0$, and a map $x\mapsto -x$, such that
+        $+$ is associative and commutative, $x+0=x$, and $x+(-x)=0$. A
+        subgroup is a subset with the same operations and element $0$. A
+        quotient group $G/H$ is the set of cosets $x+H$ with addition
+        $(x+H)+(y+H)=(x+y)+H$. A ring is a set $R$ with an abelian group
+        structure $(R,+,0)$ and a product $\cdot$ that is associative and
+        distributes over $+$ on both sides, with an element $1$ such that
+        $1r=r=r1$ for all $r\in R$. A ring need not be commutative. A ring
+        homomorphism $f\colon R\to S$ preserves $+$, $\cdot$ and $1$. A
+        left ideal of $R$ is an additive subgroup $I$ with $rI\subseteq I$
+        for all $r\in R$. A right ideal is defined in the same way, and a
+        two-sided ideal is both. For a two-sided ideal $I$, the quotient
+        ring $R/I$ has multiplication $(a+I)(b+I)=ab+I$. A commutative ring
+        is a ring with $ab=ba$ for all $a,b$. An integral domain is a
+        nonzero commutative ring in which $ab=0$ implies $a=0$ or $b=0$. A
+        field is a commutative ring in which every nonzero element has an
+        inverse. A division ring is a ring in which every nonzero element
+        has an inverse. A proper ideal is an ideal different from $R$. A
+        maximal left ideal is a proper left ideal contained in no larger
+        proper left ideal. A prime ideal $P$ of $R$ is a proper two-sided
+        ideal such that $HK\subseteq P$ for ideals $H,K$ implies
+        $H\subseteq P$ or $K\subseteq P$. For a commutative ring this is
+        the condition that $ab\in P$ implies $a\in P$ or $b\in P$. A
+        subset $A\subseteq R$ is multiplicatively closed when $1\in A$ and
+        $ab\in A$ for all $a,b\in A$. An ideal $I$ is idempotent when
+        $I^2=I$. An element $a\in R$ is a left zero divisor when $ab=0$ for
+        some nonzero $b\in R$. It is a right zero divisor when $ba=0$ for
+        some nonzero $b\in R$. See \cite[\S1]{AndersonFuller1992} and
+        \cite[Chapter 59]{Golan1986}.
+  \item[Modules.] Let $R$ be a ring. A left $R$-module is an abelian group
+        $M$ with a map $R\times M\to M$, $(r,m)\mapsto rm$, such that
+        $r(m+m')=rm+rm'$, $(r+r')m=rm+r'm$, $(rs)m=r(sm)$ and $1m=m$ for
+        all $r,s\in R$ and $m,m'\in M$. A right $R$-module is defined in
+        the same way, with the action written $mr$. All modules are unital
+        left modules unless the text says otherwise. A submodule $N\le M$
+        is a subgroup that is closed under the action of $R$. The quotient
+        module $M/N$ has elements $m+N$ and action $r(m+N)=rm+N$. The
+        direct product $\prod_{i\in I}M_i$ is the set of families $(m_i)$
+        with coordinatewise operations. The direct sum $\bigoplus_{i\in I}
+        M_i$ is the submodule of families with only finitely many nonzero
+        entries. A cyclic submodule is $Rx=\{rx\mid r\in R\}$. A module is
+        finitely generated when it is a sum of finitely many cyclic
+        submodules. A free module is a direct sum of copies of $R$, and its
+        standard generators form a basis. See \cite[\S2]{AndersonFuller1992},
+        \cite[Chapter 2, \S6]{Wisbauer1991} and \cite[\S2.1]{Rotman2008}.
+  \item[Homomorphisms and exact sequences.] An $R$-linear map, also called
+        an $R$-homomorphism, $f\colon M\to N$ satisfies
+        $f(m+m')=f(m)+f(m')$ and $f(rm)=rf(m)$. Its kernel is
+        $\ker f=\{m\in M\mid f(m)=0\}$, its image is
+        $\operatorname{im}f=\{f(m)\mid m\in M\}$, and its cokernel is
+        $\operatorname{coker}f=N/\operatorname{im}f$. A monomorphism is an
+        injective $R$-linear map, and an epimorphism is a surjective one.
+        An isomorphism is a bijective $R$-linear map. An endomorphism is an
+        $R$-linear map $M\to M$, and an automorphism is an endomorphism
+        that is an isomorphism. A sequence of modules and maps
+        \[
+          \cdots\longrightarrow M_{i-1}\xrightarrow{f_{i-1}}M_i
+          \xrightarrow{f_i}M_{i+1}\longrightarrow\cdots
+        \]
+        is exact at $M_i$ when $\operatorname{im}f_{i-1}=\ker f_i$. A
+        short exact sequence is an exact sequence
+        $0\to M'\to M\to M''\to0$. See \cite[\S3]{AndersonFuller1992} and
+        \cite[Chapter I, \S5]{Stenstrom1975}.
+  \item[Projective and injective modules.] A left $R$-module $P$ is
+        projective when for every epimorphism $\alpha\colon N\to N''$ and
+        every map $\varphi\colon P\to N''$, there is a map
+        $\psi\colon P\to N$ with $\alpha\circ\psi=\varphi$. A left
+        $R$-module $E$ is injective when for every monomorphism
+        $\iota\colon M'\to M$ and every map $\varphi\colon M'\to E$, there
+        is a map $\psi\colon M\to E$ with $\psi\circ\iota=\varphi$. More
+        generally, $E$ is injective with respect to a class of
+        monomorphisms when this extension property holds for each member of
+        the class. A submodule $K\le M$ is large, or essential, when
+        $K\cap L\ne(0)$ for every nonzero submodule $L\le M$. It is small,
+        or superfluous, when $K+L=M$ implies $L=M$ for every submodule
+        $L\le M$. The injective hull $E(M)$ is an injective module that
+        contains $M$ as a large submodule; it exists and is unique up to
+        isomorphism. A nonzero module is indecomposable when its only
+        direct summands are $(0)$ and itself. See
+        \cite[\S\S16--18]{Wisbauer1991},
+        \cite[\S\S5, 16, and 18]{AndersonFuller1992} and
+        \cite[\S\S3.1--3.2]{Rotman2008}. For large, small and $E(M)$, see
+        also \cite[Notation and terminology, pp.~xvii--xviii]{Golan1986}.
+  \item[Simple modules and finiteness.] A left $R$-module $M$ is simple
+        when $M\ne(0)$ and its only submodules are $(0)$ and $M$. It is
+        semisimple, or completely reducible, when it is a direct sum of
+        simple modules. The socle $\operatorname{soc}(M)$ is the sum of all
+        simple submodules of $M$. A maximal submodule is a proper submodule
+        contained in no larger proper submodule. The Jacobson radical $J(M)$
+        is the intersection of all maximal submodules of $M$. A composition
+        series of $M$ is a finite chain $(0)=M_0<M_1<\cdots<M_n=M$ with
+        each $M_i/M_{i-1}$ simple. A module is noetherian when every
+        ascending chain of submodules stabilizes, and artinian when every
+        descending chain stabilizes. A ring $R$ is left noetherian,
+        respectively left artinian, when the left $R$-module $R$ has this
+        property. See \cite[\S\S9--11]{AndersonFuller1992},
+        \cite[\S\S20--21, 27 and 31]{Wisbauer1991} and
+        \cite[Notation and terminology, p.~xvii]{Golan1986}.
+  \item[Categories and functors.] A category $\mathcal{C}$ consists of a
+        class of objects and, for each pair of objects $A,B$, a set
+        $\operatorname{Hom}_{\mathcal{C}}(A,B)$ of morphisms, with a
+        composite $g\circ f\colon A\to C$ for $f\colon A\to B$ and
+        $g\colon B\to C$ that is associative and has identities
+        $1_A\colon A\to A$. A functor $F\colon\mathcal{C}\to\mathcal{D}$
+        sends objects to objects and morphisms to morphisms, with
+        $F(1_A)=1_{F(A)}$ and $F(g\circ f)=F(g)\circ F(f)$. A natural
+        transformation $\eta\colon F\to G$ between functors
+        $F,G\colon\mathcal{C}\to\mathcal{D}$ assigns to each object $A$ a
+        morphism $\eta_A\colon F(A)\to G(A)$ such that
+        $G(f)\circ\eta_A=\eta_B\circ F(f)$ for every $f\colon A\to B$. An
+        endofunctor is a functor from a category to itself. A functor
+        between module categories is exact when it sends every short exact
+        sequence to a short exact sequence. Functors $F\colon\mathcal{C}\to
+        \mathcal{D}$ and $G\colon\mathcal{D}\to\mathcal{C}$ form an
+        adjoint pair, with $F$ left adjoint to $G$, when there are
+        bijections $\operatorname{Hom}_{\mathcal{D}}(F(A),B)\cong
+        \operatorname{Hom}_{\mathcal{C}}(A,G(B))$ that are natural in $A$
+        and $B$. A partially ordered set $I$ is directed when every pair
+        of elements of $I$ has an upper bound in $I$. For a directed set
+        $I$ and modules $M_i$ with maps $f_{ij}\colon M_i\to M_j$ for
+        $i\le j$ satisfying $f_{ii}=1$ and $f_{ik}=f_{jk}\circ f_{ij}$,
+        the direct limit $\varinjlim M_i$ is the quotient of
+        $\bigoplus_{i\in I}M_i$ by the submodule generated by
+        $x_i-f_{ij}(x_i)$ for $x_i\in M_i$ and $i\le j$. See
+        \cite[Chapter I, \S\S4--5]{Stenstrom1975},
+        \cite[\S4 and \S20]{AndersonFuller1992} and
+        \cite[\S\S1.2 and 5.2]{Rotman2008}.
+  \item[Tensor products, bimodules and flat modules.] Let $M$ be a right
+        $R$-module and $N$ a left $R$-module. Their tensor product
+        $M\otimes_R N$ is the abelian group generated by symbols
+        $m\otimes n$, subject to $(m+m')\otimes n=m\otimes n+m'\otimes n$,
+        $m\otimes(n+n')=m\otimes n+m\otimes n'$ and
+        $mr\otimes n=m\otimes rn$. For rings $R$ and $S$, a left
+        $R$-module and right $S$-module $M$ is a bimodule
+        $M\in R$-$\mathbf{Mod}$-$S$ when $r(ms)=(rm)s$ for all $r\in R$,
+        $s\in S$, $m\in M$. Its morphisms are maps that are both left
+        $R$-linear and right $S$-linear. A right $R$-module $M$ is flat
+        when the functor $M\otimes_R(-)$ is exact. See
+        \cite[\S19]{AndersonFuller1992}, \cite[Chapter I, \S\S8--10]{Stenstrom1975}
+        and \cite[\S\S2.2 and 3.3]{Rotman2008}.
+  \item[Annihilators and colon ideals.] For a left $R$-module $M$ and
+        $m\in M$, the annihilator of $m$ is
+        $(0:m)=\{r\in R\mid rm=0\}$. For a subset $A\subseteq M$, put
+        $(0:A)=\bigcap_{a\in A}(0:a)$. For a left ideal $I$ of $R$ and
+        $a\in R$, put $(I:a)=\{r\in R\mid ra\in I\}$. See
+        \cite[Notation and terminology, p.~xvii]{Golan1986}.
+  \item[Derived functors.] The groups $\operatorname{Ext}^n_R(M,N)$ and
+        $\operatorname{Tor}^R_n(M,N)$ are the derived functors of
+        $\operatorname{Hom}_R$ and of $\otimes_R$; see
+        \cite[Chapters 6 and 7]{Rotman2008}.
+  \item[Ordinals.] An ordinal is a set that is transitive and well ordered
+        by membership. A limit ordinal is a nonzero ordinal with no
+        greatest element. See \cite[Chapters 18 and 19]{Halmos1960}.
+\end{description}
+
 \section*{Conventions}
 
 \begin{itemize}[leftmargin=1.5em, itemsep=2pt]
