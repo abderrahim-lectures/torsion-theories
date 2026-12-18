@@ -46,6 +46,26 @@ In other words, $M$ is projective with respect to every epimorphism whose
 kernel is $\tau$-torsion.
 \end{definition}
 
+Figure~\ref{fig:tau-projective-lift} shows the lifting property that defines
+a $\tau$-projective module and the shape of a $\tau$-projective cover.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzcd}[column sep=large, row sep=large]
+  & M \arrow[d, "\beta"] \arrow[dl, dashed, "\exists\gamma"'] & \\
+  P \arrow[r, two heads, "\alpha"'] & Q &
+\end{tikzcd}
+\qquad\qquad
+\begin{tikzcd}[column sep=large, row sep=large]
+  & \ker\mu \arrow[d, hook] & \\
+  W \arrow[r, two heads, "\mu"'] & M &
+\end{tikzcd}
+\caption{Panel (a) shows the lifting property that defines a $\tau$-projective
+module $M$. Panel (b) shows a $\tau$-projective cover, whose kernel is small
+and $\tau$-torsion.}
+\label{fig:tau-projective-lift}
+\end{figure}
+
 Direct sums of $\tau$-projective modules are $\tau$-projective: lift a map
 from a direct sum by lifting each component separately. Direct summands
 of $\tau$-projective modules are also $\tau$-projective, because a

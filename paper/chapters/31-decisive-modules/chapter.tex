@@ -105,6 +105,32 @@ A simple module is decisive, because a simple module is either torsion or
 torsionfree for every torsion theory. The next example records this fact and
 several other sources of decisive modules.
 
+Figure~\ref{fig:decisive-partition} shows how a decisive module separates
+$R$-$\mathbf{tors}$ into a torsionfree part and a torsion part.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=stealth, font=\small]
+  \fill[okblue!14] (-1.0,0) rectangle (1.0,2.3);
+  \fill[okorange!16] (-1.0,3.5) rectangle (1.0,6.2);
+  \draw[thick] (0,0) -- (0,2.3);
+  \draw[thick] (0,3.5) -- (0,6.2);
+  \node[anchor=east] at (-0.1,0) {$\xi$};
+  \node[anchor=east] at (-0.1,2.3) {$\chi(M)$};
+  \node[anchor=east] at (-0.1,3.5) {$\xi(M)$};
+  \node[anchor=east] at (-0.1,6.2) {$\chi$};
+  \node[anchor=west] at (1.25,1.2) {$\tau\le\chi(M)$: $M$ is torsionfree};
+  \node[anchor=west] at (1.25,4.85) {$\tau\ge\xi(M)$: $M$ is torsion};
+  \node[anchor=west, align=left] at (1.25,2.7)
+    {\scriptsize no theory lies strictly\\[-2pt]
+     between $\chi(M)$ and $\xi(M)$};
+\end{tikzpicture}
+\caption{For a nonzero decisive module $M$, every torsion theory lies below
+$\chi(M)$, where $M$ is torsionfree, or above $\xi(M)$, where $M$ is
+torsion.}
+\label{fig:decisive-partition}
+\end{figure}
+
 \section{First examples and basic properties}
 \label{sec:31.1}
 

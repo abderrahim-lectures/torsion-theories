@@ -88,6 +88,26 @@ every $R$-homomorphism $\varphi\colon N'\to M$, there exists an
 $R$-homomorphism $\psi\colon N\to M$ with $\psi\circ\iota=\varphi$.
 \end{definition}
 
+Figure~\ref{fig:tau-divisible-square} shows the extension property for a
+$\tau$-divisible module and the splitting of a $\tau$-pure submodule.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzcd}[column sep=large, row sep=large]
+  N' \arrow[r, hook, "\iota"] \arrow[d, "\varphi"'] & N \arrow[d, dashed, "\exists\psi"] \\
+  M \arrow[r, equal] & M
+\end{tikzcd}
+\qquad\qquad
+\begin{tikzcd}[column sep=large, row sep=large]
+  M \arrow[r, hook] \arrow[d, equal] & N \arrow[d, "r"] \\
+  M \arrow[r, equal] & M
+\end{tikzcd}
+\caption{A $\tau$-divisible module extends maps along monomorphisms with
+$\tau$-torsionfree cokernel, as in panel (a). Equivalently, every $\tau$-pure
+submodule of a module is a direct summand, as in panel (b).}
+\label{fig:tau-divisible-square}
+\end{figure}
+
 \begin{proposition}[Golan 12.1]
 \label{prop:12.1}
 Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. The following

@@ -38,6 +38,24 @@ exact.  Standard homological algebra gives a long exact sequence
 for every short exact sequence $0\to M'\to M\to M''\to0$ in
 $R\text{-mod}$.
 
+Figure~\ref{fig:derived-functors-long-exact} displays the long exact sequence
+of local cohomology functors.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzcd}[column sep=1.1em, row sep=1.3em, font=\small]
+  0 \arrow[r] & \mathrm{R}^0T_\tau(M') \arrow[r] & \mathrm{R}^0T_\tau(M)
+    \arrow[r] & \mathrm{R}^0T_\tau(M'') \arrow[r] & \mathrm{R}^1T_\tau(M')
+    \arrow[r] & \cdots \\
+  \cdots \arrow[r] & \mathrm{R}^nT_\tau(M') \arrow[r] & \mathrm{R}^nT_\tau(M)
+    \arrow[r] & \mathrm{R}^nT_\tau(M'') \arrow[r] & \mathrm{R}^{n+1}T_\tau(M')
+    \arrow[r] & \cdots
+\end{tikzcd}
+\caption{A short exact sequence $0\to M'\to M\to M''\to0$ gives a long exact
+sequence of local cohomology functors $\mathrm{R}^iT_\tau$.}
+\label{fig:derived-functors-long-exact}
+\end{figure}
+
 \begin{example}[Dickson, 1966a]
 \label{ex:60.1}
 If $\tau$ is a torsion theory on $R\text{-mod}$ and $M$ is a left

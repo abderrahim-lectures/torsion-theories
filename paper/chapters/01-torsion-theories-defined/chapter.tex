@@ -875,6 +875,45 @@ A submodule $N$ of a left $R$-module $M$ is \emph{large} in $M$ if and only
 if $N\cap N'\neq(0)$ for every nonzero submodule $N'$ of $M$.
 \end{definition}
 
+Figure~\ref{fig:large-submodule} pictures the difference between a large
+submodule of $M$ and a submodule that is not large.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=stealth, font=\small]
+  \begin{scope}[shift={(0,0)}]
+    \draw[thick] (0,0) ellipse (2.5 and 1.45);
+    \fill[okblue!16] (-1.1,0) ellipse (1.05 and 0.92);
+    \draw[okblue!80!black, thick] (-1.1,0) ellipse (1.05 and 0.92);
+    \node[okblue!80!black] at (-1.25,0.55) {$N$};
+    \begin{scope}
+      \clip (-1.1,0) ellipse (1.05 and 0.92);
+      \fill[okorange!40] (0.85,0) ellipse (1.05 and 0.75);
+    \end{scope}
+    \draw[okorange!80!black, thick] (0.85,0) ellipse (1.05 and 0.75);
+    \node[okorange!80!black] at (1.2,0.5) {$N'$};
+    \node at (2.15,1.15) {$M$};
+    \node[anchor=north] at (0,-1.55) {(a) $N$ is large in $M$};
+    \node[anchor=north] at (0.8,-0.95) {\scriptsize $N\cap N'\neq(0)$};
+  \end{scope}
+  \begin{scope}[shift={(6.2,0)}]
+    \draw[thick] (0,0) ellipse (2.5 and 1.45);
+    \fill[okblue!16] (-1.35,0) ellipse (0.8 and 0.9);
+    \draw[okblue!80!black, thick] (-1.35,0) ellipse (0.8 and 0.9);
+    \node[okblue!80!black] at (-1.4,0.55) {$N$};
+    \fill[okorange!30] (1.35,0) ellipse (0.8 and 0.75);
+    \draw[okorange!80!black, thick] (1.35,0) ellipse (0.8 and 0.75);
+    \node[okorange!80!black] at (1.45,0.5) {$N'$};
+    \node at (2.15,1.15) {$M$};
+    \node[anchor=north] at (0,-1.55) {(b) $N$ is not large in $M$};
+    \node[anchor=north] at (0,-0.95) {\scriptsize $N\cap N'=(0)$};
+  \end{scope}
+\end{tikzpicture}
+\caption{A large submodule $N$ meets every nonzero submodule $N'$ of $M$, as
+in panel (a). Panel (b) shows a submodule that is not large.}
+\label{fig:large-submodule}
+\end{figure}
+
 The same notion is called essential in \cite[17.1]{Wisbauer1991} and
 \cite[\S5]{AndersonFuller1992}.
 

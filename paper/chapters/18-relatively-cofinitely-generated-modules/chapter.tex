@@ -51,6 +51,34 @@ one can add subspaces one at a time and strictly lower the dimension until
 the intersection becomes zero. We return to this example after
 Proposition~\ref{prop:18.3}.
 
+Figure~\ref{fig:tau-cofinitely-generated} pictures a family of $\tau$-pure
+submodules whose intersection is $T_\tau(M)$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=stealth, font=\small]
+  \draw[thick] (0,0) ellipse (3.4 and 2.05);
+  \node at (2.95,1.85) {$M$};
+  \draw[okblue!80!black, thick, fill=okblue!8, fill opacity=0.55]
+    (-0.9,0) circle (1.55);
+  \draw[okgreen!80!black, thick, fill=okgreen!8, fill opacity=0.55]
+    (0.9,0) circle (1.55);
+  \draw[okorange!80!black, thick, fill=okorange!8, fill opacity=0.55]
+    (0,1.0) circle (1.35);
+  \node[okblue!80!black] at (-2.35,-0.9) {$N_1$};
+  \node[okgreen!80!black] at (2.45,-0.9) {$N_2$};
+  \node[okorange!80!black] at (1.45,1.75) {$N_3$};
+  \node[font=\scriptsize, fill=white, inner sep=1pt] at (0,0.3)
+    {$T_\tau(M)$};
+  \node[anchor=north] at (0,-2.35)
+    {\scriptsize $T_\tau(M)=\bigcap_{i\in\Omega}N_i=\bigcap_{i=1}^{k}N_i$};
+\end{tikzpicture}
+\caption{A module $M$ is $\tau$-cofinitely generated when every family of
+$\tau$-pure submodules with intersection $T_\tau(M)$ has a finite subfamily
+with the same intersection.}
+\label{fig:tau-cofinitely-generated}
+\end{figure}
+
 \lean{TorsionBook.Chapter18.IsCofinitelyGenerated}
 \leancaption{Lean definition: cofinitely generated module for the trivial torsion theory}
 \begin{leancode}

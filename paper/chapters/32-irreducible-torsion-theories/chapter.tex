@@ -69,6 +69,40 @@ are equivalent:
 \end{enumerate}
 \end{proposition}
 
+Figure~\ref{fig:irreducible-meet} compares an irreducible torsion theory with
+a reducible one.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=stealth, font=\small]
+  \begin{scope}
+    \node (tau) at (0,0) {$\tau$};
+    \node (tp) at (-1.7,1.5) {$\tau'$};
+    \node (tpp) at (1.7,1.5) {$\tau''$};
+    \node[fill=okblue!18, rounded corners, inner sep=3pt] (meet) at (0,2.7)
+      {$\tau'\wedge\tau''>\tau$};
+    \draw (tau) -- (tp) -- (meet) -- (tpp) -- (tau);
+    \node[anchor=north] at (0,-0.55) {(a) irreducible};
+  \end{scope}
+  \begin{scope}[shift={(5.8,0)}]
+    \node (tau) at (0,0) {$\tau$};
+    \node (tp) at (-1.7,1.5) {$\tau'$};
+    \node (tpp) at (1.7,1.5) {$\tau''$};
+    \node[fill=okvermillion!22, rounded corners, inner sep=3pt] (meet) at (0,2.7)
+      {$\tau'\wedge\tau''=\tau$};
+    \draw (tau) -- (tp);
+    \draw (tau) -- (tpp);
+    \draw (tp) -- (meet);
+    \draw (tpp) -- (meet);
+    \node[anchor=north] at (0,-0.55) {(b) reducible};
+  \end{scope}
+\end{tikzpicture}
+\caption{A torsion theory $\tau$ is irreducible when two torsion theories
+strictly above it have a meet strictly above $\tau$, as in panel (a).
+Panel (b) shows a reducible torsion theory.}
+\label{fig:irreducible-meet}
+\end{figure}
+
 \begin{proof}
 (1)\(\Rightarrow\)(2): Assume that \(\tau\) is irreducible. Let
 \(\tau'\) and \(\tau''\) be torsion theories with

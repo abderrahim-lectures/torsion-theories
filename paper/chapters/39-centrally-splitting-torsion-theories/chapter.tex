@@ -17,6 +17,42 @@ $\tau$-torsion as a left $R$-module and $S'$ is a ring which is
 $\tau^{\perp}$-torsion as a left $R$-module.
 \end{definition}
 
+Figure~\ref{fig:centrally-splitting} shows the ring decomposition and the
+module decomposition of a centrally splitting torsion theory.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=stealth, font=\small]
+  \begin{scope}
+    \fill[okblue!14] (0,0) rectangle (3,1.6);
+    \fill[okorange!18] (3,0) rectangle (6,1.6);
+    \draw[thick] (0,0) rectangle (6,1.6);
+    \draw[thick] (3,0) -- (3,1.6);
+    \node at (1.5,0.8) {$S$};
+    \node at (4.5,0.8) {$S'$};
+    \node[anchor=north] at (1.5,-0.15) {\scriptsize $\tau$-torsion};
+    \node[anchor=north] at (4.5,-0.15) {\scriptsize $\tau^{\perp}$-torsion};
+    \node[anchor=south] at (3,1.7) {\scriptsize $R\cong S\times S'$};
+    \node[anchor=north] at (3,-0.9) {(a) the ring};
+  \end{scope}
+  \begin{scope}[shift={(7.2,0)}]
+    \fill[okblue!14] (0,0) rectangle (3,1.6);
+    \fill[okorange!18] (3,0) rectangle (6,1.6);
+    \draw[thick] (0,0) rectangle (6,1.6);
+    \draw[thick] (3,0) -- (3,1.6);
+    \node at (1.5,0.8) {$T_\tau(M)$};
+    \node at (4.5,0.8) {$T_{\tau^{\perp}}(M)$};
+    \node[anchor=south] at (3,1.7)
+      {\scriptsize $M=T_\tau(M)\oplus T_{\tau^{\perp}}(M)$};
+    \node[anchor=north] at (3,-0.9) {(b) every module};
+  \end{scope}
+\end{tikzpicture}
+\caption{A centrally splitting torsion theory writes $R\cong S\times S'$, with
+$S$ $\tau$-torsion and $S'$ $\tau^{\perp}$-torsion. It also splits every
+module as $T_\tau(M)\oplus T_{\tau^{\perp}}(M)$.}
+\label{fig:centrally-splitting}
+\end{figure}
+
 \section{Basic equivalences}
 \label{sec:39.1}
 

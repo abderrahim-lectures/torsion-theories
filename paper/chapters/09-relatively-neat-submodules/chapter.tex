@@ -34,6 +34,27 @@ $R$-module $N$ and for every $R$-homomorphism $\alpha\colon N'\to M'$:
 By a variation of the argument used in Proposition 8.2, one can show that
 it suffices to consider the case $N=R$.
 
+Figure~\ref{fig:tau-neat} compares the two extension conditions in
+Definition~\ref{def:9.1-neat}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzcd}[column sep=large, row sep=large]
+  N' \arrow[r, hook] \arrow[d, "\alpha\psi"'] & W \arrow[d, dashed, "\exists\beta"] \\
+  M \arrow[r, equal] & M
+\end{tikzcd}
+\qquad\qquad
+\begin{tikzcd}[column sep=large, row sep=large]
+  N' \arrow[r, hook] \arrow[d, "\alpha"'] & W' \arrow[d, dashed, "\exists\beta'"] \\
+  M' \arrow[r, equal] & M'
+\end{tikzcd}
+\caption{A map $\psi\colon M'\to M$ is $\tau$-neat when two extension
+conditions are equivalent for every $\tau$-dense $N'\le N$. An extension of
+$\alpha\psi$ to a submodule $W\supsetneq N'$ exists exactly when an
+extension of $\alpha$ to a submodule $W'\supsetneq N'$ exists.}
+\label{fig:tau-neat}
+\end{figure}
+
 \begin{proposition}\label{prop:9.1}
 Let $\tau$ be a torsion theory defined on $R$-$\mathbf{Mod}$.
 \begin{enumerate}[label=(\arabic*)]

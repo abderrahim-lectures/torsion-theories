@@ -46,6 +46,29 @@ $\tau$-noetherian: its only $\tau$-pure submodules are $0$ and $M$. If
 $\tau=\xi$ is the trivial torsion theory, every submodule is $\xi$-pure,
 so the $\xi$-noetherian modules are the usual noetherian modules.
 
+Figure~\ref{fig:tau-noetherian-chain} shows an ascending chain of
+$\tau$-pure submodules in a $\tau$-noetherian module.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=stealth, font=\small]
+  \node[draw, rounded corners, fill=okblue!12] (N1) at (0,0) {$N_1$};
+  \node[draw, rounded corners, fill=okblue!14] (N2) at (2.2,0.55) {$N_2$};
+  \node[draw, rounded corners, fill=okblue!16] (N3) at (4.4,1.1) {$N_3$};
+  \node[draw, rounded corners, fill=okblue!18] (N4) at (6.6,1.65) {$N_k$};
+  \node[draw, rounded corners, fill=okblue!18] (N5) at (8.8,1.65) {$N_{k+1}$};
+  \draw[->] (N1) -- (N2);
+  \draw[->] (N2) -- (N3);
+  \draw[->] (N3) -- (N4);
+  \draw[->, dashed] (N4) -- node[above] {\scriptsize $=$} (N5);
+  \node[anchor=north] at (4.4,-0.15)
+    {\scriptsize ascending chain of $\tau$-pure submodules};
+\end{tikzpicture}
+\caption{In a $\tau$-noetherian module, every ascending chain of $\tau$-pure
+submodules becomes constant.}
+\label{fig:tau-noetherian-chain}
+\end{figure}
+
 \begin{proposition}\label{prop:20.1}
 Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. Then the following
 conditions on a left $R$-module $M$ are equivalent:
@@ -1003,10 +1026,9 @@ $\tau_G$-noetherian.
 \subsection*{Selected answers}
 
 \begin{itemize}
-  \item \ref{ex:20.101}: Use Proposition~\ref{prop:20.1}(5) and the
-  equivalence between right $\operatorname{End}_R(M)$-submodules of
-  $\operatorname{Hom}_R(M,E)$ and submodules of $E$ when $M$ is a
-  generator.
+  \item \ref{ex:20.101}: Use Proposition~\ref{prop:20.1}(5). For a generator
+  $M$, right modules over $\operatorname{End}_R(M)$ inside
+  $\operatorname{Hom}_R(M,E)$ correspond to submodules of $E$.
   \item \ref{ex:20.102}: One inclusion is immediate. For the other, if
   $m\in T_{\bigwedge\mathcal{U}}(M)$ then the annihilator of $m$ is dense
   for every $\tau\in\mathcal{U}$; use the hypothesis that each $R$ is

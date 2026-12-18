@@ -130,6 +130,33 @@ $\tau$-simple or $\tau$-torsion. A module is $\tau$-cocritical
 exactly when it is $\tau$-torsionfree and each nonzero submodule is
 $\tau$-dense.
 
+Figure~\ref{fig:tau-simple-pure-lattice} shows the $\tau$-pure submodules
+of a $\tau$-simple module and of a $\tau$-cocritical module.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=stealth, font=\small]
+  \node (M1) at (0,2.5) {$M$};
+  \node[fill=okblue!18, rounded corners, inner sep=3pt] (T1) at (0,0.9)
+    {$T_\tau(M)$};
+  \draw (M1) -- (T1);
+  \node[anchor=north] at (0,0.35) {(a) $\tau$-simple};
+  \node[anchor=north] at (0,-0.25)
+    {\scriptsize $M/T_\tau(M)$ is $\tau$-cocritical};
+  \node (M2) at (6,2.5) {$M$};
+  \node[fill=okgreen!20, rounded corners, inner sep=3pt] (T2) at (6,0.9)
+    {$(0)$};
+  \draw (M2) -- (T2);
+  \node[anchor=north] at (6,0.35) {(b) $\tau$-cocritical};
+  \node[anchor=north] at (6,-0.25)
+    {\scriptsize $M$ is $\tau$-torsionfree};
+\end{tikzpicture}
+\caption{For a $\tau$-simple module $M$, the only $\tau$-pure submodules are
+$T_\tau(M)$ and $M$, as in panel (a). For a $\tau$-cocritical module they
+are $0$ and $M$, as in panel (b).}
+\label{fig:tau-simple-pure-lattice}
+\end{figure}
+
 \begin{example}[Golan 14.1, Katayama 1977]
 \label{ex:14.1}
 If $p$ is a prime integer and $n$ is a positive integer, then

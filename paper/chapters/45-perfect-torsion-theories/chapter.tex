@@ -25,6 +25,21 @@ for every left \(R\)-module \(M\), the \(R\)-homomorphism
 \(\eta^\tau_M\colon G_\tau(M)\to Q_\tau(M)\) is an \(R_\tau\)-isomorphism.
 \end{definition}
 
+Figure~\ref{fig:perfect-factorization} shows the factorization of
+$\lambda^\tau_M$ through $G_\tau(M)$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzcd}[column sep=large, row sep=large]
+  M \arrow[r, "\zeta^\tau_M"] \arrow[rr, "\lambda^\tau_M"'] & G_\tau(M)
+    \arrow[r, "\eta^\tau_M"] & Q_\tau(M)
+\end{tikzcd}
+\caption{A torsion theory is perfect when $\eta^\tau_M\colon G_\tau(M)\to
+Q_\tau(M)$ is an isomorphism for every $M$. Then
+$\lambda^\tau_M=\eta^\tau_M\circ\zeta^\tau_M$ and $\ker\zeta^\tau_M=T_\tau(M)$.}
+\label{fig:perfect-factorization}
+\end{figure}
+
 For a perfect torsion theory, the functors \(G_\tau(-)\) and \(Q_\tau(-)\)
 are naturally equivalent. Perfect torsion theories have many
 characterizations.

@@ -44,6 +44,31 @@ $R$-module $M$ the following conditions are equivalent:
 \end{enumerate}
 \end{proposition}
 
+Figure~\ref{fig:absolutely-pure-sequence} displays the exact sequence in
+condition (3) of Proposition~\ref{prop:10.1}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=stealth, font=\small]
+  \node (z) at (0,0) {$0$};
+  \node[draw, rounded corners, fill=okgreen!14] (M) at (2.2,0) {$M$};
+  \node[draw, rounded corners, fill=okblue!14] (E1) at (5.4,0) {$E_1$};
+  \node[draw, rounded corners, fill=okblue!14] (E2) at (8.6,0) {$E_2$};
+  \node (zz) at (10.6,0) {$0$};
+  \draw[->] (z) -- (M);
+  \draw[->] (M) -- node[above] {\scriptsize injective} (E1);
+  \draw[->] (E1) -- (E2);
+  \draw[->] (E2) -- (zz);
+  \node[anchor=north, yshift=-3pt] at (M.south)
+    {\scriptsize $\tau$-torsionfree, $\tau$-injective};
+  \node[anchor=north, yshift=-3pt] at (E1.south) {\scriptsize $E_1\in\tau$};
+  \node[anchor=north, yshift=-3pt] at (E2.south) {\scriptsize $E_2\in\tau$};
+\end{tikzpicture}
+\caption{An absolutely $\tau$-pure module $M$ sits in an exact sequence
+$0\to M\to E_1\to E_2$ with $E_1$ and $E_2$ members of $\tau$.}
+\label{fig:absolutely-pure-sequence}
+\end{figure}
+
 \begin{proof}
 $(1)\Rightarrow(2)$. Assume that $M$ is absolutely $\tau$-pure and let $M'$
 be a $\tau$-torsionfree left $R$-module containing $M$. By

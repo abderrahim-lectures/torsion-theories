@@ -43,6 +43,29 @@ is the \emph{set of invariants} of the series, and the number $n$ is its
 \emph{length}.
 \end{definition}
 
+Figure~\ref{fig:tau-composition-series} shows a $\tau$-composition series
+and its $\tau$-cocritical factors.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=stealth, font=\small]
+  \node[draw, rounded corners, fill=okblue!10] (M0) at (0,0)
+    {$M_0=T_\tau(M)$};
+  \node[draw, rounded corners, fill=okblue!14] (M1) at (0,1.25) {$M_1$};
+  \node[draw, rounded corners, fill=okblue!18] (M2) at (0,2.5) {$M_2$};
+  \node[draw, rounded corners, fill=okblue!22] (Mn) at (0,4.0) {$M_n=M$};
+  \draw[->] (M0) -- node[right] {\scriptsize $M_1/M_0$} (M1);
+  \draw[->] (M1) -- node[right] {\scriptsize $M_2/M_1$} (M2);
+  \draw[->, dotted] (M2) -- node[right] {\scriptsize $\cdots$} (Mn);
+  \node[anchor=west] at (2.3,0.6)
+    {\scriptsize each factor is $\tau$-cocritical};
+  \node[anchor=west] at (2.3,2.0) {\scriptsize length $=n$};
+\end{tikzpicture}
+\caption{A $\tau$-composition series is a chain from $T_\tau(M)$ to $M$ whose
+successive factors are $\tau$-cocritical; its length is $n$.}
+\label{fig:tau-composition-series}
+\end{figure}
+
 Before we prove uniqueness of the length, we record an example due to
 Beachy.  It explains the name ``reduced rank'' in the classical case.
 

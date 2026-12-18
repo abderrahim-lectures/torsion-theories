@@ -31,6 +31,40 @@ functor on $R$-mod, then there exists a torsion theory $\tau$ on $R$-mod
 satisfying $F(-)=T_{\tau}(-)$.
 \end{proposition}
 
+Figure~\ref{fig:torsion-radical-left-exact} shows the left exactness and the
+radical property of $T_\tau$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=stealth, font=\small]
+  \begin{scope}
+    \draw[thick] (0,0) ellipse (2.7 and 1.65);
+    \node at (2.3,1.45) {$M$};
+    \draw[okgreen!80!black, thick, fill=okgreen!10] (0.55,0)
+      ellipse (1.95 and 1.25);
+    \node[okgreen!80!black] at (1.95,0.9) {$N$};
+    \begin{scope}
+      \clip (0.55,0) ellipse (1.95 and 1.25);
+      \fill[okblue!35] (-0.5,0) ellipse (1.35 and 0.95);
+    \end{scope}
+    \draw[okblue!80!black, thick, dashed] (-0.5,0) ellipse (1.35 and 0.95);
+    \node[font=\scriptsize] at (-0.55,-0.05) {$T_\tau(M)$};
+    \node[anchor=north] at (0,-1.8) {(a) $T_\tau(N)=N\cap T_\tau(M)$};
+  \end{scope}
+  \begin{scope}[shift={(6.4,0)}]
+    \node[draw, thick, rounded corners, minimum width=2.8cm,
+      minimum height=1.5cm, fill=okorange!12] at (0,0) {$M/T_\tau(M)$};
+    \node[draw, dashed, rounded corners, inner sep=3pt] at (0,1.35)
+      {\scriptsize $T_\tau=0$};
+    \node[anchor=north] at (0,-1.8) {(b) $T_\tau(M/T_\tau(M))=0$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The torsion radical $T_\tau$ is left exact: $T_\tau(N)=N\cap T_\tau(M)$
+for every submodule $N$ of $M$, as in panel (a). The quotient
+$M/T_\tau(M)$ has zero torsion submodule, as in panel (b).}
+\label{fig:torsion-radical-left-exact}
+\end{figure}
+
 \begin{proof}
 The functor $T_{\tau}(-)$ is left exact and radical by Proposition 3.12
 of \cite[Chapter 3]{Golan1986} and the remarks preceding it.

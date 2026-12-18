@@ -108,6 +108,31 @@ Let \(M\) be a left \(R\)-module.
 \end{enumerate}
 \end{proposition}
 
+Figure~\ref{fig:support-exact-sequence} shows the support of $M$ as the
+union of the supports of the outer terms of a short exact sequence.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzcd}[column sep=small]
+  0 \arrow[r] & N \arrow[r, hook] & M \arrow[r, two heads] & M/N \arrow[r] & 0
+\end{tikzcd}
+\qquad
+\begin{tikzpicture}[baseline=(current bounding box.center), font=\small]
+  \draw[thick] (0,0) ellipse (3.0 and 1.9);
+  \node at (2.55,1.65) {$R\text{-}\mathrm{sp}$};
+  \fill[okblue!16] (-1.0,0) ellipse (1.5 and 1.15);
+  \draw[okblue!80!black, thick] (-1.0,0) ellipse (1.5 and 1.15);
+  \fill[okorange!20] (1.0,0) ellipse (1.5 and 1.15);
+  \draw[okorange!80!black, thick] (1.0,0) ellipse (1.5 and 1.15);
+  \node[okblue!80!black] at (-1.55,-1.35) {\scriptsize $\operatorname{supp}(N)$};
+  \node[okorange!80!black] at (1.55,-1.35)
+    {\scriptsize $\operatorname{supp}(M/N)$};
+\end{tikzpicture}
+\caption{For a short exact sequence $0\to N\to M\to M/N\to0$, the support of
+$M$ is the union of the supports of $N$ and $M/N$.}
+\label{fig:support-exact-sequence}
+\end{figure}
+
 \lean{TorsionBook.Chapter54.torsion_shortExact_iff}
 \leancaption{Lean proof of Proposition~\ref{prop:54.1}(1) (exact-sequence criterion)}
 \begin{leancode}

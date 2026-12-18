@@ -25,6 +25,23 @@ $R$-$\mathbf{Mod}$. An $R$-homomorphism $\alpha\colon N\to M$ is a
 \end{enumerate}
 \end{definition}
 
+Figure~\ref{fig:colocalization-sequence} shows the exact sequence formed by a
+colocalization.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzcd}[column sep=large, row sep=small]
+  0 \arrow[r] & \ker(\alpha) \arrow[r, hook] & N \arrow[r, "\alpha"] & M
+    \arrow[r, two heads] & \operatorname{coker}(\alpha) \arrow[r] & 0 \\
+  & \scriptstyle \tau\text{-torsion} &
+    \scriptstyle \tau\text{-cotorsionfree, }\tau\text{-projective} & &
+    \scriptstyle \tau\text{-torsion} &
+\end{tikzcd}
+\caption{A colocalization $\alpha\colon N\to M$ has $\tau$-torsion kernel
+and cokernel, and $N$ is both $\tau$-cotorsionfree and $\tau$-projective.}
+\label{fig:colocalization-sequence}
+\end{figure}
+
 Compare these conditions with the conditions in
 Proposition~\ref{prop:26.9}. Recall that a module is $\tau$-cotorsionfree
 when it has no nonzero map to a $\tau$-torsion module. Recall also that a

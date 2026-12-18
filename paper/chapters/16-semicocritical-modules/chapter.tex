@@ -98,6 +98,25 @@ finite direct sum, embed each summand into a finite sum of $\tau$-cocritical
 modules and take the sum of these embeddings. We use these facts without
 further comment.
 
+Figure~\ref{fig:semicocritical-embedding} shows a $\tau$-semicocritical
+module inside a finite direct sum of $\tau$-cocritical modules.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=stealth, font=\small]
+  \node[draw, dashed, thick, rounded corners=8pt, inner sep=10pt,
+    fill=okblue!8] (sum) at (0,1.4)
+    {$N_1\oplus N_2\oplus\cdots\oplus N_k$};
+  \node[anchor=west] at (3.9,1.4) {\scriptsize $N_i$ $\tau$-cocritical};
+  \node[draw, rounded corners, fill=okgreen!14] (M) at (0,-0.7) {$M$};
+  \draw[->] (M.north) -- node[right] {\scriptsize $\alpha$} (sum.south);
+  \node[anchor=west] at (0.85,-0.72) {\scriptsize $\tau$-semicocritical};
+\end{tikzpicture}
+\caption{A nonzero module $M$ is $\tau$-semicocritical when it embeds in a
+finite direct sum of $\tau$-cocritical modules.}
+\label{fig:semicocritical-embedding}
+\end{figure}
+
 \begin{proposition}\label{prop:16.1}
 Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. Then every
 $\tau$-semicocritical left $R$-module is $\tau$-full.

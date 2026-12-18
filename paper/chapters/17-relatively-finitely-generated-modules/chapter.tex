@@ -37,7 +37,27 @@ $\tau$-dense submodule.
 \end{definitionstar}
 
 A submodule $N$ of $M$ is $\tau$-dense in $M$ exactly when $M/N$ is
-$\tau$-torsion. The following examples show how the definition behaves for
+$\tau$-torsion.
+
+Figure~\ref{fig:tau-finitely-generated} shows a finitely generated
+$\tau$-dense submodule $N$ of $M$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=stealth, font=\small]
+  \draw[thick] (0,0) rectangle (6.4,2.2);
+  \fill[okblue!14] (0,0) rectangle (3.6,2.2);
+  \draw[thick] (3.6,0) rectangle (6.4,2.2);
+  \node at (1.8,1.1) {$N$};
+  \node at (5.0,1.1) {$M/N$};
+  \node[anchor=south west] at (0,2.3) {$M$};
+  \node[anchor=north] at (1.8,-0.15) {\scriptsize finitely generated};
+  \node[anchor=north] at (5.0,-0.15) {\scriptsize $\tau$-torsion};
+\end{tikzpicture}
+\caption{A module $M$ is $\tau$-finitely generated when it has a finitely
+generated submodule $N$ whose quotient $M/N$ is $\tau$-torsion.}
+\label{fig:tau-finitely-generated}
+\end{figure} The following examples show how the definition behaves for
 the extreme torsion theories and for the Goldie torsion theory.
 
 \begin{example}\label{ex:17.1}

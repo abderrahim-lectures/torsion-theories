@@ -34,6 +34,42 @@ satisfying the identities
 for all $m_1,m_2\in M$ and $n_1,n_2\in N$.
 \end{definition}
 
+Figure~\ref{fig:morita-context} shows the two rings and bimodules of a Morita
+context and its two pairings.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=stealth, font=\small]
+  \fill[okblue!8] (-2.8,0) rectangle (0,1.4);
+  \fill[okblue!14] (0,0) rectangle (2.8,1.4);
+  \fill[okgreen!12] (-2.8,-1.4) rectangle (0,0);
+  \fill[okorange!12] (0,-1.4) rectangle (2.8,0);
+  \draw[thick] (-2.8,1.4) rectangle (2.8,-1.4);
+  \draw[thick] (0,1.4) -- (0,-1.4);
+  \draw[thick] (-2.8,0) -- (2.8,0);
+  \node at (-1.4,0.7) {$R$};
+  \node at (1.4,0.7) {$M$};
+  \node at (-1.4,-0.7) {$N$};
+  \node at (1.4,-0.7) {$S$};
+  \node[anchor=east] at (-2.9,1.2) {\scriptsize $R$-$R$};
+  \node[anchor=west] at (2.9,1.2) {\scriptsize $R$-$S$};
+  \node[anchor=east] at (-2.9,-1.2) {\scriptsize $S$-$R$};
+  \node[anchor=west] at (2.9,-1.2) {\scriptsize $S$-$S$};
+  \draw[->, rounded corners=6pt] (1.4,1.0) -- (1.4,2.05) -- (-1.4,2.05)
+    -- (-1.4,1.0);
+  \node[anchor=south] at (0,2.08)
+    {\scriptsize $\psi\colon M\otimes_S N\to R$};
+  \draw[->, rounded corners=6pt] (-1.4,-1.0) -- (-1.4,-2.05) -- (1.4,-2.05)
+    -- (1.4,-1.0);
+  \node[anchor=north] at (0,-2.08)
+    {\scriptsize $\varphi\colon N\otimes_R M\to S$};
+\end{tikzpicture}
+\caption{A Morita context consists of rings $R$ and $S$, bimodules $M$ and
+$N$, and pairings $\psi\colon M\otimes_S N\to R$ and
+$\varphi\colon N\otimes_R M\to S$ satisfying two associativity identities.}
+\label{fig:morita-context}
+\end{figure}
+
 If $(R,M,N,S,\psi,\varphi)$ is a Morita context, then so is the reverse
 context $(S,N,M,R,\varphi,\psi)$. Thus any statement about
 $(R,M,N,S,\psi,\varphi)$ remains true when we exchange $R$ with $S$, $M$

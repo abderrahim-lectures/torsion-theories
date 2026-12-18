@@ -84,6 +84,26 @@ there exists an $R$-homomorphism $\gamma\colon M\to N$ with
 $\alpha\circ\gamma=\beta$.
 \end{definition}
 
+Figure~\ref{fig:tau-codivisible-lift} shows the lifting property of a
+$\tau$-codivisible module and a $\tau$-codivisible cover.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzcd}[column sep=large, row sep=large]
+  & M \arrow[d, "\beta"] \arrow[dl, dashed, "\exists\gamma"'] & \\
+  N \arrow[r, two heads, "\alpha"'] & N'' &
+\end{tikzcd}
+\qquad\qquad
+\begin{tikzcd}[column sep=large, row sep=large]
+  & \ker\beta \arrow[d, hook] & \\
+  M \arrow[r, two heads, "\beta"'] & M' &
+\end{tikzcd}
+\caption{A $\tau$-codivisible module lifts maps along epimorphisms with
+$\tau$-torsionfree kernel, as in panel (a). A $\tau$-codivisible cover has
+small $\tau$-torsionfree kernel, as in panel (b).}
+\label{fig:tau-codivisible-lift}
+\end{figure}
+
 \begin{proposition}[Golan 13.1]
 \label{prop:13.1}
 Let $\tau$ be a torsion theory on $R$-$\mathbf{Mod}$. The following

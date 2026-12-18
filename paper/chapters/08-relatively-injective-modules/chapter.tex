@@ -47,6 +47,31 @@ conditions on a left $R$-module $M$ are equivalent:
 \end{enumerate}
 \end{proposition}
 
+
+
+Figure~\ref{fig:tau-injective-square} shows the lifting condition of
+Definition~\ref{def:8.1-injective} and the equivalent purity of $M$ in its
+injective hull.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzcd}[column sep=large, row sep=large]
+  N' \arrow[r, hook] \arrow[d, "\varphi"'] & N \arrow[d, dashed, "\exists\psi"] \\
+  M \arrow[r, equal] & M
+\end{tikzcd}
+\qquad\qquad
+\begin{tikzcd}[column sep=small, row sep=small]
+  0 \arrow[r] & M \arrow[r, hook] & E(M) \arrow[r, two heads]
+    & E(M)/M \arrow[r] & 0 \\
+  & & & \scriptstyle \tau\text{-torsionfree} &
+\end{tikzcd}
+\caption{A module $M$ is $\tau$-injective when every map from a $\tau$-dense
+submodule $N'$ extends to $N$, as in panel (a), where $N/N'$ is
+$\tau$-torsion. Equivalently, $M$ is $\tau$-pure in its injective hull
+$E(M)$, as in panel (b).}
+\label{fig:tau-injective-square}
+\end{figure}
+
 \begin{proof}
 $(1)\Rightarrow(3)$. Let $N$ be the $\tau$-purification of $M$ in $E(M)$.
 By (1), the identity automorphism of $M$ can be extended to an

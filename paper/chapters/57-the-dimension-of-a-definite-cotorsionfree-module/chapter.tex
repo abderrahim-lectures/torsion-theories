@@ -43,6 +43,34 @@ exists, then $\tau\text{-}\mathrm{dim}(M)$ is not defined.  By
 convention, $\tau\text{-}\mathrm{dim}((0))=-1$.
 \end{definition}
 
+Figure~\ref{fig:tau-dimension-filtration} shows the filtration
+$\mathbb{P}_i(\tau)$ and the first stage that contains $\operatorname{supp}(M)$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=stealth, font=\small]
+  \draw[thick] (0,0) ellipse (4.2 and 2.4);
+  \node[anchor=south east] at (3.9,2.2) {$\mathbb{P}(\tau)$};
+  \draw[okblue!80!black, thick, fill=okblue!8, fill opacity=0.6]
+    (0,-0.4) ellipse (3.1 and 1.75);
+  \node[okblue!80!black] at (2.75,0.95) {$\mathbb{P}_2(\tau)$};
+  \draw[okgreen!80!black, thick, fill=okgreen!10, fill opacity=0.7]
+    (-0.2,-0.55) ellipse (1.95 and 1.15);
+  \node[okgreen!80!black] at (-1.65,0.25) {$\mathbb{P}_1(\tau)$};
+  \draw[okorange!80!black, thick, fill=okorange!14]
+    (-0.55,-0.7) ellipse (0.95 and 0.6);
+  \node[okorange!80!black, font=\scriptsize] at (-0.55,-0.7)
+    {$\mathbb{P}_0(\tau)$};
+  \draw[okvermillion!80!black, thick, dashed] (0.65,0.15) ellipse (0.5 and 0.33);
+  \node[okvermillion!80!black, anchor=west] at (1.25,0.2)
+    {\scriptsize $\operatorname{supp}(M)$};
+  \node[anchor=north] at (0,-2.55) {\scriptsize $\tau\text{-}\mathrm{dim}(M)=1$};
+\end{tikzpicture}
+\caption{The $\tau$-dimension of a definite module $M$ is the least ordinal
+$i$ with $\operatorname{supp}(M)\subseteq\mathbb{P}_i(\tau)$.}
+\label{fig:tau-dimension-filtration}
+\end{figure}
+
 By Proposition \ref{prop:56.9}, $\tau\text{-}\mathrm{dim}(M)=h$ if and
 only if $h$ is the least ordinal $i$ such that $M$ is
 $\delta(\mathbb{P}_i(\tau))$-torsion.  By Proposition

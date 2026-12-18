@@ -403,6 +403,37 @@ The \(\xi\)-Gabriel dimension of a left \(R\)-module is called its
 dimension \(k\).
 \end{definition}
 
+Figure~\ref{fig:gabriel-filtration} shows the successive stages of the
+Gabriel filtration.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=stealth, font=\small]
+  \node (t0) at (0,0) {$\tau_0=\tau$};
+  \node (t1) at (1.7,0.45) {$\tau_1$};
+  \node (t2) at (3.4,0.9) {$\tau_2$};
+  \node (td) at (5.0,1.35) {$\cdots$};
+  \node (tw) at (6.5,1.8) {$\tau_\omega$};
+  \node (td2) at (8.0,2.25) {$\cdots$};
+  \node (ta) at (9.5,2.7) {$\tau_\alpha$};
+  \draw[->] (t0) -- (t1);
+  \draw[->] (t1) -- (t2);
+  \draw[->] (t2) -- (td);
+  \draw[->] (td) -- (tw);
+  \draw[->] (tw) -- (td2);
+  \draw[->] (td2) -- (ta);
+  \node[anchor=south] at (2.4,1.05)
+    {\scriptsize add cocritical generators};
+  \node[anchor=south] at (6.5,2.35) {\scriptsize join at limit};
+  \node[anchor=north] at (4.8,-0.15)
+    {\scriptsize $\tau_\alpha=\bigvee_{j<\alpha}\tau_j$ for limit $\alpha$};
+\end{tikzpicture}
+\caption{The Gabriel filtration starts at $\tau_0=\tau$, adds the joins of
+$\xi(M)$ for $\tau_{i-1}$-cocritical modules at successor steps, and takes
+joins at limit ordinals.}
+\label{fig:gabriel-filtration}
+\end{figure}
+
 \lean{TorsionBook.Chapter51.gabrielStep}
 \leancaption{Lean definition: one step of the Gabriel filtration (Definition~\ref{def:51.2})}
 \begin{leancode}

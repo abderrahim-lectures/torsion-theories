@@ -467,6 +467,35 @@ so $(IH:a)\in\mathcal{L}$ by (1). Hence $IH\in\mathcal{L}$, proving (3).
 
 Let us now consider several examples of Gabriel filters.
 
+Figure~\ref{fig:gabriel-filter} pictures a Gabriel filter as an upper region
+of the lattice of left ideals of $R$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=stealth, font=\small]
+  \draw[okblue!70!black, dashed, thick, rounded corners=10pt]
+    (-2.7,1.15) rectangle (2.7,4.95);
+  \node[okblue!70!black] at (2.15,4.55) {$\mathcal{L}$};
+  \node (top) at (0,4.3) {$R$};
+  \node (H) at (-1.7,3.2) {$H$};
+  \node (I) at (1.7,3.2) {$I$};
+  \node (col) at (-1.0,1.8) {$(I:a)$};
+  \node (cap) at (1.2,1.8) {$I\cap H$};
+  \node (zero) at (0,0.3) {$(0)$};
+  \draw (top) -- (H);
+  \draw (top) -- (I);
+  \draw (H) -- (cap);
+  \draw (I) -- (cap);
+  \draw[->, dashed] (I) -- node[above left] {\scriptsize colon} (col);
+  \node[anchor=north] at (0,-0.15) {\scriptsize $\mathcal{L}$ contains $R$,
+    $I$, $H$, $I\cap H$ and $(I:a)$};
+\end{tikzpicture}
+\caption{A Gabriel filter $\mathcal{L}$ is an upper set of left ideals that
+is closed under intersections and under the colon operation
+$I\mapsto(I:a)$.}
+\label{fig:gabriel-filter}
+\end{figure}
+
 \begin{example}[Eckstein]
 \label{ex:4.3}
 If $A$ is a topological ring without open left ideals but containing an open

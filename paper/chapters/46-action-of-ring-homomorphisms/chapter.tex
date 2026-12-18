@@ -115,6 +115,37 @@ $\sigma$-torsion as a left $S$-module. Since $S_R$ is flat, the functor
 $S\otimes_R(-)$ is exact and preserves direct sums, so this class again
 satisfies the closure conditions and defines a torsion theory.
 
+Figure~\ref{fig:ring-hom-torsion-maps} shows the two maps between the
+lattices of torsion theories.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=stealth, font=\small]
+  \draw[thick] (0,0) -- (0,5);
+  \node[anchor=east] at (-0.12,0) {$\xi_R$};
+  \node[anchor=east] at (-0.12,5) {$\chi_R$};
+  \node[circle, fill=okblue!25, inner sep=2pt] (t) at (0,3.1) {$\tau$};
+  \draw[thick] (7,0) -- (7,5);
+  \node[anchor=west] at (7.12,0) {$\xi_S$};
+  \node[anchor=west] at (7.12,5) {$\chi_S$};
+  \node[circle, fill=okorange!30, inner sep=2pt] (s) at (7,3.1) {$\sigma$};
+  \draw[->, thick] (0.35,4.05) -- node[above] {\scriptsize $\gamma_\#$}
+    (6.65,4.05);
+  \draw[->, thick, dashed] (6.65,2.25) -- node[below] {\scriptsize $\gamma^\#$}
+    (0.35,2.25);
+  \node[anchor=south] at (3.5,5.45) {$\gamma\colon R\to S$};
+  \node[anchor=north] at (3.5,-0.25)
+    {\scriptsize $\gamma_\#$: restriction of scalars along $\gamma$};
+  \node[anchor=north] at (3.5,-0.95)
+    {\scriptsize $\gamma^\#$: $S\otimes_R-$, when $S_R$ is flat};
+\end{tikzpicture}
+\caption{The map $\gamma_\#$ sends a torsion theory on $R$-$\mathbf{Mod}$ to
+the theory of $S$-modules that are torsion over $R$. When $S_R$ is flat,
+$\gamma^\#$ sends $\sigma$ to the theory where $S\otimes_R M$ is
+$\sigma$-torsion.}
+\label{fig:ring-hom-torsion-maps}
+\end{figure}
+
 \begin{remark}
 Both maps preserve arbitrary meets. For example, if $\{\tau_i\}$ is a family
 in $R$-$\mathbf{tors}$, then an $S$-module $N$ is

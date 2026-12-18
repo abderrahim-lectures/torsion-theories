@@ -451,6 +451,48 @@ of primary submodules of $M$ such that:
 \end{enumerate}
 \end{definition}
 
+Figure~\ref{fig:primary-decomposition} shows a primary decomposition
+$N=N_1\cap N_2\cap N_3$ and the partition of $\operatorname{ass}(M/N)$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=stealth, font=\small]
+  \begin{scope}
+    \draw[thick] (0,0) ellipse (3.2 and 2.15);
+    \node at (2.9,1.9) {$M$};
+    \draw[okblue!80!black, thick, fill=okblue!10, fill opacity=0.55]
+      (-0.65,0.35) circle (1.45);
+    \draw[okgreen!80!black, thick, fill=okgreen!10, fill opacity=0.55]
+      (0.75,0.35) circle (1.45);
+    \draw[okorange!80!black, thick, fill=okorange!10, fill opacity=0.55]
+      (0,0.95) circle (1.15);
+    \node[font=\scriptsize, fill=white, inner sep=1pt] at (0,0.45) {$N$};
+    \node[okblue!80!black] at (-2.35,-0.55) {$N_1$};
+    \node[okgreen!80!black] at (2.45,-0.55) {$N_2$};
+    \node[okorange!80!black] at (1.2,1.75) {$N_3$};
+    \node[anchor=north] at (0,-2.15) {\scriptsize $N=N_1\cap N_2\cap N_3$};
+  \end{scope}
+  \begin{scope}[shift={(5.7,0)}]
+    \fill[okblue!16] (-1.0,0.45) rectangle (1.0,1.35);
+    \fill[okgreen!16] (-1.0,-0.45) rectangle (1.0,0.45);
+    \fill[okorange!18] (-1.0,-1.35) rectangle (1.0,-0.45);
+    \draw[thick] (-1.0,-1.35) rectangle (1.0,1.35);
+    \draw[thick] (-1.0,0.45) -- (1.0,0.45);
+    \draw[thick] (-1.0,-0.45) -- (1.0,-0.45);
+    \node at (0,0.9) {$\{\pi_1\}$};
+    \node at (0,0) {$\{\pi_2\}$};
+    \node at (0,-0.9) {$\{\pi_3\}$};
+    \node[anchor=south] at (0,1.45) {\scriptsize $\operatorname{ass}(M/N)$};
+    \node[anchor=north] at (0,-1.55)
+      {\scriptsize disjoint union of the $\operatorname{ass}(M/N_i)$};
+  \end{scope}
+\end{tikzpicture}
+\caption{A primary decomposition writes $N=N_1\cap\cdots\cap N_k$ with
+$\operatorname{ass}(M/N_i)=\{\pi_i\}$. The assassins $\pi_i$ partition
+$\operatorname{ass}(M/N)$.}
+\label{fig:primary-decomposition}
+\end{figure}
+
 This is a special case of a more general notion of primary
 decomposition discussed in Golan [1977].
 

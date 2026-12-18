@@ -418,6 +418,35 @@ definition above agrees with Proposition \ref{prop:3.11}. Every
 $\tau$-torsion submodule of $M$ is contained in $T_\tau(M)$, and $T_\tau(M)$
 itself is $\tau$-torsion. We prove this in Lemma \ref{lem:3.11}.
 
+Figure~\ref{fig:torsion-submodule-kernels} shows $T_\tau(M)$ as the
+intersection of the kernels of all maps from $M$ to a member $E$ of $\tau$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=stealth, font=\small]
+  \draw[thick] (0,0) ellipse (3.1 and 1.8);
+  \node at (2.65,1.6) {$M$};
+  \draw[okblue!80!black, thick, fill=okblue!8] (-1.05,0) ellipse (1.75 and 1.25);
+  \node[okblue!80!black] at (-1.95,0.85) {$\ker f$};
+  \draw[okgreen!80!black, thick, fill=okgreen!8] (1.05,0) ellipse (1.75 and 1.25);
+  \node[okgreen!80!black] at (1.95,0.85) {$\ker g$};
+  \begin{scope}
+    \clip (-1.05,0) ellipse (1.75 and 1.25);
+    \fill[okvermillion!35] (1.05,0) ellipse (1.75 and 1.25);
+  \end{scope}
+  \node[font=\scriptsize] at (0,-0.05) {$T_\tau(M)$};
+  \node[draw, rounded corners, fill=okblue!12] (E) at (5.2,0.35) {$E\in\tau$};
+  \draw[->] (3.15,0.8) -- (4.35,0.75) node[midway, above] {\scriptsize $f$};
+  \draw[->] (3.15,-0.4) .. controls (3.7,-1.0) .. (4.35,-0.05)
+    node[midway, below] {\scriptsize $g$};
+  \node[anchor=west] at (3.35,-1.5)
+    {\scriptsize $f|_{T_\tau(M)}=g|_{T_\tau(M)}=0$};
+\end{tikzpicture}
+\caption{The torsion submodule $T_\tau(M)$ is the intersection of the kernels
+of all $R$-homomorphisms from $M$ to a member $E$ of $\tau$.}
+\label{fig:torsion-submodule-kernels}
+\end{figure}
+
 \begin{lemma}
 \label{lem:3.11}
 Let $E$ be an injective left $R$-module and let $M$ be a left $R$-module.

@@ -284,6 +284,35 @@ $R$-$\mathbf{tors}$ to be $\bigwedge U'$, where
 \]
 By convention, $\bigvee\varnothing=\xi$ and $\bigwedge\varnothing=\chi$.
 
+Figure~\ref{fig:lattice-meet-join} shows the meet and join of two torsion
+theories in the lattice $R$-$\mathbf{tors}$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=stealth, font=\small]
+  \node (bot) at (0,0) {$\xi$};
+  \node[fill=okblue!18, rounded corners, inner sep=3pt] (meet) at (0,1.45)
+    {$\tau\wedge\sigma$};
+  \node (tau) at (-2.3,2.8) {$\tau$};
+  \node (sigma) at (2.3,2.8) {$\sigma$};
+  \node[fill=okorange!22, rounded corners, inner sep=3pt] (join) at (0,4.1)
+    {$\tau\vee\sigma$};
+  \node (top) at (0,5.45) {$\chi$};
+  \draw (bot) -- (meet);
+  \draw[->] (meet) -- (tau);
+  \draw[->] (meet) -- (sigma);
+  \draw[->] (tau) -- (join);
+  \draw[->] (sigma) -- (join);
+  \draw (join) -- (top);
+  \node[anchor=west] at (2.8,1.45) {\scriptsize largest below both};
+  \node[anchor=west] at (2.8,4.1) {\scriptsize smallest above both};
+\end{tikzpicture}
+\caption{In the lattice of torsion theories, $\tau\wedge\sigma$ is the
+largest torsion theory below both $\tau$ and $\sigma$. The element
+$\tau\vee\sigma$ is the smallest torsion theory above both.}
+\label{fig:lattice-meet-join}
+\end{figure}
+
 \begin{proposition}
 \label{prop:2.6}
 If $U$ is a nonempty subset of $R$-$\mathbf{tors}$, then:

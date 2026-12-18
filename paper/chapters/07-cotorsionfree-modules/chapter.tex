@@ -558,6 +558,36 @@ From Proposition~\ref{prop:7.3} we deduce that $C_\tau(M)$ is precisely the
 connected component of $0$ in $M$ with respect to the topology
 $X_\tau(M)$.
 
+Figure~\ref{fig:cotorsionfree-radical} shows $C_\tau(M)$ as the largest
+$\tau$-cotorsionfree submodule of $M$ and the quotient with no nonzero
+$\tau$-cotorsionfree part.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=stealth, font=\small]
+  \begin{scope}[shift={(0,0)}]
+    \draw[thick] (0,0) ellipse (2.6 and 1.55);
+    \node at (2.2,1.35) {$M$};
+    \fill[okblue!16] (-0.75,0) ellipse (1.3 and 0.95);
+    \draw[okblue!80!black, thick] (-0.75,0) ellipse (1.3 and 0.95);
+    \node[okblue!80!black] at (-0.75,0) {$C_\tau(M)$};
+    \node[anchor=north] at (0,-1.7)
+      {\scriptsize largest $\tau$-cotorsionfree submodule};
+  \end{scope}
+  \begin{scope}[shift={(6.0,0)}]
+    \node[draw, thick, rounded corners, minimum width=2.8cm,
+      minimum height=1.5cm, fill=okorange!10] (Q) at (0,0) {$M/C_\tau(M)$};
+    \node[draw, dashed, rounded corners, inner sep=3pt] at (0,-1.25) {$(0)$};
+    \node[anchor=north] at (0,-1.95)
+      {\scriptsize no nonzero $\tau$-cotorsionfree submodule};
+  \end{scope}
+\end{tikzpicture}
+\caption{The cotorsionfree radical $C_\tau(M)$ is the largest
+$\tau$-cotorsionfree submodule of $M$, and $M/C_\tau(M)$ has no nonzero
+$\tau$-cotorsionfree submodule.}
+\label{fig:cotorsionfree-radical}
+\end{figure}
+
 \begin{proposition}\label{prop:7.8}
 The following conditions on a torsion theory $\tau$ on
 $R$-$\mathbf{Mod}$ are equivalent:
