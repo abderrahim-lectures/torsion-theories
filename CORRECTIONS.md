@@ -10,3 +10,4 @@ Errors found in *Torsion Theories* (Pitman Monographs 29, Longman, 1986) and cor
 - v0.5: The base notions (ring, module, injective hull, exact sequence and others) are now defined in the Notation chapter before Chapter 1.
 - v0.5: Chapter 4 no longer uses the undefined phrase "topological $R$-modules"; it says "continuous map for these topologies".
 - v0.6: Thirty-two new figures were added across Chapters 1 to 60. They illustrate definitions, examples and proof steps already in the text. No theorem, proof, example or citation changed.
+- v0.7 (2026-12-19): fixed LaTeX listings Unicode ordering (non-ASCII symbols adjacent to ASCII characters were moved by listings under LuaLaTeX); added a newunicodechar/literate table for all Lean code symbols in style/bookstyle.sty.

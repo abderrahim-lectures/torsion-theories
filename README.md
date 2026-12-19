@@ -5,7 +5,7 @@
 **An undergraduate rewrite of Jonathan S. Golan's *Torsion Theories* (Pitman Monographs 29, Longman, 1986), in the style and rigor of Rotman's *An Introduction to Homological Algebra*, with a Lean 4 companion.**
 
 Author: Abderrahim Adrabi, Faculty of Sciences and Faculty of Educational Sciences, Mohammed V University in Rabat, Morocco.  
-Current version: **v0.6**.  
+Current version: **v0.7**.  
 PDF: [`Torsion-Theories-An-Undergraduate-Rewrite.pdf`](https://github.com/abderrahim-lectures/torsion-theories/blob/main/pdf/Torsion-Theories-An-Undergraduate-Rewrite.pdf)
 
 Supported by [Open Math OS](https://www.openmathmodel.org/).
@@ -49,7 +49,7 @@ It needs LuaLaTeX, Chrome/Chromium with WebGL for the covers, and `pdfunite`.
   title     = {Torsion Theories: An Undergraduate Rewrite},
   publisher = {GitHub},
   year      = {2026},
-  version   = {v0.6},
+  version   = {v0.7},
   url       = {https://github.com/abderrahim-lectures/torsion-theories}
 }
 ```
@@ -60,7 +60,7 @@ The book text, figures and covers are licensed under CC BY-SA 4.0; see [`LICENSE
 
 ## Change log
 
-- **v0.6** (2026-12-17): complete notation chapter (Conventions, Core symbols, Standard categories, Lean symbols tables covering every leancode symbol)
+- **v0.7** (2026-12-17): complete notation chapter (Conventions, Core symbols, Standard categories, Lean symbols tables covering every leancode symbol)
 - **v0.3** (2026-12-17): original dark teal/gold lattice cover and back cover; archaic words modernized; cover-uniqueness and archaic-word checks
 - **v0.2** (2026-12-16): all 61 chapters in nine parts, 201 self-contained Lean blocks (324 declarations), 823-page PDF with front and back covers, 0 overfull boxes, 0 undefined references
 - **v0.1** (2026-12-16): scaffold, plan with 61-chapter map, front matter, covers, Lean package
